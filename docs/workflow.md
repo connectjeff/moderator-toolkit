@@ -71,6 +71,27 @@ This processes meeting folders in reverse chronological order and writes local d
 python3 -m json.tool data/towns/natick/history/deep-extraction/status.json
 ```
 
+Generate the public-safe synthesis layer from the completed local extraction:
+
+```sh
+/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
+  tools/build_public_natick_synthesis.py
+```
+
+Outputs:
+
+- `data/towns/natick/public-synthesis/README.md`
+- `data/towns/natick/public-synthesis/history-synthesis.json`
+- `data/towns/natick/public-synthesis/meetings/<yyyy>-<xatm>.md`
+- `data/towns/natick/public-synthesis/moderator-question-examples.md`
+
+Ask prototype moderator-preparation questions against the public-safe synthesis:
+
+```sh
+python3 tools/answer_natick_history_question.py \
+  "What prior examples should I review for a zoning article with possible amendments?"
+```
+
 ## 2. Archive High-Value Official Sources
 
 Download and checksum the official warrant and Finance Committee recommendation book:

@@ -34,6 +34,7 @@ Town Meeting Time source tracking:
 Natick historical research:
 
 - [Natick historical Town Meeting research set](data/towns/natick/history/README.md)
+- [Natick public-safe historical synthesis](data/towns/natick/public-synthesis/README.md)
 
 The Natick history files are a town-specific example built from a read-only body of past moderator and Finance Committee working files. Other towns should provide their own comparable evidence set before the toolkit generates prior-practice, tradition, or decorum examples for that town.
 
@@ -48,6 +49,7 @@ The current command-line workflow can:
 - Generate draft article briefs.
 - Generate per-meeting moderator HTML reports with overview, preparation, article, and source-traceability sections.
 - Build Natick-specific historical research notes from read-only past meeting working files.
+- Generate public-safe historical synthesis and answer prototype moderator questions from that synthesis.
 
 See [current workflow](docs/workflow.md).
 

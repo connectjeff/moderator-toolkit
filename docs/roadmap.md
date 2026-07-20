@@ -51,6 +51,8 @@ Next:
 - Started: Add meeting reports showing action status, vote counts where parsed, and articles without parsed final outcomes.
 - Started: Compare warrant intent, motion text, Finance Committee recommendation, and final Town Meeting action.
 - Track reconsideration, referral, indefinite postponement, amendments, and other final-action handling.
+- Done for Natick history example: Generate a public-safe synthesis from local deep extraction records without publishing raw extracted working-file text.
+- Started: Answer prototype moderator-preparation questions from public-safe historical synthesis.
 
 Next:
 
