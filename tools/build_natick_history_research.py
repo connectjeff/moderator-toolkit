@@ -15,6 +15,7 @@ from xml.etree import ElementTree
 
 DRIVE_ROOT = Path("/Users/jeffalderson/Library/CloudStorage/GoogleDrive-moderator@natickma.org")
 FINCOM_ROOT = DRIVE_ROOT / "Shared drives" / "Finance Committee CMS (Not Public)"
+MODERATOR_ROOT = Path("/Volumes/NVME_16TB/Moderator")
 
 MEETING_FOLDERS = {
     "2020 SATM": FINCOM_ROOT / "2020 Town Meetings" / "2020 Spring Annual Town Meeting",
@@ -25,7 +26,7 @@ MEETING_FOLDERS = {
     "2022 FATM": FINCOM_ROOT / "2022 Town Meetings" / "2022 Fall Annual Town Meeting",
     "2023 SATM": FINCOM_ROOT / "2023 Town Meetings" / "2023 Spring Annual Town Meeting",
     "2023 FATM": FINCOM_ROOT / "2023 Town Meetings" / "2023 Fall Annual Town Meeting",
-    "2024 SATM": FINCOM_ROOT / "2024 Town Meetings" / "2024 Spring Annual Town Meeting",
+    "2024 SATM": MODERATOR_ROOT / "2024 SATM",
     "2024 FATM": FINCOM_ROOT / "2024 Town Meetings" / "2024 FALL Annual Town Meeting",
     "2025 SATM": FINCOM_ROOT / "2025 Town Meetings" / "Spring 2025",
     "2025 FATM": FINCOM_ROOT / "2025 Town Meetings" / "Fall 2025",
@@ -451,7 +452,7 @@ def write_index(output_dir: Path, manifest: dict[str, object], summaries: dict[s
     lines = [
         "# Natick Historical Town Meeting Research Set",
         "",
-        "This folder contains derived Markdown research notes from the Natick Moderator / Finance Committee working-file history. The synced Google Drive source folders are treated as read-only and are not copied into this repository.",
+        "This folder contains derived Markdown research notes from the Natick Moderator / Finance Committee working-file history. Source folders are treated as read-only and are not copied into this repository.",
         "",
         "Scope: Natick only. Other towns adopting the toolkit should provide their own read-only body of past meeting files so the toolkit can build a comparable local history.",
         "",
@@ -482,7 +483,7 @@ def write_index(output_dir: Path, manifest: dict[str, object], summaries: dict[s
 def build(output_dir: Path, text_limit: int) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, object] = {
-        "source_root": str(DRIVE_ROOT),
+        "source_roots": sorted({str(DRIVE_ROOT), str(MODERATOR_ROOT)}),
         "read_only": True,
         "scope": "Natick historical example only",
         "meetings": [],
