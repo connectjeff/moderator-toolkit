@@ -31,6 +31,12 @@ Town Meeting Time source tracking:
 - [TMT4 source status](data/sources/tmt4.md)
 - [TMT4 footnote web resources](data/sources/tmt4-footnotes.md)
 
+Natick historical research:
+
+- [Natick historical Town Meeting research set](data/towns/natick/history/README.md)
+
+The Natick history files are a town-specific example built from a read-only body of past moderator and Finance Committee working files. Other towns should provide their own comparable evidence set before the toolkit generates prior-practice, tradition, or decorum examples for that town.
+
 ## Toolkit Commands
 
 The current command-line workflow can:
@@ -41,6 +47,7 @@ The current command-line workflow can:
 - Parse warrant articles into structured JSON.
 - Generate draft article briefs.
 - Generate per-meeting moderator HTML reports with overview, preparation, article, and source-traceability sections.
+- Build Natick-specific historical research notes from read-only past meeting working files.
 
 See [current workflow](docs/workflow.md).
 

@@ -40,6 +40,24 @@ Outputs:
 
 If an official source is not publicly available, add it to `TODO.md` instead of using an unofficial replacement.
 
+## Natick Historical Research Sources
+
+Build the Natick-specific historical research set from the synced moderator / Finance Committee working files:
+
+```sh
+python3 tools/build_natick_history_research.py
+```
+
+Outputs:
+
+- `data/towns/natick/history/README.md`
+- `data/towns/natick/history/<yyyy>-<xatm>.md`
+- `data/towns/natick/history/source-manifest.json`
+
+The source Google Drive folders are treated as read-only and source files are not copied into this repository. By default, the script builds a lightweight research index from folder names, file names, file types, and source categorization. Optional text extraction can be enabled for targeted deeper review with `--text-limit`, but reviewer confirmation against source files is still required before using these notes for floor preparation.
+
+This history is Natick-specific. When the toolkit is adopted by another town, prompt that moderator to provide a comparable read-only body of past warrants, motions, presentations, minutes, debate materials, and action reports before generating prior-practice, tradition, or decorum examples.
+
 ## 2. Archive High-Value Official Sources
 
 Download and checksum the official warrant and Finance Committee recommendation book:
