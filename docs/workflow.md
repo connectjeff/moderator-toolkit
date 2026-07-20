@@ -58,6 +58,19 @@ The source Google Drive folders are treated as read-only and source files are no
 
 This history is Natick-specific. When the toolkit is adopted by another town, prompt that moderator to provide a comparable read-only body of past warrants, motions, presentations, minutes, debate materials, and action reports before generating prior-practice, tradition, or decorum examples.
 
+For a deeper local extraction pass, run the monitorable background job:
+
+```sh
+/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
+  tools/deep_extract_natick_history.py
+```
+
+This processes meeting folders in reverse chronological order and writes local derived output under `data/towns/natick/history/deep-extraction/`. That directory is gitignored because it can contain raw extracted text from synced working files. Monitor progress with:
+
+```sh
+python3 -m json.tool data/towns/natick/history/deep-extraction/status.json
+```
+
 ## 2. Archive High-Value Official Sources
 
 Download and checksum the official warrant and Finance Committee recommendation book:
