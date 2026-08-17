@@ -62,3 +62,7 @@ See [current workflow](docs/workflow.md).
 ## Development Roadmap
 
 See [roadmap](docs/roadmap.md) for the prioritized feature list.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
