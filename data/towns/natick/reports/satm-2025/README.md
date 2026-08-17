@@ -1,0 +1,25 @@
+# SATM 2025 Review Artifacts
+
+This directory is a generated review bundle for the Natick moderator toolkit model.
+
+Source meeting workspace: [../../../../meetings/SATM 2025](../../../../meetings/SATM%202025)
+
+## Artifacts
+
+- [Moderator report](report.html)
+- [Article briefs](articles/)
+- [Machine-readable review data](review-data/)
+- [Build summary](build-summary.json)
+
+## Coverage
+
+| Measure | Count |
+| --- | ---: |
+| Manifest sources | 58 |
+| Warrant articles | 25 |
+| Finance Committee article records | 25 |
+| Motion/amendment records | 10 |
+| Final-action outcome records | 84 |
+| Articles with outcomes | 25 |
+
+These artifacts are generated drafts. Review open items, source provenance, parsed text, and article-level interpretations against the official source documents before floor use.

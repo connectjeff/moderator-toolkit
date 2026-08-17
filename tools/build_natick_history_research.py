@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import zipfile
 from collections import Counter, defaultdict
@@ -13,25 +14,12 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 
-DRIVE_ROOT = Path("/Users/jeffalderson/Library/CloudStorage/GoogleDrive-moderator@natickma.org")
-FINCOM_ROOT = DRIVE_ROOT / "Shared drives" / "Finance Committee CMS (Not Public)"
-MODERATOR_ROOT = Path("/Volumes/NVME_16TB/Moderator")
-
-MEETING_FOLDERS = {
-    "2020 SATM": FINCOM_ROOT / "2020 Town Meetings" / "2020 Spring Annual Town Meeting",
-    "2020 FATM": FINCOM_ROOT / "2020 Town Meetings" / "2020 Fall Annual Town Meeting and Special Town Meeting #1",
-    "2021 SATM": FINCOM_ROOT / "2021 Town Meetings" / "2021 Spring Annual Town Meeting",
-    "2021 FATM": FINCOM_ROOT / "2021 Town Meetings" / "2021 Fall Annual Town Meeting",
-    "2022 SATM": FINCOM_ROOT / "2022 Town Meetings" / "2022 Spring Annual Town Meeting",
-    "2022 FATM": FINCOM_ROOT / "2022 Town Meetings" / "2022 Fall Annual Town Meeting",
-    "2023 SATM": FINCOM_ROOT / "2023 Town Meetings" / "2023 Spring Annual Town Meeting",
-    "2023 FATM": FINCOM_ROOT / "2023 Town Meetings" / "2023 Fall Annual Town Meeting",
-    "2024 SATM": MODERATOR_ROOT / "2024 SATM",
-    "2024 FATM": FINCOM_ROOT / "2024 Town Meetings" / "2024 FALL Annual Town Meeting",
-    "2025 SATM": FINCOM_ROOT / "2025 Town Meetings" / "Spring 2025",
-    "2025 FATM": FINCOM_ROOT / "2025 Town Meetings" / "Fall 2025",
-    "2026 SATM": FINCOM_ROOT / "2026 Town Meetings" / "Spring 2026",
-}
+DEFAULT_SOURCE_CONFIG = Path(
+    os.environ.get(
+        "MODERATOR_TOOLKIT_NATICK_HISTORY_CONFIG",
+        "config/natick-history-sources.local.json",
+    )
+)
 
 SUPPORTED_EXTENSIONS = {
     ".csv",
@@ -137,6 +125,27 @@ PROCEDURAL_PATTERNS = {
 
 ARTICLE_RE = re.compile(r"\barticles?\s*#?\s*([0-9]{1,3}[A-Za-z]?)\b", re.IGNORECASE)
 ARTICLE_SHORT_RE = re.compile(r"\bart\.?\s*#?\s*([0-9]{1,3}[A-Za-z]?)\b", re.IGNORECASE)
+
+
+def load_source_config(config_path: Path) -> tuple[list[Path], dict[str, Path]]:
+    """Load machine-local, read-only Natick history source paths."""
+    if not config_path.exists():
+        raise FileNotFoundError(
+            f"history source configuration not found: {config_path}. "
+            "Copy config/natick-history-sources.example.json to a local config file "
+            "and set paths for this computer."
+        )
+    payload = json.loads(config_path.read_text(encoding="utf-8"))
+    raw_meetings = payload.get("meetings")
+    if not isinstance(raw_meetings, dict) or not raw_meetings:
+        raise ValueError(f"{config_path} must contain a non-empty 'meetings' object")
+    meetings = {
+        str(meeting_id): Path(str(source_path)).expanduser()
+        for meeting_id, source_path in raw_meetings.items()
+        if str(source_path).strip()
+    }
+    roots = [Path(str(path)).expanduser() for path in payload.get("source_roots", [])]
+    return roots, meetings
 
 
 @dataclass
@@ -480,16 +489,21 @@ def write_index(output_dir: Path, manifest: dict[str, object], summaries: dict[s
     (output_dir / "source-manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def build(output_dir: Path, text_limit: int) -> None:
+def build(
+    output_dir: Path,
+    text_limit: int,
+    source_roots: list[Path],
+    meeting_folders: dict[str, Path],
+) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, object] = {
-        "source_roots": sorted({str(DRIVE_ROOT), str(MODERATOR_ROOT)}),
+        "source_roots": sorted({str(path) for path in source_roots}),
         "read_only": True,
         "scope": "Natick historical example only",
         "meetings": [],
     }
     summaries = {}
-    for meeting_id, source_dir in MEETING_FOLDERS.items():
+    for meeting_id, source_dir in meeting_folders.items():
         if not source_dir.exists():
             continue
         records = discover_sources(source_dir, text_limit)
@@ -514,13 +528,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/towns/natick/history")
     parser.add_argument(
+        "--source-config",
+        default=str(DEFAULT_SOURCE_CONFIG),
+        help="Local JSON file mapping meeting ids to read-only source folders.",
+    )
+    parser.add_argument(
         "--text-limit",
         type=int,
         default=0,
         help="Optional per-file extraction character limit. Defaults to 0 so synced Drive source files remain lightweight to scan.",
     )
     args = parser.parse_args()
-    build(Path(args.output_dir), args.text_limit)
+    try:
+        source_roots, meeting_folders = load_source_config(Path(args.source_config))
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        parser.error(str(exc))
+    build(Path(args.output_dir), args.text_limit, source_roots, meeting_folders)
     return 0
 
 

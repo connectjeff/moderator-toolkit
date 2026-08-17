@@ -2,9 +2,11 @@
 
 ## Town Meeting Time, 4th Edition
 
-Status: `needed`
+Status: `offline_acquisition_in_progress`
 
 The toolkit should use `Town Meeting Time, 4th Edition` as an official source for moderator procedure and consent-agenda criteria. A lawful official copy is not currently stored in this project.
+
+Acquisition of a licensed copy and confirmation of permitted project use are being handled offline. Implementations that require local TMT4 text are deferred until that work is complete.
 
 Action required:
 

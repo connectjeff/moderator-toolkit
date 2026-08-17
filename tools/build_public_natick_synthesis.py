@@ -314,7 +314,7 @@ def write_readme(output_dir: Path, synthesis: dict[str, object]) -> None:
             "Run the local question prototype against the public synthesis:",
             "",
             "```sh",
-            "python3 tools/answer_natick_history_question.py \"What prior examples should I review for a zoning article with possible amendments?\"",
+            "python tools/answer_natick_history_question.py \"What prior examples should I review for a zoning article with possible amendments?\"",
             "```",
             "",
             "Example questions this layer can answer:",
@@ -356,7 +356,7 @@ def write_question_examples(output_dir: Path, synthesis: dict[str, object]) -> N
         lines.append(f"## {title}")
         lines.append("")
         lines.append("```sh")
-        lines.append(f"python3 tools/answer_natick_history_question.py \"{question}\"")
+        lines.append(f"python tools/answer_natick_history_question.py \"{question}\"")
         lines.append("```")
         lines.append("")
     write_text(output_dir / "moderator-question-examples.md", "\n".join(lines))

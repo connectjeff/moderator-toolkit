@@ -42,7 +42,7 @@ The synthesis is public-safe by design: it includes aggregate patterns, article 
 Run the local question prototype against the public synthesis:
 
 ```sh
-python3 tools/answer_natick_history_question.py "What prior examples should I review for a zoning article with possible amendments?"
+python tools/answer_natick_history_question.py "What prior examples should I review for a zoning article with possible amendments?"
 ```
 
 Example questions this layer can answer:

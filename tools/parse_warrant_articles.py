@@ -111,7 +111,7 @@ def main() -> int:
     articles = parse_warrant(source_text)
     output = {
         "meeting_id": args.meeting_id,
-        "source_text_path": args.input,
+        "source_text_path": Path(args.input).as_posix(),
         "article_count": len(articles),
         "articles": articles,
         "open_items": [

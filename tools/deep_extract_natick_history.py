@@ -23,7 +23,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from build_natick_history_research import (
-    MEETING_FOLDERS,
+    DEFAULT_SOURCE_CONFIG,
     PROCEDURAL_PATTERNS,
     SOURCE_KIND_PATTERNS,
     SUPPORTED_EXTENSIONS,
@@ -35,6 +35,7 @@ from build_natick_history_research import (
     classify_topics,
     compact_counter,
     meeting_sort_key,
+    load_source_config,
     normalize_space,
     slugify,
 )
@@ -537,8 +538,8 @@ def write_status(status_path: Path, status: dict[str, object]) -> None:
     write_json(status_path, status)
 
 
-def reverse_chronological_meetings() -> list[tuple[str, Path]]:
-    return sorted(MEETING_FOLDERS.items(), key=lambda item: meeting_sort_key(item[0]), reverse=True)
+def reverse_chronological_meetings(meeting_folders: dict[str, Path]) -> list[tuple[str, Path]]:
+    return sorted(meeting_folders.items(), key=lambda item: meeting_sort_key(item[0]), reverse=True)
 
 
 def run(args: argparse.Namespace) -> int:
@@ -546,7 +547,8 @@ def run(args: argparse.Namespace) -> int:
     status_path = output_dir / "status.json"
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    meetings = reverse_chronological_meetings()
+    _, meeting_folders = load_source_config(Path(args.source_config))
+    meetings = reverse_chronological_meetings(meeting_folders)
     if args.meeting:
         requested = set(args.meeting)
         meetings = [(meeting_id, path) for meeting_id, path in meetings if meeting_id in requested]
@@ -628,12 +630,20 @@ def run(args: argparse.Namespace) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR))
+    parser.add_argument(
+        "--source-config",
+        default=str(DEFAULT_SOURCE_CONFIG),
+        help="Local JSON file mapping meeting ids to read-only source folders.",
+    )
     parser.add_argument("--meeting", action="append", help="Only process a specific normalized meeting id, e.g. '2026 SATM'. May be repeated.")
     parser.add_argument("--meeting-limit", type=int, default=0, help="Limit number of reverse-chronological meetings to process.")
     parser.add_argument("--sleep-between-files", type=float, default=0.0, help="Optional pause between files for lower-impact background runs.")
     parser.add_argument("--force", action="store_true", help="Re-extract sources even when a matching source hash was already processed.")
     args = parser.parse_args()
-    return run(args)
+    try:
+        return run(args)
+    except (OSError, ValueError, json.JSONDecodeError) as exc:
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

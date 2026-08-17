@@ -3,6 +3,8 @@
 ## Official Sources To Obtain Manually
 
 - Obtain a lawful official copy of `Town Meeting Time, 4th Edition` in PDF or another usable format and add it under `data/sources/tmt4/`.
+  - Status: acquisition and licensing are being handled offline.
+  - Keep implementations that require local TMT4 text deferred until the licensed source and permitted-use terms are available.
   - Do not use unofficial scans or unverified copies.
   - Once added, record title, edition, publisher, copyright/provenance note, local path, and retrieval/acquisition date in `data/sources/tmt4.md`.
 - Obtain any town-specific charter, bylaw, zoning bylaw, rule, warrant, motion, recommendation, minutes, or action documents that are not available from an official public URL.

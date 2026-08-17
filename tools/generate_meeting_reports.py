@@ -828,6 +828,7 @@ def generate_report(meeting_dir: Path) -> Path:
 </html>
 """
     output = meeting_dir / "report.html"
+    report = "\n".join(line.rstrip() for line in report.splitlines()) + "\n"
     output.write_text(report, encoding="utf-8")
     return output
 

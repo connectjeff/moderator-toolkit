@@ -53,11 +53,15 @@ The current command-line workflow can:
 
 See [current workflow](docs/workflow.md).
 
+Installation and platform-specific configuration are documented in [cross-platform setup](docs/setup.md).
+
 ## Current Test Meetings
 
 - [SATM 2026](data/meetings/SATM%202026/README.md) ([moderator report](data/meetings/SATM%202026/report.html))
 - [SATM 2025](data/meetings/SATM%202025/README.md) ([moderator report](data/meetings/SATM%202025/report.html))
 - [FATM 2025](data/meetings/FATM%202025/README.md) ([moderator report](data/meetings/FATM%202025/report.html))
+
+The standardized town-level review bundles are available in [Natick meeting reports](data/towns/natick/reports/README.md). This directory layout is the model for future towns using the toolkit.
 
 ## Development Roadmap
 
