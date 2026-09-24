@@ -25,6 +25,10 @@ python3 tools/ingest_natick_meeting.py \
   --html-file "data/meetings/SATM 2026/sources/official-meeting-page.html"
 ```
 
+## Private TMT4 Reference Preparation
+
+Use root `tmt4/` for a moderator-supplied authorized local copy and any organized reference files derived from it. Follow [private TMT4 setup guidance](../data/sources/tmt4.md). This folder and its contents are excluded from Git and must also be excluded from public exports and deployment packages. Reference preparation is a separate local task; the command below only processes public footnote links.
+
 ## TMT4 Footnote Sources
 
 Refresh the official TMT4 footnote web-resource registry:
@@ -40,57 +44,9 @@ Outputs:
 
 If an official source is not publicly available, add it to `TODO.md` instead of using an unofficial replacement.
 
-## Natick Historical Research Sources
+## Historical and private evidence
 
-Build the Natick-specific historical research set from the synced moderator / Finance Committee working files:
-
-```sh
-python3 tools/build_natick_history_research.py
-```
-
-Outputs:
-
-- `data/towns/natick/history/README.md`
-- `data/towns/natick/history/<yyyy>-<xatm>.md`
-- `data/towns/natick/history/source-manifest.json`
-
-The source Google Drive folders are treated as read-only and source files are not copied into this repository. By default, the script builds a lightweight research index from folder names, file names, file types, and source categorization. Optional text extraction can be enabled for targeted deeper review with `--text-limit`, but reviewer confirmation against source files is still required before using these notes for floor preparation.
-
-This history is Natick-specific. When the toolkit is adopted by another town, prompt that moderator to provide a comparable read-only body of past warrants, motions, presentations, minutes, debate materials, and action reports before generating prior-practice, tradition, or decorum examples.
-
-For a deeper local extraction pass, run the monitorable background job:
-
-```sh
-/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
-  tools/deep_extract_natick_history.py
-```
-
-This processes meeting folders in reverse chronological order and writes local derived output under `data/towns/natick/history/deep-extraction/`. That directory is gitignored because it can contain raw extracted text from synced working files. Monitor progress with:
-
-```sh
-python3 -m json.tool data/towns/natick/history/deep-extraction/status.json
-```
-
-Generate the public-safe synthesis layer from the completed local extraction:
-
-```sh
-/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
-  tools/build_public_natick_synthesis.py
-```
-
-Outputs:
-
-- `data/towns/natick/public-synthesis/README.md`
-- `data/towns/natick/public-synthesis/history-synthesis.json`
-- `data/towns/natick/public-synthesis/meetings/<yyyy>-<xatm>.md`
-- `data/towns/natick/public-synthesis/moderator-question-examples.md`
-
-Ask prototype moderator-preparation questions against the public-safe synthesis:
-
-```sh
-python3 tools/answer_natick_history_question.py \
-  "What prior examples should I review for a zoning article with possible amendments?"
-```
+Use official published records for public historical analysis. The legacy scripts that transformed private working files into public synthesis are disabled. Authorized private session drafts remain in `.private/`; TMT4-derived references remain in `tmt4/`. Never import or mirror an external private source collection. A public deliverable derived from private materials requires explicit authorization for that deliverable.
 
 ## 2. Archive High-Value Official Sources
 
@@ -105,10 +61,10 @@ python3 tools/archive_manifest_sources.py \
 
 ## 3. Extract PDF Text
 
-Use the bundled Codex Python runtime because it includes `pypdf`:
+Use Python with `pypdf` installed in the working environment:
 
 ```sh
-/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
+python3 \
   tools/extract_archived_pdf_text.py \
   --manifest "data/meetings/SATM 2026/manifest.json" \
   --categories warrant finance_committee
@@ -165,7 +121,7 @@ python3 tools/archive_manifest_sources.py \
 Extract PDF text:
 
 ```sh
-/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
+python3 \
   tools/extract_archived_pdf_text.py \
   --manifest "data/meetings/SATM 2026/manifest.json" \
   --categories motion_or_amendment
@@ -195,7 +151,7 @@ python3 tools/archive_manifest_sources.py \
 Extract PDF text:
 
 ```sh
-/Users/jeffalderson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
+python3 \
   tools/extract_archived_pdf_text.py \
   --manifest "data/meetings/FATM 2025/manifest.json" \
   --categories minutes_or_actions

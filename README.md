@@ -1,64 +1,28 @@
-# Town Moderator's Toolkit
+# Town Moderator’s Toolkit
 
-This project is a working toolkit for preparing for and reviewing Town Meeting. It is designed around official source material only: Massachusetts law, Town Meeting Time, the applicable town charter and bylaws, and official town-published warrant, motion, recommendation, presentation, minutes, and action materials.
+An agent plugin and working repository for preparing Massachusetts Town Meeting sessions from traceable sources. Natick is the initial parser implementation; moderators in other towns supply their own charter, bylaws, adopted rules and meeting documents.
 
-The initial test town is Natick, Massachusetts. Meeting artifacts are stored by Town Meeting instance using short folder names such as:
+The plugin includes related skills for session preparation, warrant and motion scope review, procedural research, official document processing, private OCR reference maintenance, and post-meeting reconciliation. It produces draft briefs, proposed rulings, speaking notes and follow-up records for moderator review.
 
-- `SATM 2026` for Spring Annual Town Meeting 2026
-- `FATM 2025` for Fall Annual Town Meeting 2025
-- `STM 2024` for Special Town Meeting 2024
+Start with [plugin setup and commands](plugins/moderator-toolkit/README.md), [workflow](docs/workflow.md), and [source policy](docs/official-source-policy.md).
 
-## Core Outputs
+## Private references
 
-For each warrant article, the toolkit should produce a moderator-facing brief that includes:
+Each moderator supplies an authorized local copy of Town Meeting Time. Root `tmt4/` and `.private/` are ignored local storage. No scans, book text, corrections, indexes, personal provenance, or private working papers are included in the plugin. See [TMT4 setup](data/sources/tmt4.md).
 
-- Article identifier, title, sponsor, and official source links.
-- Plain-language summary of the article and what Town Meeting is being asked to do.
-- Related motions, substitute motions, procedural motions, amendments, and sponsor materials.
-- Finance Committee recommendation, vote status, discussion highlights, and summarized arguments for and against when an official recommendation book is available.
-- Notes for floor management, including likely amendments, vote thresholds, conflicts, special rules, and questions the moderator may need to resolve.
+The former automatic private-history export pipeline is retired. Historical public claims must be supported independently by official published evidence. Existing local legacy artifacts have been preserved in ignored storage; do not run legacy scripts as an export workflow.
 
-## Source Standard
+## Development
 
-The toolkit must distinguish official sources from background material. Article summaries and recommendations should be based only on official sources listed in the meeting source manifest.
+```sh
+python3 -m unittest discover -s tools -p 'test_*.py'
+python3 tools/build_plugin.py
+```
 
-See [official source policy](docs/official-source-policy.md) and the [article brief template](templates/article-brief.md).
+The build uses an explicit file allowlist and emits only the plugin archive. It never archives the repository as a whole. The archive contains tools and instructions, not meeting records or private reference data. No installation, publication or release is performed by the build command.
 
-Missing official sources that require manual acquisition are tracked in [TODO](TODO.md).
+Existing meeting examples remain repository working materials; generated summaries and parser output require source review. See [remaining development work](TODO.md).
 
-Town Meeting Time source tracking:
+## License
 
-- [TMT4 source status](data/sources/tmt4.md)
-- [TMT4 footnote web resources](data/sources/tmt4-footnotes.md)
-
-Natick historical research:
-
-- [Natick historical Town Meeting research set](data/towns/natick/history/README.md)
-- [Natick public-safe historical synthesis](data/towns/natick/public-synthesis/README.md)
-
-The Natick history files are a town-specific example built from a read-only body of past moderator and Finance Committee working files. Other towns should provide their own comparable evidence set before the toolkit generates prior-practice, tradition, or decorum examples for that town.
-
-## Toolkit Commands
-
-The current command-line workflow can:
-
-- Build a source manifest from an official Natick Town Meeting page.
-- Archive selected official source documents with checksums.
-- Extract text from archived warrant and Finance Committee PDFs.
-- Parse warrant articles into structured JSON.
-- Generate draft article briefs.
-- Generate per-meeting moderator HTML reports with overview, preparation, article, and source-traceability sections.
-- Build Natick-specific historical research notes from read-only past meeting working files.
-- Generate public-safe historical synthesis and answer prototype moderator questions from that synthesis.
-
-See [current workflow](docs/workflow.md).
-
-## Current Test Meetings
-
-- [SATM 2026](data/meetings/SATM%202026/README.md) ([moderator report](data/meetings/SATM%202026/report.html))
-- [SATM 2025](data/meetings/SATM%202025/README.md) ([moderator report](data/meetings/SATM%202025/report.html))
-- [FATM 2025](data/meetings/FATM%202025/README.md) ([moderator report](data/meetings/FATM%202025/report.html))
-
-## Development Roadmap
-
-See [roadmap](docs/roadmap.md) for the prioritized feature list.
+This project is provided as-is for municipal government use. The plugin conveys no rights to third-party source materials.

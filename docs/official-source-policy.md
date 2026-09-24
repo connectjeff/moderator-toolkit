@@ -13,6 +13,8 @@ Use these sources when available:
 - Official warrant, motion, amendment, substitute motion, procedural motion, recommendation book, minutes, action report, and vote result documents.
 - Official committee materials published by the town or linked from the town's official Town Meeting page.
 
+Town Meeting Time is a parliamentary handbook, not a statute or government ruling. Its authority depends on applicable law and local adoption. Keep the privately supplied book separate from official public evidence; verify passages and current controlling law before reliance.
+
 ## Natick Test Sources
 
 Natick source manifests should start from:
