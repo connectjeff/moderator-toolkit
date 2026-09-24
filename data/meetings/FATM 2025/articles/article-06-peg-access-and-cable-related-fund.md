@@ -3,7 +3,7 @@
 Meeting: `FATM 2025`
 Article: `6`
 Title: PEG Access and Cable Related Fund
-Sponsor: Town Administrator 
+Sponsor: Town Administrator
 Status: `draft`
 
 ## Official Sources

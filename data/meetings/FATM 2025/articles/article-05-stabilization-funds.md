@@ -3,7 +3,7 @@
 Meeting: `FATM 2025`
 Article: `5`
 Title: Stabilization Funds
-Sponsor: Town Administrator 
+Sponsor: Town Administrator
 Status: `draft`
 
 ## Official Sources

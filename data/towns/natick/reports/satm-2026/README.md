@@ -1,0 +1,25 @@
+# SATM 2026 Review Artifacts
+
+This directory is a generated review bundle for the Natick moderator toolkit model.
+
+Source meeting workspace: [../../../../meetings/SATM 2026](../../../../meetings/SATM%202026)
+
+## Artifacts
+
+- [Moderator report](report.html)
+- [Article briefs](articles/)
+- [Machine-readable review data](review-data/)
+- [Build summary](build-summary.json)
+
+## Coverage
+
+| Measure | Count |
+| --- | ---: |
+| Manifest sources | 57 |
+| Warrant articles | 18 |
+| Finance Committee article records | 18 |
+| Motion/amendment records | 9 |
+| Final-action outcome records | 0 |
+| Articles with outcomes | 0 |
+
+These artifacts are generated drafts. Review open items, source provenance, parsed text, and article-level interpretations against the official source documents before floor use.

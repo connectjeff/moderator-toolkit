@@ -408,8 +408,7 @@ def main() -> int:
         article_id = str(article["article"])
         filename = f"article-{article_id.zfill(2)}-{slugify(str(article['title']), 'untitled')}.md"
         output_path = output_dir / filename
-        output_path.write_text(
-            brief_markdown(
+        content = brief_markdown(
                 str(warrant_articles["meeting_id"]),
                 article,
                 by_article.get(article_id, []),
@@ -419,9 +418,9 @@ def main() -> int:
                 fincom,
                 fincom_by_article,
                 fincom_warnings,
-            ),
-            encoding="utf-8",
-        )
+            )
+        content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
+        output_path.write_text(content, encoding="utf-8")
         generated += 1
 
     print(f"Generated article briefs: {generated}")

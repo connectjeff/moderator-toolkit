@@ -3,7 +3,7 @@
 Meeting: `FATM 2025`
 Article: `15`
 Title: Establishment of a Hybrid Town Meeting Committee
-Sponsor: Town Moderator and Select Board 
+Sponsor: Town Moderator and Select Board
 Status: `draft`
 
 ## Official Sources
