@@ -1,6 +1,6 @@
 # Town Moderator Toolkit plugin
 
-Seven related skills support session preparation, official sources, article scope, procedural research, private reference maintenance and closeout. The entry skill is `moderator-toolkit`. Natick document parsers are included; other towns require source-specific adaptation.
+Eight related skills support session preparation, official sources, article scope, Proposition 2½ article review, procedural research, private reference maintenance and closeout. The entry skill is `moderator-toolkit`. Natick document parsers are included; other towns require source-specific adaptation.
 
 ## Working folder
 

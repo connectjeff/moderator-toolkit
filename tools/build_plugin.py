@@ -19,7 +19,8 @@ TOOLS = [
 ]
 HELPERS = ['tmt4_reviews.py', 'ocr_local_images.swift']
 SKILLS = ['moderator-toolkit', 'meeting-sources', 'article-scope-review',
-          'procedural-research', 'session-preparation', 'meeting-closeout', 'tmt4-reference']
+          'procedural-research', 'session-preparation', 'meeting-closeout', 'tmt4-reference',
+          'prop-2-5-article-review']
 STATIC = ['.codex-plugin/plugin.json', 'README.md', 'scripts/toolkit.py',
           'references/commands.md', 'references/private-reference.md',
           'assets/ruling-note.md', 'assets/session-plan.md']
