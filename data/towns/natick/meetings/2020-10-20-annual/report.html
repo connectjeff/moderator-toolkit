@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2020-10-20 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2020-10-20 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Natick, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.natickma.gov/1731/2020-Fall-Annual-Town-Meeting-Special-1">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 26-article warrant at 2020-10-20 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 24, Warrant Article Sponsored by the Town Meeting Practices and Rules Committee For the 2020 Fall Annual Town Meeting Warrant To see what action(s) the Town will take to Amend Article 5 Fiscal Procedures of the Town of Natick Home Rule Charter to: 1) Authorize the representative Town Meeting by ByLaw to require certain information to be included or provided in connection with the budget message and any annual preliminary or submitted operating and/or capital expenditures budget for an ensuing fiscal year; and/or 2) Require certain procedures to be followed and information to be provided in connection with an updated budget message and updated annual operating and/or capital expenditures budget for a current fiscal year at Spring or Fall Annual Town Meeting and/or special town meetings and/or 3) Authorize the representative Town Meeting by ByLaw to require certain procedures to be followed and information to be provided in connection with an updated budget message and updated annual operating and/or capital expenditures budget for a current fiscal year at Spring or Fall Annual Town Meeting and/or special town meetings; and/or 4) Specify additional information to be included in the budget message and any annual preliminary or submitted operating and/or capital expenditures budget for an ensuing fiscal year; and/or Or otherwise act thereon 10.</p>
+<p>The warrant also includes zoning and land use, led by Article 1, AMEND ZONING BY-LAWS: Amendment to Zoning Map – Downtown Mixed Use (DM) District, Article 3, AMEND ZONING BYLAWS: Setbacks in Downtown Mixed Use (DM) District, and Article 4, AMEND ZONING BY-LAWS: Downtown Mixed-Use District: Ground Floor Residential Uses. The warrant also includes governance, bylaws, and committees, led by Article 2, Home Rule Petition: Authorization to Issue (1) On Premises Alcoholic Beverages License for 45 East Central Street, Natick, Massachusetts, Article 9, Sherborn Sanitary Sewer Extension (Pulte Homes) lntermunicipal Agreement -, and Article 10, Authorize Special Legislation Article 97 Land Disposition of a Portion of 181 West Central Street.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 5, AMEND ZONING BYLAWS: Incremental Parking Schedule, with a Finance Committee recommendation of Referral to Sponsors (11-0-0), Article 9, Sherborn Sanitary Sewer Extension (Pulte Homes) lntermunicipal Agreement -, with a Finance Committee recommendation of No Action (11-0-0), Article 10, Authorize Special Legislation Article 97 Land Disposition of a Portion of 181 West Central Street, with a Finance Committee recommendation of No Recommendation (Referral 6-1-2), and Article 13, Repeal Historical Preservation Smaller Estates Amendment (Town Moderator on behalf of Robert Awkward &amp; Brad Peterson et al) To see if the Town will vote to Repeal Section III-J(I0), &quot;Historical Preservation: Smaller Estates&quot;, of the Natick Zoning By-law 5, with a Finance Committee recommendation of Referral to Sponsor and (8-4-0).</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>26</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>26</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>18</strong><span>official source entries</span></div>
+        <div class="stat"><strong>7</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">11</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag warn">7</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-01-amend-zoning-by-laws-amendment-to-zoning-map-downtown-mixed-use-dm-district.md">1</a></td><td>AMEND ZONING BY-LAWS: Amendment to Zoning Map – Downtown Mixed Use (DM) District</td><td>Select Board</td><td>Favorable Action (13-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-02-home-rule-petition-authorization-to-issue-1-on-premises-alcoholic-beverages-license-for-45-east-central-street-natick-massachusetts.md">2</a></td><td>Home Rule Petition: Authorization to Issue (1) On Premises Alcoholic Beverages License for 45 East Central Street, Natick, Massachusetts</td><td>Select Board</td><td>Favorable Action (11-1-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-03-amend-zoning-bylaws-setbacks-in-downtown-mixed-use-dm-district.md">3</a></td><td>AMEND ZONING BYLAWS: Setbacks in Downtown Mixed Use (DM) District</td><td>Select Board</td><td>Favorable Action (8-3-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-04-amend-zoning-by-laws-downtown-mixed-use-district-ground-floor-residential-uses.md">4</a></td><td>AMEND ZONING BY-LAWS: Downtown Mixed-Use District: Ground Floor Residential Uses</td><td>Select Board and Planning Board</td><td>Favorable Action (8-1-2)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-05-amend-zoning-bylaws-incremental-parking-schedule.md">5</a></td><td>AMEND ZONING BYLAWS: Incremental Parking Schedule</td><td>Select Board and Planning Board</td><td>Referral to Sponsors (11-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-06-amend-zoning-bylaws-parking-in-downtown-mixed-use-dm-district.md">6</a></td><td>AMEND ZONING BYLAWS: Parking in Downtown Mixed Use (DM) District</td><td>Select Board and Planning Board</td><td>Favorable Action (8-3-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-07-amend-zoning-by-laws-amendment-to-zoning-map-downtown-mixed-use-dm-district.md">7</a></td><td>AMEND ZONING BY-LAWS: Amendment to Zoning Map – Downtown Mixed Use (DM) District</td><td>Select Board and Planning Board</td><td>Favorable Action (9-3-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-08-amend-zoning-bylaws-uses-in-downtown-mixed-use-dm-district.md">8</a></td><td>AMEND ZONING BYLAWS: Uses in Downtown Mixed Use (DM) District</td><td>Select Board and Planning Board</td><td>Favorable Action (11-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-09-sherborn-sanitary-sewer-extension-pulte-homes-lntermunicipal-agreement.md">9</a></td><td>Sherborn Sanitary Sewer Extension (Pulte Homes) lntermunicipal Agreement -</td><td>Town Administrator</td><td>No Action (11-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-10-authorize-special-legislation-article-97-land-disposition-of-a-portion-of-181-west-central-street.md">10</a></td><td>Authorize Special Legislation Article 97 Land Disposition of a Portion of 181 West Central Street</td><td>Natick Affordable Housing Trust Fund</td><td>No Recommendation (Referral 6-1-2)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-11-amend-zoning-bylaws-single-family-residential-cluster-development.md">11</a></td><td>AMEND ZONING BYLAWS: Single Family Residential Cluster Development</td><td>Planning Board</td><td>Favorable Action (12-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-12-option-overlay-district-isloop-of-the-town-of-natick-zoning-by-laws.md">12</a></td><td>Option Overlay District (&quot;ISLOOP&quot;) of the Town of Natick Zoning By-laws.</td><td>Rocky Melchiorri, et al.</td><td>Favorable Action (11-0-1)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-13-repeal-historical-preservation-smaller-estates-amendment-town-moderator-on-behalf-of-robert-awkward-brad-peterson-et-al-to-see-if-the-town-will-vote-to-repeal-section-iii-j-i0-historical-preservation-smaller-estates-of-the-natick-3434f1e778.md">13</a></td><td>Repeal Historical Preservation Smaller Estates Amendment (Town Moderator on behalf of Robert Awkward &amp; Brad Peterson et al) To see if the Town will vote to Repeal Section III-J(I0), &quot;Historical Preservation: Smaller Estates&quot;, of the Natick Zoning By-law 5</td><td></td><td>Referral to Sponsor and (8-4-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-14-modify-historical-preservation-bylaw-amendment-town-moderator-on-behalf-of-beatrice-farr-et-al-to-see-if-the-town-will-vote-to-modify-section-iii-j-i0-historical-preservation-smaller-estates-of-the-natick-zoning-bylaw-by-a-reducin-0a1a244936.md">14</a></td><td>Modify Historical Preservation Bylaw Amendment (Town Moderator on behalf of Beatrice Farr et al) To see if the Town will vote to modify Section III-J(I0), &quot;Historical Preservation: Smaller Estates&quot; of the Natick Zoning Bylaw by, (a) reducing the amount of new construction that can be added to existing historical structures based on their documented interior habitable floor space; (b) reducing the amount of new construction of replicated historical structures based on their documented interior habitable floor space or the above-grade gross volume of that former structure; (c) limiting replication to those historical structures that were located entirely within the bounds of the applicant&#x27;s current lot; (d) reducing the allowable FAR of the interior habitable floor area; (e) reducing the maximum number of dwelling units allowed on the net useable land area; (f) authorizing the Planning Board and the Board of Selectmen to jointly appoint a study committee to make other modifications to create clearer guidance concerning the decisional criteria of this &quot;Smaller Estates&quot; section, provide definitions where appropriate, and/or harmonize this section with the rest of the Historic Preservation By- law (Sect. III-J); such study committee shall contain no more than seven (7) members, may include members from their own boards, but must include a member of the Natick Historical Commission and the Director of Community and Economic Development and at least three (3) Natick citizens not serving on those two boards and the commission; (g) requiring that until such time as the aforementioned study committee completes its modifications, there shall be a moratorium, not to exceed one (1) year, on any applications under Sect. III-J (1O); or take any other action with respect thereto but consistent with (a)-(g) above.</td><td></td><td>Referral to Sponsor and (12-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-15-plastic-straw-restriction-town-moderator-on-behalf-of-joseph-napurano-et-al-prohibit-a-full-service-restaurant-from-providing-a-single-use-plastic-straw-to-a-consumer-unless-requested-by-a-consumer-violation-beyond-first-and-secon-00fd655fa8.md">15</a></td><td>Plastic Straw Restriction (Town Moderator on behalf of Joseph Napurano et al) Prohibit a full service restaurant from providing a single-use plastic straw to a consumer unless requested by a consumer. Violation beyond first and second infraction will result in an infraction punishable by a fine of twenty-five dollars for each day of violation, but infractions will not exceed three-hundred dollars annually.</td><td></td><td>Referral to Board of Health (8-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-16-review-and-revise-the-natick-town-seal.md">16</a></td><td>Review and Revise the Natick Town Seal</td><td>Mia Kheyfetz, et al.</td><td>No Recommendation (Favorable Action 7-3-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-17-to-amend-certain-provisions-of-section-iii-i-2-2-5-of-the-town-of-natick-zoning-by-laws.md">17</a></td><td>To Amend Certain Provisions of Section III-I.2.2.5 of the Town of Natick Zoning By-laws</td><td>Sheryl Turner, et al.</td><td>Favorable Action (10-0-2)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-18-amend-home-occupation-dog-kennel-zoning-town-moderator-on-behalf-of-saul-beaumont-et-al-to-see-if-the-town-will-vote-to-amend-the-town-of-natick-zoning-bylaws-as-follows-including-but-not-limited-to-1-amend-section-i-article-i-sec-d2059a0312.md">18</a></td><td>Amend Home Occupation Dog Kennel Zoning (Town Moderator on behalf of Saul Beaumont et al) To see if the Town will vote to amend the Town of Natick Zoning Bylaws as follows, including but not limited to: 1) Amend Section I/Article I Section 200 - DEFINITIONS to establish, create, define, and/or recognize multiple methods, arrangements, and/or forms of owning, breeding, boarding, caring for, supervising, kenneling, and/or otherwise maintaining dogs in a Home Occupation/Customary Home Occupation Dog Kennel; and 2) Amend any other Section of the Natick Zoning Bylaw necessary to regulate these uses; or otherwise act thereon.</td><td></td><td>Referral to Sponsor (9-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-19-reform-of-the-electoral-process-town-moderator-on-behalf-of-paul-connolly-et-al-to-see-if-the-town-will-take-action-first-to-study-and-later-to-implement-a-reform-of-the-electoral-process-for-choosing-elected-town-officers-that-is-c21a69be9e.md">19</a></td><td>Reform of the Electoral Process (Town Moderator on behalf of Paul Connolly et al) To see if the Town will take action first to study and later to implement a reform of the electoral process for choosing elected Town officers that is based on the use of a method of ranked-choice voting in which voters indicate their order of preference for the candidates they choose. The goal is that all candidates elected have received votes from a majority of those voting for that office, whether that is achieved using first choice votes only or when subsequent choice votes are incorporated into the calculations in tum. The second goal achieved is the elimination of preliminary elections.</td><td></td><td>Referral to Sponsor and Town (9-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-20-amend-zoning-by-law-to-create-east-central-street-overlay-district.md">20</a></td><td>Amend Zoning By-Law to Create East Central Street Overlay District</td><td>Town Moderator on behalf of Julian Munnich et al</td><td>No Action (11-2-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-21-amend-zoning-by-laws-downtown-mixed-use-zoning-amendment-town-moderator-on-behalf-of-julian-munnich-et-al-to-see-if-the-town-will-vote-to-amend-natick-zoning-by-laws-with-regard-to-the-downtown-mixed-use-zone-by-a-replace-eliminat-809b3ef447.md">21</a></td><td>Amend Zoning By-Laws: Downtown Mixed Use Zoning Amendment (Town Moderator on behalf of Julian Munnich et al) &quot;To see if the Town will vote to amend Natick Zoning By-Laws with regard to the Downtown Mixed Use zone by: A. Replace, eliminate or modify the Downtown Mixed Use (&quot;DMU&quot;) specific language in Section V-D Off-Street Parking and Loading Requirements section 3 &quot;Parking Facilities Required by Category of Parking Demand&quot; sub section b &quot;For Multiple Family Dwellings&quot; in order to make the basic parking requirements for Multiple Family Dwellings in DMU in said sub section b to be the same as other districts in the Town; B. Modify Section V-D &quot;Off-Street Parking and Loading Requirements&quot; section 5 &quot;Exceptions in the Downtown Mixed Use District&quot; to allow the exception in the first paragraph of said section 5 regarding a 10% reduction to apply to residential uses; C. Specify the order of computation for determining required parking spaces when 8 applying the various parking requirements sections pertaining to the DMU and any/all parking exceptions or waivers for the DMU; D. Limit the extent of or prohibit the use for multi family dwellings of the parking provision contained the second paragraph of Section V-D 5 &quot;Exceptions in the Downtown Mixed Use District&quot;; E. Change the second paragraph of said Section V-D 5 &quot;Exceptions in the Downtown Mixed Use District&quot; to require that any such exception be by Special Permit and/or to change the criteria listed in that second paragraph in order to obtain or grant such exception(s); F. Establish minimum parking requirements for multi family uses in the DMU notwithstanding any other provision of the Zoning ByLaw; G. Provide DMU specific requirements, modifications or exceptions in Sections V-D 15, 16 and 17 and make any such associated requirements, modifications or exceptions subject to the Special Permit approval of the SPGA; H. To specify that any mixed use project in the DMU which has a use requiring a special permit shall require a special permit for the entire mixed use project notwithstanding the inclusion in such mixed use project of uses permitted as of right; I. To allow restaurants, with or without the service of alcoholic beverages, operating as a business in the DMU, to allow such restaurants to have outside seating and to determine whether any such restaurant uses, including any entertainment, shall be by special permit; J. To establish a density or intensity limit(s) for the number of multi-family dwelling units in a project in the DMU; K. To change the definition of Dwelling Unit in Section 200 of the Zoning ByLaw i) to be consistent with the International Building Code and/or state building code, ii) to include requirement for sanitation, toileting and/or bathing, and/or iii) to require equipment for cooking and eliminating the reference to other provisions for the same; and/or otherwise act thereon.&quot;</td><td></td><td>Referral to Sponsor, Planning (11-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-22-local-option-exemption-to-appoint-a-police-officer-town-moderator-on-behalf-of-rita-silva-martins-et-al-to-determine-whether-the-town-will-authorize-the-select-board-to-petition-the-general-court-for-special-legislation-that-would-2574ccc497.md">22</a></td><td>Local Option Exemption to Appoint a Police Officer (Town Moderator on behalf of Rita Silva Martins, et al) To determine whether the Town will authorize the Select Board to petition the General Court for special legislation that would permit an applicant, Rita Silva Martins, who desires to seek appointment to be a police officer in the Town of Natick and who has reached the age of 32 before taking any civil service examination regarding such appointment. Said special legislation is as follows: An act SECTION 1. Notwithstanding Section 58 of Chapter 31 of the General Laws or any other general or special law or rule or regulation to the contrary regulating the maximum age of an applicant for appointment as a police officer, Rita Silva Martins of the Town of Natick, shall be eligible to have her name certified for original appointment to the position of Police Officer in the Town of Natick notwithstanding her having reached the age of 32 before taking any civil service examination in connection with that appointment. SECTION 2. Rita Silva Martins shall be eligible for appointment to the position of police officer in the Town of Natick provided that she meets all other requirements for certification and appointment to this position. SECTION 3. This Act shall take effect upon its passage. or take any other action relative thereto. 9</td><td></td><td>Favorable Action (12-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-23-warrant-article-sponsored-by-the-town-meeting-practices-and-rules-committee-for-the-2020-fall-annual-town-meeting-warrant-to-see-what-action-s-the-town-will-take-to-1-amend-article-3-and-or-article-23-of-the-town-of-natick-bylaws-70d8a6cdd8.md">23</a></td><td>Warrant Article Sponsored by the Town Meeting Practices and Rules Committee For the 2020 Fall Annual Town Meeting Warrant To see what action(s) the Town will take to 1) Amend Article 3 and/or Article 23 of the Town of Natick ByLaws to provide that the consideration and report, by the Finance Committee, of matters of business included within the articles of any warrant for a Town Meeting shall be required mandatory condition and such consideration shall be conducted as a public hearing at which residents and taxpayers, as defined in Article 2 section 10 of the Charter, and town employees shall have the right and opportunity to be heard on such matters of business; 2) Specify notice or publication requirements for such public hearing whether simply consistent with the open meeting law or otherwise; 3) Amend Article 3 of the Town of Natick Bylaws to allow the representative town meeting to waive the requirements contemplated in 1) above for such consideration, report and public hearing on specified or particular matters of business and to set the quantum of vote and other requirements for such waivers and include such waivers in the chart for Precedence of Motions; 4) Amend the Town of Natick ByLaws to establish that the requirement(s) contemplated in 1) above is necessary for such specified or particular matters of business to be in order at Town Meeting unless a waiver is voted; 5) Amend Article 7-9-b of the Town Charter to amend the phrase “unless otherwise provided by the charter or by law” to read “unless otherwise provided by the charter, by law or by bylaw” or similar wording; 6) Or otherwise act thereon.</td><td></td><td>Favorable Action (8-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-24-warrant-article-sponsored-by-the-town-meeting-practices-and-rules-committee-for-the-2020-fall-annual-town-meeting-warrant-to-see-what-action-s-the-town-will-take-to-amend-article-5-fiscal-procedures-of-the-town-of-natick-home-rule-abd5cb37a8.md">24</a></td><td>Warrant Article Sponsored by the Town Meeting Practices and Rules Committee For the 2020 Fall Annual Town Meeting Warrant To see what action(s) the Town will take to Amend Article 5 Fiscal Procedures of the Town of Natick Home Rule Charter to: 1) Authorize the representative Town Meeting by ByLaw to require certain information to be included or provided in connection with the budget message and any annual preliminary or submitted operating and/or capital expenditures budget for an ensuing fiscal year; and/or 2) Require certain procedures to be followed and information to be provided in connection with an updated budget message and updated annual operating and/or capital expenditures budget for a current fiscal year at Spring or Fall Annual Town Meeting and/or special town meetings and/or 3) Authorize the representative Town Meeting by ByLaw to require certain procedures to be followed and information to be provided in connection with an updated budget message and updated annual operating and/or capital expenditures budget for a current fiscal year at Spring or Fall Annual Town Meeting and/or special town meetings; and/or 4) Specify additional information to be included in the budget message and any annual preliminary or submitted operating and/or capital expenditures budget for an ensuing fiscal year; and/or Or otherwise act thereon 10</td><td></td><td>Favorable Action (8-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-25-create-study-committee-of-town-meeting-to-conduct-review-of-downtown-mixed-use-zoning.md">25</a></td><td>CREATE STUDY COMMITTEE OF TOWN MEETING TO CONDUCT REVIEW OF DOWNTOWN MIXED-USE ZONING</td><td>Paul Griesmer, et al.</td><td>None (following action: DATE VOTED:)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-26-committee-article.md">26</a></td><td>Committee Article</td><td>Town Administrator</td><td>No Action (10-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-amend-zoning-by-laws-amendment-to-zoning-map-downtown-mixed-use-dm-district.md">Article 1: AMEND ZONING BY-LAWS: Amendment to Zoning Map – Downtown Mixed Use (DM) District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (13-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to change the following parcel from the Residential General (RG) Zoning District to the Downtown Mixed Use (DM) Zoning District: Assessors Map 44 Lot 180, known as 45 East Central Street, as shown on the plan on file with the Community and Economic Development Office and the Town Clerk&#x27;s Office or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-home-rule-petition-authorization-to-issue-1-on-premises-alcoholic-beverages-license-for-45-east-central-street-natick-massachusetts.md">Article 2: Home Rule Petition: Authorization to Issue (1) On Premises Alcoholic Beverages License for 45 East Central Street, Natick, Massachusetts</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (11-1-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the General Court of the Commonwealth to enact special legislation, notwithstanding the provisions of Section 17 of Chapter 138 of the Massachusetts General Laws, or any other general or special law to the contrary, authorizing the Town to issue (1) license for the sale of alcoholic beverages to be drunk on the premises, for the property located at 45 East Central Street, Natick, Massachusetts, provided that the General...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-amend-zoning-bylaws-setbacks-in-downtown-mixed-use-dm-district.md">Article 3: AMEND ZONING BYLAWS: Setbacks in Downtown Mixed Use (DM) District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (8-3-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town of Natick will vote to amend Natick Zoning By-Laws with regard to the front setback requirements in Natick Center by modifying section III-E.3 (Dimensional and Density Requirements) Or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-amend-zoning-by-laws-downtown-mixed-use-district-ground-floor-residential-uses.md">Article 4: AMEND ZONING BY-LAWS: Downtown Mixed-Use District: Ground Floor Residential Uses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (8-1-2)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Natick Zoning Bylaws regarding ground floor uses in the Downtown Mixed Use (DM) District by: A. Amending Section III-E (Downtown Mixed Use District (DM)), including but not limited to: B.. Use Regulations for the DM Districts; or otherwise act thereon. 2</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-amend-zoning-bylaws-incremental-parking-schedule.md">Article 5: AMEND ZONING BYLAWS: Incremental Parking Schedule</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsors (11-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Natick Zoning Bylaws by modifying Section V-D (Off-Street Parking and Loading Requirements) and other sections of the Bylaw, as required, regarding the designation of funds received through the provisions of Section V-D.3 (Parking Facilities Required by Category of Parking Demand) and Section V-D.5 (Exceptions in Downtown Mixed Use District) Or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsors; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amend-zoning-bylaws-parking-in-downtown-mixed-use-dm-district.md">Article 6: AMEND ZONING BYLAWS: Parking in Downtown Mixed Use (DM) District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (8-3-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Natick Zoning By-Laws with regard to off-street parking requirements in Downtown mixed Use (DM) District by: A. Replace, eliminate or modify the following sections (including, without limitations, subsections and/or footnotes) that relate to off-street parking standards for DM districts:  Section V-D.3 - Parking Facilities Required by Parking Demand  Section V-D.5 -Exceptions in Downtown Mixed Use District  Sections V-D.6 - Location of Required...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-amend-zoning-by-laws-amendment-to-zoning-map-downtown-mixed-use-dm-district.md">Article 7: AMEND ZONING BY-LAWS: Amendment to Zoning Map – Downtown Mixed Use (DM) District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (9-3-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to change the following parcels from the Residential General (RG) Zoning District to the Downtown Mixed Use (DM) Zoning District: Assessors Map 43 Lot 263, known as 16 West Central Street; Assessors Map 43 Lot 262, known as 14 West Central Street; and Assessors Map 43 Lot 257, known as 25 Pond Street as shown on the plan on file with the Community and Economic Development Office and the Town Clerk&#x27;s Office or otherwise act thereon. 3</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-amend-zoning-bylaws-uses-in-downtown-mixed-use-dm-district.md">Article 8: AMEND ZONING BYLAWS: Uses in Downtown Mixed Use (DM) District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (11-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Natick Zoning Bylaws by modifying Section III-E.2 (Use Regulations Schedule for DM Districts) and Section 200 (Definitions) and other sections of the Bylaw, as required, regarding restaurants and eating establishments Or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-sherborn-sanitary-sewer-extension-pulte-homes-lntermunicipal-agreement.md">Article 9: Sherborn Sanitary Sewer Extension (Pulte Homes) lntermunicipal Agreement -</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action (11-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to enter into an Intermunicipal Agreement with the Town of Sherborn for the receipt of sanitary sewerage for a term of up to 99 years on such terms and conditions that the Board determines are in the best interest s of the Town; and further to see if the Town will authorize the Select Board to take any and all action necessary to effectuate such agreement including, but not limited to, petitioning the General Court for a special act...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-authorize-special-legislation-article-97-land-disposition-of-a-portion-of-181-west-central-street.md">Article 10: Authorize Special Legislation Article 97 Land Disposition of a Portion of 181 West Central Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Natick Affordable Housing Trust Fund</div>
+    <div class="field"><label>Finance Committee</label>No Recommendation (Referral 6-1-2)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote: A. To authorize the Select Board to petition the General Court for the creation of special legislation in support of the disposition of approximately 1.25 acres of land subject to the provisions of Article 97 of the Articles of Amendment to the Constitution of the Commonwealth of Massachusetts. Such land is a portion of the approximately 2.25 acre parcel at 181 West Central Street and would be repurposed for the creation of affordable housing with preference to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Recommendation; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-zoning-bylaws-single-family-residential-cluster-development.md">Article 11: AMEND ZONING BYLAWS: Single Family Residential Cluster Development</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (12-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning By-laws to consolidate, modernize and simplify Residential Cluster development provisions by Replacing in their entirety Sections III- 1.F - III-5.F with a new Section III-F.1 that: 1. Addresses the following topics: a. Purpose and Intent; b. Applicability; c. Permitted and Allowed Uses; d. Procedures; e. Criteria; f. Development Area; g. Number of Dwelling Units; h. Cottage Dwellings; i. Intensity Regulations; j. Exceptions to the Otherwise...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-option-overlay-district-isloop-of-the-town-of-natick-zoning-by-laws.md">Article 12: Option Overlay District (&quot;ISLOOP&quot;) of the Town of Natick Zoning By-laws.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Rocky Melchiorri, et al.</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (11-0-1)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to designate that certain parcel of land, located on the northerly side of Union Street known and numbered as 34 Union Street, and specifically identified as Assessor&#x27;s Map number 44 Parcel 259, intending to describe that land contained in that certain deed recorded in the Middlesex South District Registry of Deeds in Book 67492, Page 151, all as more particularly described on a Plan entitled &quot;Amended Independent Senior Living Option Overlay District&quot; by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-repeal-historical-preservation-smaller-estates-amendment-town-moderator-on-behalf-of-robert-awkward-brad-peterson-et-al-to-see-if-the-town-will-vote-to-repeal-section-iii-j-i0-historical-preservation-smaller-estates-of-the-natick-3434f1e778.md">Article 13: Repeal Historical Preservation Smaller Estates Amendment (Town Moderator on behalf of Robert Awkward &amp; Brad Peterson et al) To see if the Town will vote to Repeal Section III-J(I0), &quot;Historical Preservation: Smaller Estates&quot;, of the Natick Zoning By-law 5</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsor and (8-4-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsor and; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-modify-historical-preservation-bylaw-amendment-town-moderator-on-behalf-of-beatrice-farr-et-al-to-see-if-the-town-will-vote-to-modify-section-iii-j-i0-historical-preservation-smaller-estates-of-the-natick-zoning-bylaw-by-a-reducin-0a1a244936.md">Article 14: Modify Historical Preservation Bylaw Amendment (Town Moderator on behalf of Beatrice Farr et al) To see if the Town will vote to modify Section III-J(I0), &quot;Historical Preservation: Smaller Estates&quot; of the Natick Zoning Bylaw by, (a) reducing the amount of new construction that can be added to existing historical structures based on their documented interior habitable floor space; (b) reducing the amount of new construction of replicated historical structures based on their documented interior habitable floor space or the above-grade gross volume of that former structure; (c) limiting replication to those historical structures that were located entirely within the bounds of the applicant&#x27;s current lot; (d) reducing the allowable FAR of the interior habitable floor area; (e) reducing the maximum number of dwelling units allowed on the net useable land area; (f) authorizing the Planning Board and the Board of Selectmen to jointly appoint a study committee to make other modifications to create clearer guidance concerning the decisional criteria of this &quot;Smaller Estates&quot; section, provide definitions where appropriate, and/or harmonize this section with the rest of the Historic Preservation By- law (Sect. III-J); such study committee shall contain no more than seven (7) members, may include members from their own boards, but must include a member of the Natick Historical Commission and the Director of Community and Economic Development and at least three (3) Natick citizens not serving on those two boards and the commission; (g) requiring that until such time as the aforementioned study committee completes its modifications, there shall be a moratorium, not to exceed one (1) year, on any applications under Sect. III-J (1O); or take any other action with respect thereto but consistent with (a)-(g) above.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsor and (12-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsor and; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-plastic-straw-restriction-town-moderator-on-behalf-of-joseph-napurano-et-al-prohibit-a-full-service-restaurant-from-providing-a-single-use-plastic-straw-to-a-consumer-unless-requested-by-a-consumer-violation-beyond-first-and-secon-00fd655fa8.md">Article 15: Plastic Straw Restriction (Town Moderator on behalf of Joseph Napurano et al) Prohibit a full service restaurant from providing a single-use plastic straw to a consumer unless requested by a consumer. Violation beyond first and second infraction will result in an infraction punishable by a fine of twenty-five dollars for each day of violation, but infractions will not exceed three-hundred dollars annually.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Referral to Board of Health (8-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Board of Health; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-review-and-revise-the-natick-town-seal.md">Article 16: Review and Revise the Natick Town Seal</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Mia Kheyfetz, et al.</div>
+    <div class="field"><label>Finance Committee</label>No Recommendation (Favorable Action 7-3-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town will take to review and revise the Town Seal, including the preparation of a report and recommendation for a future Town Meeting, or otherwise act thereon 6</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Recommendation; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-to-amend-certain-provisions-of-section-iii-i-2-2-5-of-the-town-of-natick-zoning-by-laws.md">Article 17: To Amend Certain Provisions of Section III-I.2.2.5 of the Town of Natick Zoning By-laws</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Sheryl Turner, et al.</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (10-0-2)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To Amend Certain Provisions of Section III-I.2.2.5 of the Town of Natick Zoning By-laws To see if the Town will vote to amend the Natick Zoning Bylaw by amending certain provisions of Section III-1.2.2.5 (Intensity Regulations) of the Bylaw concerning Minimum Setbacks as set forth in Section 111-I.2.2.5.3.a, Width and Additional Setbacks as set forth in Section 111-I.2.2.5.5, and Sky Exposure Plane as set forth in Section 111-1.2.2.5.9 or take any action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amend-home-occupation-dog-kennel-zoning-town-moderator-on-behalf-of-saul-beaumont-et-al-to-see-if-the-town-will-vote-to-amend-the-town-of-natick-zoning-bylaws-as-follows-including-but-not-limited-to-1-amend-section-i-article-i-sec-d2059a0312.md">Article 18: Amend Home Occupation Dog Kennel Zoning (Town Moderator on behalf of Saul Beaumont et al) To see if the Town will vote to amend the Town of Natick Zoning Bylaws as follows, including but not limited to: 1) Amend Section I/Article I Section 200 - DEFINITIONS to establish, create, define, and/or recognize multiple methods, arrangements, and/or forms of owning, breeding, boarding, caring for, supervising, kenneling, and/or otherwise maintaining dogs in a Home Occupation/Customary Home Occupation Dog Kennel; and 2) Amend any other Section of the Natick Zoning Bylaw necessary to regulate these uses; or otherwise act thereon.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsor (9-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsor; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-reform-of-the-electoral-process-town-moderator-on-behalf-of-paul-connolly-et-al-to-see-if-the-town-will-take-action-first-to-study-and-later-to-implement-a-reform-of-the-electoral-process-for-choosing-elected-town-officers-that-is-c21a69be9e.md">Article 19: Reform of the Electoral Process (Town Moderator on behalf of Paul Connolly et al) To see if the Town will take action first to study and later to implement a reform of the electoral process for choosing elected Town officers that is based on the use of a method of ranked-choice voting in which voters indicate their order of preference for the candidates they choose. The goal is that all candidates elected have received votes from a majority of those voting for that office, whether that is achieved using first choice votes only or when subsequent choice votes are incorporated into the calculations in tum. The second goal achieved is the elimination of preliminary elections.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsor and Town (9-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsor and Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-zoning-by-law-to-create-east-central-street-overlay-district.md">Article 20: Amend Zoning By-Law to Create East Central Street Overlay District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Moderator on behalf of Julian Munnich et al</div>
+    <div class="field"><label>Finance Committee</label>No Action (11-2-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> &quot;To see what action(s) the town will take to amend the Zoning By Law to create an East Central Street Overlay District (ECSOD) and to designate all, some or portions of 45 East Central Street (also identified as real estate tax parcel Lot 180 on Map 44 of the Town Assessor), 4 and/or 6 Lincoln Street (also identified as real estate tax parcels or Lots 181 and 182 on Map 44 of the Town Assessor) and/or 5 Wilson Street (also identified as real estate tax parcel or Lot 195 on Map 44 of the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-amend-zoning-by-laws-downtown-mixed-use-zoning-amendment-town-moderator-on-behalf-of-julian-munnich-et-al-to-see-if-the-town-will-vote-to-amend-natick-zoning-by-laws-with-regard-to-the-downtown-mixed-use-zone-by-a-replace-eliminat-809b3ef447.md">Article 21: Amend Zoning By-Laws: Downtown Mixed Use Zoning Amendment (Town Moderator on behalf of Julian Munnich et al) &quot;To see if the Town will vote to amend Natick Zoning By-Laws with regard to the Downtown Mixed Use zone by: A. Replace, eliminate or modify the Downtown Mixed Use (&quot;DMU&quot;) specific language in Section V-D Off-Street Parking and Loading Requirements section 3 &quot;Parking Facilities Required by Category of Parking Demand&quot; sub section b &quot;For Multiple Family Dwellings&quot; in order to make the basic parking requirements for Multiple Family Dwellings in DMU in said sub section b to be the same as other districts in the Town; B. Modify Section V-D &quot;Off-Street Parking and Loading Requirements&quot; section 5 &quot;Exceptions in the Downtown Mixed Use District&quot; to allow the exception in the first paragraph of said section 5 regarding a 10% reduction to apply to residential uses; C. Specify the order of computation for determining required parking spaces when 8 applying the various parking requirements sections pertaining to the DMU and any/all parking exceptions or waivers for the DMU; D. Limit the extent of or prohibit the use for multi family dwellings of the parking provision contained the second paragraph of Section V-D 5 &quot;Exceptions in the Downtown Mixed Use District&quot;; E. Change the second paragraph of said Section V-D 5 &quot;Exceptions in the Downtown Mixed Use District&quot; to require that any such exception be by Special Permit and/or to change the criteria listed in that second paragraph in order to obtain or grant such exception(s); F. Establish minimum parking requirements for multi family uses in the DMU notwithstanding any other provision of the Zoning ByLaw; G. Provide DMU specific requirements, modifications or exceptions in Sections V-D 15, 16 and 17 and make any such associated requirements, modifications or exceptions subject to the Special Permit approval of the SPGA; H. To specify that any mixed use project in the DMU which has a use requiring a special permit shall require a special permit for the entire mixed use project notwithstanding the inclusion in such mixed use project of uses permitted as of right; I. To allow restaurants, with or without the service of alcoholic beverages, operating as a business in the DMU, to allow such restaurants to have outside seating and to determine whether any such restaurant uses, including any entertainment, shall be by special permit; J. To establish a density or intensity limit(s) for the number of multi-family dwelling units in a project in the DMU; K. To change the definition of Dwelling Unit in Section 200 of the Zoning ByLaw i) to be consistent with the International Building Code and/or state building code, ii) to include requirement for sanitation, toileting and/or bathing, and/or iii) to require equipment for cooking and eliminating the reference to other provisions for the same; and/or otherwise act thereon.&quot;</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsor, Planning (11-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsor, Planning; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-local-option-exemption-to-appoint-a-police-officer-town-moderator-on-behalf-of-rita-silva-martins-et-al-to-determine-whether-the-town-will-authorize-the-select-board-to-petition-the-general-court-for-special-legislation-that-would-2574ccc497.md">Article 22: Local Option Exemption to Appoint a Police Officer (Town Moderator on behalf of Rita Silva Martins, et al) To determine whether the Town will authorize the Select Board to petition the General Court for special legislation that would permit an applicant, Rita Silva Martins, who desires to seek appointment to be a police officer in the Town of Natick and who has reached the age of 32 before taking any civil service examination regarding such appointment. Said special legislation is as follows: An act SECTION 1. Notwithstanding Section 58 of Chapter 31 of the General Laws or any other general or special law or rule or regulation to the contrary regulating the maximum age of an applicant for appointment as a police officer, Rita Silva Martins of the Town of Natick, shall be eligible to have her name certified for original appointment to the position of Police Officer in the Town of Natick notwithstanding her having reached the age of 32 before taking any civil service examination in connection with that appointment. SECTION 2. Rita Silva Martins shall be eligible for appointment to the position of police officer in the Town of Natick provided that she meets all other requirements for certification and appointment to this position. SECTION 3. This Act shall take effect upon its passage. or take any other action relative thereto. 9</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (12-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-warrant-article-sponsored-by-the-town-meeting-practices-and-rules-committee-for-the-2020-fall-annual-town-meeting-warrant-to-see-what-action-s-the-town-will-take-to-1-amend-article-3-and-or-article-23-of-the-town-of-natick-bylaws-70d8a6cdd8.md">Article 23: Warrant Article Sponsored by the Town Meeting Practices and Rules Committee For the 2020 Fall Annual Town Meeting Warrant To see what action(s) the Town will take to 1) Amend Article 3 and/or Article 23 of the Town of Natick ByLaws to provide that the consideration and report, by the Finance Committee, of matters of business included within the articles of any warrant for a Town Meeting shall be required mandatory condition and such consideration shall be conducted as a public hearing at which residents and taxpayers, as defined in Article 2 section 10 of the Charter, and town employees shall have the right and opportunity to be heard on such matters of business; 2) Specify notice or publication requirements for such public hearing whether simply consistent with the open meeting law or otherwise; 3) Amend Article 3 of the Town of Natick Bylaws to allow the representative town meeting to waive the requirements contemplated in 1) above for such consideration, report and public hearing on specified or particular matters of business and to set the quantum of vote and other requirements for such waivers and include such waivers in the chart for Precedence of Motions; 4) Amend the Town of Natick ByLaws to establish that the requirement(s) contemplated in 1) above is necessary for such specified or particular matters of business to be in order at Town Meeting unless a waiver is voted; 5) Amend Article 7-9-b of the Town Charter to amend the phrase “unless otherwise provided by the charter or by law” to read “unless otherwise provided by the charter, by law or by bylaw” or similar wording; 6) Or otherwise act thereon.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (8-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-warrant-article-sponsored-by-the-town-meeting-practices-and-rules-committee-for-the-2020-fall-annual-town-meeting-warrant-to-see-what-action-s-the-town-will-take-to-amend-article-5-fiscal-procedures-of-the-town-of-natick-home-rule-abd5cb37a8.md">Article 24: Warrant Article Sponsored by the Town Meeting Practices and Rules Committee For the 2020 Fall Annual Town Meeting Warrant To see what action(s) the Town will take to Amend Article 5 Fiscal Procedures of the Town of Natick Home Rule Charter to: 1) Authorize the representative Town Meeting by ByLaw to require certain information to be included or provided in connection with the budget message and any annual preliminary or submitted operating and/or capital expenditures budget for an ensuing fiscal year; and/or 2) Require certain procedures to be followed and information to be provided in connection with an updated budget message and updated annual operating and/or capital expenditures budget for a current fiscal year at Spring or Fall Annual Town Meeting and/or special town meetings and/or 3) Authorize the representative Town Meeting by ByLaw to require certain procedures to be followed and information to be provided in connection with an updated budget message and updated annual operating and/or capital expenditures budget for a current fiscal year at Spring or Fall Annual Town Meeting and/or special town meetings; and/or 4) Specify additional information to be included in the budget message and any annual preliminary or submitted operating and/or capital expenditures budget for an ensuing fiscal year; and/or Or otherwise act thereon 10</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Favorable Action (8-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Vote threshold may require attention: Requires a 2/3 Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-create-study-committee-of-town-meeting-to-conduct-review-of-downtown-mixed-use-zoning.md">Article 25: CREATE STUDY COMMITTEE OF TOWN MEETING TO CONDUCT REVIEW OF DOWNTOWN MIXED-USE ZONING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Paul Griesmer, et al.</div>
+    <div class="field"><label>Finance Committee</label>None (following action: DATE VOTED:)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> “To what action the Town will take: i) to create a committee to study and review any and all aspects of the Downtown Mixed Use Zoning District (DMU) including without limitation any and all dimensional regulations, intensity regulations, allowed uses (whether as of right or by special permit or by section six (pre-existing non-conforming use) finding or otherwise), parking requirements, setback and regulations from surrounding districts, purpose of the DMU, role and purpose of the DMU as a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is None; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-committee-article.md">Article 26: Committee Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action (10-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear and discuss the reports of town officers, boards, and committees; or otherwise act thereon. The above articles are to be acted upon and determined exclusively by Town Meeting Members in accordance with Chapter 2 of the Acts of 1938 and Amendments thereto and the Town Charter and subject to the referendum provided thereby. You are directed to serve this Warrant by causing an attested copy of said Warrant to be posted in the Post Office in said Natick; and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Attorney General</h3><div class="source-list">
+<article class="source-card" id="source-attorney-general-712e51ec04">
+  <h3>Approval for 2020 Fall ATM Articles 1, 3-4, 6-8, 11-13, 17 and 23</h3>
+  <p><span class="tag">Attorney General</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/attorney-general-712e51ec04.pdf">local</a> | <a href="working/extracted-text/attorney-general-712e51ec04.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11538/AG-approval-2020-FATM">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-attorney-general-8e7128cb54">
+  <h3>Approval for Article 1 2020 FATM</h3>
+  <p><span class="tag">Attorney General</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/attorney-general-8e7128cb54.pdf">local</a> | <a href="working/extracted-text/attorney-general-8e7128cb54.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11380/AG-approval-2020-FATM-Article-1-only">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-attorney-general-d98637fc73">
+  <h3>Approval for Charter Change (Article 24)</h3>
+  <p><span class="tag">Attorney General</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/attorney-general-d98637fc73.pdf">local</a> | <a href="working/extracted-text/attorney-general-d98637fc73.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11021/2020-FATM-Charter-change-approval">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-097f267483">
+  <h3>Finance Committee 2020 FATM Recommendation Book</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/finance-committee-097f267483.pdf">local</a> | <a href="working/extracted-text/finance-committee-097f267483.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/10498/2020-FATM-Book-v2---reduced-size">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-5d02cea91d">
+  <h3>2020 Fall Annual Town Meeting: Session 1, 0ctober 20, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-5d02cea91d.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-5d02cea91d.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11006/2020-FATM--session-1-october-20">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-d278efabb8">
+  <h3>2020 Fall Annual Town Meeting: Session 2, October 27, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-d278efabb8.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-d278efabb8.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11007/2020-FATM--Session-2-October-27">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-b27ac86d73">
+  <h3>2020 Fall Annual Town Meeting: Session 3, October 29, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-b27ac86d73.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-b27ac86d73.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11008/2020-Fall-ATM-Session-3-Oct-29">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-806192c8de">
+  <h3>2020 Fall Annual Town Meeting: Session 4, November 1, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-806192c8de.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-806192c8de.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11010/Session-4-2020-FALL-ATM-November-1">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-cc4879431d">
+  <h3>2020 Fall Annual Town Meeting: Session 5, November 5, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-cc4879431d.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-cc4879431d.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11011/Session-5--2020-FATM---November-5">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-119e45443b">
+  <h3>2020 Fall Annual Town Meeting: Session 6, November 10, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-119e45443b.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-119e45443b.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11012/Session-6--2020-FATM--November-10">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-b2db2bab8d">
+  <h3>2020 Fall Annual Town Meeting: Session 7, November 12, 2020</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-b2db2bab8d.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-b2db2bab8d.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11013/Session-7---2020-FATM---November-12">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Vote Counts</h3><div class="source-list">
+<article class="source-card" id="source-vote-counts-4cbd1e19e4">
+  <h3>2020 Fall Annual Town Meeting: November 1, 2020</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/vote-counts-4cbd1e19e4.pdf">local</a> | <a href="working/extracted-text/vote-counts-4cbd1e19e4.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11016/Natick-Fall-Sunday-1101">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-vote-counts-c86f27f0d6">
+  <h3>2020 Fall Annual Town Meeting: November 10, 2020</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/vote-counts-c86f27f0d6.pdf">local</a> | <a href="working/extracted-text/vote-counts-c86f27f0d6.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11020/Natick-Fall-Tuesday-11-10">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-vote-counts-7919da0e96">
+  <h3>2020 Fall Annual Town Meeting: November 12, 2020</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/vote-counts-7919da0e96.pdf">local</a> | <a href="working/extracted-text/vote-counts-7919da0e96.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11018/Natick-Fall-Thursday-1112-1">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-vote-counts-813c1385c1">
+  <h3>2020 Fall Annual Town Meeting: November 5, 2020</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/vote-counts-813c1385c1.pdf">local</a> | <a href="working/extracted-text/vote-counts-813c1385c1.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11017/Natick-Fall-Thursday-11-05-revision-2">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-vote-counts-66efac0b03">
+  <h3>2020 Fall Annual Town Meeting: October 27, 2020</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/vote-counts-66efac0b03.pdf">local</a> | <a href="working/extracted-text/vote-counts-66efac0b03.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11019/Natick-Fall-Tuesday-10-27">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-vote-counts-4c5d0e4fa5">
+  <h3>2020 Fall Annual Town Meeting: October 29, 2020</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/vote-counts-4c5d0e4fa5.pdf">local</a> | <a href="working/extracted-text/vote-counts-4c5d0e4fa5.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/11015/FATM-2020-Oct-29-electronic-votes">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-7574a6f6ad">
+  <h3>2020 Fall Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-7574a6f6ad.pdf">local</a> | <a href="working/extracted-text/warrant-7574a6f6ad.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/10259/2020-FATM-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>At least one document needs OCR or visual inspection.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>This parser uses extracted PDF text and should be reviewer-checked.</li><li>The next feature should merge these article records with the manifest article-source index.</li><li>Review parsed sections before using them as final moderator briefing text.</li><li>Recommendation summaries are extracted from official text but are not legal or procedural advice.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
