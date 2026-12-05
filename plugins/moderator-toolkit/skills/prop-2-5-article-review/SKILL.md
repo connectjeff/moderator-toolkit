@@ -16,6 +16,7 @@ Use official primary sources and cite sections and page numbers. Check the curre
 - [DLS, Levy Limits: A Primer on Proposition 2½](https://www.mass.gov/doc/levy-limits-a-primer-on-proposition-2-12-0/download), revised June 2007: levy, limit, ceiling, new growth, overrides, exclusions and excess capacity.
 - [DLS, Proposition 2½ Ballot Questions: Requirements and Procedures](https://www.mass.gov/doc/proposition-2-12-ballot-question-requirement-and-procedure/download): consult the table of contents and the sections on the relevant question, use of taxing authority, appropriation sequence and contingent appropriations. Check its publication date and current law before relying on procedural details.
 - For historical investigation, use [DLS property-tax data](https://www.mass.gov/lists/property-tax-data-and-statistics) and local official election and debt records. Election results alone do not establish outstanding debt.
+- Use the [full archive search](../../references/archive-research.md) to locate prior warrant articles, borrowing motions, and Town Meeting votes across the town’s available history. Match any related ballot result to the same authorization before drawing a conclusion.
 
 ## Analyze the article
 

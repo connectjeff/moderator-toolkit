@@ -16,6 +16,7 @@ from generate_article_briefs import article_filename
 from generate_meeting_reports import rebase_report_links
 from meeting_review import disposition_label, evidence_revision, review_statuses
 from parse_warrant_articles import parse_lexington_warrant
+from search_meeting_archive import search
 
 
 class DispositionTests(unittest.TestCase):
@@ -93,6 +94,39 @@ class ReportLinks(HTMLParser):
 
 
 class TownBuildTests(unittest.TestCase):
+    def test_archive_search_includes_legacy_statewide_and_local_public_records(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            for year, relative in (
+                (2009, "data/meetings/legacy"),
+                (2016, "data/towns/sample/meetings/cached"),
+                (2026, ".private/town-archives/sample/meetings/local"),
+            ):
+                meeting = root / relative
+                public_text = meeting / "working/extracted-text/warrant.txt"
+                public_text.parent.mkdir(parents=True)
+                public_text.write_text("Public direction about the harbor project.")
+                private_text = meeting / "working/private-notes.txt"
+                private_text.write_text("Private details about the harbor project.")
+                sources = [
+                    {"title": "Warrant", "url": "https://example.gov/warrant", "official": True,
+                     "text_path": "working/extracted-text/warrant.txt", "category": "warrant"},
+                    {"title": "Working notes", "url": "https://example.gov/notes", "official": True,
+                     "text_path": "working/private-notes.txt", "category": "resource"},
+                ]
+                (meeting / "manifest.json").write_text(json.dumps({
+                    "town": "Sample", "meeting_date": f"{year}-04-12", "sources": sources,
+                }))
+            result = search([root], {"sample"}, ["harbor project"], set(), 3)
+            self.assertEqual(result["meetings_examined"], 3)
+            self.assertEqual(result["meetings_with_matches"], 3)
+            self.assertEqual(result["meetings"][0]["date"], "2009-04-12")
+            self.assertEqual(
+                [row["sources"][0]["hits"][0]["snippet"] for row in result["meetings"]],
+                ["Public direction about the harbor project."] * 3,
+            )
+            self.assertTrue(all(len(row["sources"]) == 1 for row in result["meetings"]))
+
     def test_tracked_meetings_rebuild_with_valid_links_and_allowlisted_briefs(self):
         tracked = subprocess.check_output(
             ["git", "ls-files", "-z", "--", "data/meetings/"], cwd=ROOT,

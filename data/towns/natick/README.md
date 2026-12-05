@@ -4,6 +4,8 @@ The archive includes **43 meeting instances** with public records identified fro
 The date shown for Spring 2009 is the earliest dated article result found. For other meetings, the date is the opening date named by the warrant or an official meeting record.
 Session nights are grouped under the meeting. Separately warranted special meetings have their own records.
 
+The [historical report](history/README.md) summarizes financial decisions, major actions, and recurring issues across the archive.
+
 [Current meeting navigation](https://www.natickma.gov/375/Town-Meeting-Information) · [Prior Town Meetings](https://www.natickma.gov/1902/Prior-Town-Meetings) · [Archive Center](https://www.natickma.gov/Archive.aspx) · [Attorney General approvals](https://www.natickma.gov/1503/Attorney-General-Approvals)
 
 The table counts archived source files by role. The Finance column links to the per-report extracts, which may include draft article recommendations or searchable text to review manually. Vote files can include unofficial tallies, which are marked separately in the source lists. Attorney General decisions are listed separately from the local vote. An em dash indicates that a file of that type was not identified and cached.
