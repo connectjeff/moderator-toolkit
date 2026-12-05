@@ -20,8 +20,12 @@ from build_town_reports import package_meeting, rebuild_meeting, slugify, write_
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROLES = {"warrant", "finance_committee", "minutes_or_actions"}
-ORIGINAL_FORMATS = {"pdf", "docx", "html"}
+SOURCE_ROLES = {
+    "warrant", "finance_committee", "minutes_or_actions", "vote_counts",
+    "attorney_general", "motion_or_amendment", "presentation", "resource",
+    "governing_document", "ballot_result",
+}
+ORIGINAL_FORMATS = {"pdf", "docx", "html", "xlsx", "csv", "txt", "pptx"}
 NOW = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
 
 
@@ -37,6 +41,12 @@ def safe_input(value: str, cache_root: Path) -> Path:
     if not path.is_file() or not path.is_relative_to(cache_root):
         raise ValueError(f"Input is outside the selected cache: {value}")
     return path
+
+
+def selection_meeting_id(meeting: dict) -> str:
+    date, kind = meeting["date"], meeting["kind"]
+    default = f"{date} {kind.title()}" if kind != "unspecified" else date
+    return str(meeting.get("meeting_id", default))
 
 
 def archive_document(source: dict, meeting_dir: Path, cache_root: Path) -> dict:
@@ -67,7 +77,7 @@ def archive_document(source: dict, meeting_dir: Path, cache_root: Path) -> dict:
         "publishing_page_url": publisher,
         "category": role,
         "source_type": "document",
-        "official": True,
+        "official": source.get("official", True),
         "verification_basis": source["match"],
         "meeting_date_basis": source["date_status"],
         "retrieved_at": source.get("retrieved_at", NOW.isoformat()),
@@ -80,14 +90,20 @@ def archive_document(source: dict, meeting_dir: Path, cache_root: Path) -> dict:
     }
 
 
-def write_meeting(town: dict, meeting: dict, town_dir: Path, cutoff: dt.date, cache_root: Path) -> tuple[Path, dict]:
+def write_meeting(town: dict, meeting: dict, town_dir: Path, cutoff: dt.date, cache_root: Path,
+                  *, allow_outcome_only: bool = False) -> tuple[Path, dict]:
     date = dt.date.fromisoformat(meeting["date"])
     kind = meeting["kind"]
     if date > cutoff or kind not in {"annual", "special", "unspecified"}:
         raise ValueError(f"Invalid meeting at cutoff: {date} {kind}")
-    if not any(source["document_role"] in {"warrant", "finance_committee"} for source in meeting["sources"]):
+    qualifying_roles = {"warrant", "finance_committee"}
+    if allow_outcome_only:
+        qualifying_roles.add("minutes_or_actions")
+    if not any(source["document_role"] in qualifying_roles for source in meeting["sources"]):
         raise ValueError("Meeting requires a qualifying primary source.")
-    meeting_id = f"{date.isoformat()} {kind.title()}" if kind != "unspecified" else date.isoformat()
+    meeting_id = selection_meeting_id(meeting)
+    if not slugify(meeting_id):
+        raise ValueError("Meeting ID must produce a nonempty folder name.")
     meeting_dir = town_dir / "meetings" / slugify(meeting_id)
     manifest_path = meeting_dir / "manifest.json"
     if manifest_path.exists() and not json.loads(manifest_path.read_text(encoding="utf-8")).get("statewide_bootstrap"):
@@ -110,8 +126,12 @@ def write_meeting(town: dict, meeting: dict, town_dir: Path, cutoff: dt.date, ca
         open_items.append("Check automated OCR against the scanned original before relying on the text.")
     manifest = {
         "statewide_bootstrap": True, "meeting_id": meeting_id, "meeting_date": date.isoformat(),
+        **({"full_archive": True} if allow_outcome_only else {}),
         "meeting_type": kind, "town": town["town"], "state": "MA", "town_meeting_form": town.get("form"),
-        "warrant_layout": "generic", "official_page_url": sources[0]["publishing_page_url"],
+        "warrant_layout": meeting.get("warrant_layout", "generic"),
+        **({"finance_committee_layout": meeting["finance_committee_layout"]}
+           if "finance_committee_layout" in meeting else {}),
+        "official_page_url": sources[0]["publishing_page_url"],
         "retrieved_at": NOW.isoformat(), "retrieval_date": NOW.date().isoformat(),
         "selection_cutoff": cutoff.isoformat(), "source_policy": "docs/official-source-policy.md",
         "sources": sources, "open_items": open_items,
@@ -122,6 +142,8 @@ def write_meeting(town: dict, meeting: dict, town_dir: Path, cutoff: dt.date, ca
         "", "## Archived sources", "",
         *[f"- [{source['category'].replace('_', ' ').title()}]({source['local_path']})"
           f" · [Published copy](<{source['url']}>)" for source in sources],
+        *(["", "[Processed Finance Committee reports](working/finance-committee-sources.json)"]
+          if allow_outcome_only else []),
         "", "## Review status", "", *[f"- {item}" for item in open_items], "",
     ]
     (meeting_dir / "README.md").write_text("\n".join(overview), encoding="utf-8")
@@ -129,7 +151,8 @@ def write_meeting(town: dict, meeting: dict, town_dir: Path, cutoff: dt.date, ca
     return package_meeting(meeting_dir, town_dir / "reports")
 
 
-def import_town(record: dict, output: Path, cutoff: dt.date, cache_root: Path) -> dict:
+def import_town(record: dict, output: Path, cutoff: dt.date, cache_root: Path,
+                *, all_meetings: bool = False) -> dict:
     town = record["town"]
     town_id = slugify(town)
     if not town_id:
@@ -142,7 +165,8 @@ def import_town(record: dict, output: Path, cutoff: dt.date, cache_root: Path) -
     if record.get("existing"):
         return {**coverage, "status": "existing_reference_town", "meetings": []}
     selected = sorted(record["selected"], key=lambda m: (m["date"], m["kind"]), reverse=True)
-    if len(selected) > 2 or len({(m["date"], m["kind"]) for m in selected}) != len(selected):
+    identities = {slugify(selection_meeting_id(meeting)) for meeting in selected}
+    if (not all_meetings and len(selected) > 2) or len(identities) != len(selected):
         raise ValueError(f"Invalid selection for {town}")
     coverage["meetings"] = []
     if not selected:
@@ -153,7 +177,8 @@ def import_town(record: dict, output: Path, cutoff: dt.date, cache_root: Path) -
     errors = []
     for meeting in selected:
         try:
-            package = write_meeting(record, meeting, town_dir, cutoff, cache_root)
+            package = write_meeting(record, meeting, town_dir, cutoff, cache_root,
+                                    allow_outcome_only=all_meetings)
         except (ValueError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
             errors.append(f"{meeting['date']} {meeting['kind']}: {exc}")
             continue
@@ -171,11 +196,14 @@ def import_town(record: dict, output: Path, cutoff: dt.date, cache_root: Path) -
             f"# {town} Town Meeting cache", "", "[Reports and moderator packets](reports/README.md)",
             "", "## Cached meetings", "",
             *[f"- [{m['id']}](meetings/{slugify(m['id'])}/README.md)" for m in coverage["meetings"]],
-            "", "Dates reflect the most recent qualifying sources identified in the bootstrap pass.",
+            "", "Dates reflect qualifying meeting sources identified during collection.",
             "Each meeting manifest records availability and review gaps.", "",
         ]
         (town_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")
-    coverage["status"] = "two_meetings" if len(packages) == 2 else "one_meeting" if packages else "build_failed"
+    coverage["status"] = (
+        ("archive" if all_meetings else "two_meetings" if len(packages) == 2 else "one_meeting")
+        if packages else "build_failed"
+    )
     if errors:
         coverage["errors"] = errors
     return coverage
@@ -217,9 +245,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--selection-dir", type=Path, required=True)
     parser.add_argument("--cache-root", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=Path("data/towns"))
+    parser.add_argument("--output", type=Path, help="Destination directory. Defaults to data/towns.")
     parser.add_argument("--cutoff", type=dt.date.fromisoformat, required=True)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--all-meetings", action="store_true",
+                        help="Import the full selection for one town into a separate output directory.")
     args = parser.parse_args()
     paths = sorted(args.selection_dir.glob("*.json"))
     if not paths:
@@ -231,14 +261,25 @@ def main() -> None:
     names = [r["town"] for r in records]
     if len({slugify(n) for n in names}) != len(names) or set(names) - roster:
         parser.error("The selection contains duplicate or unknown towns.")
+    statewide_output = ROOT / "data/towns"
+    if args.all_meetings and (len(records) != 1 or args.output is None or
+                              args.output.resolve() == statewide_output.resolve()):
+        parser.error("--all-meetings requires one town record and a separate --output directory")
+    output = args.output or Path("data/towns")
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(
-            lambda row: import_town(row, args.output, args.cutoff, args.cache_root.resolve()), records
+            lambda row: import_town(row, output, args.cutoff, args.cache_root.resolve(),
+                                    all_meetings=args.all_meetings), records
         ))
-    write_coverage(args.output, args.cutoff, results)
+    if args.all_meetings:
+        write_json(output / results[0]["town_id"] / "coverage.json", results[0])
+    else:
+        write_coverage(output, args.cutoff, results)
     failures = sum(bool(row.get("errors")) for row in results)
     print(f"Imported {sum(len(row['meetings']) for row in results)} meeting workspaces across "
           f"{sum(bool(row['meetings']) for row in results)} towns. Towns with errors: {failures}.")
+    if failures:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

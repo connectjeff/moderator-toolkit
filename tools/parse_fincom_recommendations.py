@@ -162,6 +162,9 @@ def meeting_warnings(meeting_id: str, text: str) -> list[str]:
 
 def parse_fincom(text: str, meeting_id: str) -> dict[str, object]:
     normalized = normalize_text(text)
+    section_labels = (ARTICLE_LANGUAGE_LABEL, PURPOSE_LABEL, RECOMMENDATION_LABEL, DISCUSSION_LABEL)
+    for label in section_labels:
+        normalized = re.sub(rf"(?im)^\s*{re.escape(label)}[ \t]*:?[ \t]*$", label, normalized)
     source_window = normalized
     additional_marker = "Additional Materials"
     first_article_body = source_window.find(ARTICLE_LANGUAGE_LABEL)
@@ -207,19 +210,73 @@ GENERIC_RECOMMENDATION = re.compile(
     re.IGNORECASE,
 )
 
+COMMITTEE_HEADING = re.compile(
+    r"^(?:finance(?: and advisory)?|advisory|appropriation|warrant) committee recommendations?"
+    r"(?:[, ]+(?:and )?(?:discussion|information))*:?$", re.I
+)
+COMMITTEE_POSITION = re.compile(
+    r"\b(?:unfavorable action|favorable action|no action|no recommendation|indefinite postponement)\b",
+    re.I,
+)
+TABLE_POSITION = re.compile(
+    rf"({COMMITTEE_POSITION.pattern})\s+\d+\s*[-–]\s*\d+\s*[-–]\s*\d+\b", re.I
+)
+
+
+def explicit_committee_position(lines: list[str]) -> str:
+    for index, line in enumerate(lines):
+        if not COMMITTEE_HEADING.fullmatch(line):
+            continue
+        section = " ".join(lines[index + 1 : index + 10])
+        statement = re.search(
+            rf"(?:\brecommend(?:s|ation)?\b\s*:?\s*|\b(?:had|made|took)\s+)"
+            rf"({COMMITTEE_POSITION.pattern})", section, re.I
+        )
+        if statement:
+            return statement[1]
+        table_positions = {match[1].casefold(): match[1] for match in TABLE_POSITION.finditer(section)}
+        if len(table_positions) == 1:
+            return next(iter(table_positions.values()))
+    return ""
+
+
+def labeled_committee_articles(text: str) -> dict[str, dict[str, str]]:
+    """Recover explicit positions when repeated headings split the general article run."""
+    lines = [compact(line) for line in normalize_text(text).splitlines() if line.strip()]
+    starts = [(index, match[1].upper()) for index, line in enumerate(lines)
+              if (match := ARTICLE_HEADING.fullmatch(line))]
+    articles: dict[str, dict[str, str]] = {}
+    conflicts: set[str] = set()
+    for (start, number), (end, _) in zip(starts, starts[1:] + [(len(lines), "")]):
+        section = lines[start + 1 : end]
+        position = explicit_committee_position(section)
+        if not position:
+            continue
+        previous = articles.get(number)
+        if previous and previous["recommendation"].casefold() != position.casefold():
+            conflicts.add(number)
+        articles[number] = {"title": section[0][:150], "recommendation": position}
+    return {number: article for number, article in articles.items() if number not in conflicts}
+
 
 def parse_generic_fincom(text: str, meeting_id: str) -> dict[str, object]:
-    articles = []
+    candidates = labeled_committee_articles(text)
     for number, title, lines in generic_article_sections(text):
         positions = [line for line in lines if GENERIC_RECOMMENDATION.fullmatch(line)]
-        if len(set(positions)) != 1:
+        recommendation = positions[0] if len(set(positions)) == 1 else ""
+        if not positions:
+            recommendation = explicit_committee_position(lines)
+        if not recommendation:
             continue
-        recommendation = positions[0]
-        articles.append({
-            "article": number, "title": title[:150], "recommendation": recommendation,
+        candidates[number] = {"title": title[:150], "recommendation": recommendation}
+    articles = [
+        {
+            "article": number, **article,
             "recommendation_status": "needs review", "source_quality": "explicit_committee_text",
             "open_items": ["Confirm that the recommendation and article match the original committee report."],
-        })
+        }
+        for number, article in sorted(candidates.items(), key=lambda item: (int(item[0].rstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")), item[0]))
+    ]
     return {
         "meeting_id": meeting_id, "article_count": len(articles), "articles": articles, "warnings": [],
         "open_items": ["Only explicitly attributed article recommendations are extracted. See the full archived report."],

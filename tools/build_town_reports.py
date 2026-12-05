@@ -17,6 +17,7 @@ from urllib.parse import quote
 
 from generate_article_briefs import article_filename
 from generate_meeting_reports import rebase_report_links
+from parse_fincom_recommendations import parse_fincom, parse_generic_fincom
 
 
 WORKING_ARTIFACTS = (
@@ -78,10 +79,35 @@ def parse_meeting_input(repo_root: Path, meeting_dir: Path, manifest: dict,
         return
     warrant_layout = str(manifest.get("warrant_layout", "natick"))
     layout = ["--layout", warrant_layout] if category == "warrant" else []
-    if category == "finance_committee" and warrant_layout == "generic":
-        layout = ["--layout", "generic"]
+    if category == "finance_committee":
+        default_layout = "generic" if warrant_layout == "generic" else "natick"
+        layout = ["--layout", str(manifest.get("finance_committee_layout", default_layout))]
     run_tool(repo_root, script, "--meeting-id", meeting_id, *layout,
              "--input", str(meeting_dir / source), "--output", str(output))
+
+
+def index_finance_reports(meeting_dir: Path, manifest: dict) -> None:
+    meeting_id = manifest["meeting_id"]
+    reports = []
+    for source in manifest.get("sources", []):
+        if source.get("category") != "finance_committee":
+            continue
+        text_path = source.get("text_path")
+        path = meeting_dir / text_path if text_path else None
+        text = path.read_text(encoding="utf-8") if path and path.is_file() else ""
+        parsed = max((parse_fincom(text, meeting_id), parse_generic_fincom(text, meeting_id)),
+                     key=lambda result: result["article_count"])
+        reports.append({
+            "source_id": source["id"], "title": source["title"], "url": source["url"],
+            "local_path": source.get("local_path"), "text_path": text_path,
+            "status": ("draft_article_extract" if parsed["article_count"] else
+                       "text_only" if text.strip() else "source_only"),
+            "article_count": parsed["article_count"], "articles": parsed["articles"],
+        })
+    write_json(meeting_dir / "working" / "finance-committee-sources.json", {
+        "meeting_id": meeting_id, "reports": reports,
+        "open_items": ["Check report versions and recommendations against the originals."],
+    })
 
 
 def rebuild_meeting(repo_root: Path, meeting_dir: Path) -> None:
@@ -101,6 +127,8 @@ def rebuild_meeting(repo_root: Path, meeting_dir: Path) -> None:
     )
     parse_meeting_input(repo_root, meeting_dir, manifest, "finance_committee",
                         "parse_fincom_recommendations.py", working / "fincom-recommendations.json")
+    if manifest.get("full_archive"):
+        index_finance_reports(meeting_dir, manifest)
     run_tool(
         repo_root,
         "parse_motion_documents.py",
@@ -234,6 +262,9 @@ def write_package(meeting_dir: Path, staged: Path, package_dir: Path, summary: d
     shutil.copy2(meeting_dir / "manifest.json", review_data / "manifest.json")
     for name in WORKING_ARTIFACTS:
         shutil.copy2(meeting_dir / "working" / name, review_data / name)
+    finance_sources = meeting_dir / "working" / "finance-committee-sources.json"
+    if finance_sources.is_file():
+        shutil.copy2(finance_sources, review_data / finance_sources.name)
 
     report = (meeting_dir / "report.html").read_text(encoding="utf-8")
     report = rebase_report_links(report, meeting_dir, package_dir)
@@ -291,9 +322,13 @@ def write_index(reports_root: Path, town_name: str, packages: list[tuple[Path, d
 
 
 def meeting_dirs(args: argparse.Namespace) -> list[Path]:
-    root = Path(args.meetings_root)
+    roots = ([Path(args.meetings_root)] if args.meetings_root is not None else
+             [Path("data/meetings"), Path("data/towns") / args.town_id / "meetings"])
     selected = set(args.meeting or [])
-    candidates = sorted(path for path in root.iterdir() if (path / "manifest.json").exists())
+    candidates = [
+        path for root in roots if root.is_dir()
+        for path in sorted(root.iterdir()) if (path / "manifest.json").is_file()
+    ]
     result = []
     for path in candidates:
         manifest = load_json(path / "manifest.json")
@@ -310,7 +345,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--town-id", required=True, help="Filesystem-safe town id, such as 'natick'.")
     parser.add_argument("--town-name", required=True, help="Town name as recorded in meeting manifests.")
-    parser.add_argument("--meetings-root", help="Defaults to the town's meetings directory, or data/meetings.")
+    parser.add_argument("--meetings-root", help="Defaults to data/meetings and the town's meetings directory.")
     parser.add_argument("--reports-root", help="Defaults to data/towns/<town-id>/reports.")
     parser.add_argument("--meeting", action="append", help="Only build this meeting id; may be repeated.")
     parser.add_argument("--package-only", action="store_true", help="Package existing artifacts without rerunning parsers.")
@@ -318,9 +353,6 @@ def main() -> int:
 
     repo_root = Path.cwd()
     reports_root = Path(args.reports_root or f"data/towns/{args.town_id}/reports")
-    if args.meetings_root is None:
-        town_meetings = Path("data/towns") / args.town_id / "meetings"
-        args.meetings_root = town_meetings if town_meetings.is_dir() else "data/meetings"
     meetings = meeting_dirs(args)
     if not meetings:
         parser.error("no matching meeting manifests found")

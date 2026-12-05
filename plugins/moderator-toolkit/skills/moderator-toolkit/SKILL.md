@@ -11,6 +11,7 @@ Route the concrete work to the related skill:
 
 - [Massachusetts source index](../massachusetts-town-meeting-index/SKILL.md) finds or refreshes official publication links across Town Meeting municipalities.
 - [Comparative Town Meeting research](../comparative-town-meeting-research/SKILL.md) investigates how other towns handled a similar issue, motion, or article.
+- [Town Meeting archive](../town-meeting-archive/SKILL.md) builds or refreshes a moderator’s local archive of their town’s published meeting records.
 - [Meeting sources](../meeting-sources/SKILL.md): collect and parse official meeting documents.
 - [Article scope review](../article-scope-review/SKILL.md): compare an actual warrant article with a proposed motion or amendment.
 - [Proposition 2½ article review](../prop-2-5-article-review/SKILL.md): connect a warrant article or motion with overrides, exclusions, appropriations and ballot votes.
