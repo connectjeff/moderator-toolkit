@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-06-29 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-06-29 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Acushnet, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.acushnet.ma.us/1192/Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 35-article warrant at 2026-06-29 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Prior Fiscal Year Invoices, Article 3, PEG Access and Cable Fund, and Article 10, Authorize Library Book Sales.</p>
+<p>The warrant also includes zoning and land use, led by Article 33, Amend General bylaw Article VIII Zoning Sec 7.2.R - Floodplain Article and Article 35, Mandatory Perimeter Signage for Non-Exempt Prohibited Areas. The warrant also includes community preservation and public facilities, led by Article 9, Park &amp; Recreation Board Authorization, Article 13, Funding the Youth Employment Service (YES) Program, and Article 31, Amend Bylaws Art. 1 Sec 2.2 – Annual Town Election Date.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>35</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-accept-2025-annual-report.md">1</a></td><td>Accept 2025 Annual Report</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-prior-fiscal-year-invoices.md">2</a></td><td>Prior Fiscal Year Invoices</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-peg-access-and-cable-fund.md">3</a></td><td>PEG Access and Cable Fund</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-apply-accept-state-federal-grants.md">4</a></td><td>Apply &amp; Accept State &amp; Federal Grants</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-chapter-90-authorization.md">5</a></td><td>Chapter 90 Authorization</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fair-share-funds-authorization.md">6</a></td><td>“Fair Share Funds” Authorization</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-treasurer-s-authorization.md">7</a></td><td>Treasurer’s Authorization</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-cemetery-board-authorization.md">8</a></td><td>Cemetery Board Authorization</td><td>the Cemetery Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-park-recreation-board-authorization.md">9</a></td><td>Park &amp; Recreation Board Authorization</td><td>the Recreation Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-authorize-library-book-sales.md">10</a></td><td>Authorize Library Book Sales</td><td>the Board of Library Trustees</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-authorization-for-revolving-funds.md">11</a></td><td>Authorization for Revolving Funds</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-ms4-consultant-services.md">12</a></td><td>MS4 Consultant Services</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-funding-the-youth-employment-service-yes-program.md">13</a></td><td>Funding the Youth Employment Service (YES) Program</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-fy27-capital-budget.md">14</a></td><td>FY27 Capital Budget</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-fund-the-health-insurance-stabilization-fund.md">15</a></td><td>Fund the Health Insurance Stabilization Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-funding-the-current-engine-2-ban.md">16</a></td><td>Funding the Current Engine 2 BAN</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-transfer-funds-for-repair-maintenance.md">17</a></td><td>Transfer Funds for Repair &amp; Maintenance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-transfer-remaining-funds-from-article-13-of-atm-june-17-2024-fire.md">18</a></td><td>Transfer Remaining Funds from Article 13 of ATM June 17, 2024 - Fire</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-transfer-remaining-funds-from-art-22-of-atm-june-16-2025-fire.md">19</a></td><td>Transfer Remaining Funds from Art 22 of ATM June 16, 2025 - Fire</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-collective-bargaining-afsme.md">20</a></td><td>Collective Bargaining - AFSME</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-collective-bargaining-iaff.md">21</a></td><td>Collective Bargaining - IAFF</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-collective-bargaining-usw.md">22</a></td><td>Collective Bargaining - USW</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-special-act-appointment-of-retired-police-officers-as-special-police-officers-for.md">23</a></td><td>Special Act – Appointment of Retired Police Officers as Special Police Officers for</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-funding-special-education-reserve-fund.md">24</a></td><td>Funding Special Education Reserve Fund</td><td>School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-fy27-community-preservation-fund.md">25</a></td><td>FY27 Community Preservation Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-fy27-operating-budget.md">26</a></td><td>FY27 Operating Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-fy27-sewer-enterprise-fund.md">27</a></td><td>FY27 Sewer Enterprise Fund</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-fy27-golf-club-enterprise-fund.md">28</a></td><td>FY27 Golf Club Enterprise Fund</td><td>Golf Committee and the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-golf-course-retained-earning.md">29</a></td><td>Golf Course Retained Earning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-establish-a-beautification-donation-fund.md">30</a></td><td>Establish a Beautification Donation Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-amend-bylaws-art-1-sec-2-2-annual-town-election-date.md">31</a></td><td>Amend Bylaws Art. 1 Sec 2.2 – Annual Town Election Date</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-amend-bylaws-art-1-sec-2-1-annual-town-meeting.md">32</a></td><td>Amend Bylaws Art. 1 sec. 2.1 - Annual Town Meeting</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-amend-general-bylaw-article-viii-zoning-sec-7-2-r-floodplain-article.md">33</a></td><td>Amend General bylaw Article VIII Zoning Sec 7.2.R - Floodplain Article</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-exemption-of-municipal-administrative-buildings-from-prohibited-areas.md">34</a></td><td>Exemption of Municipal Administrative Buildings from Prohibited Areas</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-mandatory-perimeter-signage-for-non-exempt-prohibited-areas.md">35</a></td><td>Mandatory Perimeter Signage for Non-Exempt Prohibited Areas</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-accept-2025-annual-report.md">Article 1: Accept 2025 Annual Report</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will accept the reports of its Officers, Boards, Departments, Committees, and Commissions, as printed in the 2025 Annual Report, or act on anything relative thereto. (Requested by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority) Reason: Standard annual Article for acceptance of Annual Report.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-prior-fiscal-year-invoices.md">Article 2: Prior Fiscal Year Invoices</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will transfer from free cash or otherwise provide for a transfer from available funds of the total sum of $ 6.79 to pay bills from prior fiscal years (see table below) or take any other action thereon or in relation thereto. Unpaid Bill Date of Department Vendor Amount Date Service 6/12/2025 Town Building Rocky’s Ace Hardware $6.79 (Requested by the Board of Selectmen) (Recommended by Finance Committee) (Required Vote: 4/5 Majority) Reason: Standard annual Article to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-peg-access-and-cable-fund.md">Article 3: PEG Access and Cable Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum or sums of money from the PEG Access and Cable Related Fund the sum of $240,000.00 for the expenses of Public Access as follows, Salaries/Wages $100,000.00 General Expenses $ 90,000.00 Cable Reserve Fund $ 50,000.00 Total: $240,000.00 and that this sum be raised as follows: Cable Franchise Fees and Cable Related Revenues $240,000.00 TOTAL: $240,000.00 Page | 18 or take any other action thereon or in relation thereto. (Requested by Board of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-apply-accept-state-federal-grants.md">Article 4: Apply &amp; Accept State &amp; Federal Grants</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to apply for state or federal grants, and to expend any monies received, as outlined in the appropriate grant application; or take any other action thereon or in relation thereto. (Requested by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-chapter-90-authorization.md">Article 5: Chapter 90 Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept and expend any sum or sums of money that may be available from the Commonwealth of Massachusetts (Massachusetts Department of Transportation) for Chapter 90 type construction, improvements, and/or reconstruction of public ways and associated equipment; and to authorize the Board of Selectmen to enter into contracts relative thereto, and to appropriate said sum or sums in anticipation of reimbursement from the Commonwealth; or take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fair-share-funds-authorization.md">Article 6: “Fair Share Funds” Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept and expend any “Fair Share Amendment” funds that may be available from the Commonwealth of Massachusetts for construction, improvements, and/or reconstruction of public ways and associated equipment; and to authorize the Board of Selectmen to enter into contracts; or take any other action thereon or in relation thereto. (Requested by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-treasurer-s-authorization.md">Article 7: Treasurer’s Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town Treasurer, with the consent of the Board of Selectmen, to borrow money from time to time in anticipation of the revenue for the fiscal year beginning July 1, 2026, in accordance with the provisions of Massachusetts General Law (MGL), Chapter 44, §4, and to issue a note or notes as may be given for a period of less than one year in accordance with MGL, Chapter 44, §17, or take any other action thereon or in relation thereto. (Requested by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-cemetery-board-authorization.md">Article 8: Cemetery Board Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Cemetery Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the members of the Cemetery Board to perform work in the Cemeteries and to allow the Board of Selectmen to determine the compensation to be paid to said members; or take any other action thereon or in relation thereto. (Requested by the Cemetery Board) (Recommended by Finance Committee) (Required Vote: Simple Majority)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-park-recreation-board-authorization.md">Article 9: Park &amp; Recreation Board Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Recreation Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the members of the Recreation Commission to perform work in the park and to allow the Board of Selectmen to determine the compensation to be paid to said members; or take any other action thereon or in relation thereto. (Requested by the Recreation Commission) (Recommended by Finance Committee) (Required Vote: Simple Majority)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-authorize-library-book-sales.md">Article 10: Authorize Library Book Sales</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Library Trustees</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to allow the Board of Library Trustees to sell for the sum of $1 the discarded books and periodicals of the Acushnet Public Library to the Friends of Acushnet Public Library, a non-profit library support group, or take any other action thereon or in relation thereto. (Requested by the Board of Library Trustees) (Recommended by Finance Committee) (Required Vote: Simple Majority) Reason: Under the consent agenda, annually recurring articles may be grouped together...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-authorization-for-revolving-funds.md">Article 11: Authorization for Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to Massachusetts General Laws Chapter 44, Section 53E ½, to set the limits on the total amounts that may be expended in Fiscal Year 2027 from each of the Town’s revolving funds established under the Acushnet General Bylaws Article XXI, Revolving Funds, as set forth below, or take any other action thereon or in relation thereto. Page | 20 Revolving Fund: Authorized to Spend from FY27 Maximum Fund: Amount Expendable: Recycling Public Works Department...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-ms4-consultant-services.md">Article 12: MS4 Consultant Services</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from free cash or otherwise provide the sum of $25,131.26 for the Board of Selectmen to fund FY2027 engineering consultant services for compliance with the General Permit for Discharges from the Municipal Separate Stormwater System (MS4) mandated reporting and filing of associated documents, or take any other action thereon or in relation thereto. (Requested by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-funding-the-youth-employment-service-yes-program.md">Article 13: Funding the Youth Employment Service (YES) Program</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from free cash the sum of $25,000.00 to fund a Youth Employment Service Program for the purpose of providing a payment for services rendered for the departments, boards and committees of the municipality by resident youth; said program shall be subject to the following conditions, in addition to any and all eligibility requirements promulgated by the Board of Selectmen, after receiving the recommendations of the Recreation Commission Chair, DPW...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-fy27-capital-budget.md">Article 14: FY27 Capital Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer $285,250.00 from available free cash for any or all the following capital improvement projects and purchases or take any other action thereon or in relation thereto. (Requested by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Majority) RECOMMENDED DEPT REQUEST AMOUNT REASON FUNDING SOURCE FIRE Purchase of new Not to exceed Current second set of Turnout Free Cash Turnout Gear $65,000.00 Gear is over 10...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-fund-the-health-insurance-stabilization-fund.md">Article 15: Fund the Health Insurance Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to Chapter 40, Section 5B, of the Massachusetts General Laws, to fund the Health Insurance Stabilization Fund created for the purpose of paying for future costs associated with employee health insurance and Health Reimbursement Accounts, and to transfer from Article 11 of the June 2024 Town Meeting the sum of $28,118.85 and Article 9 of the November 2025 Town Meeting the sum of $ 10,179.77 for a total sum of $38,298.62 to said stabilization fund, or take...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-funding-the-current-engine-2-ban.md">Article 16: Funding the Current Engine 2 BAN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds, EMS Reserved Receipts Account, or file for, accept and expend grant(s) and/or matching funds provided by grants, or otherwise provide a sum of $200,000 to make a principal payment to the BAN for the recently acquired Engine 2, or take any other action thereon or in relation thereto. (Proposed by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority) Reason: This article will authorize this year’s...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-transfer-funds-for-repair-maintenance.md">Article 17: Transfer Funds for Repair &amp; Maintenance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from the EMS Reserved Receipts Account the amount of $25,000 for the purpose of repair &amp; maintenance of department vehicles, equipment, facilities and associated equipment, subject to a vote by the Board of Selectmen, or take any other action thereon or in relation thereto. (Proposed by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority) Reason: This article transfers limited funds from the EMS Reserved Receipts...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-transfer-remaining-funds-from-article-13-of-atm-june-17-2024-fire.md">Article 18: Transfer Remaining Funds from Article 13 of ATM June 17, 2024 - Fire</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from the remaining available unexpended funds originally appropriated in article 13 of the June 17, 2024 Town Meeting a sum or sums of money not to exceed $3,026.15 to Line Item #0102220-524200 (Repair &amp; Maintenance Vehicles), which is currently in deficit for the Acushnet Fire &amp; EMS Department, or take any other action thereon or in relation thereto. (Proposed by Board of Selectmen) (Recommended by Finance Committee) (Required Vote: Simple Majority)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-transfer-remaining-funds-from-art-22-of-atm-june-16-2025-fire.md">Article 19: Transfer Remaining Funds from Art 22 of ATM June 16, 2025 - Fire</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from the remaining unexpended available funds originally appropriated in Article 22 of the June 16, 2025 Town Meeting the portion designated to the Fire Department - Purchase and installation of a new compressor for filling of SCBA bottles, a sum or sums of money not to exceed $15,000.00 to Line Item #0102220-524200 (Repair &amp; Maintenance Vehicles) and transfer a sum or sums of money not to exceed $11,966.00 to Line Item #0102220-550000 (Medical...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-collective-bargaining-afsme.md">Article 20: Collective Bargaining - AFSME</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve and fund the MOA amending the three-year collective bargaining agreement between the Town of Acushnet and AFSCME Council 93 or take any other action thereon. (Proposed by the Board of Selectmen) (The Finance Committee will advise at Town Meeting) (Required Vote: Simple Majority) Reason: This Article will approve the Memorandum of Agreement that amends and extends the three-year Collective Bargaining Agreement with AFSCME Council 93 (Clerical Unit,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-collective-bargaining-iaff.md">Article 21: Collective Bargaining - IAFF</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve and funding of the MOA amending the three-year collective bargaining agreement between the Town of Acushnet and the IAFF, or take any other action thereon. (Proposed by the Board of Selectmen) (The Finance Committee will advise at Town Meeting) (Required Vote: Simple Majority) Reason: This Article will approve the funding of the Memorandum of Agreement that amends and extends the three-year Collective Bargaining Agreement with IAFF (Firefighters / EMS)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-collective-bargaining-usw.md">Article 22: Collective Bargaining - USW</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve and fund the MOA amending the three-year collective bargaining agreement between the Town of Acushnet and the United Steelworkers Supervisory Unit Local 9517 (Professionals) or take any other action thereon. (Proposed by the Board of Selectmen) (The Finance Committee will advise at Town Meeting) (Required Vote: Simple Majority) Reason: This Article will approve the funding of the Memorandum of Agreement that amends and extends the three-year Collective...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-special-act-appointment-of-retired-police-officers-as-special-police-officers-for.md">Article 23: Special Act – Appointment of Retired Police Officers as Special Police Officers for</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Police Details: To see if the Town will vote to authorize the Board of Selectmen to file with the General Court a petition for special legislation to allow the appointment of retired police officers who have not reached 70 years of age to serve as special police officers to perform police details or any police duties arising from police details or during the course of police detail work, and, further, to authorize the General Court to make changes of form only to the bill without the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-funding-special-education-reserve-fund.md">Article 24: Funding Special Education Reserve Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of the Massachusetts General Laws, Chapter 40, Section 13E, or any amendments thereto, and in accordance with such law, to transfer funds potentially available from FY26 Acushnet School Department funds to the School Special Education Reserve Fund (the Reserve Fund), so that the Reserve Fund does not exceed two (2) percent of the annual net school spending of the school district. The Reserve Fund is to be utilized in accordance with...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-fy27-community-preservation-fund.md">Article 25: FY27 Community Preservation Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate or reserve from Fiscal Year 2027 Community Preservation Fund estimated annual revenues in the amounts recommended by the Community Preservation Committee for committee administrative expenses, community preservation projects and other expenses in Fiscal Year 2027, as follows: Appropriations From FY2027 estimated revenues for Committee Administrative Expenses $ 13,000.00 Reserve From FY2027 estimated revenues for Historic Resources Reserve $...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-fy27-operating-budget.md">Article 26: FY27 Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, under the provisions of the General Laws of Massachusetts, Chapter 41, §108, or any amendments thereto, to fix the salaries of all elected officials and to fund collective bargaining agreements for Fiscal Year 2027, and raise and appropriate any sum or sums therefor, and further raise and appropriate any sum or sums of money for the maintenance of the several departments of the Town, and for other necessary charges, in accordance with the amount recommended by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-fy27-sewer-enterprise-fund.md">Article 27: FY27 Sewer Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to operate the Sewer Enterprise Fund as shown below: Reserve Fund $ 60,000.00 Salaries $ 88,008.00 Operations &amp; Maintenance $ 586,016.00 Debt Service $ 75,512.00 Indirect Costs $ 21,908.00 TOTAL $ 831,444.00 And this to be raised as follows: Sewer Revenues $ 695,932.00 Sewer Retained Earnings $ 135,512.00 TOTAL $ 831,444.00 Or take any other action thereon or in relation thereto. (Requested by Board of Selectmen) (Recommended by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-fy27-golf-club-enterprise-fund.md">Article 28: FY27 Golf Club Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Golf Committee and the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to operate the Golf Club Enterprise Fund as shown below: Reserve Fund $ 100,000.00 Salaries $ 794,650.00 Operation &amp; Maintenance $ 853,219.00 Debt Service $ 214,800.00 Indirect Costs $ 123,662.00 TOTAL $2,086,331.00 And this sum to be raised as follows: Golf Center Revenue $1,771,531.00 Golf Retained Earnings $ 314,800.00 TOTAL $2,086,331.00 Or take any other action thereon or in relation thereto. (Requested by Golf Committee and the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-golf-course-retained-earning.md">Article 29: Golf Course Retained Earning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from the Golf Course Retained Earnings a sum not to exceed $100,000 for the purpose of various capital repairs and replacements, including but not limited to: bunker renovation work, cart path work or other asphalt work, repair/replacement of capital equipment or buildings, and/or other necessary and proper expenditure recommended by the Golf Committee and approved by The Board of Selectmen or take any other action thereon or in relation thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-establish-a-beautification-donation-fund.md">Article 30: Establish a Beautification Donation Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt a General Bylaw establishing a Beautification Donation Account for the Town of Acushnet for the purpose of receiving and expending donated funds for Town beautification projects, subject to approval of both the Beautification Committee and the Acushnet Board of Selectmen for all expenditures, or take any other action relative thereto. BEAUTIFICATION DONATION ACCOUNT BYLAW Section 1. Purpose The purpose of this bylaw is to establish a Beautification...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-amend-bylaws-art-1-sec-2-2-annual-town-election-date.md">Article 31: Amend Bylaws Art. 1 Sec 2.2 – Annual Town Election Date</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Acushnet General Bylaws Article I Section 2.2, as follows: Current language: Article I Section 2.2, the annual election of officers shall be held on the fourth Tuesday in April, to commence July 1, 2024 or at such other time as shall be determined by a vote of the Town. Amend to: Article 1, Section 2.2 The Annual Town Election of officers shall be held on the first Tuesday in April following the Massachusetts Patriots Day holiday, each year,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-amend-bylaws-art-1-sec-2-1-annual-town-meeting.md">Article 32: Amend Bylaws Art. 1 sec. 2.1 - Annual Town Meeting</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Acushnet General Bylaws Article 1, Section 2.1 as follows: Current language: Article 1, Section 2.1 The Annual Town Meeting shall be held on the second Monday in May of each year, or at such other time as shall be determined by a vote of the Town. Amend to: Article 1, Section 2.1 The Annual Town Meeting shall be held on the second Monday in May, each year, for the transaction of business or on any other date as may be determined by the Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-amend-general-bylaw-article-viii-zoning-sec-7-2-r-floodplain-article.md">Article 33: Amend General bylaw Article VIII Zoning Sec 7.2.R - Floodplain Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Acushnet General By-laws Article VIII Zoning Section 7.2.R and Floodplain Overlay District, and/or take any action relative thereto. Current Version: R. Recreational vehicles. In A1-30, AH, AE Zones, V1-30, VE, and V Zones, all recreational vehicles to be placed on a site must be elevated and anchored in accordance with the zone&#x27;s regulations for foundation and elevation requirements or be on the site for less than 180 consecutive days or be...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-exemption-of-municipal-administrative-buildings-from-prohibited-areas.md">Article 34: Exemption of Municipal Administrative Buildings from Prohibited Areas</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to exclude, as provided for in Chapter 135 of the Acts of 2024, its municipal administrative buildings, and to the extent permitted by law, the grounds and parking areas thereof, from being defined as “prohibited areas” under Chapter 269, Section 10, thereby allowing possession of a firearm, loaded or unloaded, as defined in Section 121 of Chapter 140 in said buildings and to the extent permitted by law on said properties. If Chapter 135 of the Acts of 2024 is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-mandatory-perimeter-signage-for-non-exempt-prohibited-areas.md">Article 35: Mandatory Perimeter Signage for Non-Exempt Prohibited Areas</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its General Bylaws to require that for any municipal administrative building or property not exempt from M.G.L. c. 269, §10(k), the Town shall post conspicuous signage at all vehicle and pedestrian entrance points no later than January 1, 2027. Such signs shall be a minimum of 12 inches by 18 inches, featuring a red background with reflective white lettering. The main message: &quot;WARNING: FIREARMS PROHIBITED AREA – POSSESSION ON THESE GROUNDS MAY BE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-f04ad2933d">
+  <h3>Annual Town Meeting Warrant - June 29, 2026</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-f04ad2933d.pdf">local</a> | <a href="working/extracted-text/warrant-f04ad2933d.txt">text</a> | <a href="https://www.acushnet.ma.us/DocumentCenter/View/4734/Annual-Town-Meeting-Warrant---June-29-2026">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-19 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-19 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Barre, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.townofbarre.com/index.asp?SEC=0FD2F5B5-43BB-4F11-B12C-A4D6F04748DE&amp;DE=0E90D92A-4244-4A10-84F0-81C3AE497C70">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 26-article warrant at 2026-05-19 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 5, FY2026 Transfer from Sewer Retained Earnings – Debt Service, Article 7, FY2026 Funding of Overlay, and Article 8, FY2026 Funding of Fire Truck Lease Payment.</p>
+<p>The warrant also includes zoning and land use, led by Article 25, Proposed Zoning Map Change and Article 26, Amend the Quabbin Regional School District Agreement. The warrant also includes community preservation and public facilities, led by Article 1, Reports from Committees, Article 2, Payment of Bills from a Prior Fiscal Year, and Article 4, FY2026 Transfer from Sewer Retained Earnings – Heat Pumps.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>26</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-reports-from-committees.md">1</a></td><td>Reports from Committees</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-payment-of-bills-from-a-prior-fiscal-year.md">2</a></td><td>Payment of Bills from a Prior Fiscal Year</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy2026-transfer-from-sewer-retained-earnings-compact-loader.md">3</a></td><td>FY2026 Transfer from Sewer Retained Earnings – Compact Loader</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fy2026-transfer-from-sewer-retained-earnings-heat-pumps.md">4</a></td><td>FY2026 Transfer from Sewer Retained Earnings – Heat Pumps</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fy2026-transfer-from-sewer-retained-earnings-debt-service.md">5</a></td><td>FY2026 Transfer from Sewer Retained Earnings – Debt Service</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fy2026-transfer-from-water-retained-earnings-pick-up-truck.md">6</a></td><td>FY2026 Transfer from Water Retained Earnings – Pick-Up Truck</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy2026-funding-of-overlay.md">7</a></td><td>FY2026 Funding of Overlay</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-fy2026-funding-of-fire-truck-lease-payment.md">8</a></td><td>FY2026 Funding of Fire Truck Lease Payment</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fy2026-general-fund-budget-transfers-snow-and-ice.md">9</a></td><td>FY2026 General Fund Budget Transfers – Snow and Ice</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fy2027-water-enterprise-budget.md">10</a></td><td>FY2027 Water Enterprise Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fy2027-sewer-enterprise-budget.md">11</a></td><td>FY2027 Sewer Enterprise Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-fy-2027-omnibus-budget.md">12</a></td><td>FY 2027 Omnibus Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-fy-2027-omnibus-budget-schools.md">13</a></td><td>FY 2027 Omnibus Budget - Schools</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-peg-access-and-cable-related-fund.md">14</a></td><td>PEG Access and Cable Related Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-revolving-funds.md">15</a></td><td>Revolving Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-chapter-90-grant.md">16</a></td><td>Chapter 90 Grant</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-local-option-meals-tax.md">17</a></td><td>Local Option Meals Tax</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-local-option-rooms-tax.md">18</a></td><td>Local Option Rooms Tax</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-department-of-public-works-special-act-abolishment.md">19</a></td><td>Department of Public Works Special Act Abolishment</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-appointment-of-paid-part-time-assessor.md">20</a></td><td>Appointment of Paid Part-Time Assessor</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-assessors-recertification-of-properties.md">21</a></td><td>Assessors Recertification of Properties</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-assessors-veterans-veterans-property-tax-trust.md">22</a></td><td>Assessors/Veterans – Veterans’ Property Tax Trust</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-department-of-public-works-authorize-purchase-of-plow.md">23</a></td><td>Department of Public Works – Authorize Purchase of Plow</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-department-of-public-works-authorize-purchase-of-a-10-wheeled-dump-truck.md">24</a></td><td>Department of Public Works – Authorize Purchase of a 10-Wheeled Dump Truck</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-proposed-zoning-map-change.md">25</a></td><td>Proposed Zoning Map Change</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-amend-the-quabbin-regional-school-district-agreement.md">26</a></td><td>Amend the Quabbin Regional School District Agreement</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-reports-from-committees.md">Article 1: Reports from Committees</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to accept the reports of the Select Board, Finance Committee, School Committee and any other department or committee and act thereon, or take any other action relative thereto. Proposed Motion(s) I move the Town accept the written reports of the Town Departments for the calendar year 2025. Article Amount/Funds N/A Description Annual Article to accept Town Reports and hear additional reports from any board or committee. Consent agenda...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-payment-of-bills-from-a-prior-fiscal-year.md">Article 2: Payment of Bills from a Prior Fiscal Year</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Four-fifths Vote Required] To see if the Town will vote to transfer from available funds a sum of money to pay bills from a prior fiscal year or take any other action relative thereto. Proposed Motion: I move the Town transfer $425.61 from Sewer Retained Earnings to the Sewer expense account and $425.61 from Water Retained Earnings to the Water expense account, for a total of $851.22, for payment of FY 2025 invoice number 125800 to Kirkwood Direct, LLC. TOWN OF BARRE ANNUAL TOWN MEETING...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy2026-transfer-from-sewer-retained-earnings-compact-loader.md">Article 3: FY2026 Transfer from Sewer Retained Earnings – Compact Loader</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to transfer the sum of $75,775.00 from sewer retained earnings to the replacement account to purchase and equip a compact loader and hydraulic boom, including all incidental or related costs, or take any other action relative thereto. Proposed Motion: I move the Town transfer the sum of $75,775.00 from FY2026 sewer retained earnings to the replacement account to purchase and equip a compact loader and hydraulic boom, including all...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fy2026-transfer-from-sewer-retained-earnings-heat-pumps.md">Article 4: FY2026 Transfer from Sewer Retained Earnings – Heat Pumps</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to transfer the sum of $14,520.00 from sewer retained earnings, to the sewer equipment account for the installation of heat pumps at the wastewater treatment facility, including all incidental or related costs, or take any other action relative thereto. Proposed Motion: I move the town transfer the sum of $14,520.00 from FY2026 sewer retained earnings to the sewer equipment account for the installation of heat pumps, including all...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fy2026-transfer-from-sewer-retained-earnings-debt-service.md">Article 5: FY2026 Transfer from Sewer Retained Earnings – Debt Service</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to transfer a sum of money from sewer retained earnings, to the sewer expense account to pay a portion of the interest and legal costs due on the treatment facility upgrade bond anticipation note, or take any other action relative thereto. Proposed Motion: I move the town transfer the sum of $45,755.83 from FY2026 sewer retained earnings, to the sewer expense account to pay a portion of the interest due and legal costs on the treatment...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fy2026-transfer-from-water-retained-earnings-pick-up-truck.md">Article 6: FY2026 Transfer from Water Retained Earnings – Pick-Up Truck</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to transfer the sum of $87,024.75 from water retained earnings, to the water pickup truck account to purchase and equip a Ford F-350, or equivalent model pick-up truck, and plow for the Water Department, including all incidental or related costs, or take any other action relative thereto. Proposed Motion: I move the town transfer the sum of $87,024.75 from FY2026 water retained earnings, to the water pickup truck account for the purchase...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy2026-funding-of-overlay.md">Article 7: FY2026 Funding of Overlay</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [2/3 vote required] To see if the Town will vote to transfer from General Stabilization a sum of money to fund the FY2026 Overlay account. Proposed Motion: I move the town transfer from general stabilization the sum of $82,000 to fund the FY2026 Overlay account. Article Amount/Funds $82,000 from General Stabilization Description This article would allow funding of the Overlay account, the purpose of which is to cover reimbursements for real estate and personal property abatements, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-fy2026-funding-of-fire-truck-lease-payment.md">Article 8: FY2026 Funding of Fire Truck Lease Payment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [2/3 vote required] To see if the Town will vote to transfer from General Stabilization a sum of money to fund the FY2026 fire truck lease payment. Proposed Motion: I move the town transfer from general stabilization the sum of $127,701.99 to fund the FY2026 Fire Truck Lease Payment Article Amount/Funds $127,701.99 from general stabilization Description This article would allow funding of the fire truck lease payment. Sponsor: Fire Department Recommendation of the Finance Committee:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fy2026-general-fund-budget-transfers-snow-and-ice.md">Article 9: FY2026 General Fund Budget Transfers – Snow and Ice</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [2/3 Vote Required] To see if the Town will vote to transfer from General Stabilization a sum of money to fund the Snow and Ice FY2026 deficit, or take any other action relative thereto. Proposed Motion : I move the Town transfer from General Stabilization the sum of $62,000, to fund a portion of the FY2026 snow and ice deficit. TOWN OF BARRE ANNUAL TOWN MEETING WARRANT May 19, 2026 6:30PM – Ruggles Lane School Article Amount/Funds $62,000 from general stabilization Description This article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fy2027-water-enterprise-budget.md">Article 10: FY2027 Water Enterprise Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to raise and appropriate, borrow or transfer from Water Receipts a sum of money for the operations and maintenance of the municipal water system for the fiscal year beginning July 1, 2026; or take any other action relative thereto. Proposed Motion(s) I move the Town appropriate the sum of $694,408.00 from Water Receipts for the Water Enterprise Fund for the operations and maintenance of the municipal water system for the fiscal year...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fy2027-sewer-enterprise-budget.md">Article 11: FY2027 Sewer Enterprise Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to raise and appropriate, borrow or transfer from Sewer Receipts a sum of money for the operations and maintenance of the municipal sewer system for the fiscal year beginning July 1, 2026; or take any other action relative thereto. Proposed Motion(s) I move the Town appropriate the sum of $1,149,334.00 for the Sewer Enterprise Fund for the operations and maintenance of the municipal sewer system for the fiscal year beginning July 1, 2026;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-fy-2027-omnibus-budget.md">Article 12: FY 2027 Omnibus Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to raise and appropriate, transfer from any available source of funds sums of money to pay Town charges and expenses for the fiscal year beginning July 1, 2026 and vote to fix salary and compensation of all elected officials of the Town in accordance with the provisions of Massachusetts General Laws, Chapter 41, Section 108, effective July 1, 2026 and make all appropriations for the same; or take any other action relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fy-2027-omnibus-budget-schools.md">Article 13: FY 2027 Omnibus Budget - Schools</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to raise and appropriate a sum of money to pay school charges and expenses for the fiscal year beginning July 1, 2026 and make all appropriations for the same; or take any other action relative thereto. TOWN OF BARRE ANNUAL TOWN MEETING WARRANT May 19, 2026 6:30PM – Ruggles Lane School Proposed Motion(s) I move the Town raise and appropriate the sum of $8,083,177.00 to pay School charges and expenses as identified in the Town’s...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-peg-access-and-cable-related-fund.md">Article 14: PEG Access and Cable Related Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to transfer a sum of $25,000.00 from the PEG Access and Cable Related Fund to operate the Public, Educational, and Governmental (PEG) Access and Cable Related Fund established pursuant to Massachusetts General Law Chapter 44, Section 53F ¾ for fiscal year 2027, and for the purpose of funding capital projects relating to the operation of PEG and anything incidental or related thereto; or take any action relative thereto. Revenue Source...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-revolving-funds.md">Article 15: Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see what spending limits the Town will establish for revolving accounts established pursuant to Massachusetts General Law Chapter 44, Section 53E ½ and the Town’s Bylaws, Chapter 48, Section 1, for the fiscal year beginning July 1, 2026; or take any other action relative thereto. Proposed Motion(s) I move the Town establish spending limits for the Town’s revolving accounts established pursuant to Massachusetts General Law Chapter 44, Section 53E 1⁄2 and the Town’s...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-chapter-90-grant.md">Article 16: Chapter 90 Grant</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to accept any and all state highway assistance funds authorized by the state legislature and approved by the Massachusetts Department of Transportation- Highway Division under the so-called Chapter 90 Highway Assistance Program to be expended for the maintenance, repair and construction of Town roads in anticipation of reimbursement under the direction of the Select Board for work on roads located on the State Aid Primary System as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-local-option-meals-tax.md">Article 17: Local Option Meals Tax</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to accept the provisions of Massachusetts General Laws, Chapter 64L, Section 2 so as to impose a local sales tax upon the sale of restaurant meals originating within the town by a vendor at a rate of 0.75 per cent of the gross receipts of the vendor from the sale of restaurant meals, or take any other action relative thereto. Proposed Motion: I move the Town accept the provisions of Massachusetts General Laws, Chapter 64L, Section 2 so as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-local-option-rooms-tax.md">Article 18: Local Option Rooms Tax</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to accept the provisions of Massachusetts General Law, Chapter 64G, Section 3A so as to impose a local option room occupancy excise tax at a rate of 6%, or take any other action relative thereto. Proposed Motion: I move the Town accept the provisions of Massachusetts General Law, Chapter 64G, Section 3A so as to impose a local option room occupancy excise tax at a rate of 6%. Article Amount/Funds Not Applicable TOWN OF BARRE ANNUAL TOWN...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-department-of-public-works-special-act-abolishment.md">Article 19: Department of Public Works Special Act Abolishment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to authorize the Select Board to petition the General Court for special legislation to reorganize the department of public works so as to abolish the Public Works Commission and to make the Superintendent of Public Works a position appointed by the Select Board, in consultation with the Town Administrator, by repealing Chapter 56 of the Acts of 1988 and replacing it with a new Department of Public Works Act, as shown below; provided,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-appointment-of-paid-part-time-assessor.md">Article 20: Appointment of Paid Part-Time Assessor</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to authorize the Board of Assessors to appoint one of its members to a paid part-time position under their supervision as allowed by Massachusetts General Law, Chapter 268A, Section 21A, to fix the compensation of such appointee and to raise and to appropriate or transfer from available funds a sum of money to fund such position; or take any other action relative thereto. Proposed Motion: I move the Town authorize the Board of Assessors...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-assessors-recertification-of-properties.md">Article 21: Assessors Recertification of Properties</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Require] To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, a sum of money to pay for costs associated with the Assessors Recertification of properties, Special Appraisal Expenses, Cyclical Re-Inspection and Annual Interim Adjustments and anything incidental or related thereto; or take any other action relative thereto. TOWN OF BARRE ANNUAL TOWN MEETING WARRANT May 19, 2026 6:30PM – Ruggles Lane School Proposed Motion: I move the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-assessors-veterans-veterans-property-tax-trust.md">Article 22: Assessors/Veterans – Veterans’ Property Tax Trust</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to accept Massachusetts General Law, Chapter 59, Section 5 Clause 22G, property tax exemptions for veterans, or take any other action relative thereto. Proposed Motions(s): I move the Town accept Massachusetts General Law, Chapter 59, Section 5 Clause 22G, thereby protecting eligible veterans’ property tax exemptions. Amount/Funds Not Applicable Description This would allow the Town to accept Massachusetts General Law, Chapter 59, Section...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-department-of-public-works-authorize-purchase-of-plow.md">Article 23: Department of Public Works – Authorize Purchase of Plow</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will vote to raise and appropriate, transfer from available funds or borrow a sum of money to purchase and equip a plow for the Department of Public Works including all other incidental or related costs, said funds to be expended under the direction of the Selectboard, or take any other action relative thereto. TOWN OF BARRE ANNUAL TOWN MEETING WARRANT May 19, 2026 6:30PM – Ruggles Lane School Proposed Motion: I move the town vote to transfer from...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-department-of-public-works-authorize-purchase-of-a-10-wheeled-dump-truck.md">Article 24: Department of Public Works – Authorize Purchase of a 10-Wheeled Dump Truck</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [2/3 Vote Required] To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow a sum of money to purchase and equip a 10-wheeled dump truck for the Department of Public Works, including all other incidental or related costs, said funds to be expended under the direction of the Selectboard, or take any other action relative thereto. Proposed Motion: I move the town vote to appropriate the sum of $450,000.00 to purchase and equip a new 10-wheeled dump truck...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-proposed-zoning-map-change.md">Article 25: Proposed Zoning Map Change</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Two-Thirds Vote Required] To see if the Town will vote to amend the Town of Barre Code, Chapter 140 Zoning, Section 140- 4, Location of Districts, as follows, with additions shown in bold and deletions shown in strikethrough: §140-4 Location of Districts A. The location and boundaries of these districts shall be as shown on the Zoning Map of Barre dated October 28, 2019 March 27, 2026, being the most recent revision of prior Town of Barre Zoning Maps, which shall be on file in the office of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-amend-the-quabbin-regional-school-district-agreement.md">Article 26: Amend the Quabbin Regional School District Agreement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> [Majority Vote Required] To see if the Town will approve the amendments to the Quabbin Regional School Agreement as recommended and approved by the Regional School District Committee, a copy of which is on file at the office of the Town Clerk and on the Town’s website at https://www.townofbarre.com/, or take any other action relative thereto. TOWN OF BARRE ANNUAL TOWN MEETING WARRANT May 19, 2026 6:30PM – Ruggles Lane School Proposed Motion(s): I move the Town approve the amendments to the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-467e22376e">
+  <h3>FY2027 Annual Town Meeting Finance Booklet</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-467e22376e.pdf">local</a> | <a href="working/extracted-text/warrant-467e22376e.txt">text</a> | <a href="https://www.townofbarre.com/vertical/sites/%7BBE114F1B-906E-45B0-8413-50FFE8B51C22%7D/uploads/_FINAL_Finance_Committee_Recommendations_Booklet__5.14.26.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-04 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-04 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Bolton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.bolton-ma.gov/1355/May-4-2026-Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2026-05-04 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 2, UNPAID BILLS FOR PREVIOUS FISCAL YEARS, Article 4, FISCAL YEAR 2027 OPERATING BUDGET, and Article 5, NEW REVOLVING FUNDS-PARKS AND RECREATION.</p>
+<p>The warrant also includes zoning and land use, led by Article 10, LAND USE TABLE- AMENDS § 250-12.D, Article 11, DRIVEWAYS AND PARKING BYLAW AMENDMENT- § 250-17, and Article 12, MAJOR RESIDENTIAL DEVELOPMENT – § 250-15. The warrant also includes governance, bylaws, and committees, led by Article 1, ACCEPT ANNUAL REPORTS, Article 3, REPLENISH THE RESERVE FUND, and Article 15, ENGINEERING FOR THE REPAIR OR REPLACEMENT OF DRINKING WATER WELL.</p>
+<p>The report includes parsed final-action records for 2 articles, making it useful for reviewing how the meeting unfolded as well as for preparation.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>2</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-accept-annual-reports.md">1</a></td><td>ACCEPT ANNUAL REPORTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-02-unpaid-bills-for-previous-fiscal-years.md">2</a></td><td>UNPAID BILLS FOR PREVIOUS FISCAL YEARS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-03-replenish-the-reserve-fund.md">3</a></td><td>REPLENISH THE RESERVE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-04-fiscal-year-2027-operating-budget.md">4</a></td><td>FISCAL YEAR 2027 OPERATING BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-05-new-revolving-funds-parks-and-recreation.md">5</a></td><td>NEW REVOLVING FUNDS-PARKS AND RECREATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-06-spending-limits-of-revolving-fund-accounts.md">6</a></td><td>SPENDING LIMITS OF REVOLVING FUND ACCOUNTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-07-transfer-to-stabilization-fund.md">7</a></td><td>TRANSFER TO STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-08-transfer-to-capital-stabilization.md">8</a></td><td>TRANSFER TO CAPITAL STABILIZATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-09-other-post-employment-benefits-opeb-contribution.md">9</a></td><td>OTHER POST-EMPLOYMENT BENEFITS (OPEB) CONTRIBUTION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-10-land-use-table-amends-250-12-d.md">10</a></td><td>LAND USE TABLE- AMENDS § 250-12.D</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-11-driveways-and-parking-bylaw-amendment-250-17.md">11</a></td><td>DRIVEWAYS AND PARKING BYLAW AMENDMENT- § 250-17</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-12-major-residential-development-250-15.md">12</a></td><td>MAJOR RESIDENTIAL DEVELOPMENT – § 250-15</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-13-inclusionary-zoning-amendment-250-27.md">13</a></td><td>INCLUSIONARY ZONING AMENDMENT – § 250-27</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-14-street-acceptances-keyes-farm-moderator-way.md">14</a></td><td>STREET ACCEPTANCES- KEYES FARM/MODERATOR WAY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-15-engineering-for-the-repair-or-replacement-of-drinking-water-well.md">15</a></td><td>ENGINEERING FOR THE REPAIR OR REPLACEMENT OF DRINKING WATER WELL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-16-public-safety-building-phone-infrastructure.md">16</a></td><td>PUBLIC SAFETY BUILDING PHONE INFRASTRUCTURE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-17-transfer-station-cameras.md">17</a></td><td>TRANSFER STATION CAMERAS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-18-dpw-garage-painting.md">18</a></td><td>DPW GARAGE PAINTING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-19-nrsd-florence-sawyer-and-emerson-network-switches.md">19</a></td><td>NRSD FLORENCE SAWYER AND EMERSON NETWORK SWITCHES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-20-nrsd-emerson-doors.md">20</a></td><td>NRSD EMERSON DOORS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-21-wastewater-treatment-facility-upgrades.md">21</a></td><td>WASTEWATER TREATMENT FACILITY UPGRADES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-22-fire-pond-improvements.md">22</a></td><td>FIRE POND IMPROVEMENTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-23-highway-improvements.md">23</a></td><td>HIGHWAY IMPROVEMENTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-24-bower-brook-repair-of-earthen-dam.md">24</a></td><td>BOWER BROOK REPAIR OF EARTHEN DAM</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-25-replacement-of-2002-international-with-6-wheel-dump-sander.md">25</a></td><td>REPLACEMENT OF 2002 INTERNATIONAL WITH 6-WHEEL DUMP SANDER</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-26-replacement-of-ford-f550-with-26-000-gvw-dump-truck.md">26</a></td><td>REPLACEMENT OF FORD F550 WITH 26,000 GVW DUMP TRUCK</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-27-select-board-to-accept-easements.md">27</a></td><td>SELECT BOARD TO ACCEPT EASEMENTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-28-adopt-m-g-l-c-138-33b-alcohol-service-on-sundays.md">28</a></td><td>ADOPT M.G.L. C.138 §33B ALCOHOL SERVICE ON SUNDAYS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-authorize-town-election.md">29</a></td><td>AUTHORIZE TOWN ELECTION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-accept-annual-reports.md">Article 1: ACCEPT ANNUAL REPORTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the reports of the Select Board and Advisory Committee, or any other Town officers, boards, or committees for the calendar year 2025; or do or act relating thereto. SPONSOR: Select Board VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved (4 in favor, 0 opposed) Note: Annual Reports are available at the Town Hall, Library and on our website at...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-unpaid-bills-for-previous-fiscal-years.md">Article 2: UNPAID BILLS FOR PREVIOUS FISCAL YEARS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of $20,383.37 (twenty thousand three hundred eighty-three dollars and thirty-seven cents) for the purpose of paying the following 175,unpaid bills from prior fiscal years, pursuant to Massachusetts General Laws Chapter 44, Section 64, or vote to transfer sums to pay any other unpaid bills from prior fiscal years; or do or act relating thereto: Payee Department Description Amount Bolton Fire Department Public Works...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-replenish-the-reserve-fund.md">Article 3: REPLENISH THE RESERVE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds a sum of money not to exceed $175,000 (one hundred seventy-five thousand dollars) to be transferred to the Advisory Reserve Fund for costs related to this winter’s Snow and Ice spending and temporary repairs to the Library and Public Safety Building’s drinking water system; or do or act relating thereto. SPONSOR: Advisory Committee SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fiscal-year-2027-operating-budget.md">Article 4: FISCAL YEAR 2027 OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or otherwise provide the sum of $34,901,624. (thirty-four million nine hundred one thousand six hundred twenty-four dollars), or any other amount, as set forth in the budget for the purposes of operating and maintaining the various departments of the Town, and to meet such appropriation: a. The sum of $75,000 (seventy-five thousand dollars) be transferred from the ALS Revolving Fund to be applied to the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-new-revolving-funds-parks-and-recreation.md">Article 5: NEW REVOLVING FUNDS-PARKS AND RECREATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote pursuant to the provisions of Massachusetts General Laws Chapter 44, Section 53E ½, to establish new revolving funds as follows, or do or act relating thereto: 1. By amending Section 24-3. E of the Code of the Town of Bolton, Table of Authorized Revolving Funds, as follows, with deleted text in strikethrough and new text underlined: Revolving Department, Fees, Charges Program or Restrictions Other Fiscal Fund Board, or Other Activity or Requirements Years...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-spending-limits-of-revolving-fund-accounts.md">Article 6: SPENDING LIMITS OF REVOLVING FUND ACCOUNTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to Massachusetts General Laws Chapter 44, Section 53E ½, to set the limits on the total amounts that may be expended from each of the Town’s existing revolving funds established by Section 24-3 of the Code of the Town of Bolton for Fiscal Year 2027; or do or act relating thereto. Fund: Maximum Amount Expendable: Web-based Municipal Software Services $ 30,000 Nashoba Cadet EMT Program $ 7,500 Tax Title $ 25,000 Senior Van $ 21,000 Parks and Recreation (if...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-transfer-to-stabilization-fund.md">Article 7: TRANSFER TO STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds a sum of money not to exceed $427,434.25 (four hundred twenty-seven thousand four hundred thirty-four dollars and twenty-five cents) to be transferred to the Stabilization Fund or do or act relating thereto. SPONSOR: Advisory Committee VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved (4 in favor, 0 opposed) Summary: In accordance with the Town of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-transfer-to-capital-stabilization.md">Article 8: TRANSFER TO CAPITAL STABILIZATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds a sum of money not to exceed $579,428.00 (five hundred seventy-nine thousand four hundred twenty-eight dollars) to be transferred to the Capital Stabilization Fund; or do or act relating thereto. SPONSOR: Advisory Committee VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved (4 in favor, 0 opposed) Summary: In accordance with the Town of Bolton’s...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-other-post-employment-benefits-opeb-contribution.md">Article 9: OTHER POST-EMPLOYMENT BENEFITS (OPEB) CONTRIBUTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, or otherwise provide the sum of $98,296 (ninety-eight thousand two hundred ninety-six dollars) for the purpose of funding the Town’s liability for Other Post-Employment Benefits (OPEB), said sum to be deposited into the Town’s OPEB Trust Fund established under M.G.L. c. 32B, §20; or do or act relating thereto. SPONSOR: Advisory Committee VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-land-use-table-amends-250-12-d.md">Article 10: LAND USE TABLE- AMENDS § 250-12.D</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw, Land Use Table, Section 250-12 D, as follows (deletions in strikethrough and additions bold and underlined): § 250-12.D Land Use Table. Zoning Districts Limited Limited Recreation Types of Uses Residential Business Business Industrial Business Rural Agriculture, horticulture, Yes Yes Yes Yes Yes floriculture Forestry, lumbering Yes Yes Yes Yes Yes Open space, conservation Yes Yes Yes Yes Yes Residential Single-family dwelling Yes No No...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-driveways-and-parking-bylaw-amendment-250-17.md">Article 11: DRIVEWAYS AND PARKING BYLAW AMENDMENT- § 250-17</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw, Section 250.17, to add additional requirements for the design and construction of driveways, or do or act relating thereto (deletions in strikethrough and additions are bold and underlined) § 250-17. Driveways and parking. Overview: In residential districts, single and shared driveways (driveways serving two lots) shall be created by permit issued jointly by the Planning Board and the Building Inspector. Upon review of the completed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-major-residential-development-250-15.md">Article 12: MAJOR RESIDENTIAL DEVELOPMENT – § 250-15</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw, Section 250.15 to delete the requirement for all Major Residential Developments filing a Special Permit under Chapter 250-14 (deletions are in strikethrough and additions are bold and underlined): 250-15. Major residential development. [Added 6-10-1996 ATM by Art. 15; amended 5-7-2007 ATM by Art. 9] A. Applicability. (1) Lands affected by this § 250-15 include residentially zoned property, or a set of contiguous properties, in common...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-inclusionary-zoning-amendment-250-27.md">Article 13: INCLUSIONARY ZONING AMENDMENT – § 250-27</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw, Section 250.27.G. to change jurisdiction of complying with affordable housing local preference requirements from the Select Board to the Planning, or do or act relating thereto (deletions in strikethrough and additions are in bold and underlined) § 250-27. Inclusionary housing. G. Local preference. The SPGA shall require the applicant to comply with local preference requirements, if any, as established by the Select Board Planning Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-street-acceptances-keyes-farm-moderator-way.md">Article 14: STREET ACCEPTANCES- KEYES FARM/MODERATOR WAY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept Moderator Way as a public way laid out by the Select Board and as shown on a plan entitled “Street Acceptance Plan, Moderator Way Bolton, Massachusetts”, prepared by Dillis &amp; Roy Civil Design Group, dated December 15, 2025, revised on March 13, 2026 and on file with the Town Clerk; to authorize the Select Board to acquire, by gift, purchase or eminent domain such land and easements for the creation, maintenance, and operation of a public way, including...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-engineering-for-the-repair-or-replacement-of-drinking-water-well.md">Article 15: ENGINEERING FOR THE REPAIR OR REPLACEMENT OF DRINKING WATER WELL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds the sum of $125,000 (one hundred twenty-five thousand dollars) to complete design and engineering work for the permanent repair of the drinking water well for the Library and Public Safety Building, including any costs incidental or do or act relating thereto. SPONSOR: Select Board VOTE REQUIRED: Two-Thirds Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-public-safety-building-phone-infrastructure.md">Article 16: PUBLIC SAFETY BUILDING PHONE INFRASTRUCTURE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $7,091 (seven thousand ninety-one dollars); for the purpose of upgrading the phone infrastructure servicing the Public Safety Building, including any costs incidental and related thereto; or do or act relating thereto. SPONSOR: Public Safety VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-transfer-station-cameras.md">Article 17: TRANSFER STATION CAMERAS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $ 33,833.05 (thirty-three thousand eight hundred thirty-three dollars and five cents) for the purpose of installing cameras at the transfer station, including any costs incidental and related thereto; or do or act relating thereto. SPONSOR: Department of Public Works VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-dpw-garage-painting.md">Article 18: DPW GARAGE PAINTING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $46,500 (forty-six thousand five hundred dollars); to paint the Department of Public Works Garage, including any costs incidental and related thereto; or do or act relating thereto. SPONSOR: Department of Public Works VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved (4 in favor, 0 opposed)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-nrsd-florence-sawyer-and-emerson-network-switches.md">Article 19: NRSD FLORENCE SAWYER AND EMERSON NETWORK SWITCHES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $121,400 (one hundred twenty-one thousand four hundred dollars); for the to replace the network switches at the Florence Sawyer and Emerson schools, including any costs incidental and related thereto; and to meet said appropriation transfer funds from free cash; or do or act relating thereto. SPONSOR: Nashoba Regional School District SELECT BOARD RECOMMENDATION:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-nrsd-emerson-doors.md">Article 20: NRSD EMERSON DOORS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $101,700 (one hundred one thousand seven hundred dollars); for the purpose of replacing the doors at the Emerson School, or do or act relating thereto. SPONSOR: Nashoba Regional School District SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved (4 in favor, 0 opposed) VOTE REQUIRED: Majority Summary: The exterior...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-wastewater-treatment-facility-upgrades.md">Article 21: WASTEWATER TREATMENT FACILITY UPGRADES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $59,438 (fifty-nine thousand four hundred thirty-eight dollars) for enhancements to the Wastewater Treatment Facility, including any costs incidental and related thereto;; and to meet said appropriation, transfer the sum of $59,438 (fifty-nine thousand four hundred thirty- eight dollars) from Capital Stabilization; or do or act relating thereto. SPONSOR: Department of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-fire-pond-improvements.md">Article 22: FIRE POND IMPROVEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $20,000 (twenty thousand dollars) for maintenance, repairs and improvements to any fire ponds within Bolton, including any costs incidental and related thereto; and to meet said appropriation, transfer the sum of $20,000 (twenty thousand dollars) from Capital Stabilization; or do or act relating thereto. SPONSOR: Fire Department VOTE REQUIRED: Majority SELECT BOARD...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-highway-improvements.md">Article 23: HIGHWAY IMPROVEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $75,000 (seventy-five thousand dollars) for supplemental Local Improvements; and to meet said appropriation, transfer the sum of $75,000 (seventy-five thousand dollars) from Capital Stabilization; or do or act relating thereto. SPONSOR: Department of Public Works VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-bower-brook-repair-of-earthen-dam.md">Article 24: BOWER BROOK REPAIR OF EARTHEN DAM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $75,000 (seventy-five thousand dollars) to repair earthen dam at Bower Brook, including any costs incidental and related thereto; and to meet said appropriation, transfer the sum of $75,000 (seventy-five thousand dollars) from Capital Stabilization or do or act relating thereto. SPONSOR: Conservation Commission VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-replacement-of-2002-international-with-6-wheel-dump-sander.md">Article 25: REPLACEMENT OF 2002 INTERNATIONAL WITH 6-WHEEL DUMP SANDER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $338,450 (three hundred thirty-eight thousand four hundred fifty dollars), for the acquisition of a 6-wheel dump sander with plow attachment, including any costs incidental and related thereto; and to meet this appropriation, transfer $22,723.75 (twenty-two thousand seven hundred twenty-three dollars and seventy-five cents) from insurance recovery funds; and authorize...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-replacement-of-ford-f550-with-26-000-gvw-dump-truck.md">Article 26: REPLACEMENT OF FORD F550 WITH 26,000 GVW DUMP TRUCK</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds, a sum of money not to exceed $253,198 (two hundred fifty-three thousand one hundred ninety-eight dollars), for the acquisition of a 26,000 GVW Truck with dump body plow, including any costs incidental and related thereto; and to meet this appropriation, authorize the Treasurer, with the approval of the Select Board, to borrow said amount under and pursuant to Massachusetts General Laws Chapter 44,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-select-board-to-accept-easements.md">Article 27: SELECT BOARD TO ACCEPT EASEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board, to acquire on behalf of the Town, easements for the following purposes: roads, sidewalks, vehicular, bicycle or pedestrian access or passage, water, drainage, sewer, fiberoptic cable, electricity and other utilities where such easements are acquired at no cost to the Town and are required pursuant to a land use permit, site plan review, agreement for utility or drainage, agreement for construction, use, operation and maintenance of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-adopt-m-g-l-c-138-33b-alcohol-service-on-sundays.md">Article 28: ADOPT M.G.L. C.138 §33B ALCOHOL SERVICE ON SUNDAYS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 138 Section 33B to authorizing the Select Board as local licensing authority to allow restaurants (on-premise licensees under Section 12) to serve alcohol between 10:00 a.m. and noon on Sundays and certain legal holidays; or do or act relating thereto. SPONSOR: Select Board VOTE REQUIRED: Majority SELECT BOARD RECOMMENDATION: Approved (3 in favor, 0 opposed) ADVISORY COMMITTEE RECOMMENDATION: Approved...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-authorize-town-election.md">Article 29: AUTHORIZE TOWN ELECTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to meet at the Nashoba Regional High School Auditorium in Bolton, on Monday, May11th, 2026, between the hours of noon and 8 p.m. to elect by ballot the following officers and to vote on the following questions; or do or act relating thereto. ONE YEAR: One Moderator TWO YEARS: One member of the Nashoba Regional School District Committee THREE YEARS: One member of the Board of Assessors, One member of the Cemetery Committee, One member of the Board of Health, One...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-d1c97d89df">
+  <h3>Annual Town Meeting - Minutes</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-04-annual/sources/minutes-or-actions-d1c97d89df.pdf">local</a> | <a href="../../meetings/2026-05-04-annual/working/extracted-text/minutes-or-actions-d1c97d89df.txt">text</a> | <a href="https://www.bolton-ma.gov/DocumentCenter/View/5412/2026-ATM-Minutes">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-09015edb4b">
+  <h3>Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-04-annual/sources/warrant-09015edb4b.pdf">local</a> | <a href="../../meetings/2026-05-04-annual/working/extracted-text/warrant-09015edb4b.txt">text</a> | <a href="https://www.bolton-ma.gov/DocumentCenter/View/5273">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 2. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

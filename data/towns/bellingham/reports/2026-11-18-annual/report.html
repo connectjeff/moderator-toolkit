@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-11-18 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-11-18 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Bellingham, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.bellinghamma.org/1007/November-18-2026-Annual-Fall-Town-Meetin">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up an 11-article warrant at 2026-11-18 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, Amend Spring Annual Town Meeting Article 1 — Operating Expenses and, Article 3, Amend Spring Annual Town Meeting Article 4 — Water Enterprise, and Article 5, Amend Spring Annual Town Meeting Article 6 — Stormwater Enterprise.</p>
+<p>The warrant also includes zoning and land use, led by Article 21, Citizens Petition — Transfer of Remaining Unleased Portion of 26 Pearl Street. The warrant also includes governance, bylaws, and committees, led by Article 17, General Bylaw Amendment Chapter 55 — Dogs and Article 20, Citizens Petition — Special Legislation for Additional License for the Sale of.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>11</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-amend-spring-annual-town-meeting-article-1-operating-expenses-and.md">1</a></td><td>Amend Spring Annual Town Meeting Article 1 — Operating Expenses and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-amend-spring-annual-town-meeting-article-4-water-enterprise.md">3</a></td><td>Amend Spring Annual Town Meeting Article 4 — Water Enterprise</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-amend-spring-annual-town-meeting-article-6-stormwater-enterprise.md">5</a></td><td>Amend Spring Annual Town Meeting Article 6 — Stormwater Enterprise</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-non-capital-outlay-expenditures-of-less-than-50-000.md">7</a></td><td>Non-Capital Outlay — (Expenditures of Less Than $50,000)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-bond-authorization-for-hartford-ave-i-495-development-district.md">10</a></td><td>Bond Authorization for Hartford Ave/ I-495 Development District</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-routine-transfers.md">11</a></td><td>Routine Transfers</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-unpaid-bills.md">12</a></td><td>Unpaid Bills</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-general-bylaw-amendment-chapter-55-dogs.md">17</a></td><td>General Bylaw Amendment Chapter 55 — Dogs</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-zoning-bylaw-housekeeping-amendments.md">18</a></td><td>Zoning Bylaw Housekeeping Amendments</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-citizens-petition-special-legislation-for-additional-license-for-the-sale-of.md">20</a></td><td>Citizens Petition — Special Legislation for Additional License for the Sale of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-citizens-petition-transfer-of-remaining-unleased-portion-of-26-pearl-street.md">21</a></td><td>Citizens Petition — Transfer of Remaining Unleased Portion of 26 Pearl Street</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-amend-spring-annual-town-meeting-article-1-operating-expenses-and.md">Article 1: Amend Spring Annual Town Meeting Article 1 — Operating Expenses and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Salaries To see if the Town will vote to amend the vote taken under Article 1 of the May 2026 Spring Annual Town Meeting establishing the FY2027 Town operating budget, by reducing, adding to, deleting, amending appropriations or transferring funds from various sources into items within said Article 1; or take any other action relative thereto. | (By: Select Board) | ARTICLE 2. Amend Spring Annual Town Meeting Article 3 — Trash Enterprise | To see if the Town will vote to amend the vote taken...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-amend-spring-annual-town-meeting-article-4-water-enterprise.md">Article 3: Amend Spring Annual Town Meeting Article 4 — Water Enterprise</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the vote taken under Article 4 of the May 2026 Spring Annual Town Meeting establishing the FY2027 Water Enterprise budget, by reducing, adding to, deleting, amending appropriations or transferring funds from various sources into said Article 4; or take any other action relative thereto. (By: Select Board) FATM Warrant - Page I of 8 ARTICLE 4, Amend Spring Annual Town Meeting Article 5 — Sewer Enterprise To see if the Town will vote to amend the vote...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-amend-spring-annual-town-meeting-article-6-stormwater-enterprise.md">Article 5: Amend Spring Annual Town Meeting Article 6 — Stormwater Enterprise</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> | To see if the Town will vote to amend the vote taken under Article 6 of the May 2026 Spring | Annual Town Meeting establishing the FY2027 Stormwater Enterprise budget, by reducing, adding to, deleting, amending appropriations or transferring funds from various sources | into said Article 6; or take any other action relative thereto. | (By: Select Board) | ARTICLE 6. Capital Outlay — (Expenditures $50,000 &amp; Over) To see if the Town will vote to raise and appropriate a sum of money by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-non-capital-outlay-expenditures-of-less-than-50-000.md">Article 7: Non-Capital Outlay — (Expenditures of Less Than $50,000)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, by borrowing, or otherwise, and if by borrowing to authorize the | issuance and sale of general obligation bonds or notes of the Town therefor for the purpose of financing the purchase and equipping of various non-capital outlay items or | improvements proposed by Town Departments, Boards or Committees, and, as may be | appropriate, to authorize the Select Board to enter into...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-bond-authorization-for-hartford-ave-i-495-development-district.md">Article 10: Bond Authorization for Hartford Ave/ I-495 Development District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> : | To see if the Town will vote to appropriate the sum of Nine Million Dollars and Zero Cents ($9,000,000.00) to carry out a development program in the Harford Ave/1-495 Development District, as described in Article 9, for the purpose of making public infrastructure : improvements, including, but not limited to road, sidewalk, drainage, and traffic/pedestrian signal improvements in the District; and, to meet said appropriation to authorize the : Treasurer, with the approval of the Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-routine-transfers.md">Article 11: Routine Transfers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> : To see if the Town will vote to raise and appropriate or transfer from available funds a sum 2 of money for the purpose of funding the following: a. Capital Investment Trust Fund; b. Compensated Absences Fund; and c. Stabilization Fund; | or take any other action relative thereto. (By: Select Board) : | FATM Warrant - Page 3 of 8 :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-unpaid-bills.md">Article 12: Unpaid Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise, appropriate or transfer a sum of money for the payment of certain unpaid bills of a prior fiscal year; or take any other action relative thereto. | (By: Select Board) | ARTICLE 13. Grant of Leases and Easements To see if the Town will vote to transfer the care, custody, and control of the parcel of land located at 113 Grove Street and described in the Order of Taking recorded with the Norfolk Registry of Deeds in Book 4642, Page 57 from the Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-general-bylaw-amendment-chapter-55-dogs.md">Article 17: General Bylaw Amendment Chapter 55 — Dogs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 55 of the Town’s General Bylaws, “Dogs”, by | inserting new sections 55-5A, 55-5B and 55-5C and amending sections 55-1 and 55-10, all as set forth in the similarly titled documents on file with the Town Clerk; or take any other action relative thereto. : (By: Select Board)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-zoning-bylaw-housekeeping-amendments.md">Article 18: Zoning Bylaw Housekeeping Amendments</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town’s Zoning Bylaws, with text to be inserted shown in underline and text to be deleted shown in strikethrough, all as set forth in the similarly titled documents on file with the Town Clerk; or take any other action relative thereto. | (By: Planning Board) | ARTICLE 19. Amend General Bylaws Chapter 71-6 Revolving Funds | To see if the Town will vote, pursuant to Chapter 44, Section 53E/, of the General Laws, to establish two new revolving funds,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-citizens-petition-special-legislation-for-additional-license-for-the-sale-of.md">Article 20: Citizens Petition — Special Legislation for Additional License for the Sale of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> All Alcoholic Beverages at V.B. Variety 417 Pulaski Boulevard To authorize the Select Board of the Town of Bellingham to file an home rule petition with the General Court seeking special legislation, in the for set forth below, authorizing the grant of an additional license for the sale of all alcoholic beverages not to be drunk on the premises | under Section 15 of Chapter 138 to V.B. Variety Inc. located at 417 Pulaski Boulevard, | Bellingham, Massachusetts; provided further that the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-citizens-petition-transfer-of-remaining-unleased-portion-of-26-pearl-street.md">Article 21: Citizens Petition — Transfer of Remaining Unleased Portion of 26 Pearl Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> | to the Conservation Commission | Transfer the care, custody, management, and control of all Town-owned land comprising the remaining unleased portion of Assessors Map 4, Lot 60, commonly known as 26 Pearl Street, | Bellingham, Massachusetts, excluding only that portion presently subject to the existing lease with Zero Point DevCo (or its successors or assigns), to the Bellingham Conservation | Commission for conservation, open space preservation, protection of the Charles River corridor,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-80c8bcdf79">
+  <h3>Finance Committee Report for Fall Annual Town Meeting 2026</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-11-18-annual/sources/finance-committee-80c8bcdf79.pdf">local</a> | <a href="../../meetings/2026-11-18-annual/working/extracted-text/finance-committee-80c8bcdf79.txt">text</a> | <a href="https://www.bellinghamma.org/DocumentCenter/View/10245/Finance-Committee-Report-for-Fall-Annual-Town-Meeting-2026">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-bf07185843">
+  <h3>Fall Town Meeting Warrant 2026</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-11-18-annual/sources/warrant-bf07185843.pdf">local</a> | <a href="../../meetings/2026-11-18-annual/working/extracted-text/warrant-bf07185843.txt">text</a> | <a href="https://www.bellinghamma.org/DocumentCenter/View/9502/Fall-Town-Meeting-Warrant-2026">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

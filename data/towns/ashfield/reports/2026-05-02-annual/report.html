@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-02 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-02 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Ashfield, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://ashfield.org/2409/Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2026-05-02 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 6, Elected Officials Compensation, Article 7, Bylaw Amendment, and Article 8, Revolving Funds.</p>
+<p>The warrant also includes zoning and land use, led by Article 10, General Government Expenses, Article 13, Health &amp; Human Services Expenses, and Article 27, Zoning Bylaw Amendment, Accessory Dwelling Units. The warrant also includes community preservation and public facilities, led by Article 14, Culture &amp; Recreation Expenses and Article 24, Prior Year Bill.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-election-of-officers.md">1</a></td><td>Election of Officers</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-reports-of-officers.md">2</a></td><td>Reports of Officers</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-authorization-for-compensating-balance-agreements.md">3</a></td><td>Authorization for Compensating Balance Agreements</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-authorization-to-accept-expend-grants-gifts-to-town.md">4</a></td><td>Authorization to Accept/Expend Grants/Gifts to Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-disposal-of-surplus-property.md">5</a></td><td>Disposal of Surplus Property</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-elected-officials-compensation.md">6</a></td><td>Elected Officials Compensation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-bylaw-amendment.md">7</a></td><td>Bylaw Amendment</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-revolving-funds.md">8</a></td><td>Revolving Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-school-expenses.md">9</a></td><td>School Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-general-government-expenses.md">10</a></td><td>General Government Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-public-safety-expenses.md">11</a></td><td>Public Safety Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-public-works-expenses.md">12</a></td><td>Public Works Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-health-human-services-expenses.md">13</a></td><td>Health &amp; Human Services Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-culture-recreation-expenses.md">14</a></td><td>Culture &amp; Recreation Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-debt-services-expenses.md">15</a></td><td>Debt Services Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-intergovernmental-assessment-expenses.md">16</a></td><td>Intergovernmental Assessment Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-employee-benefit-expenses.md">17</a></td><td>Employee Benefit Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-opeb-funding.md">18</a></td><td>OPEB Funding</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-sewer-wwtp-enterprise-fund.md">19</a></td><td>Sewer/WWTP Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-broadband-enterprise-fund.md">20</a></td><td>Broadband Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-continuing-appropriations.md">21</a></td><td>Continuing Appropriations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-capital-projects.md">22</a></td><td>Capital Projects</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-town-hall-painting.md">23</a></td><td>Town Hall Painting</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-prior-year-bill.md">24</a></td><td>Prior Year Bill</td><td>the end of the fiscal year, and the funds were not encumbered, so the bill</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-exemption-adoption-1-senior-cola.md">25</a></td><td>Exemption Adoption #1, Senior COLA</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-exemption-adoption-2-veteran-exemptions.md">26</a></td><td>Exemption Adoption #2, Veteran Exemptions</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-zoning-bylaw-amendment-accessory-dwelling-units.md">27</a></td><td>Zoning Bylaw Amendment, Accessory Dwelling Units</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-citizen-petition-1-october-holiday-observance.md">28</a></td><td>Citizen Petition #1, October Holiday Observance</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-citizen-petition-2-transfer-station-naming.md">29</a></td><td>Citizen Petition #2, Transfer Station Naming</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-election-of-officers.md">Article 1: Election of Officers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To choose the following officers by ballot: 1 Moderator for one (1) year 1 Select Board Member for three (3) years 1 Assessor for three (3) years 1 Board of Health Member for three (3) years 1 Constable for three (3) years 2 Finance Committee Members for three (3) years 2 Park Commissioners for three (3) years 1 Planning Board Member for three (3) years 1 Sewer Commissioner for three (3) years 1 Library Trustee for five (5) years 1 Library Trustee for one (1) year, to fill an unexpired term...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-reports-of-officers.md">Article 2: Reports of Officers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To act on the reports of the Town Officers. Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-authorization-for-compensating-balance-agreements.md">Article 3: Authorization for Compensating Balance Agreements</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town Treasurer to enter into compensating balance agreements for the Fiscal Year beginning July 1, 2026, in accordance M.G.L. c.44, §53F, or act relative thereto. Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-authorization-to-accept-expend-grants-gifts-to-town.md">Article 4: Authorization to Accept/Expend Grants/Gifts to Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to apply for, accept, and expend any grants and/or gifts that may become available, or act relative thereto. Proposed by the Select Board Majority Vote Required Ashfield Annual Town Meeting May 2, 2026 Page 1 of 16</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-disposal-of-surplus-property.md">Article 5: Disposal of Surplus Property</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to dispose of any unused town-owned equipment and/or property, or act relative thereto. Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-elected-officials-compensation.md">Article 6: Elected Officials Compensation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the stipends and compensation for all elected officials of the Town (Moderator, Board of Assessors, Board of Health, Constables, Select Board, and School Committee) as provided by the M.G.L., c.41, §108, to be made effective as of July 1, 2026, as contained within the budget, or act relative thereto. Position Stipend Moderator $150 Board of Assessors Chair $1,500 Board of Assessors Members (2 @ $1,250 each) $2,500 Board of Health Members (3 @ $750 each)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-bylaw-amendment.md">Article 7: Bylaw Amendment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its Revolving Fund Bylaw by raising the annual spending limit on the Police Cruiser Revolving Fund to $6,000, or act relative thereto: Revolving Fund Authorized to Revenue Use of Funds Spending Spend Source Limit Police Cruiser Police Chief or Detail fees Cruiser repair, $3,000 Revolving Fund Designated Officer Maintenance, and Fuel $6,000 Explanation: For the past few years the police department has routinely brought in more than $3,000 a year in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-revolving-funds.md">Article 8: Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the following spending limits for the revolving funds noted below pursuant to the Ashfield Revolving Fund Bylaw and pursuant to the M.G.L. c.44, §53E½ for the Fiscal Year beginning July 1, 2026, or act relative thereto: Revolving Fund FY2027 Spending Limit Dog License and Control $5,000.00 Park $5,000.00 Library $2,500.00 Police Cruiser $6,000.00 Conservation Commission $3,000.00 Fire Department $3,000.00 Town Hall Rental $5,000.00 Proposed by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-school-expenses.md">Article 9: School Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund EDUCATIONAL EXPENSES for the Fiscal Year beginning July 1, 2026, or act relative thereto: School Committee Stipends $1,000 MTRSD Regional School Expense $2,827,529 MTRSD Transportation Assessment $217,799 MTRSD Capital Expense $55,574 Vocation Education Expense $450,000 Total $3,551,902 Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-general-government-expenses.md">Article 10: General Government Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of $767,634, appropriate from the Assessors Overlay Surplus the sum of $21,500, and to further transfer the sum of $10,270 from the Broadband Enterprise Fund for the purpose of funding indirect costs, for a total amount of $799,404, to fund GENERAL GOVERNMENT for the Fiscal Year beginning July 1, 2026, or act relative thereto: Moderator Stipend $150 Select Board Stipend $4,000 Select Board Expense $2,000 Town Administrator Salary...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-public-safety-expenses.md">Article 11: Public Safety Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund PUBLIC SAFETY for the Fiscal Year beginning July 1, 2026, or act relative thereto: Police Chief Salary $109,147 Police Chief Holiday Pay $1,255 Police Department Wages $110,000 Police Department Expense $31,400 Fire Chief Salary $80,826 Fire Chief Holiday Pay $930 Fire Department Wages $44,000 Fire Department Expense $74,900 Highland Ambulance EMS Assessment $121,806 Highland Ambulance EMS Radio Assessment...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-public-works-expenses.md">Article 12: Public Works Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund PUBLIC WORKS for the Fiscal Year beginning July 1, 2026, or act relative thereto: Highway Superintendent Salary $89,759 Highway Labor $300,234 General Highway Expense $184,200 Highway Department Fuel $61,500 Winter Roads Expense (Snow/Ice) $157,500 HRMC Expense $11,000 Transfer Station Expense $182,922 Winter Sidewalk Expense $5,000 Streetlights $4,000 Total Public Works $996,115 Proposed by the Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-health-human-services-expenses.md">Article 13: Health &amp; Human Services Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund HEALTH AND HUMAN SERVICES for the Fiscal Year beginning July 1, 2026, or act relative thereto: Board of Health Stipends $2,250 Board of Health Expense $4,650 Senior Center/District Expense $55,956 Local Council on Aging Expense $1,400 Veterans Services District $6,102 Veterans Benefits – Local $7,560 Veterans Graves $1,300 Total Health &amp; Human Services $79,218 Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-culture-recreation-expenses.md">Article 14: Culture &amp; Recreation Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund CULTURE AND RECREATION for the Fiscal Year beginning July 1, 2026, or act relative thereto: Belding Memorial Library Salary &amp; Wages $76,948 Belding Memorial Library Expense $17,625 Belding Memorial Park Expense $54,100 Historical Commission Expense $1,500 Cultural Council Expense $2,500 Total Culture and Recreation $152,673 Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-debt-services-expenses.md">Article 15: Debt Services Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund DEBT SERVICES for the Fiscal Year beginning July 1, 2026, or act relative thereto: Highway Garage Debt $62,116 Total Debt Services $62,116 Proposed by the Select Board Majority Vote Required Ashfield Annual Town Meeting May 2, 2026 Page 6 of 16</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-intergovernmental-assessment-expenses.md">Article 16: Intergovernmental Assessment Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund INTERGOVERNMENTAL ASSESSMENTS for the Fiscal Year beginning July 1, 2026, or act relative thereto: FRCOG Statutory Assessment $997 FRCOG Procurement Services $3,144 FRCOG Radio Maintenance $4,735 FRCOG Inspections Program $7,873 FRCOG REPC Assessment $200 FRCOG Regional Services $15,536 FRCOG Community Health Program $12,976 Total Intergovernmental Assessments $45,461 Proposed by the Select Board Majority Vote...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-employee-benefit-expenses.md">Article 17: Employee Benefit Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of $449,202, and to further transfer the sum of $1,606 from the Broadband Enterprise Fund for the purpose of funding indirect costs, for a total amount of $450,808, to fund EMPLOYEE BENEFITS for the Fiscal Year beginning July 1, 2026, or act relative thereto: Franklin Regional Retirement System $181,481 Workers Compensation/Unemployment $2,500 Insurance Benefits (Active &amp; Retiree) $244,827 Medicare/FICA $22,000 Total Employee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-opeb-funding.md">Article 18: OPEB Funding</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the sum of $30,000 from the General Stabilization Fund to the Other Post Employment Benefits (OPEB) Trust Fund for the Fiscal Year beginning July 1, 2026, or act relative thereto. Explanation: The town’s OPEB trust is a mechanism whereby funds are put aside to cover future benefits the town is obligated to pay to employees once they retire. While not mandatory now, it may become required in the future to fund this at a certain level, and our funding...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-sewer-wwtp-enterprise-fund.md">Article 19: Sewer/WWTP Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from retained earnings, or otherwise provide the following sums of money to operate the Sewer/Wastewater Treatment Plant Enterprise Fund for the Fiscal Year beginning July 1, 2026, or act relative thereto. Revenues Departmental Receipts $178,460 Retained Earnings $10,000 TOTAL $188,460 Expenses Salaries &amp; Benefit Costs $93,000 Abatements $500 Operational Expenses $84,960 Emergency Fund Costs $10,000 Capital Costs $0 TOTAL...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-broadband-enterprise-fund.md">Article 20: Broadband Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from retained earnings, or otherwise provide the following sums of money to fund the Broadband Enterprise Fund for the Fiscal Year beginning July 1, 2026 to provide Broadband telecommunication services, and, to fund the cost of inter-municipal expenses, that $11,876 of this sum be appropriated in the general fund, or act relative thereto. Revenues Subscriber Fee Revenues $571,000 Grant Revenues $103,061 Bill Credits $1,440...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-continuing-appropriations.md">Article 21: Continuing Appropriations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the following sums to fund the following CONTINUING APPROPRIATIONS for the Fiscal Year beginning July 1, 2026, or act relative thereto: ADMIN - Tax Title – Collector $0 ADMIN - Tax Title – Treasurer $10,000 ADMIN - Town Audit/OPEB Audit $10,350 TOWN HALL – Building Committee Expenses $10,000 LAKE – Lake Dam Inspection $0 LAKE – Invasive Species Management $0 LAKE – Lake Dam Maintenance $0 LAKE – Lake Dam Burning Treatment $2,499 TOTAL...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-capital-projects.md">Article 22: Capital Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from free cash the following sums to fund the following CAPITAL EXPENDITURES for the Fiscal Year beginning July 1, 2026, or act relative thereto: FIRE – Squad/Utility Pickup Vehicle $30,000 HIGHWAY – Pickup Truck $42,000 HIGHWAY – Tractor Blower $7,209 HIGHWAY – Structural Improvements $75,000 POLICE – Police Cruiser $20,000 TOWN HALL – Upper Hall Chairs $10,000 PUBLIC PROPERTY – Retaining Wall $200,000 PARK – Tennis Court Resurfacing $1,000...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-town-hall-painting.md">Article 23: Town Hall Painting</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the Fred Cross General Trust Fund the sum of $10,000.00 for the purpose of painting the Town Hall exterior, including any preparation costs, or act relative thereto. Proposed by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-prior-year-bill.md">Article 24: Prior Year Bill</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the end of the fiscal year, and the funds were not encumbered, so the bill</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the payment of a prior year (FY2025) reimbursement to Samuel Perkins in the amount of $1,820.21, to be paid from the FY2026 Historical Commission Expense Line (01-691-5400), and further to transfer $500.00 from the FY2026 Workers Compensation Line (01-912-5400) to said Commission Expense Line, or act relative thereto. Explanation: The Historic Commission was working on a custom sign project over the last few years that was finally completed near the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-exemption-adoption-1-senior-cola.md">Article 25: Exemption Adoption #1, Senior COLA</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept Chapter 59, Section 5, Clause 41C of the Massachusetts General Laws allowing for an annual Cost-of-Living-Adjustment (COLA) for Senior Exemptions, or act relative thereto. Explanation: The town currently offers an exemption for seniors on their tax bills if their annual income is under a certain amount. However, as the town never adopted the general law allowing for an annual COLA increase, the threshold has remained static at $24,758 (Single)/$37,137...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-exemption-adoption-2-veteran-exemptions.md">Article 26: Exemption Adoption #2, Veteran Exemptions</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept General Laws Chapter 59, Section 5, Clause 22I, which authorizes an annual increase in the amount of the exemption granted under General Laws Chapter 59, Section 5, Clause 22, Clause 22A, Clause 22B, Clause 22C, Clause 22E and Clause 22F by the percentage increase in the U.S. Department of Labor, Bureau of Labor Statistics, Consumer Price Index (CPI) for the previous year as determined by the Commissioner of Revenue, to be effective for applicable...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-zoning-bylaw-amendment-accessory-dwelling-units.md">Article 27: Zoning Bylaw Amendment, Accessory Dwelling Units</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to add to SECTION VI: USE REGULATIONS of the Town of Ashfield Zoning Bylaws a new subsection K as follows: K: Protected Use Accessory Dwelling Unit (PUADU) A. Purpose The purpose of this bylaw is to allow for Protected Use Accessory Dwelling Units (PUADUs), as defined under M.G.L. c. 40A, §1A, to be built as-of-right in Ashfield in accordance with Section 3 of the Zoning Act (M.G.L. c. 40A), as amended by Section 8 of Chapter 150 of the Acts of 2024, and the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-citizen-petition-1-october-holiday-observance.md">Article 28: Citizen Petition #1, October Holiday Observance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to celebrate and recognize the heritage, existence, and contributions of the Indigenous people of Massachusetts and Ashfield by titling the October holiday with the name of Indigenous Peoples’ Day, rather than the currently named Columbus Day, as has been done in Boston and many towns in Massachusetts and throughout the United States. There is currently no recognition of a holiday to honor the First People’s of this land and this proposal would amend that....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-citizen-petition-2-transfer-station-naming.md">Article 29: Citizen Petition #2, Transfer Station Naming</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to name the Transfer Station as the Phil F. Nolan III Memorial Transfer Station in honor of his 35+ years of service to Ashfield and the surrounding community. Citation: Phil was a true ambassador for the community, knowing everyone’s names, their families, their pets. His goodwill, gentle humor, helpfulness and firm, but kind, direction about recycling and policies made visits to the transfer station a pleasure and a social event. Submitted by Citizen Petition...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-974983912f">
+  <h3>2026 ATM Warrant, No Finance Recommendations</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-02-annual/sources/warrant-974983912f.pdf">local</a> | <a href="../../meetings/2026-05-02-annual/working/extracted-text/warrant-974983912f.txt">text</a> | <a href="https://ashfield.org/DocumentCenter/View/12112/2026-ATM-Warrant-No-Finance-Recommendations">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

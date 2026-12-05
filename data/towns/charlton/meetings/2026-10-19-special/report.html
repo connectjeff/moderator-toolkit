@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-19 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-19 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Charlton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://townofcharlton.net/678/Special-Town-Meeting---October-19-2026">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 15-article warrant at 2026-10-19 Special, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, APPROPRIATION OF FUNDS FOR UNPAID BILLS OF A PRIOR, Article 2, INTER/INTRA DEPARTMENTAL TRANSFERS AND/OR, and Article 3, AMENDMENTS TO THE FY2027 BUDGET.</p>
+<p>The warrant also includes zoning and land use, led by Article 10, ACCEPTANCE OF ASHLEY ROAD AND AMBER ROAD AS PUBLIC, Article 11, AMEND ZONING BYLAWS - CHAPTER 200, SECTION 2 – DEFINITIONS,, and Article 12, AMEND ZONING BYLAWS - CHAPTER 200, SECTION 3 - USE AND INTENSITY. The warrant also includes governance, bylaws, and committees, led by Article 5, NEW SENIOR COMMUNITY CENTER AND POLICE DEPARTMENT, Article 7, AMEND GENERAL BYLAWS CHAPTER 110 – ANIMAL CONTROL, and Article 8, AMEND GENERAL BYLAWS CHAPTER 155 – LICENSES AND PERMITS.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>15</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-appropriation-of-funds-for-unpaid-bills-of-a-prior.md">1</a></td><td>APPROPRIATION OF FUNDS FOR UNPAID BILLS OF A PRIOR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-inter-intra-departmental-transfers-and-or.md">2</a></td><td>INTER/INTRA DEPARTMENTAL TRANSFERS AND/OR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-amendments-to-the-fy2027-budget.md">3</a></td><td>AMENDMENTS TO THE FY2027 BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-misc-capital-items-and-related-contracts.md">4</a></td><td>MISC. CAPITAL ITEMS AND RELATED CONTRACTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-new-senior-community-center-and-police-department.md">5</a></td><td>NEW SENIOR COMMUNITY CENTER AND POLICE DEPARTMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-transfer-to-from-stabilization-funds.md">6</a></td><td>TRANSFER TO/FROM STABILIZATION FUNDS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-amend-general-bylaws-chapter-110-animal-control.md">7</a></td><td>AMEND GENERAL BYLAWS CHAPTER 110 – ANIMAL CONTROL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-amend-general-bylaws-chapter-155-licenses-and-permits.md">8</a></td><td>AMEND GENERAL BYLAWS CHAPTER 155 – LICENSES AND PERMITS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-accept-m-g-l-c-138-33b-sales-of-alcoholic-beverages-by.md">9</a></td><td>ACCEPT M.G.L. C. 138, §33B - SALES OF ALCOHOLIC BEVERAGES BY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-acceptance-of-ashley-road-and-amber-road-as-public.md">10</a></td><td>ACCEPTANCE OF ASHLEY ROAD AND AMBER ROAD AS PUBLIC</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-amend-zoning-bylaws-chapter-200-section-2-definitions.md">11</a></td><td>AMEND ZONING BYLAWS - CHAPTER 200, SECTION 2 – DEFINITIONS,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-amend-zoning-bylaws-chapter-200-section-3-use-and-intensity.md">12</a></td><td>AMEND ZONING BYLAWS - CHAPTER 200, SECTION 3 - USE AND INTENSITY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-amend-zoning-bylaws-chapter-200-section-5-special.md">13</a></td><td>AMEND ZONING BYLAWS - CHAPTER 200, SECTION 5 – SPECIAL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-zoning-map-amendment-change-269-worcester-road-from-business.md">14</a></td><td>ZONING MAP AMENDMENT, CHANGE 269 WORCESTER ROAD FROM BUSINESS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-citizens-petition-automated-license-plate-reader-surveillance.md">15</a></td><td>CITIZENS’ PETITION - AUTOMATED LICENSE PLATE READER SURVEILLANCE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-appropriation-of-funds-for-unpaid-bills-of-a-prior.md">Article 1: APPROPRIATION OF FUNDS FOR UNPAID BILLS OF A PRIOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FISCAL YEAR To see if the Town will vote to raise by taxation, transfer or borrow and appropriate a sum or sums to accounts to be specified at the Town Meeting for payment of one or more prior fiscal year’s bills not paid due to an insufficiency of appropriation or for other reasons, or take any action relative thereto or thereon. SPONSOR: VARIOUS TOWN DEPARTMENTS AND OFFICIALS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-inter-intra-departmental-transfers-and-or.md">Article 2: INTER/INTRA DEPARTMENTAL TRANSFERS AND/OR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> APPROPRIATIONS FOR FY2027 BUDGET To see if the Town will vote to raise by taxation, borrow or transfer, and appropriate from available funds, including so called “free cash” and/or funds previously appropriated to other uses, a sum or sums of money to accounts and for purposes to be specified at the Town Meeting, or take any action relative thereto or thereon. SPONSOR: SELECT BOARD, TOWN ADMINISTRATOR AND VARIOUS TOWN DEPARTMENTS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-amendments-to-the-fy2027-budget.md">Article 3: AMENDMENTS TO THE FY2027 BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Fiscal Year 2027 budget voted at the May 2026 Annual Town Meeting or take any action relative thereto or thereon. SPONSOR: FINANCE COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-misc-capital-items-and-related-contracts.md">Article 4: MISC. CAPITAL ITEMS AND RELATED CONTRACTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise by taxation, borrow or transfer from available funds, including so called “free cash” and funds previously appropriated to other uses, and appropriate a sum or sums to purchase capital items and/or for service, repair, improvement, architectural, construction, renovation, improvement and/or other contracts relating to town buildings, facilities or property or to municipal services, and to authorize the Select Board, Chief Procurement Officer, or other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-new-senior-community-center-and-police-department.md">Article 5: NEW SENIOR COMMUNITY CENTER AND POLICE DEPARTMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PARKING EXPANSION DESIGN PHASE To see if the Town will vote to raise and appropriate funds by borrowing, taxation, transfer from available funds or otherwise, a sum of money to pay costs of schematic design services, as well as retaining of an owner’s project manager for, design and construction of a new Senior Community Center to be located on Masonic Home Road and additional parking for the Police Department, including payments of costs incidental and related thereto, or take any other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-transfer-to-from-stabilization-funds.md">Article 6: TRANSFER TO/FROM STABILIZATION FUNDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer and appropriate a sum or sums to or from the Stabilization Funds or take any action relative thereto or thereon. SPONSOR: SELECT BOARD</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-amend-general-bylaws-chapter-110-animal-control.md">Article 7: AMEND GENERAL BYLAWS CHAPTER 110 – ANIMAL CONTROL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Charlton General Bylaws, Chapter 110, &quot;Animal Control,&quot; § 110-2, &quot; Licenses and tags; fees; penalty,&quot; by striking the underlined/struck language as shown below (additions underlined, deletions shown with strikethrough): § 110-2 (E). Licenses and tags; fees; penalty. The annual fee for every dog license, except as otherwise provided for by law, shall be as follows: Male - Intact $20 Female – Intact $20 Senior Citizen (65 60 and over) - $17 $5...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-amend-general-bylaws-chapter-155-licenses-and-permits.md">Article 8: AMEND GENERAL BYLAWS CHAPTER 155 – LICENSES AND PERMITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Charlton General Bylaws, Chapter 155, &quot;Licenses and Permits,&quot; § 155-2, &quot;List of delinquent taxpayers,&quot; by striking the underlined/struck language as shown below (additions underlined, deletions shown with strikethrough): § 155-2. List of delinquent taxpayers. The Collector shall annually, and may periodically furnish to each licensing authority a list of all persons who have neglected or refused to pay any local taxes, fees, assessments,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-accept-m-g-l-c-138-33b-sales-of-alcoholic-beverages-by.md">Article 9: ACCEPT M.G.L. C. 138, §33B - SALES OF ALCOHOLIC BEVERAGES BY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ON-PREMISE LICENSEES ON SUNDAYS AND CERTAIN LEGAL HOLIDAYS; SALES BETWEEN 10:00 A.M. AND 12:00 NOON To see if the Town will vote to accept G.L. c. 138, §33B, thereby authorizing the Town&#x27;s local licensing authority to authorize licensees under G.L. c. 138, §12 to sell alcoholic beverages between 10:00 a.m. and 12:00 noon on Sundays, the last Monday in May, and Christmas Day or the day following when Christmas Day occurs on Sunday, as provided in said §33B, or take any action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-acceptance-of-ashley-road-and-amber-road-as-public.md">Article 10: ACCEPTANCE OF ASHLEY ROAD AND AMBER ROAD AS PUBLIC</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WAYS To see if the Town will vote to accept as public ways “Ashley Road and Amber Road”, said such ways as shown on a plan entitled “Road Acceptance Plan Ashley Road &amp; Amber Road prepared for &amp; owned by Kenneth Kaszowski by Alpha Omega Engineering, Inc. Civil Engineers, Land Surveyors, Environmental Consultants, 25 Highland View Drive, Sutton, MA 01590, to be recorded in the Worcester Registry of Deeds, of said plan being on file in the office of the Town Clerk and Planning Board together...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-zoning-bylaws-chapter-200-section-2-definitions.md">Article 11: AMEND ZONING BYLAWS - CHAPTER 200, SECTION 2 – DEFINITIONS,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> §200-2.1 USES AND STRUCTURES To see if the town will vote to amend the Zoning Bylaw Chapter 200, Section 2 “Definitions”, §200-2.1 “Uses and Structures,” by adding the definition set forth therein, the complete text of which is on file in the Offices of the Town Clerk and the Planning Board; or take any action relative thereto or thereon. Chapter 200 – Zoning Section 2 - Definitions § 200-2.1 Uses and structures. (To be inserted in alphabetical order, between “BUILDING HEIGHT” and “DAY-CARE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-amend-zoning-bylaws-chapter-200-section-3-use-and-intensity.md">Article 12: AMEND ZONING BYLAWS - CHAPTER 200, SECTION 3 - USE AND INTENSITY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> REGULATIONS, §200-3.2 (B) - USE REGULATION SCHEDULE To see if the town will vote to amend the Zoning Bylaw Chapter 200, Section 3 “Use and Intensity Regulations,” §200-3.2 “Use Regulations;” Paragraph B. “Use Regulation Schedule,” the complete text of each of which is on file in the Offices of the Town Clerk and the Planning Board; or take any action relative thereto or thereon. Quick Summary Table Symbol Meaning What it Means for You Y Allowed by right You can do it with standard permits P...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-amend-zoning-bylaws-chapter-200-section-5-special.md">Article 13: AMEND ZONING BYLAWS - CHAPTER 200, SECTION 5 – SPECIAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> REGULATIONS - §200-5.23 DATA CENTERS To see if the town will vote to amend the Zoning Bylaw Chapter 200, Section 5 “Special Regulations;” by adding a new §200-5.23 “Data Centers,” the complete text of which is on file in the Offices of the Town Clerk and the Planning Board; or take any action relative thereto or thereon. Chapter 200 – Zoning Section 5 – Special Regulations § 200-5.23. Data centers. A. Purpose and intent. Data centers are a category of development that this Zoning Bylaw does...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-zoning-map-amendment-change-269-worcester-road-from-business.md">Article 14: ZONING MAP AMENDMENT, CHANGE 269 WORCESTER ROAD FROM BUSINESS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ENTERPRISE PARK TO COMMUNITY BUSINESS To see if the Town will change the zoning designation of the property located at 269 (previously 293A Worcester Road) Worcester Road, Charlton, MA identified as parcel 36-B-2.5, consisting of approximately 15 acres +/- from its current zoning district of Business Enterprise Park to Community Business (CB). The proposed amendment shall be depicted on the zoning map attached hereto and incorporated herein by reference; or take any action relative thereto...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-citizens-petition-automated-license-plate-reader-surveillance.md">Article 15: CITIZENS’ PETITION - AUTOMATED LICENSE PLATE READER SURVEILLANCE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt a nonbinding resolution expressing the sense of Town Meeting that the Select Board should: (1) suspend and deactivate the Town&#x27;s use of Flock Safety automated license plate reader cameras and any substantially similar networked automated license plate reader system; (2) terminate or decline to renew associated contracts to the extent legally permissible; (3) authorize no expansion or additional acquisition of such systems and approve no further...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-fe03ae177b">
+  <h3>October 19, 2026 STM Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-fe03ae177b.pdf">local</a> | <a href="working/extracted-text/warrant-fe03ae177b.txt">text</a> | <a href="https://townofcharlton.net/DocumentCenter/View/5985/October-19-2026-STM-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-04 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-04 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Berlin, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.townofberlin.com/1413/Town-Meeting-Warrants">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 27-article warrant at 2026-05-04 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, TRANSFER FREE CASH TO THE CONSERVATION OPEN SPACE FUND, Article 5, BUILDING, VEHICLE, EQUIPMENT, ROAD EXPENSES, and Article 6, FY 2027 OPERATING BUDGET.</p>
+<p>The warrant also includes zoning and land use, led by Article 15, COMMUNITY PRESERVATION ACT FY27 TRAIL RESTORATION PROJECT, Article 21, ZONING BYLAW REVISIONS FUNDING, and Article 25, ZONING BYLAW AMENDMENT – ACCESSORY DWELLING UNITS. The warrant also includes community preservation and public facilities, led by Article 14, COMMUNITY PRESERVATION ACT FY27 TOWN CLOCK RESTORATION.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>27</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-prior-years-expenses.md">1</a></td><td>PRIOR YEARS’ EXPENSES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-transfer-free-cash-to-the-conservation-open-space-fund.md">2</a></td><td>TRANSFER FREE CASH TO THE CONSERVATION OPEN SPACE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fund-fire-grant-deficit.md">3</a></td><td>FUND FIRE GRANT DEFICIT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fy26-snow-ice-deficit.md">4</a></td><td>FY26 SNOW &amp; ICE DEFICIT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-building-vehicle-equipment-road-expenses.md">5</a></td><td>BUILDING, VEHICLE, EQUIPMENT, ROAD EXPENSES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fy-2027-operating-budget.md">6</a></td><td>FY 2027 OPERATING BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy-2027-capital-improvement-plan-2-motions.md">7</a></td><td>FY 2027 CAPITAL IMPROVEMENT PLAN (2 MOTIONS)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-transfer-funds-to-capital-stabilization-fund.md">8</a></td><td>TRANSFER FUNDS TO CAPITAL STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-transfer-funds-to-general-stabilization-fund.md">9</a></td><td>TRANSFER FUNDS TO GENERAL STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-transfer-funds-to-opeb-stabilization-fund.md">10</a></td><td>TRANSFER FUNDS TO OPEB STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-establish-revolving-fund-annual-spending-limits.md">11</a></td><td>ESTABLISH REVOLVING FUND ANNUAL SPENDING LIMITS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-cable-access-committee-p-e-g-spending.md">12</a></td><td>CABLE ACCESS COMMITTEE – P.E.G SPENDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-community-preservation-act-fiscal-year-2027-budget.md">13</a></td><td>COMMUNITY PRESERVATION ACT FISCAL YEAR 2027 BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-community-preservation-act-fy27-town-clock-restoration.md">14</a></td><td>COMMUNITY PRESERVATION ACT FY27 TOWN CLOCK RESTORATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-community-preservation-act-fy27-trail-restoration-project.md">15</a></td><td>COMMUNITY PRESERVATION ACT FY27 TRAIL RESTORATION PROJECT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-community-preservation-act-fy27-conservation-commission.md">16</a></td><td>COMMUNITY PRESERVATION ACT FY27 – CONSERVATION COMMISSION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-new-voting-booths.md">17</a></td><td>NEW VOTING BOOTHS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-landfill-studies.md">18</a></td><td>LANDFILL STUDIES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-hazardous-waste-day.md">19</a></td><td>HAZARDOUS WASTE DAY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-berlin-master-plan-updates.md">20</a></td><td>BERLIN MASTER PLAN UPDATES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-zoning-bylaw-revisions-funding.md">21</a></td><td>ZONING BYLAW REVISIONS FUNDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-paramedic-training.md">22</a></td><td>PARAMEDIC TRAINING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-town-building-and-facility-defibrillators.md">23</a></td><td>TOWN BUILDING AND FACILITY DEFIBRILLATORS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-amend-town-meeting-bylaw-mailing-of-warrant.md">24</a></td><td>AMEND TOWN MEETING BYLAW – MAILING OF WARRANT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-zoning-bylaw-amendment-accessory-dwelling-units.md">25</a></td><td>ZONING BYLAW AMENDMENT – ACCESSORY DWELLING UNITS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-permanent-and-temporary-easements-for-bridge-construction-and.md">26</a></td><td>Permanent and Temporary Easements for Bridge Construction and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-2027-annual-town-election.md">27</a></td><td>2027 ANNUAL TOWN ELECTION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-prior-years-expenses.md">Article 1: PRIOR YEARS’ EXPENSES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer or appropriate a sum of money to pay unpaid expenses from prior fiscal years, or take any action relative thereto. PROPOSED MOTION I move to transfer $3,477.14 from Free Cash for the payment of the following unpaid prior years’ expenses: TOTAL 495 Truck Center Fire/EMS vehicle repairs $3,477.14 DESCRIPTION This article is required for the payment of expenses incurred prior to July 1, 2025 that were not submitted to the Town by the close of the fiscal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-transfer-free-cash-to-the-conservation-open-space-fund.md">Article 2: TRANSFER FREE CASH TO THE CONSERVATION OPEN SPACE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to the Conservation Open Space Fund in accordance with the Solomon Pond Mall Development Agreement, or take any action relative thereto. PROPOSED MOTION I move to transfer $41,666.76 from Free Cash to the Conservation Open Space Fund. DESCRIPTION Per the State Division of Local Services, mitigation funding received annually from the Solomon Pond Mall Development Agreement must be appropriated at Town Meeting prior to being used by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fund-fire-grant-deficit.md">Article 3: FUND FIRE GRANT DEFICIT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to fund a (several) former Fire Grant deficit, or take any action relative thereto. PROPOSED MOTION I move to transfer $ 24,945.73 from Free Cash to cover the town’s portion of the following grants: Federal Fire Safety Grant 18-221-1702 $324.52 FEMA FY 2020 AFG Hose and Nozzle Grant 18-221-1709 $2,028.85 Federal Fire Radio EMW 2021 FG 11822 18-221-1710 $22,591.06 FY 24 Fire Safe and senior Safe Grant 18-221- 1712 $1.30 DESCRIPTION...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fy26-snow-ice-deficit.md">Article 4: FY26 SNOW &amp; ICE DEFICIT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to fund the FY26 snow &amp; ice deficit, or take any action relative thereto. PROPOSED MOTION I move the Town vote to transfer $46,749.00 from Free Cash to fund the FY26 Snow and ice deficit. DESCRIPTION 2026 has been an extremely challenging winter with significant winter storms. FINANCE COMMITTEE RECOMMENDATION 4-0 VOTE REQUIRED FOR PASSAGE Majority Vote Fiscal year 2027 (JULY 1, 2026 - JUNE 30, 2027)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-building-vehicle-equipment-road-expenses.md">Article 5: BUILDING, VEHICLE, EQUIPMENT, ROAD EXPENSES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to fund unanticipated building, vehicle, equipment and road expenses, or take any action thereon. PROPOSED MOTION I move to transfer $50,000 from Free Cash to fund unanticipated building, vehicle, road and equipment expenses. DESCRIPTION The purpose of this article is to create a fund for unanticipated expenses relative to buildings, vehicles, equipment, and roads with the approval of the Town Administrator. This funding...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fy-2027-operating-budget.md">Article 6: FY 2027 OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, and/or transfer from available funds, or otherwise provide all necessary sums of money to defray the Town’s expenses for the Fiscal Year beginning on July 1, 2026 and ending on June 30, 2027, and to determine the salaries of the Town Officers for that period, or take any action relative thereto. PROPOSED MOTIONS a. ASSABET VALLEY REGIONAL TECHNICAL HIGH SCHOOL PROPOSED MOTION I move to raise and appropriate $842,303 to fund item...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy-2027-capital-improvement-plan-2-motions.md">Article 7: FY 2027 CAPITAL IMPROVEMENT PLAN (2 MOTIONS)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds or otherwise provide a sum of money to fund the Capital Improvement Plan budget, as recommended by the Capital Planning Committee, including acquisition, installation, and equipping and other expenses incidental or related thereto, or take any action relative thereto. PROPOSED MOTION 7A I move to transfer $11,500 from Free Cash to fund the Fiscal Year 2027 Capital Improvement Plan budget for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-transfer-funds-to-capital-stabilization-fund.md">Article 8: TRANSFER FUNDS TO CAPITAL STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to the Capital Stabilization Fund, or take any action relative thereto. PROPOSED MOTION I move to transfer $507,397 from Free Cash to the Capital Stabilization Fund. DESCRIPTION The Town’s Free Cash Guidelines recommend putting 30% of all annual certified free cash into capital projects. 30% of the FY25 certified free cash is $863,858. The total requested FY27 capital funding from the District ($344,961) and the Town ($11,500) is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-transfer-funds-to-general-stabilization-fund.md">Article 9: TRANSFER FUNDS TO GENERAL STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to the General Stabilization Fund, or take any action relative thereto. PROPOSED MOTION I move to transfer $287,953 from Free Cash to the General Stabilization Fund. DESCRIPTION The Town’s General Stabilization Fund has a balance of $1,953,574. This fund is reserved for emergency use and other extraordinary expenses. Expenditure of these funds requires a 2/3rds vote of Town Meeting. The purpose of this article is to supplement...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-transfer-funds-to-opeb-stabilization-fund.md">Article 10: TRANSFER FUNDS TO OPEB STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to the Other Post Employment Benefits Stabilization Fund, or take any action relative thereto. PROPOSED MOTION I move to transfer $115,000 from Free Cash to the Other Post Employment Benefits Stabilization Fund. DESCRIPTION Town Meeting previously accepted MGL Chapter 32B, Section 9A which requires the Town to fund 50% of insurance premiums for retired employees. Adoption of this statute creates a future accounting liability for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-establish-revolving-fund-annual-spending-limits.md">Article 11: ESTABLISH REVOLVING FUND ANNUAL SPENDING LIMITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to MGL Chapter 44, Chapter 53E½, to establish annual expenditure limits for Fiscal Year 2027 for the following revolving funds listed in the Revolving Funds by-law, Article XX of the General Bylaws, as set forth below, or take any action relative thereto. TITLE SPENDING LIMIT Library Video Fines $1,000 Recreation $50,000 Town Hall $40,000 Plumbing &amp; Gas Inspector $75,000 Wages Electrical Inspector Wages $75,000 Bucket Truck Expenses $20,000 Transfer...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-cable-access-committee-p-e-g-spending.md">Article 12: CABLE ACCESS COMMITTEE – P.E.G SPENDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate Public, Educational, and Government (P.E.G.) Access &amp; Cable related funds as a grant to be used for Fiscal Year 2027 operating purposes in accordance with the P.E.G. Access grant and Massachusetts General Law Chapter 44, Section 53F 3/4, said sums to be expended by the Cable Access Committee; or take any action relative thereto. PROPOSED MOTION I move to appropriate from the Public, Educational, and Government (P.E.G.) Access &amp; Cable Related Fund...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-community-preservation-act-fiscal-year-2027-budget.md">Article 13: COMMUNITY PRESERVATION ACT FISCAL YEAR 2027 BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate or transfer/reserve from the Community Preservation fund annual revenues in the amounts recommended by the Community Preservation Act Committee for committee administrative expenses, community preservation projects, and other expenses in Fiscal Year 2027, with each item to be considered a separate appropriation: Appropriations from FY 2027 estimated revenues: For Committee Administrative Expenses $ 27,311.30 For Budgeted Reserve $355,046.90 For...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-community-preservation-act-fy27-town-clock-restoration.md">Article 14: COMMUNITY PRESERVATION ACT FY27 TOWN CLOCK RESTORATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PROJECT To see if the Town will vote to appropriate the total sum of $40,850 from the Balance Reserved fund for Historical Restoration Fiscal Year 2026 for the repair and restoration of the Town Clock said funds to be expended by the Select Board in consultation with the Community Preservation Act Committee; or take any action relative thereto. PROPOSED MOTION I move the Town vote to appropriate the total sum of $40,850 from the Balance Reserved Fund for Historical Restoration Fiscal Year...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-community-preservation-act-fy27-trail-restoration-project.md">Article 15: COMMUNITY PRESERVATION ACT FY27 TRAIL RESTORATION PROJECT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the total sum of $40,200 from the Fund Balance Reserved for Open Space and Recreation Fiscal Year 2026. The funds would be utilized to restore the Clark Conservation Area Trail and provide signage in consultation with the Community Preservation Act Committee; or take any action relative thereto. PROPOSED MOTION I move the Town vote to appropriate the total sum of $40,200 from the Fund Balance Reserved for Open Space and Recreation Fiscal Year 2026....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-community-preservation-act-fy27-conservation-commission.md">Article 16: COMMUNITY PRESERVATION ACT FY27 – CONSERVATION COMMISSION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FUND To see if the Town will vote to appropriate the total sum of $100,000 from the Fund Balance Reserved for Budget Reserve Fiscal Year 2026. The funds would be utilized to engage the due diligence and expenses related to land acquisition, funds to be expended by the Conservation Commission in consultation with the Community Preservation Act Committee; or take any action relative thereto. PROPOSED MOTION I move the Town vote to appropriate the total sum of $100,000 from the Fund Balance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-new-voting-booths.md">Article 17: NEW VOTING BOOTHS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash for the purchase of replacement voting booths, including ADA-compliant units, or take any action relative thereto. PROPOSED MOTION I move to transfer $9,000 from Free Cash to fund the purchase of replacement voting booths, including ADA-compliant units. DESCRIPTION The Town’s existing voting booths are hand-crafted units that are heavy to transport and set up, difficult to store, and do not meet current safety or accessibility...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-landfill-studies.md">Article 18: LANDFILL STUDIES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to fund initial landfill monitoring studies as required by the Department of Environmental Protection, or take any action relative thereto. PROPOSED MOTION I move to transfer $30,000 from Free Cash to fund initial landfill monitoring studies as required by the Department of Environmental Protection. DESCRIPTION This funding would be used for a landfill closure assessment at the former town landfill, which closed in 1983, as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-hazardous-waste-day.md">Article 19: HAZARDOUS WASTE DAY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from Free Cash to fund costs associated with holding a hazardous waste day, or take any action relative thereto. PROPOSED MOTION I move to transfer $8,000 from Free Cash to fund costs associated with holding a hazardous waste day DESCRIPTION These funds would be used to cover the cost of holding a hazardous waste day in the spring of 2027. A vendor would be hired to come to the transfer station in order to collect and dispose of residents’...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-berlin-master-plan-updates.md">Article 20: BERLIN MASTER PLAN UPDATES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to fund part of the Town’s Master Plan Update, or take any action relative thereto. PROPOSED MOTION I move to transfer $5,000 from Free Cash to fund the Town’s Master Plan Update. DESCRIPTION The Planning Board is currently in the process of updating the Town’s 2013 Master Plan in accordance with MGL Chapter 41, Section 81D. The purpose of a Master Plan is to provide a basis for decision making regarding the long-term...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-zoning-bylaw-revisions-funding.md">Article 21: ZONING BYLAW REVISIONS FUNDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to fund the rewriting of the Zoning Bylaw, or take any action relative thereto. PROPOSED MOTION I move the Town vote to transfer $15,000 from Free Cash to fund the rewriting of the Zoning Bylaw. DESCRIPTION The Solomon Pond Mall has been sold to Industrial Commercial Properties LLC. They are currently working on a proposal to redevelop the Overlay District with a focus on light industrial uses. The Planning Board is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-paramedic-training.md">Article 22: PARAMEDIC TRAINING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to fund paramedic training, or take any action relative thereto. PROPOSED MOTION I move to transfer $72,000 from Free Cash to fund paramedic training. DESCRIPTION This article seeks funding to transition the Town of Berlin from Basic Life Support (BLS) to Advanced Life Support (ALS) ambulance services. Currently, Berlin relies on neighboring communities for paramedic-level care for medical emergencies, costing the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-town-building-and-facility-defibrillators.md">Article 23: TOWN BUILDING AND FACILITY DEFIBRILLATORS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to fund the purchase, installation, maintenance and repair of defibrillators for town owned buildings and facilities, or take any action relative thereto. PROPOSED MOTION I move to transfer $9,000 from Free Cash to fund the purchase, installation, maintenance and repair of defibrillators for town owned buildings and facilities. DESCRIPTION This article will provide life-saving medical equipment for the three high-traffic...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-amend-town-meeting-bylaw-mailing-of-warrant.md">Article 24: AMEND TOWN MEETING BYLAW – MAILING OF WARRANT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article II, Section 3, of the Town of Berlin General Bylaws relative to the mailing of the Town Meeting warrant, or take any action relative thereto. PROPOSED MOTION I move the Town vote to amend Article II, Section 3 of the Town of Berlin General relative to the mailing of the Town Meeting warrant by deleting the second and third sentences and inserting in place thereof the following:. At least five days before the day fixed in the warrant for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-zoning-bylaw-amendment-accessory-dwelling-units.md">Article 25: ZONING BYLAW AMENDMENT – ACCESSORY DWELLING UNITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw Section 506 (c) and Article 14, or take any action relative thereto. PROPOSED MOTION I move the Town vote to amend the Zoning Bylaw Section 506 (c) and Article 14 as follows: Add a new Section 506 (c): At least one parking space shall be provided for each PADU unless the PADU is within a 0.5 mile radius of a transit station.; and Article 14 “Definitions”: Add “Transit Station” A subway station, commuter rail, ferry terminal or bus...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-permanent-and-temporary-easements-for-bridge-construction-and.md">Article 26: Permanent and Temporary Easements for Bridge Construction and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Telephone guy wires To see if the Town will vote to authorize the Select Board to acquire by purchase, gift, eminent domain or otherwise, upon such terms and conditions as the Select Board deems appropriate, permanent and temporary easements in certain parcels of land within and/or contiguous to South Street sufficient to enable the Town to undertake the reconstruction of the Bridge on South Street for which State funds have been allocated and to authorize the Select Board to enter into all...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-2027-annual-town-election.md">Article 27: 2027 ANNUAL TOWN ELECTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To meet at the Berlin Town Offices, 23 Linden Street in said Berlin on Monday, May 11, 2026, between the hours of 12:00 noon and 8:00 p.m. to elect by ballot the following officers: Assessor for three years; Moderator for one year; Town Clerk for three years; Select Board member for three years; Assessor for one year; Library Trustee for three years; Assabet Valley Regional School Committee member – four years; ; Cemetery Commissioner for three years; Planning Board for five years; Board of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-f3a4a73123">
+  <h3>ATM 5-4-2026 Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-04-annual/sources/warrant-f3a4a73123.pdf">local</a> | <a href="../../meetings/2026-05-04-annual/working/extracted-text/warrant-f3a4a73123.txt">text</a> | <a href="https://www.townofberlin.com/DocumentCenter/View/1579/ATM-5-4-2026-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

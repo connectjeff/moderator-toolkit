@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-11-16 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-11-16 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Belmont, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.belmont-ma.gov/2538/November-16-18-2026-Special-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up an 11-article warrant at 2026-11-16 Special, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, TRANSFER TO STABILIZATION FUNDS FOR FUTURE NEEDS and Article 6, ESTABLISH STORMWATER ENTERPRISE FUND.</p>
+<p>The warrant also includes zoning and land use, led by Article 4, FINALIZE ACCEPTANCE OF CARLETON CIRCLE AS A PUBLIC WAY, Article 8, AMEND ZONING BY-LAW SECTION 6.10 - INCLUSIONARY ZONING, and Article 9, ZONING BY-LAW AMENDMENTS TO CONFORM WITH AMENDMENTS TO. The warrant also includes community preservation and public facilities, led by Article 3, FY2027 STATE AID -ONE TIME FUNDING FOR SCHOOLS.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>11</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-reports.md">1</a></td><td>REPORTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-transfer-to-stabilization-funds-for-future-needs.md">2</a></td><td>TRANSFER TO STABILIZATION FUNDS FOR FUTURE NEEDS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy2027-state-aid-one-time-funding-for-schools.md">3</a></td><td>FY2027 STATE AID -ONE TIME FUNDING FOR SCHOOLS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-finalize-acceptance-of-carleton-circle-as-a-public-way.md">4</a></td><td>FINALIZE ACCEPTANCE OF CARLETON CIRCLE AS A PUBLIC WAY</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-disband-municipal-ice-rink-and-library-building-committees.md">5</a></td><td>DISBAND MUNICIPAL ICE RINK AND LIBRARY BUILDING COMMITTEES</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-establish-stormwater-enterprise-fund.md">6</a></td><td>ESTABLISH STORMWATER ENTERPRISE FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-free-cash-funding-to-complete-the-comprehensive-plan.md">7</a></td><td>FREE CASH FUNDING TO COMPLETE THE COMPREHENSIVE PLAN</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-amend-zoning-by-law-section-6-10-inclusionary-zoning.md">8</a></td><td>AMEND ZONING BY-LAW SECTION 6.10 - INCLUSIONARY ZONING</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-zoning-by-law-amendments-to-conform-with-amendments-to.md">9</a></td><td>ZONING BY-LAW AMENDMENTS TO CONFORM WITH AMENDMENTS TO</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-zoning-by-law-amendments-to-conform-with-amendments-to.md">10</a></td><td>ZONING BY-LAW AMENDMENTS TO CONFORM WITH AMENDMENTS TO</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-citizen-s-petition-create-an-ad-hoc-committee-to-update-the.md">11</a></td><td>CITIZEN&#x27;S PETITION: CREATE AN AD HOC COMMITTEE TO UPDATE THE</td><td>Kathleen Keohane, Town Meeting Member Precinct 2</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-reports.md">Article 1: REPORTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear the report of the Select Board and other Town Officers, any Committee heretofore appointed and to act thereon. Submitted by the Select Board This article accepts the reports of Town departments and allows the Select Board and other Town officers, boards and committees to report orally to the Town Meeting on appropriate matters not otherwise appearing on the Warrant. This article stays &quot;on the table&quot; throughout the Town Meeting to allow Town officials and committees to report at the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-transfer-to-stabilization-funds-for-future-needs.md">Article 2: TRANSFER TO STABILIZATION FUNDS FOR FUTURE NEEDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds from the Undesignated Fund Balance (Free Cash) to Town stabilization funds, including the Capital Stabilization Fund, for the purpose of funding future capital projects and other eligible municipal expenditures; or in any way act thereon. Submitted by the Select Board This article transfers funds from Free Cash to Town stabilization funds to strengthen the Town&#x27;s financial reserves and provide greater flexibility to address future capital needs,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy2027-state-aid-one-time-funding-for-schools.md">Article 3: FY2027 STATE AID -ONE TIME FUNDING FOR SCHOOLS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of $178,772 from FY2027 state aid to fund one- time transportation costs and one-time information technology (IT) costs within the School Department, or in any way act thereon. Submitted by the Select Board This article appropriates unanticipated FY2027 state aid for two one-time expenditures: funding transportation-related and IT needs within the school department and other school department needs. The Select Board, School Committee, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-finalize-acceptance-of-carleton-circle-as-a-public-way.md">Article 4: FINALIZE ACCEPTANCE OF CARLETON CIRCLE AS A PUBLIC WAY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will accept Carleton Circle as a Public Way, as laid out by the Select Board acting as the Board of Survey, and as shown on a plan entitled &quot;Carleton Circle Street Acceptance Plan in Belmont, Massachusetts,&quot; prepared by the Town Engineer, dated March 2, 2020, and on file with the Town Clerk; and to authorize the Select Board to acquire by gift, purchase, or eminent domain, such land and easements for the creation, maintenance, and operation of a public way, including but...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-disband-municipal-ice-rink-and-library-building-committees.md">Article 5: DISBAND MUNICIPAL ICE RINK AND LIBRARY BUILDING COMMITTEES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to disband the Municipal Ice Rink Building Committee established by Annual Town Meeting on June 13, 2022, and the Library Building Committee established under Article 5 of the November 13, 2017 Special Town Meeting; or in any way act thereon. Submitted by the Select Board This article formally disbands the Municipal Ice Rink Building Committee and the Library Building Committee now that the Committees&#x27; primary work has been completed and their continued existence...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-establish-stormwater-enterprise-fund.md">Article 6: ESTABLISH STORMWATER ENTERPRISE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, pursuant to Chapter 44, Section 53F½ of the Massachusetts General Laws, to accept the provisions of said Section 53F½ and establish Stormwater Management as an Enterprise Fund of the Town of Belmont, effective July 1, 2027, for the purpose of accounting for the revenues, expenditures, capital costs, and other financial activities associated with the Town&#x27;s stormwater management program; or in any way act thereon. Submitted by the Select Board This article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-free-cash-funding-to-complete-the-comprehensive-plan.md">Article 7: FREE CASH FUNDING TO COMPLETE THE COMPREHENSIVE PLAN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from available funds, an amount of money to be expended for the purpose of funding the remaining work necessary to complete the Town&#x27;s Comprehensive Plan, including planning, community engagement, consultant services, analysis, drafting, review, and finalization of the Plan; or in any way act thereon. Submitted by the Select Board This article provides funding from Free Cash to complete the remaining work on the Town&#x27;s Comprehensive Plan. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-amend-zoning-by-law-section-6-10-inclusionary-zoning.md">Article 8: AMEND ZONING BY-LAW SECTION 6.10 - INCLUSIONARY ZONING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Section 6.10, lnclusionary Housing, of the Zoning By-Law of the Town of Belmont, as set forth in Appendix 1 attached hereto and incorporated herein; or in any way act thereon. Submitted by the Planning Board This article makes targeted amendments to Section 6. 10, lnclusionary Housing, of the Town&#x27;s Zoning By-Law. The changes are intended to refine the Town&#x27;s existing lnclusionary housing requirements, clarify the regulations, and continue to support...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-zoning-by-law-amendments-to-conform-with-amendments-to.md">Article 9: ZONING BY-LAW AMENDMENTS TO CONFORM WITH AMENDMENTS TO</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> M.G.L. Chapter 40A, the Massachusetts Zoning Act To see if the Town will vote to amend Section 7 of the Zoning By-Law of the Town of Belmont in light of recent changes to state law concerning zoning variances, as set forth in Appendix 2 attached hereto; or in any way act thereon. Submitted by the Planning Board This warrant article would amend the Town&#x27;s Zoning By-Law to ensure that the Town&#x27;s procedures and criteria for the review of variance applications remain consistent with the current...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-zoning-by-law-amendments-to-conform-with-amendments-to.md">Article 10: ZONING BY-LAW AMENDMENTS TO CONFORM WITH AMENDMENTS TO</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> M.G.L. Chapter 40A, the Massachusetts Zoning Act: CONCERNING NONCONFORMING STRUCTURES AND USES To see if the Town will vote to amend the Zoning By-Law of the Town of Belmont, including Sections 1, 6, 6D, and 7, as set forth in Appendix 3 attached hereto, in light of recent changes to state law regarding existing structures, uses, or permits and certain subdivision plans; or in any way act thereon. Submitted by the Planning Board This warrant article would amend the Town&#x27;s Zoning By-Law to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-citizen-s-petition-create-an-ad-hoc-committee-to-update-the.md">Article 11: CITIZEN&#x27;S PETITION: CREATE AN AD HOC COMMITTEE TO UPDATE THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Kathleen Keohane, Town Meeting Member Precinct 2</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TOWN CLERK JOB DESCRIPTION To see if the Town will vote to create a seven-member ad hoc committee, to be appointed by the Town Moderator, for the purpose of updating the job description for the elected Belmont Town Clerk, conducting a market analysis on compensation, and recommending such compensation to the 2027 Annual Town Meeting. Submitted by Kathleen Keohane, Town Meeting Member Precinct 2 Michael Widmer, Town Meeting Member Precinct 5 The Petitioners and the Select Board will report on...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-a0e8c26fd7">
+  <h3>Special Town Meeting Warrant - STM Fall 2026 - True Copy</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-a0e8c26fd7.pdf">local</a> | <a href="working/extracted-text/warrant-a0e8c26fd7.txt">text</a> | <a href="https://www.belmont-ma.gov/DocumentCenter/View/15590/Special-Town-Meeting-Warrant---STM-Fall-2026---True-Copy">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

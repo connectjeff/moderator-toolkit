@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2023-05-16 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2023-05-16 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Carlisle, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.carlislema.gov/261/Past-Town-Meetings">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 20-article warrant at 2023-05-16 Annual, with business spanning budgets and town finances, community preservation and public facilities, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 4, Actuarial Valuation of Post-Employment Benefits**: To see if the, Article 7, PEG (Public, Educational, Government) Local Access, and Article 8, Department Revolving Funds Authorization**: To see if the Town.</p>
+<p>The warrant also includes community preservation and public facilities, led by Article 9, FY24 Salary/Wage Table: To see if the Town will vote to adopt the, Article 13, Corey Auditorium Lighting Project: To see if the Town will vote to raise, and Article 20, Personnel Bylaw Amendment: To see if the Town will amend its General. The warrant also includes governance, bylaws, and committees, led by Article 1, Consent Agenda: To see if the Town will vote to adopt certain, Article 2, Town Reports**: To see if the Town will vote, hear and act upon the, and Article 3, Salaries of Elected Officials **: To see if the Town will vote to fix the.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>20</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-consent-agenda-to-see-if-the-town-will-vote-to-adopt-certain.md">1</a></td><td>Consent Agenda: To see if the Town will vote to adopt certain</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-town-reports-to-see-if-the-town-will-vote-hear-and-act-upon-the.md">2</a></td><td>Town Reports**: To see if the Town will vote, hear and act upon the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-salaries-of-elected-officials-to-see-if-the-town-will-vote-to-fix-the.md">3</a></td><td>Salaries of Elected Officials **: To see if the Town will vote to fix the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-actuarial-valuation-of-post-employment-benefits-to-see-if-the.md">4</a></td><td>Actuarial Valuation of Post-Employment Benefits**: To see if the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-real-estate-tax-exemption-to-see-if-the-town-will-vote-to.md">5</a></td><td>Real Estate Tax Exemption **: To see if the Town will vote to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fy-2024-chapter-90-authorization-to-see-if-the-town-will-vote-to.md">6</a></td><td>FY 2024 Chapter 90 Authorization**: To see if the Town will vote to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-peg-public-educational-government-local-access.md">7</a></td><td>PEG (Public, Educational, Government) Local Access</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-department-revolving-funds-authorization-to-see-if-the-town.md">8</a></td><td>Department Revolving Funds Authorization**: To see if the Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fy24-salary-wage-table-to-see-if-the-town-will-vote-to-adopt-the.md">9</a></td><td>FY24 Salary/Wage Table: To see if the Town will vote to adopt the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-prior-year-bills-to-see-if-the-town-will-vote-to-pay-the-following-fiscal-year.md">10</a></td><td>Prior Year Bills: To see if the Town will vote to pay the following Fiscal Year</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fy2024-operating-budget-to-see-if-the-town-will-vote-to-raise-and.md">11</a></td><td>FY2024 Operating Budget: To see if the Town will vote to raise and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-capital-equipment-to-see-if-the-town-will-vote-to-raise-and-appropriate.md">12</a></td><td>Capital Equipment: To see if the Town will vote to raise and appropriate,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-corey-auditorium-lighting-project-to-see-if-the-town-will-vote-to-raise.md">13</a></td><td>Corey Auditorium Lighting Project: To see if the Town will vote to raise</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-greenough-barn-removal-to-see-if-the-town-will-vote-to-raise-and.md">14</a></td><td>Greenough Barn Removal: To see if the Town will vote to raise and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-additional-fy-23-cpa-appropriation.md">15</a></td><td>Additional FY 23 CPA Appropriation:</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-cpa-annual-recommendations-to-see-if-the-town-will-vote-to-act-on-the.md">16</a></td><td>CPA Annual Recommendations: To see if the Town will vote to act on the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-senior-means-tested-property-tax-exemption-program-to-see-if-the-town.md">17</a></td><td>Senior Means Tested Property Tax Exemption Program: To see if the Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-town-offices-saturday-hours-to-see-if-the-town-will-vote-to-accept-mgl.md">18</a></td><td>Town Offices Saturday Hours: To see if the Town will vote to accept MGL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-amend-general-bylaws-section-12-1-add-to-the-list-of-scenic-roads-to.md">19</a></td><td>Amend General Bylaws – Section 12.1, add to the list of scenic roads: To</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-personnel-bylaw-amendment-to-see-if-the-town-will-amend-its-general.md">20</a></td><td>Personnel Bylaw Amendment: To see if the Town will amend its General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-consent-agenda-to-see-if-the-town-will-vote-to-adopt-certain.md">Article 1: Consent Agenda: To see if the Town will vote to adopt certain</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> procedures to govern the conduct of the 2023 Annual Town Meeting, or to take any other action related thereto. (SELECT BOARD) Summary: The Consent Agenda procedure speeds the passage of Articles that the Select Board anticipate, in consultation with the Moderator and Finance Committee, are likely to generate no controversy and can be properly voted on without debate. The purpose of the Consent Agenda is to allow these Articles to be acted upon pursuant to a single motion, and to be passed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-town-reports-to-see-if-the-town-will-vote-hear-and-act-upon-the.md">Article 2: Town Reports**: To see if the Town will vote, hear and act upon the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> reports of Town Officers, Boards, Committees, Commissioners, and Trustees, or to take any other action related thereto. (SELECT BOARD) Summary: M.G.L. c. 40, § 49 requires that the Select Board publish an Annual Town Report containing reports and information from all Town Departments. Town Meeting voters are asked to accept the annual report as a routine matter.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-salaries-of-elected-officials-to-see-if-the-town-will-vote-to-fix-the.md">Article 3: Salaries of Elected Officials **: To see if the Town will vote to fix the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> salaries of the elected officers of the Town, as provided by M.G.L. c. 41, §108, as amended, for the Fiscal Year 2024, beginning July 1, 2023, or to take any other action related thereto. Voted FY22 Voted FY23 FY24 Proposed Moderator $ 50.00 $ 50.00 $ 50.00 Town Clerk $ 75,000.00 $ 76,688.00 $ 83,476.00 Assessors Chair $ 100.00 $ 100.00 $ 100.00 Member $ 100.00 $ 100.00 $ 100.00 Member $ 100.00 $ 100.00 $ 100.00 (SELECT BOARD/FINANCE COMMITTEE) Summary: M.G.L. c. 41, § 108 requires that the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-actuarial-valuation-of-post-employment-benefits-to-see-if-the.md">Article 4: Actuarial Valuation of Post-Employment Benefits**: To see if the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Town will vote to raise and appropriate, transfer from available funds, or borrow pursuant to any applicable statute, a sum of money to be spent by the Select Board for professional services in connection with GASB 74/75 actuarial valuation of post-employment benefits for the Town, or to take any other action related thereto. (SELECT BOARD/FINANCE COMMITTEE) Summary: This Article plans for and budgets a percentage of the cost of the actuarial valuation that the Treasurer must do every two...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-real-estate-tax-exemption-to-see-if-the-town-will-vote-to.md">Article 5: Real Estate Tax Exemption **: To see if the Town will vote to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> authorize the Board of Assessors, pursuant to M.G.L. c. 59, §5 (clause 41C), to grant an additional real estate tax exemption of up to one hundred percent (100 %) of the amount permitted by this statute, or to take any other action related thereto. (SELECT BOARD/BOARD OF ASSESSORS) Summary: Town Meeting is asked to annually authorize the Board of Assessors to grant the maximum real estate tax exemption allowable under statute to qualified applicants, e.g., seniors, veterans, and the disabled.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fy-2024-chapter-90-authorization-to-see-if-the-town-will-vote-to.md">Article 6: FY 2024 Chapter 90 Authorization**: To see if the Town will vote to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> accept funds from the Commonwealth of Massachusetts to be used for reconstruction and improvements of public ways, as provided for under the provisions of M.G.L. c. 90, or to take any other action related thereto. (SELECT BOARD/FINANCE COMMITTEE) Summary: The Commonwealth of Massachusetts funds roadway repairs pursuant to M.G.L. c. 90. The Town will receive approximately $252K in Chapter 90 funds in FY2024. The DPW plans to expend FY2024 Chapter 90 funds for repairing and paving roads as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-peg-public-educational-government-local-access.md">Article 7: PEG (Public, Educational, Government) Local Access</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Appropriation**: To see if the Town will vote to appropriate the sum of $100,000 from the PEG (Public, Educational, Governmental) Local Access Receipts reserved for appropriation special revenue account for the purpose of providing local cable access services, equipment and programming for the Town of Carlisle, or to take any other action related thereto. (SELECT BOARD/FINANCE COMMITTEE) Summary: The General Laws require Carlisle to deposit all revenue we receive under the subscriber...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-department-revolving-funds-authorization-to-see-if-the-town.md">Article 8: Department Revolving Funds Authorization**: To see if the Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> will vote to amend Article XVI, of the Town Bylaw, Revolving Funds, in order to reauthorize certain revolving funds in accordance with M.G.L. c. 44, §53E1/2, and to set the limit on the total amount that may be spent from each revolving fund for Fiscal Year 2024, and to delete the Building Department Revolving Fund and the Hazardous Waste Revolving Fund and transfer any remaining funds in those accounts to the General Fund; or to take any other action related thereto. (SELECT BOARD/FINANCE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fy24-salary-wage-table-to-see-if-the-town-will-vote-to-adopt-the.md">Article 9: FY24 Salary/Wage Table: To see if the Town will vote to adopt the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Town of Carlisle, Massachusetts FY 2024 Classification &amp; Compensation Plan, as shown below, or to take any other action related thereto. (SELECT BOARD) Summary: The annual salary/wage tables used by non-union Town employees must be approved by Town Meeting each year. This article appears in the form of a classification table, listing all positions by pay grade and the actual wage/salary table that lists all Grades/Steps for all fifteen classifications. This table expresses the wages...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-prior-year-bills-to-see-if-the-town-will-vote-to-pay-the-following-fiscal-year.md">Article 10: Prior Year Bills: To see if the Town will vote to pay the following Fiscal Year</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2022 bills from free cash; or to take any other action related thereto. (SELECT BOARD/FINANCE COMMITTEE) Police Department Ammunition $1,238.00 Animal Control Vet Bill $431.00 Miyares &amp; Harrington Legal Bills FY22 $25,000.00 Total: $26,669.00 Summary: Massachusetts General Law does not allow the Town to spend FY2023 funds for bills received in FY2022 unless approved by a 9/10 vote at Town Meeting. The bills identified above were invoiced in FY2022, but not found until FY2023. Finance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fy2024-operating-budget-to-see-if-the-town-will-vote-to-raise-and.md">Article 11: FY2024 Operating Budget: To see if the Town will vote to raise and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> appropriate, transfer from available funds, or borrow pursuant to any applicable statute, a sum of money to fund the various departments, boards, commissions, and operating expenses of the Town for the Fiscal Year 2024, beginning July 1, 2023, or to take any other action related thereto. (SELECT BOARD/FINANCE COMMITTEE) FY2023 FY2024 BUDGET RECOMMENDED GENERAL GOVERNMENT Town Hall &amp; General Expense $ 566,253 $ 577,179 Town Hall Maintenance &amp; Facilities $ 398,971 $ 413,696 Historical...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-capital-equipment-to-see-if-the-town-will-vote-to-raise-and-appropriate.md">Article 12: Capital Equipment: To see if the Town will vote to raise and appropriate,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> transfer from available funds, or borrow pursuant to any applicable statute, the sum of $347,000 to be used for capital equipment, or to take any other action related thereto. (SELECT BOARD/FINANCE COMMITTEE) FY2024 Capital Plan Department Project Amount Expiration To purchase and install internal Schools $42,000 30-Jun-25 security cameras To purchase and equip a DPW DPW $180,000 30-Jun-25 dump truck Fire To purchase replacement hose $15,000 30-Jun-25 To purchase and equip a police Police...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-corey-auditorium-lighting-project-to-see-if-the-town-will-vote-to-raise.md">Article 13: Corey Auditorium Lighting Project: To see if the Town will vote to raise</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and appropriate, transfer from available funds, or borrow pursuant to any applicable statute, the sum of $280,000 to be used for installing new equipment and repairing additional equipment to replace and fix the lighting in the Corey Auditorium of the Carlisle Public Schools, or to take any other action related thereto. (CARLISLE SCHOOL COMMITTEE) Summary: This article proposes authorizing $280,000 to replace and repair the lighting in the Corey Auditorium. The Corey Auditorium is center...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-greenough-barn-removal-to-see-if-the-town-will-vote-to-raise-and.md">Article 14: Greenough Barn Removal: To see if the Town will vote to raise and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> appropriate, transfer from available funds, and/or borrow pursuant to any applicable statute the sum of $200,000 for the deconstruction and removal of the Greenough Barn to include related site work, being expected to be completed by June 30, 2024; or to take any other action related thereto. (SELECT BOARD) Summary: This article would authorize the expenditure of $200,000 to deconstruct and remove the Greenough Barn. The Select Board and the Town’s public safety officials have deemed the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-additional-fy-23-cpa-appropriation.md">Article 15: Additional FY 23 CPA Appropriation:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate Four Thousand Dollars ($4,000) from the Community Preservation Act undesignated fund balance to be used for Community Preservation Committee administrative expenses; or to take any other action related thereto. Summary: This will allow the community preservation committee to spend an additional $4000 for administrative expenses in FY23. Finance Committee: Will take a position on CPA articles at Town Meeting if appropriate Select Board: Recommends...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-cpa-annual-recommendations-to-see-if-the-town-will-vote-to-act-on-the.md">Article 16: CPA Annual Recommendations: To see if the Town will vote to act on the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> report of the Community Preservation Committee and to appropriate or reserve for later appropriation monies from the Community Preservation Fund annual revenues or available funds, for the administrative expenses of the Community Preservation Committee, the payment of debt service, the undertaking of community preservation projects and all other necessary and proper expenses for the year, and to authorize the Select Board and Conservation Commission to enter into all agreements and execute...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-senior-means-tested-property-tax-exemption-program-to-see-if-the-town.md">Article 17: Senior Means Tested Property Tax Exemption Program: To see if the Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> will vote to authorize the Select Board, on behalf of the Town, to petition the Legislature for passage of special legislation substantially as provided below, provided that the Legislature may reasonably vary the form and substance of the requested legislation within the scope of the general public objectives of this petition: AN ACT AUTHORIZING THE TOWN OF CARLISLE TO ESTABLISH A MEANS TESTED SENIOR CITIZEN PROPERTY TAX EXEMPTION. SECTION 1. There shall be an exemption from the property...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-town-offices-saturday-hours-to-see-if-the-town-will-vote-to-accept-mgl.md">Article 18: Town Offices Saturday Hours: To see if the Town will vote to accept MGL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Chapter 41, Section 110A; or to take any other action related thereto. (TOWN CLERK) Summary: This article proposes that the Town offices may remain closed on any or all Saturdays as may be determined from time to time. The provisions of section nine of chapter four shall apply in the case of such closing of any such office on any Saturday to the same extent as if such Saturday were a legal holiday. Acceptance of this statute will allow the Town Clerk’s office to treat Saturday as a legal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-amend-general-bylaws-section-12-1-add-to-the-list-of-scenic-roads-to.md">Article 19: Amend General Bylaws – Section 12.1, add to the list of scenic roads: To</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> see if the Town will vote to amend the General Bylaws by adding the following street to the list of Scenic Roads provided in Section 12.1 of the Carlisle General Bylaws:  Martin Street or to take any other action related thereto. (PLANNING BOARD) Summary: This article proposes making Martin Street a scenic road. Roads designated by Town Meeting as Scenic Roads will not be altered by any person, organization or agency, in any way that requires the cutting or removal of trees, or the tearing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-personnel-bylaw-amendment-to-see-if-the-town-will-amend-its-general.md">Article 20: Personnel Bylaw Amendment: To see if the Town will amend its General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaws by removing section 3.25 and references to the Personnel Board in section 15, or to take any other action related thereto. (SELECT BOARD) Summary: This article proposes that the Town eliminate the personnel board as a human resources advisory board to the Select Board. The Select Board retains the authority to conduct human resources for the town and can delegate this to the Town Administrator or their delegate. The rationale for this change is to increase the efficiency of human...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-ca1ff2f356">
+  <h3>Town Meeting Warrant (Searchable PDF)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2023-05-16-annual/sources/warrant-ca1ff2f356.pdf">local</a> | <a href="../../meetings/2023-05-16-annual/working/extracted-text/warrant-ca1ff2f356.txt">text</a> | <a href="https://www.carlislema.gov/DocumentCenter/View/4827/2023-ATM-Warrant-Booklet-FINAL-DRAFT">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
