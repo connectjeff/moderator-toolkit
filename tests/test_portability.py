@@ -33,11 +33,11 @@ class PortabilityTests(unittest.TestCase):
 
     def test_packaged_report_rebases_source_links(self) -> None:
         report = '<a href="sources/a.pdf">source</a><a href="working/extracted-text/a.txt">text</a>'
-        meeting_dir = Path("data/meetings/SATM 2026")
+        meeting_dir = Path("data/towns/natick/meetings/2026-04-28-annual")
         package_dir = Path("data/towns/natick/reports/satm-2026")
         rebased = rebase_report_links(report, meeting_dir, package_dir)
-        self.assertIn("../../../../meetings/SATM%202026/sources/a.pdf", rebased)
-        self.assertIn("../../../../meetings/SATM%202026/working/extracted-text/a.txt", rebased)
+        self.assertIn("../../meetings/2026-04-28-annual/sources/a.pdf", rebased)
+        self.assertIn("../../meetings/2026-04-28-annual/working/extracted-text/a.txt", rebased)
 
 
 if __name__ == "__main__":

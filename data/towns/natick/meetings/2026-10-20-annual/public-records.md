@@ -1,6 +1,6 @@
 # 2026-10-20 Fall Annual Town Meeting
 
-[Official publication](<https://www.natickma.gov/2380/2026-Fall-Annual-Town-Meeting>) · [Draft meeting report](../../towns/natick/reports/fatm-2026/report.html)
+[Official publication](<https://www.natickma.gov/2380/2026-Fall-Annual-Town-Meeting>) · [Draft meeting report](../../reports/fatm-2026/report.html)
 
 Check the original documents before relying on draft extracts. An electronic tally labeled unofficial is separate from the clerk’s record.
 

@@ -1,6 +1,6 @@
 # 2025-04-22 Spring Annual Town Meeting
 
-[Official publication](<https://www.natickma.gov/2228/2025-Spring-Annual-Town-Meeting>) · [Draft meeting report](../../towns/natick/reports/satm-2025/report.html)
+[Official publication](<https://www.natickma.gov/2228/2025-Spring-Annual-Town-Meeting>) · [Draft meeting report](../../reports/satm-2025/report.html)
 
 Check the original documents before relying on draft extracts. An electronic tally labeled unofficial is separate from the clerk’s record.
 

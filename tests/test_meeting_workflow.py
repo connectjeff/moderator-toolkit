@@ -129,7 +129,11 @@ class TownBuildTests(unittest.TestCase):
 
     def test_tracked_meetings_rebuild_with_valid_links_and_allowlisted_briefs(self):
         tracked = subprocess.check_output(
-            ["git", "ls-files", "-z", "--", "data/meetings/"], cwd=ROOT,
+            ["git", "ls-files", "-z", "--",
+             "data/towns/natick/meetings/2025-04-22-annual/",
+             "data/towns/natick/meetings/2025-10-21-annual/",
+             "data/towns/natick/meetings/2026-04-28-annual/",
+             "data/towns/natick/meetings/2026-10-20-annual/"], cwd=ROOT,
         ).decode().split("\0")
         with tempfile.TemporaryDirectory() as temp:
             work = Path(temp)
@@ -139,7 +143,7 @@ class TownBuildTests(unittest.TestCase):
                 dest = work / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / name, dest)
-            canary = work / "data/meetings/FATM 2025/articles/local-draft.md"
+            canary = work / "data/towns/natick/meetings/2025-10-21-annual/articles/local-draft.md"
             canary.write_text("Synthetic draft outside the generated inventory.", encoding="utf-8")
             command = [sys.executable, "tools/build_town_reports.py",
                        "--town-id", "natick", "--town-name", "Natick"]

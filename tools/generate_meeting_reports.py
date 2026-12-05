@@ -876,14 +876,18 @@ def generate_report(meeting_dir: Path, review_file: Path | None = None, output: 
 
 def meeting_dirs_from_args(args: argparse.Namespace) -> list[Path]:
     if args.all:
-        return sorted(path for path in Path("data/meetings").iterdir() if (path / "manifest.json").exists())
+        return sorted(
+            manifest.parent for pattern in ("data/meetings/*/manifest.json",
+                                            "data/towns/*/meetings/*/manifest.json")
+            for manifest in Path(".").glob(pattern) if manifest.is_file()
+        )
     return [Path(path) for path in args.meeting_dir]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("meeting_dir", nargs="*", help="Meeting folder(s), such as 'data/meetings/SATM 2026'.")
-    parser.add_argument("--all", action="store_true", help="Generate reports for every meeting under data/meetings.")
+    parser.add_argument("meeting_dir", nargs="*", help="Explicit meeting folders.")
+    parser.add_argument("--all", action="store_true", help="Generate reports for cached town and legacy meeting folders.")
     parser.add_argument("--review-file", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()

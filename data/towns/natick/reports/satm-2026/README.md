@@ -2,7 +2,7 @@
 
 This directory is a generated review bundle for the Natick moderator toolkit model.
 
-Source meeting workspace: [../../../../meetings/SATM 2026](../../../../meetings/SATM%202026)
+Source meeting workspace: [../../meetings/2026-04-28-annual](../../meetings/2026-04-28-annual)
 
 ## Artifacts
 

@@ -17,7 +17,7 @@ python3 <repo>/tools/ingest_natick_meeting.py \
   --meeting-id "SATM 2026" \
   --title "2026 Spring Annual Town Meeting" \
   --url "https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting" \
-  --meeting-dir "data/meetings/SATM 2026"
+  --meeting-dir "data/towns/natick/meetings/2026-04-28-annual"
 ```
 
 To regenerate from already archived HTML:
@@ -27,8 +27,8 @@ python3 <repo>/tools/ingest_natick_meeting.py \
   --meeting-id "SATM 2026" \
   --title "2026 Spring Annual Town Meeting" \
   --url "https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting" \
-  --meeting-dir "data/meetings/SATM 2026" \
-  --html-file "data/meetings/SATM 2026/sources/official-meeting-page.html"
+  --meeting-dir "data/towns/natick/meetings/2026-04-28-annual" \
+  --html-file "data/towns/natick/meetings/2026-04-28-annual/sources/official-meeting-page.html"
 ```
 
 ## Private TMT4 Reference Preparation
@@ -60,7 +60,7 @@ Download and checksum the official warrant and Finance Committee recommendation 
 
 ```sh
 python3 <repo>/tools/archive_manifest_sources.py \
-  --manifest "data/meetings/SATM 2026/manifest.json" \
+  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
   --categories warrant finance_committee \
   --official-only
 ```
@@ -72,7 +72,7 @@ Use Python with `pypdf` installed in the working environment:
 ```sh
 python3 \
   tools/extract_archived_pdf_text.py \
-  --manifest "data/meetings/SATM 2026/manifest.json" \
+  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
   --categories warrant finance_committee
 ```
 
@@ -81,16 +81,16 @@ python3 \
 ```sh
 python3 <repo>/tools/parse_warrant_articles.py \
   --meeting-id "SATM 2026" \
-  --input "data/meetings/SATM 2026/working/extracted-text/2026-satm-warrant-approved-3-2-2026-docx-1-1.txt" \
-  --output "data/meetings/SATM 2026/working/warrant-articles.json"
+  --input "data/towns/natick/meetings/2026-04-28-annual/working/extracted-text/2026-satm-warrant-approved-3-2-2026-docx-1-1.txt" \
+  --output "data/towns/natick/meetings/2026-04-28-annual/working/warrant-articles.json"
 ```
 
 ## 5. Build Article Source Index
 
 ```sh
 python3 <repo>/tools/build_article_source_index.py \
-  --manifest "data/meetings/SATM 2026/manifest.json" \
-  --output "data/meetings/SATM 2026/working/article-source-index.json"
+  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
+  --output "data/towns/natick/meetings/2026-04-28-annual/working/article-source-index.json"
 ```
 
 ## 6. Parse Finance Committee Recommendations
@@ -98,8 +98,8 @@ python3 <repo>/tools/build_article_source_index.py \
 ```sh
 python3 <repo>/tools/parse_fincom_recommendations.py \
   --meeting-id "SATM 2026" \
-  --input "data/meetings/SATM 2026/working/extracted-text/fincom-recommendation-book-satm26.txt" \
-  --output "data/meetings/SATM 2026/working/fincom-recommendations.json"
+  --input "data/towns/natick/meetings/2026-04-28-annual/working/extracted-text/fincom-recommendation-book-satm26.txt" \
+  --output "data/towns/natick/meetings/2026-04-28-annual/working/fincom-recommendations.json"
 ```
 
 The parser extracts:
@@ -119,7 +119,7 @@ Archive official motion and amendment PDFs:
 
 ```sh
 python3 <repo>/tools/archive_manifest_sources.py \
-  --manifest "data/meetings/SATM 2026/manifest.json" \
+  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
   --categories motion_or_amendment \
   --official-only
 ```
@@ -129,7 +129,7 @@ Extract PDF text:
 ```sh
 python3 \
   tools/extract_archived_pdf_text.py \
-  --manifest "data/meetings/SATM 2026/manifest.json" \
+  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
   --categories motion_or_amendment
 ```
 
@@ -137,8 +137,8 @@ Parse motion records:
 
 ```sh
 python3 <repo>/tools/parse_motion_documents.py \
-  --manifest "data/meetings/SATM 2026/manifest.json" \
-  --output "data/meetings/SATM 2026/working/motions.json"
+  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
+  --output "data/towns/natick/meetings/2026-04-28-annual/working/motions.json"
 ```
 
 The parser classifies motion records as `motion`, `procedural_motion`, `substitute_motion`, `amendment`, `memo`, `handout`, or `document`. Archived consent agenda motions are kept as meeting source material, but the toolkit does not assemble or recommend consent agendas.
@@ -149,7 +149,7 @@ Archive official minutes/action PDFs:
 
 ```sh
 python3 <repo>/tools/archive_manifest_sources.py \
-  --manifest "data/meetings/FATM 2025/manifest.json" \
+  --manifest "data/towns/natick/meetings/2025-10-21-annual/manifest.json" \
   --categories minutes_or_actions \
   --official-only
 ```
@@ -159,7 +159,7 @@ Extract PDF text:
 ```sh
 python3 \
   tools/extract_archived_pdf_text.py \
-  --manifest "data/meetings/FATM 2025/manifest.json" \
+  --manifest "data/towns/natick/meetings/2025-10-21-annual/manifest.json" \
   --categories minutes_or_actions
 ```
 
@@ -167,8 +167,8 @@ Parse official final actions:
 
 ```sh
 python3 <repo>/tools/parse_action_documents.py \
-  --manifest "data/meetings/FATM 2025/manifest.json" \
-  --output "data/meetings/FATM 2025/working/actions.json"
+  --manifest "data/towns/natick/meetings/2025-10-21-annual/manifest.json" \
+  --output "data/towns/natick/meetings/2025-10-21-annual/working/actions.json"
 ```
 
 The parser currently extracts article outcomes from official session-minutes documents. Raw voting-system reports are archived and extracted, but are not treated as final article outcomes unless a later parser can reliably map the vote columns to article actions.
@@ -177,12 +177,12 @@ The parser currently extracts article outcomes from official session-minutes doc
 
 ```sh
 python3 <repo>/tools/generate_article_briefs.py \
-  --warrant-articles "data/meetings/SATM 2026/working/warrant-articles.json" \
-  --article-source-index "data/meetings/SATM 2026/working/article-source-index.json" \
-  --fincom-recommendations "data/meetings/SATM 2026/working/fincom-recommendations.json" \
-  --motions "data/meetings/SATM 2026/working/motions.json" \
-  --actions "data/meetings/SATM 2026/working/actions.json" \
-  --output-dir "data/meetings/SATM 2026/articles"
+  --warrant-articles "data/towns/natick/meetings/2026-04-28-annual/working/warrant-articles.json" \
+  --article-source-index "data/towns/natick/meetings/2026-04-28-annual/working/article-source-index.json" \
+  --fincom-recommendations "data/towns/natick/meetings/2026-04-28-annual/working/fincom-recommendations.json" \
+  --motions "data/towns/natick/meetings/2026-04-28-annual/working/motions.json" \
+  --actions "data/towns/natick/meetings/2026-04-28-annual/working/actions.json" \
+  --output-dir "data/towns/natick/meetings/2026-04-28-annual/articles"
 ```
 
 ## 10. Generate Moderator HTML Reports
@@ -196,10 +196,10 @@ python3 <repo>/tools/generate_meeting_reports.py --all
 Or generate one meeting report:
 
 ```sh
-python3 <repo>/tools/generate_meeting_reports.py "data/meetings/SATM 2026"
+python3 <repo>/tools/generate_meeting_reports.py "data/towns/natick/meetings/2026-04-28-annual"
 ```
 
-Each report is written to `data/meetings/<MEETING>/report.html` and includes:
+Each report is written to `report.html` in its meeting folder and includes:
 
 - AI-generated local-news style meeting preview based on parsed local artifacts.
 - Meeting overview and source-coverage counts.
