@@ -15,6 +15,7 @@ Route the concrete work to the related skill:
 - [Comparative Town Meeting research](../comparative-town-meeting-research/SKILL.md) investigates how other towns handled a similar issue, motion, or article.
 - [Town Meeting archive](../town-meeting-archive/SKILL.md) builds or refreshes a moderator’s local archive of their town’s published meeting records.
 - [Town Meeting history](../town-meeting-history/SKILL.md) writes a shareable report on a town’s historical votes, expenditures, and recurring issues.
+- [Article decision record](../article-decision-record/SKILL.md) traces an article through its recommendations, floor motions, disposition, and later decisions.
 - [Meeting sources](../meeting-sources/SKILL.md): collect and parse official meeting documents.
 - [Article scope review](../article-scope-review/SKILL.md): compare an actual warrant article with a proposed motion or amendment.
 - [Proposition 2½ article review](../prop-2-5-article-review/SKILL.md): connect a warrant article or motion with overrides, exclusions, appropriations and ballot votes.

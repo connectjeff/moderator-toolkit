@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
+from article_research import build_record
 from generate_article_briefs import article_filename
 from generate_meeting_reports import rebase_report_links
 from parse_fincom_recommendations import parse_fincom, parse_generic_fincom
@@ -162,6 +163,7 @@ def rebuild_meeting(repo_root: Path, meeting_dir: Path) -> None:
         str(articles),
     )
     run_tool(repo_root, "generate_meeting_reports.py", str(meeting_dir))
+    write_json(working / "article-decisions.json", build_record(meeting_dir))
 
 
 def artifact_summary(meeting_dir: Path) -> dict[str, object]:
@@ -196,6 +198,8 @@ def artifact_summary(meeting_dir: Path) -> dict[str, object]:
 
 def package_readme(summary: dict[str, object], source_path: str) -> str:
     meeting_id = str(summary["meeting_id"])
+    decisions = ("\n- [Article decision records](review-data/article-decisions.json)"
+                 if summary.get("has_article_decisions") else "")
     return f"""# {meeting_id} Review Artifacts
 
 This directory is a generated review bundle for the {summary.get('town')} moderator toolkit model.
@@ -207,7 +211,7 @@ Source meeting workspace: [{source_path}]({quote(source_path)})
 - [Moderator report](report.html)
 - [Article briefs](articles/)
 - [Markdown moderator packet](moderator-packet.md)
-- [Machine-readable review data](review-data/)
+- [Machine-readable review data](review-data/){decisions}
 - [Build summary](build-summary.json)
 
 ## Coverage
@@ -262,9 +266,11 @@ def write_package(meeting_dir: Path, staged: Path, package_dir: Path, summary: d
     shutil.copy2(meeting_dir / "manifest.json", review_data / "manifest.json")
     for name in WORKING_ARTIFACTS:
         shutil.copy2(meeting_dir / "working" / name, review_data / name)
-    finance_sources = meeting_dir / "working" / "finance-committee-sources.json"
-    if finance_sources.is_file():
-        shutil.copy2(finance_sources, review_data / finance_sources.name)
+    for optional in ("finance-committee-sources.json", "article-decisions.json"):
+        artifact = meeting_dir / "working" / optional
+        if artifact.is_file():
+            shutil.copy2(artifact, review_data / artifact.name)
+    summary["has_article_decisions"] = (review_data / "article-decisions.json").is_file()
 
     report = (meeting_dir / "report.html").read_text(encoding="utf-8")
     report = rebase_report_links(report, meeting_dir, package_dir)

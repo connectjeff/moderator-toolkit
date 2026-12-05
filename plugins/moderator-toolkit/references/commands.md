@@ -13,6 +13,7 @@ Use a meeting folder under the [archive layout](../../../docs/statewide-meeting-
 | --- | --- |
 | Import a reviewed public archive selection | `python tools/import_town_meeting_cache.py --help` |
 | Search public evidence across meetings | `search_meeting_archive` |
+| Build article decision records and render follow-up, fiscal, rules, or change views | `article_research` |
 | Download sources named in a manifest | `archive_manifest_sources` |
 | Extract archived PDF text | `extract_archived_pdf_text` |
 | Extract warrant articles and committee positions | `parse_warrant_articles`, `parse_fincom_recommendations` |

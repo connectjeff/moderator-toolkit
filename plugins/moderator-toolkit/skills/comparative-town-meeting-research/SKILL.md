@@ -15,6 +15,8 @@ Identify the action the moderator wants to compare, such as authorizing a purcha
 
 ## Verify each example
 
+When available, use the [article decision record](../article-decision-record/SKILL.md) to follow each main motion and later action back to the public evidence.
+
 - Identify the town, meeting date and type, and article number. Check the issued warrant for the proposal and use the official motion or clerk record to identify the language actually put to a vote, including amendments, substitutions, or referral.
 - Attribute each recommendation to the body that made it. Record the wording or position and any reported committee vote separately from the Town Meeting vote. Identify the publisher and role of supporting materials, such as an annotated warrant, finance report, or presentation.
 - Use official clerk minutes, an official record of actions, or a published vote record for the disposition. Report the vote method, tally, or threshold when the source establishes it. Record any later action separately, such as a required ballot result. Check document versions and flag conflicting accounts or draft minutes. Use OCR, generated briefs, and search snippets to locate passages, then verify them against the official originals.

@@ -19,6 +19,8 @@ Use adopted amounts when reporting Town Meeting actions. Compare like amounts by
 
 For each material trend, show the years, comparable amounts, and what changed. Flag scope changes, one-time items, and series too sparse to support a trend. A selected set of votes can illustrate how funding decisions evolved even when a consistent spending series is unavailable.
 
+Use the [fiscal view](../../../../docs/article-research.md) to compare verified entries with the same town, financial category, and series. Consult the article decision record for the adopted amount and operative motion.
+
 ## Write the shareable report
 
 Write a Markdown file in the requested public output location, or in the user’s workspace if no location is specified. Start with a short summary usable in a presentation, followed by a dated financial comparison, major actions and resolutions, recurring themes, and noteworthy items. Add a compact timeline when it helps explain change. Include the date range, number of meetings reviewed, source coverage, and known gaps. Cite public sources with article, session, or page details near each factual claim. Use public evidence throughout and keep private notes, working papers, and book materials out of the report.

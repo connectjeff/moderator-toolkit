@@ -19,6 +19,7 @@ This pass does not establish universal two-meeting coverage. Municipal sites may
 - `working/extracted-text/` holds source text, and `working/` also holds parser outputs.
 - `articles/` and `report.html` hold generated moderator-facing drafts when the parser recovers usable headings.
 - `public-records.md` can provide a meeting-level inventory of archived files and gaps. `research/` holds meeting-specific Markdown reviews based on published evidence.
+- `research/article-evidence.json` holds verified entries for the [article research views](article-research.md). A rebuild writes the combined record to `working/article-decisions.json`.
 - `data/towns/<town-id>/reports/` holds the town review index, bundled report, Markdown packet, and review data for each cached meeting.
 - `data/towns/<town-id>/history/` can hold shareable, source-cited historical reports spanning meetings.
 
