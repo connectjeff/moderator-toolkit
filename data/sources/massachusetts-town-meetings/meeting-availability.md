@@ -1,6 +1,6 @@
 # Public Town Meeting availability by town
 
-**Inventory date:** December 5, 2026. The review identified at least **3,983 listed meeting instances across 270 of 292 towns**. Counts remain unresolved for **22 towns**.
+**Inventory date:** December 5, 2026. The review identified at least **4,022 listed meeting instances across 270 of 292 towns**. Counts remain unresolved for **22 towns**.
 
 | Town | Meetings identified | Earliest listed | Latest listed | Evidence | Official sources |
 | --- | ---: | --- | --- | --- | --- |
@@ -167,7 +167,7 @@
 | Mount Washington | ≥ 45 | 2012-07-11 | 2026-05-05 | Listed records | [Source](<https://mountwashington-ma.gov/departments/town-clerk/annual-special-town-meetings/>) · [Source 2](<https://mountwashington-ma.gov/departments/town-clerk/>) · [Source 3](<https://mountwashington-ma.gov/town-meeting-election/>) |
 | Nahant | ≥ 2 | 2024 | 2026 | Prior official references | [Source](<https://nahant.org/documents/town-meeting-2024/>) · [Source 2](<https://nahant.org/document-category/town-meeting-2026/>) · [Source 3](<http://www.nahant.org/>) |
 | Nantucket | ≥ 1 | 2026 | 2026 | Listed records | [Source](<https://nantucket-ma.gov/3722/2026-Annual-Town-Meeting>) · [Source 2](<https://www.nantucket-ma.gov/368/Town-Meetings>) · [Source 3](<https://www.nantucket-ma.gov/3722/2026-Annual-Town-Meeting>) |
-| Natick | ≥ 4 | 2025 | 2026-10-20 | Listed records | [Source](<https://www.natickma.gov/2287/2025-Fall-Annual-Town-Meeting>) · [Source 2](<https://www.natickma.gov/2228/2025-Spring-Annual-Town-Meeting>) · [Source 3](<https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting>) |
+| Natick | ≥ 43 | 2009-04-14 | 2026-10-20 | Meeting navigation and archives checked | [Natick inventory](../../towns/natick/README.md) · [Meeting navigation](<https://www.natickma.gov/375/Town-Meeting-Information>) · [Archive Center](<https://www.natickma.gov/Archive.aspx>) |
 | Needham | ≥ 11 | 2012 | 2026 | Listed records | [Source](<https://www.needhamma.gov/1672/Budget-Recommendations>) · [Source 2](<https://www.needhamma.gov/4996/2021-Annual-Town-Meeting-Warrant-Article>) · [Source 3](<https://www.needhamma.gov/4999/2021-Spring-Town-Meetings>) |
 | New Ashford | ≥ 1 | 2021 | 2021 | Listed records | [Source](<https://www.newashford-ma.us/town-documents/annual-town-meeting/>) · [Source 2](<https://www.newashford-ma.us/departments-and-committees/town-clerk/annual-town-meeting/>) · [Source 3](<https://www.newashford-ma.us/departments-and-committees/town-clerk/>) |
 | New Braintree | — | — | — | Count unresolved | [Source](<https://www.newbraintreema.us/index.asp?SEC=BB5BAFC9-3991-438B-A77E-F6CF9E5FC341>) · [Source 2](<https://www.newbraintreema.us/index.asp?SEC=EF3F2A60-3F10-48E5-9E75-992B4E4ACC4D>) · [Source 3](<https://www.newbraintreema.us/>) |

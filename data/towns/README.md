@@ -170,7 +170,7 @@ See the [source index](../sources/massachusetts-town-meetings/README.md) and [ca
 | Mount Washington | No qualifying download matched during this pass | — | — | — |
 | Nahant | No qualifying download matched during this pass | — | — | — |
 | Nantucket | No qualifying download matched during this pass | — | — | — |
-| [Natick](natick/reports/README.md) | Existing reference | — | — | — |
+| [Natick](natick/README.md) | 43 archived meetings, April 2009–October 2026 | 42 | 39 | 1306 |
 | [Needham](needham/README.md) | 2026-10-19 Special, 2026-05-11 Special | 2 | 0 | 29 |
 | New Ashford | No qualifying download matched during this pass | — | — | — |
 | New Braintree | No qualifying download matched during this pass | — | — | — |
