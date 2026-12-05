@@ -1,6 +1,8 @@
-# Town Moderator’s Toolkit
+# Massachusetts Town Moderator’s Toolkit
 
 A source repository and agent plugin for preparing Massachusetts Town Meeting sessions. It includes a statewide publication index, a cache of official meeting documents, and tools that turn those documents into draft moderator briefs. Moderators supply their local charter, bylaws, adopted rules, and current motion versions.
+
+The cached records, examples, and workflows apply to Massachusetts Town Meeting only. *Town Meeting Time*, fourth edition (TMT4), also discusses Town Meeting practice outside Massachusetts. This toolkit is designed around Massachusetts law, local rules, and municipal records. [Massachusetts Moderators Association’s overview of TMT4](https://massmoderators.org/tmt4/).
 
 ## Who this is for
 

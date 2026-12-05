@@ -1,4 +1,4 @@
-# Town Moderator Toolkit plugin
+# Massachusetts Town Moderator’s Toolkit plugin
 
 The checkout contains the plugin manifest, skills, and the Python tools used by those skills. Keep the checkout together so the skills can find the statewide index, templates, source policy, and commands. The [repository README](../../README.md#plugin-skills-and-examples) lists every skill and gives an example prompt for each.
 
