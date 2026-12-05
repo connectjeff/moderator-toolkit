@@ -12,12 +12,21 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from generate_article_briefs import article_filename
 from generate_meeting_reports import rebase_report_links
 from meeting_review import disposition_label, evidence_revision, review_statuses
 from parse_warrant_articles import parse_lexington_warrant
 
 
 class DispositionTests(unittest.TestCase):
+    def test_long_article_titles_keep_distinct_valid_filenames(self):
+        prefix = "A long description of the warrant article " * 20
+        left = article_filename({"article": "6", "title": prefix + "with funding"})
+        right = article_filename({"article": "6", "title": prefix + "without funding"})
+        self.assertLessEqual(len(left.encode()), 255)
+        self.assertTrue(left.startswith("article-06-") and left.endswith(".md"))
+        self.assertNotEqual(left, right)
+
     def test_procedural_actions_and_conflicting_sources(self):
         main = {"motion_label": "Main Motion", "source_provenance": "official", "status": "passed"}
         amendment = dict(main, summary="An amendment passed.")

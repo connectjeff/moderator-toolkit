@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -264,7 +265,13 @@ def article_filename(article: dict[str, object]) -> str:
     article_id = str(article["article"])
     if not re.fullmatch(r"[0-9]+[A-Za-z]?", article_id):
         raise ValueError(f"Invalid article ID: {article_id}")
-    return f"article-{article_id.zfill(2)}-{slugify(str(article['title']), 'untitled')}.md"
+    prefix = f"article-{article_id.zfill(2)}-"
+    title = slugify(str(article["title"]), "untitled")
+    available = 255 - len(prefix) - len(".md")
+    if len(title) > available:
+        digest = hashlib.sha256(title.encode()).hexdigest()[:10]
+        title = f"{title[:available - len(digest) - 1].rstrip('-')}-{digest}"
+    return f"{prefix}{title}.md"
 
 
 def brief_markdown(
