@@ -4,6 +4,8 @@ The archive includes **43 meeting instances** with public records identified fro
 The date shown for Spring 2009 is the earliest dated article result found. For other meetings, the date is the opening date named by the warrant or an official meeting record.
 Session nights are grouped under the meeting. Separately warranted special meetings have their own records.
 
+The [governing documents index](rules/README.md) links the charter, Town Meeting bylaws, and dated rule handouts.
+
 The [historical report](history/README.md) summarizes financial decisions, major actions, and recurring issues across the archive.
 
 [Current meeting navigation](https://www.natickma.gov/375/Town-Meeting-Information) · [Prior Town Meetings](https://www.natickma.gov/1902/Prior-Town-Meetings) · [Archive Center](https://www.natickma.gov/Archive.aspx) · [Attorney General approvals](https://www.natickma.gov/1503/Attorney-General-Approvals)

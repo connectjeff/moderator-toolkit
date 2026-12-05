@@ -5,6 +5,8 @@ description: Evaluate whether a proposed Town Meeting motion or amendment falls 
 
 # Article scope review
 
+Start with the [public authorities library](../../../../data/sources/town-meeting-authorities/README.md) for the warrant and any subject-specific statewide requirements. Check the named town’s charter, special acts, bylaws and adopted rules for the meeting date, including local notice and motion procedures.
+
 Obtain the complete issued warrant article and the exact proposed motion, including all operative clauses and incorporated text. A motion title, sponsor’s explanation or paraphrase is insufficient evidence of the warrant’s scope. Establish relevant town rules and legal procedure; retrieve current primary legal sources before giving a legal conclusion.
 
 Use the meeting’s [archive manifest](../../../../docs/manifest-schema.md) to locate the issued warrant and its associated versions of the motion and amendments. Verify the operative wording in the originals.

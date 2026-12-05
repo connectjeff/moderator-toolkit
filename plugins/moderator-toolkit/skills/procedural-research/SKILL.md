@@ -7,6 +7,8 @@ description: Research a Town Meeting procedural question against current law, th
 
 Identify the motion pending, proposed procedural action, stage of debate/voting, meeting form, and relevant town rules. Use the exact procedural posture: a pre-vote change and a post-adoption reconsideration are different questions.
 
+Start with the [public Massachusetts authorities library](../../../../data/sources/town-meeting-authorities/README.md) and the town archive’s rules index when available. For a counted-vote question, distinguish an immediate challenge to a declared vote from a statutory count requirement under G.L. c. 39, § 15. Check whether a valid local bylaw or prior order changes the verification method or count requirement within the statute.
+
 Retrieve current official statutes, regulations and case decisions that control the issue. Establish the town’s charter, special acts, bylaws and adopted parliamentary authority; explain conflicts and which rule controls rather than assuming one universal hierarchy fits every question. A handbook or another town’s custom cannot override controlling law.
 
 Search an authorized local TMT4 copy when relevant; verify the actual passage, footnotes and neighboring qualifications against the image. Readability review is not exact-text certification. If the source is absent or unresolved, state that and use available primary authority without pretending to have consulted it.

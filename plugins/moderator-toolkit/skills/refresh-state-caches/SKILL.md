@@ -1,0 +1,15 @@
+---
+name: refresh-state-caches
+description: Force a live refresh of Massachusetts Town Meeting statewide caches, including public legal authorities, state agency guidance, public guide links, and official statewide town publication links.
+---
+
+# Refresh state caches
+
+Use a live official-source check even if the cache was updated recently. From the toolkit checkout start with the [public reference library](../../../../data/sources/town-meeting-authorities/README.md), [accessibility sources](../../../../data/sources/town-meeting-accessibility/README.md), and [statewide publication index](../../../../data/sources/massachusetts-town-meetings/README.md). Check all three unless the user requests a narrower refresh. Treat the index as a directory of publication locations. Use [refresh town caches](../refresh-town-caches/SKILL.md) to collect changed local files or meeting records.
+
+1. Open the live Legislature, court, agency, or publisher record for each source. Follow official landing pages and migrations to locate replacements. A response status alone cannot confirm the publisher, target document, edition, or scope. Review redirect destinations and do a fresh retrieval when checking an existing cached document.
+2. Compare the downloaded content with the cached document. For statutes, compare normalized section text and verify amendments, effective dates, and any temporary provisions separately. For other sources, compare original bytes or normalized substantive text. Remove site navigation and formatting before comparing extracted text. For published guides, verify the edition and page pointers. Keep the existing guide cache as a page index unless redistribution rights permit a full copy.
+3. Update the public reference index and recache changed official documents within the chosen scope. Record publisher, stable citation, canonical URL, verification date, publication or revision date, effective date where established, and any relevant predecessor or successor. Keep meaningful superseded text available in Git history for tracked snapshots, or as a dated copy in an untracked workspace. When a link fails and a replacement cannot be verified, keep the last verified material and record the failure and date. Never replace it with an error page, unrelated redirect, or unofficial summary.
+4. Use [the statewide index skill](../massachusetts-town-meeting-index/SKILL.md) to recheck municipal publication locations. Check identified links in the official context and search official sites for missing, redirected, or replaced locations. Update the underlying directory data and regenerate its Markdown using the repository renderer. Update availability claims only if the inventories were actually reinspected. Refresh the public accessibility memo and source guide from the publisher when their content changes.
+
+Report links moved, sources changed or superseded, and items already current or still unverified. State how many sources and towns were checked so a partial refresh is visible. Give effective-date changes and cite official URLs. Keep private materials outside this workflow.

@@ -11,6 +11,8 @@ Start from the town’s [archive workspace](../../../../docs/statewide-meeting-c
 
 Route the concrete work to the related skill:
 
+- [Refresh state caches](../refresh-state-caches/SKILL.md) rechecks statewide legal and guidance references and the statewide directory.
+- [Refresh town caches](../refresh-town-caches/SKILL.md) rechecks a named town’s governing documents, publication links, and meeting records.
 - [Massachusetts source index](../massachusetts-town-meeting-index/SKILL.md) finds or refreshes official publication links across Town Meeting municipalities.
 - [Comparative Town Meeting research](../comparative-town-meeting-research/SKILL.md) investigates how other towns handled a similar issue, motion, or article.
 - [Town Meeting archive](../town-meeting-archive/SKILL.md) builds or refreshes a moderator’s local archive of their town’s published meeting records.

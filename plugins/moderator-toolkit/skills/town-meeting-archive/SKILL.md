@@ -7,6 +7,8 @@ description: Build or refresh a local public Town Meeting archive for a named Ma
 
 Identify the town and any requested date range. When no dates are given, inventory the public history that official sources expose. Put downloads, manifests, and generated artifacts in the moderator’s separate working folder. For a repository checkout, use ignored local storage for the new archive unless the user explicitly requests publication of that collection. Use only public sources for this workflow.
 
+Use the [public reference library’s town-level rules layout](../../../../data/sources/town-meeting-authorities/README.md#town-level-rules) to collect the charter, special acts, bylaws, and adopted rules by version alongside the meetings. Follow [refresh town caches](../refresh-town-caches/SKILL.md) for the rules manifest and later refreshes.
+
 ## Inventory the town’s meetings
 
 - Start with the [statewide publication index](../../../../data/sources/massachusetts-town-meetings/README.md) and [availability inventory](../../../../data/sources/massachusetts-town-meetings/meeting-availability.md). Check the town’s official root Town Meeting page, including side navigation and nested historical pages. Follow the Town Clerk, Archive Center, Document Center, committee, election, and Attorney General links where relevant. Check pagination, year selectors, archive dropdowns, and official-domain search results when the navigation stops.

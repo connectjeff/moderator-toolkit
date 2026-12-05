@@ -5,6 +5,8 @@ description: Investigate how other Massachusetts towns handled a similar Town Me
 
 # Comparative Town Meeting research
 
+Use the [public reference library](../../../../data/sources/town-meeting-authorities/README.md) to verify each town’s applicable law and local rules on the dates compared. Explain which differences in bylaws, special acts, or meeting form could change the recommendation, floor procedure, or result.
+
 Identify the action the moderator wants to compare, such as authorizing a purchase, appropriating funds, or amending a bylaw. Use the article or motion when supplied. Note any requested towns, years, meeting forms, or outcomes. Use local drafts only to frame the question and derive public search terms. Keep private wording and working papers out of external queries and public deliverables.
 
 ## Find comparable meetings

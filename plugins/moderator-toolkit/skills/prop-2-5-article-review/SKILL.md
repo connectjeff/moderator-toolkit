@@ -5,6 +5,8 @@ description: Research how a Massachusetts Town Meeting warrant article or motion
 
 # Proposition 2½ article review
 
+Use the [public authorities library](../../../../data/sources/town-meeting-authorities/README.md#statutes-and-state-guidance) for the cached levy-limit statute and live Division of Local Services finance guidance. Check local authorization and the applicable statewide vote requirements separately.
+
 Help the moderator identify the relationship between an actual warrant article, the proposed Town Meeting action, and any Proposition 2½ election. This is a financial and procedural review, not an automatic determination that an article needs a ballot vote or a ruling on warrant scope.
 
 ## Sources and evidence

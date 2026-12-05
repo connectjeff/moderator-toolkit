@@ -5,6 +5,8 @@ description: Prepare a Town Meeting session plan, article briefs and moderator s
 
 # Session preparation
 
+Use the [public authorities library and moderator guide index](../../../../data/sources/town-meeting-authorities/README.md). Verify the town’s current quorum, speaking and vote verification procedures and any meeting order before drafting the chair’s script.
+
 Establish the town and meeting instance, session date, meeting form, issued warrant, current motion versions, official recommendations and local procedural rules. Review source completeness before drafting. Reuse prior reviewed records where the source version has not changed.
 
 Use the [dated archive workspace](../../../../docs/statewide-meeting-cache.md) for current public sources and its report bundle for draft briefs. Use the [full archive search](../../references/archive-research.md) for earlier public precedents.

@@ -7,6 +7,8 @@ description: Help Massachusetts Town Meeting moderators respond to disability-re
 
 Start with the [Massachusetts accessibility source guide and cached memo](../../../../data/sources/town-meeting-accessibility/README.md) in the toolkit checkout. If only the installed skill is available, read the [Massachusetts Office on Disability memo](https://www.mass.gov/news/memo-reasonable-accommodations-at-town-meetings). Verify current law and any local charter, special act, bylaws, adopted rules, or accommodation policy that affects the request. Cite the relevant section of the memo or provision for each legal point. Attribute the state legal interpretation to the Massachusetts Office on Disability (MOD).
 
+Use the [town cache refresh workflow](../refresh-town-caches/SKILL.md) when relevant local rules, such as vote verification or recognition procedures, need a current-source check.
+
 ## Review the request
 
 1. Identify the town, meeting date and form, requested accommodation, barrier, and the person's role. Determine whether they seek to observe, speak, make motions, or vote, and which rights their role carries. Ask for consequential missing facts only. Avoid collecting names, diagnoses, or medical records in the chat or in public meeting materials.
