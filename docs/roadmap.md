@@ -17,8 +17,8 @@
 Next:
 
 - Improve article-source matching by parsing document text, not only source titles.
-- Add reviewer workflow for confirming draft article briefs.
-- Add export-ready moderator packet generation.
+- Use the source-bound moderator sign-off workflow on an upcoming session.
+- Done: Export a combined Markdown moderator packet.
 
 ## Priority 3: Finance Committee Integration
 
@@ -60,10 +60,11 @@ Next:
 ## Priority 6: User Interface
 
 - Done: Generate per-meeting HTML reports with article status, source coverage, preparation notes, and source traceability.
-- Add filters for unresolved issues, motions received, Finance Committee positions, and likely procedural complexity.
-- Export moderator packets as Markdown, PDF, or Word.
+- Done: Filter the dashboard by unresolved actions, motions received, Finance Committee coverage, and floor attention items.
+- Consider PDF or Word export after practical use of the Markdown packet.
 
 ## Priority 7: Multi-Town Configuration
 
-- Add town profiles for charter, bylaws, rules, source URLs, article numbering conventions, vote thresholds, and committee names.
+- Done: Pilot the Lexington 2025 warrant and select its layout in the manifest.
+- Extend the pilot to Lexington’s recommendation and vote records before defining a larger town profile.
 - Keep Natick as the regression test profile while allowing another moderator to configure their own town.

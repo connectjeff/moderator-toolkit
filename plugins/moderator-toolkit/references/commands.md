@@ -13,7 +13,7 @@ This workflow builds source-backed draft article briefs for a Natick Town Meetin
 Fetch the official meeting page and create `manifest.json`:
 
 ```sh
-python3 <plugin>/scripts/tools/ingest_natick_meeting.py \
+python3 <repo>/tools/ingest_natick_meeting.py \
   --meeting-id "SATM 2026" \
   --title "2026 Spring Annual Town Meeting" \
   --url "https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting" \
@@ -23,7 +23,7 @@ python3 <plugin>/scripts/tools/ingest_natick_meeting.py \
 To regenerate from already archived HTML:
 
 ```sh
-python3 <plugin>/scripts/tools/ingest_natick_meeting.py \
+python3 <repo>/tools/ingest_natick_meeting.py \
   --meeting-id "SATM 2026" \
   --title "2026 Spring Annual Town Meeting" \
   --url "https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting" \
@@ -40,7 +40,7 @@ Use root `tmt4/` for a moderator-supplied authorized local copy and any organize
 Refresh the official TMT4 footnote web-resource registry:
 
 ```sh
-python3 <plugin>/scripts/tools/ingest_tmt4_footnotes.py
+python3 <repo>/tools/ingest_tmt4_footnotes.py
 ```
 
 Outputs:
@@ -59,7 +59,7 @@ Use official published records for public historical analysis. The legacy script
 Download and checksum the official warrant and Finance Committee recommendation book:
 
 ```sh
-python3 <plugin>/scripts/tools/archive_manifest_sources.py \
+python3 <repo>/tools/archive_manifest_sources.py \
   --manifest "data/meetings/SATM 2026/manifest.json" \
   --categories warrant finance_committee \
   --official-only
@@ -79,7 +79,7 @@ python3 \
 ## 4. Parse Warrant Articles
 
 ```sh
-python3 <plugin>/scripts/tools/parse_warrant_articles.py \
+python3 <repo>/tools/parse_warrant_articles.py \
   --meeting-id "SATM 2026" \
   --input "data/meetings/SATM 2026/working/extracted-text/2026-satm-warrant-approved-3-2-2026-docx-1-1.txt" \
   --output "data/meetings/SATM 2026/working/warrant-articles.json"
@@ -88,7 +88,7 @@ python3 <plugin>/scripts/tools/parse_warrant_articles.py \
 ## 5. Build Article Source Index
 
 ```sh
-python3 <plugin>/scripts/tools/build_article_source_index.py \
+python3 <repo>/tools/build_article_source_index.py \
   --manifest "data/meetings/SATM 2026/manifest.json" \
   --output "data/meetings/SATM 2026/working/article-source-index.json"
 ```
@@ -96,7 +96,7 @@ python3 <plugin>/scripts/tools/build_article_source_index.py \
 ## 6. Parse Finance Committee Recommendations
 
 ```sh
-python3 <plugin>/scripts/tools/parse_fincom_recommendations.py \
+python3 <repo>/tools/parse_fincom_recommendations.py \
   --meeting-id "SATM 2026" \
   --input "data/meetings/SATM 2026/working/extracted-text/fincom-recommendation-book-satm26.txt" \
   --output "data/meetings/SATM 2026/working/fincom-recommendations.json"
@@ -118,7 +118,7 @@ If the FinCom book header does not match the meeting ID, generated briefs will s
 Archive official motion and amendment PDFs:
 
 ```sh
-python3 <plugin>/scripts/tools/archive_manifest_sources.py \
+python3 <repo>/tools/archive_manifest_sources.py \
   --manifest "data/meetings/SATM 2026/manifest.json" \
   --categories motion_or_amendment \
   --official-only
@@ -136,7 +136,7 @@ python3 \
 Parse motion records:
 
 ```sh
-python3 <plugin>/scripts/tools/parse_motion_documents.py \
+python3 <repo>/tools/parse_motion_documents.py \
   --manifest "data/meetings/SATM 2026/manifest.json" \
   --output "data/meetings/SATM 2026/working/motions.json"
 ```
@@ -148,7 +148,7 @@ The parser classifies motion records as `motion`, `procedural_motion`, `substitu
 Archive official minutes/action PDFs:
 
 ```sh
-python3 <plugin>/scripts/tools/archive_manifest_sources.py \
+python3 <repo>/tools/archive_manifest_sources.py \
   --manifest "data/meetings/FATM 2025/manifest.json" \
   --categories minutes_or_actions \
   --official-only
@@ -166,7 +166,7 @@ python3 \
 Parse official final actions:
 
 ```sh
-python3 <plugin>/scripts/tools/parse_action_documents.py \
+python3 <repo>/tools/parse_action_documents.py \
   --manifest "data/meetings/FATM 2025/manifest.json" \
   --output "data/meetings/FATM 2025/working/actions.json"
 ```
@@ -176,7 +176,7 @@ The parser currently extracts article outcomes from official session-minutes doc
 ## 9. Generate Draft Article Briefs
 
 ```sh
-python3 <plugin>/scripts/tools/generate_article_briefs.py \
+python3 <repo>/tools/generate_article_briefs.py \
   --warrant-articles "data/meetings/SATM 2026/working/warrant-articles.json" \
   --article-source-index "data/meetings/SATM 2026/working/article-source-index.json" \
   --fincom-recommendations "data/meetings/SATM 2026/working/fincom-recommendations.json" \
@@ -190,13 +190,13 @@ python3 <plugin>/scripts/tools/generate_article_briefs.py \
 Generate a report for every meeting folder from already archived and parsed local artifacts:
 
 ```sh
-python3 <plugin>/scripts/tools/generate_meeting_reports.py --all
+python3 <repo>/tools/generate_meeting_reports.py --all
 ```
 
 Or generate one meeting report:
 
 ```sh
-python3 <plugin>/scripts/tools/generate_meeting_reports.py "data/meetings/SATM 2026"
+python3 <repo>/tools/generate_meeting_reports.py "data/meetings/SATM 2026"
 ```
 
 Each report is written to `data/meetings/<MEETING>/report.html` and includes:

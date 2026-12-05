@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from parse_warrant_articles import generic_article_sections
+
 
 ARTICLE_HEADING = re.compile(r"^Article\s+([0-9]+[A-Z]?)\s*$", re.IGNORECASE)
 ARTICLE_LANGUAGE_LABEL = "ARTICLE LANGUAGE"
@@ -196,15 +198,45 @@ def parse_fincom(text: str, meeting_id: str) -> dict[str, object]:
     }
 
 
+GENERIC_RECOMMENDATION = re.compile(
+    r"^(?P<body>(?:finance(?: and advisory)?|advisory|appropriation|warrant) committee|fin\s*com)"
+    r"\s*(?:recommendation(?:s)?\s*)?(?::\s*|[–—]\s*|\s+)"
+    r"(?P<position>no recommendation|take no position|recommended|recommends?|"
+    r"favorable|unfavorable|support(?:s|ed)?|oppose(?:s|d)?|"
+    r"(?:\d+\s*[-–]\s*\d+(?:\s*[-–]\s*\d+)?)\s*(?:in favor|opposed|not in favor)).*$",
+    re.IGNORECASE,
+)
+
+
+def parse_generic_fincom(text: str, meeting_id: str) -> dict[str, object]:
+    articles = []
+    for number, title, lines in generic_article_sections(text):
+        positions = [line for line in lines if GENERIC_RECOMMENDATION.fullmatch(line)]
+        if len(set(positions)) != 1:
+            continue
+        recommendation = positions[0]
+        articles.append({
+            "article": number, "title": title[:150], "recommendation": recommendation,
+            "recommendation_status": "needs review", "source_quality": "explicit_committee_text",
+            "open_items": ["Confirm that the recommendation and article match the original committee report."],
+        })
+    return {
+        "meeting_id": meeting_id, "article_count": len(articles), "articles": articles, "warnings": [],
+        "open_items": ["Only explicitly attributed article recommendations are extracted. See the full archived report."],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--meeting-id", required=True)
     parser.add_argument("--input", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--layout", choices=("natick", "generic"), default="natick")
     args = parser.parse_args()
 
     text = Path(args.input).read_text(encoding="utf-8")
-    parsed = parse_fincom(text, args.meeting_id)
+    parse = parse_generic_fincom if args.layout == "generic" else parse_fincom
+    parsed = parse(text, args.meeting_id)
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(parsed, indent=2, sort_keys=True) + "\n", encoding="utf-8")

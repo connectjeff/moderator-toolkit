@@ -6,6 +6,9 @@ Each Town Meeting folder should contain a `manifest.json` file generated from of
 
 - `meeting_id`: Short meeting identifier, such as `SATM 2026`.
 - `town`: Town name.
+- `meeting_date`: ISO calendar date when the public source identifies one.
+- `statewide_bootstrap`: True for generated statewide cache workspaces. Source verification and local parser coverage remain review items.
+- `warrant_layout`: Optional parser layout. Defaults to `natick`. Use `lexington` for its inline headings and trailing sponsors. Use `generic` for cross-town draft article extraction.
 - `state`: State abbreviation.
 - `official_page_url`: Official meeting page URL.
 - `retrieved_at`: ISO-8601 timestamp for the source-page retrieval.
@@ -27,6 +30,10 @@ Each Town Meeting folder should contain a `manifest.json` file generated from of
 - `listed_on_official_page`: Boolean.
 - `retrieved_at`: Timestamp when the manifest was generated.
 - `local_path`: Local artifact path if downloaded or archived.
+- `publishing_page_url`: Official page leading to the download.
+- `source_sha256`: SHA-256 of the exact archived bytes.
+- `verification_basis` and `meeting_date_basis`: How the document type and attachment to the dated meeting were established.
+- `ocr_status`: Review status of any automated OCR text.
 - `status`: `identified`, `archived`, `parsed`, `summarized`, `reviewed`, or `needs_review`.
 - `notes`: Free-text provenance or review notes.
 

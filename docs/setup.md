@@ -26,41 +26,17 @@ python -m pip install -r requirements.txt
 
 If the Windows Python launcher (`py`) is unavailable, install a current Python 3 release and select the installer option that makes Python available to the current user. After the virtual environment is active, repository commands use `python` on both platforms.
 
-The required Python package is `pypdf`. The deep historical extractor can optionally use the Poppler `pdftotext` command when `pypdf` cannot recover usable text. Install Poppler separately and place `pdftotext` on `PATH` if that fallback is wanted; the rest of the toolkit does not require it.
+Install the required Python package from `requirements.txt`. See the README for optional private OCR dependencies.
 
 ## Verify The Runtime
 
 ```sh
 python --version
 python -c "import pypdf; print(pypdf.__version__)"
-python -m compileall -q tools
-python -m unittest discover -s tests -v
+python tools/check.py
 ```
 
-The repository's `Cross-platform Python` GitHub Actions workflow runs these checks on macOS and Windows with Python 3.10 and 3.12.
-
-## Configure Private Natick History Sources
-
-The public meeting pipeline under `data/meetings/` does not require private source configuration. The two historical-research scripts need machine-local, read-only source folders and deliberately do not contain Jeff-specific or macOS-specific paths.
-
-1. Copy `config/natick-history-sources.example.json` to `config/natick-history-sources.local.json`.
-2. Replace the sample paths with absolute paths for the current computer. JSON paths on Windows may use forward slashes, such as `C:/Users/name/Google Drive/...`, or escaped backslashes.
-3. Keep the local file uncommitted; `config/*.local.json` is gitignored.
-
-Run with the default local config:
-
-```sh
-python tools/build_natick_history_research.py
-python tools/deep_extract_natick_history.py
-```
-
-Or specify a different file on either platform:
-
-```sh
-python tools/build_natick_history_research.py --source-config "/absolute/path/to/sources.json"
-```
-
-The `MODERATOR_TOOLKIT_NATICK_HISTORY_CONFIG` environment variable can also set the default config path.
+Run the checks locally on your platform.
 
 ## Shell Differences
 

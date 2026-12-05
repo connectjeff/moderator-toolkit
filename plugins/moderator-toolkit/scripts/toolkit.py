@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run bundled tools against a moderator-selected workspace, never the plugin cache."""
+"""Run toolkit commands from the repository checkout against a moderator workspace."""
 import argparse
 import json
 import os
@@ -8,6 +8,7 @@ import runpy
 import sys
 
 PLUGIN = Path(__file__).resolve().parents[1]
+REPO = PLUGIN.parents[1]
 
 
 def main():
@@ -48,7 +49,9 @@ def main():
             return
         p.error('This command takes no arguments.')
     os.chdir(workspace)
-    tool = PLUGIN / 'scripts/tools' / allowed[a.command]
+    tool = REPO / 'tools' / allowed[a.command]
+    if not tool.is_file():
+        p.error('Run the launcher from the full moderator-toolkit checkout.')
     sys.path.insert(0, str(tool.parent))
     sys.argv = [str(tool), *a.args]
     runpy.run_path(str(tool), run_name='__main__')

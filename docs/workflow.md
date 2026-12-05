@@ -221,3 +221,38 @@ Each report is written to `data/meetings/<MEETING>/report.html` and includes:
 - FATM draft article briefs now include parsed final-action rows from official session minutes.
 - Draft for/against bullets are heuristic extraction aids and require reviewer confirmation.
 - Moderator HTML reports have been generated for SATM 2026, SATM 2025, and FATM 2025 from local artifacts only.
+
+
+## Build a town review bundle
+
+Run `python tools/build_town_reports.py --town-id natick --town-name Natick` from the repository root. Use `--reports-root` to choose an output folder. Each bundle contains the filterable HTML report, generated article briefs, a combined Markdown moderator packet, and machine-readable review data. Missing parsed warrants and Finance Committee documents appear as open items. Existing bundles are replaced after the new bundle is complete.
+
+Treat `manifest.json` and archived official documents as source snapshots. Extracted text, parser JSON, generated article briefs, HTML, and town bundles can be regenerated. The tracked Natick snapshots provide regression inputs. Put hand-edited notes and session drafts under ignored `.private/`.
+
+## Moderator sign-off
+
+Review the article brief against the warrant, motions, and applicable action record. Run the evidence-revision command after generating the parser outputs:
+
+```sh
+python tools/meeting_review.py "data/meetings/SATM 2026"
+```
+
+Record confirmation in an ignored file such as `.private/satm-2026-review.json`:
+
+```json
+{
+  "meeting_id": "SATM 2026",
+  "source_revision": "<revision printed by the command>",
+  "articles": {
+    "1": {"status": "confirmed", "reviewer": "<moderator>", "reviewed_at": "2026-04-01"}
+  }
+}
+```
+
+For a local HTML overlay, run `python tools/generate_meeting_reports.py "data/meetings/SATM 2026" --review-file .private/satm-2026-review.json --output .private/satm-2026-report.html`. The output uses links relative to the original meeting workspace. To render the same statuses in local briefs, add `--meeting-dir "data/meetings/SATM 2026" --review-file .private/satm-2026-review.json` to the brief-generation command and choose a directory under `.private/` for `--output-dir`.
+
+A source or parser-output change invalidates confirmations for the meeting. Ambiguous action sequences stay flagged for review. The status describes moderator review of the evidence revision.
+
+## Second-town pilot
+
+The 2025 Lexington Annual Town Meeting warrant ran through the shared report build with 34 numbered articles. The manifest selects `warrant_layout: "lexington"`. The Lexington parser handles inline headings, wrapped titles, and sponsorship after the motion text. The pilot covers the warrant only. Lexington publishes separate committee reports and an action-and-vote table, which need source-specific parsing before automated reconciliation. [Published warrant](https://lexingtonma.gov/DocumentCenter/View/13606/2025-Final-Warrant-12825) · [Town Meeting materials](https://lexingtonma.gov/2266/2025-Annual-Town-Meeting) · [Official actions and votes](https://www.lexingtonma.gov/2294/2025-Annual-Town-Meeting-Legal-Postings-)

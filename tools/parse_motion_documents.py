@@ -148,7 +148,7 @@ def floor_impact(kind: str, status: str) -> str:
 
 def parse_source(source: dict[str, object], meeting_dir: Path) -> dict[str, object] | None:
     text_path = source.get("text_path")
-    if not text_path:
+    if not text_path or not (meeting_dir / str(text_path)).is_file():
         return None
     raw_text = (meeting_dir / str(text_path)).read_text(encoding="utf-8")
     motion_text = extract_motion_text(raw_text)

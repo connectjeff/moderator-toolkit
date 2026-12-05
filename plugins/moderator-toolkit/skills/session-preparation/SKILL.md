@@ -7,7 +7,7 @@ description: Prepare a Town Meeting session plan, article briefs and moderator s
 
 Establish the town and meeting instance, session date, meeting form, issued warrant, current motion versions, official recommendations and local procedural rules. Review source completeness before drafting. Reuse prior reviewed records where the source version has not changed.
 
-Create one brief per article with the requested action, exact operative motion/version, official recommendations, required vote with authority, scope or hearing questions, proposed amendments, fiscal figures and unresolved issues. Keep sponsor advocacy distinct from findings. Use [article brief template](../../assets/article-brief.md) and the source-processing commands when useful.
+Create one brief per article with the requested action, exact operative motion/version, official recommendations, required vote with authority, scope or hearing questions, proposed amendments, fiscal figures and unresolved issues. Keep sponsor advocacy distinct from findings. Use [article brief template](../../../../templates/article-brief.md) and the source-processing commands when useful.
 
 Prepare the session sequence and chair notes: opening requirements, announcements, article order, motion recognition and reading, debate management, amendments, voting method and declaration, recess/adjournment, and contingencies relevant to this meeting. Treat quorum, vote thresholds and deadlines as jurisdiction-specific facts to verify. Do not invent local traditions.
 

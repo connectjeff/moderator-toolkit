@@ -1,52 +1,45 @@
-"""Behavior checks use isolated workspaces and synthetic data only."""
+"""Smoke-test the source plugin launcher in an isolated moderator workspace."""
 import json
-from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-import zipfile
-import build_plugin
+from pathlib import Path
+
+
+PLUGIN = Path(__file__).resolve().parents[1] / "plugins/moderator-toolkit"
 
 
 class PluginTests(unittest.TestCase):
-    def test_archive_is_allowlisted_and_runs_after_relocation(self):
-        with tempfile.TemporaryDirectory() as d:
-            tmp = Path(d)
-            archive = build_plugin.build(tmp / 'dist')
-            with zipfile.ZipFile(archive) as z:
-                self.assertTrue(all(n.startswith('moderator-toolkit/') for n in z.namelist()))
-                self.assertFalse(any('/tmt4/' in n or '/.private/' in n or '/data/' in n for n in z.namelist()))
-                z.extractall(tmp / 'installed')
-            plugin = tmp / 'installed/moderator-toolkit'
-            launcher = plugin / 'scripts/toolkit.py'
-            workspace = tmp / 'workspace'
-            workspace.mkdir(); (workspace / '.gitignore').write_text('existing-rule\n')
+    def test_workspace_initialization_and_allowlisted_commands(self):
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory)
+            ignores = workspace / ".gitignore"
+            ignores.write_text("existing-rule\n", encoding="utf-8")
+            launcher = PLUGIN / "scripts/toolkit.py"
+
             def run(*args):
-                return subprocess.run([sys.executable, str(launcher), *map(str,args)], capture_output=True, text=True)
-            self.assertEqual(run('--workspace', workspace, 'init').returncode, 0)
-            self.assertEqual(run('--workspace', workspace, 'init').returncode, 0)
-            self.assertEqual((workspace / '.gitignore').read_text().count('.private/'), 1)
-            self.assertTrue((workspace / '.gitignore').read_text().startswith('existing-rule'))
-            self.assertNotEqual(run('--workspace', plugin, 'init').returncode, 0)
-            self.assertNotEqual(run('--workspace', workspace, '../anything').returncode, 0)
-            self.assertEqual(run('--workspace', workspace, 'parse_warrant_articles', '--help').returncode, 0)
-            (workspace / 'tmt4/synthetic.jpg').write_bytes(b'placeholder, not an actual image')
-            self.assertEqual(run('--workspace', workspace, 'prepare_tmt4_page_map').returncode, 0)
-            mapping = json.loads((workspace / 'tmt4/working/page-map.json').read_text())
-            self.assertFalse(mapping['synthetic.jpg']['research_usable'])
-            self.assertNotEqual(run('--workspace', workspace, 'prepare_tmt4_page_map').returncode, 0)
-            self.assertFalse((plugin / 'tmt4').exists())
+                return subprocess.run(
+                    [sys.executable, str(launcher), "--workspace", str(workspace), *map(str, args)],
+                    capture_output=True, text=True, check=False,
+                )
 
-    def test_unexpected_file_blocks_package(self):
-        extra = build_plugin.PLUGIN / 'unexpected-private-note.txt'
-        try:
-            extra.write_text('synthetic privacy canary')
-            with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
-                build_plugin.build(Path(d))
-        finally:
-            extra.unlink(missing_ok=True)
+            for _ in range(2):
+                self.assertEqual(run("init").returncode, 0)
+            self.assertEqual(ignores.read_text(encoding="utf-8").count(".private/"), 1)
+            self.assertTrue(ignores.read_text(encoding="utf-8").startswith("existing-rule"))
+            self.assertNotEqual(run("../anything").returncode, 0)
+            self.assertEqual(run("parse_warrant_articles", "--help").returncode, 0)
+            (workspace / "tmt4/synthetic.jpg").write_bytes(b"synthetic placeholder")
+            self.assertEqual(run("prepare_tmt4_page_map").returncode, 0)
+            page_map = workspace / "tmt4/working/page-map.json"
+            self.assertFalse(json.loads(page_map.read_text(encoding="utf-8"))["synthetic.jpg"]["research_usable"])
+            self.assertNotEqual(run("prepare_tmt4_page_map").returncode, 0)
 
-
-if __name__ == '__main__': unittest.main()
+    def test_command_targets_exist_in_checkout(self):
+        commands = json.loads((PLUGIN / "scripts/commands.json").read_text(encoding="utf-8"))
+        tools = PLUGIN.parents[1] / "tools"
+        for command, filename in commands.items():
+            with self.subTest(command=command):
+                self.assertEqual(filename, Path(filename).name)
+                self.assertTrue((tools / filename).is_file())

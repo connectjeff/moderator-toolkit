@@ -11,15 +11,15 @@ import hashlib
 import io
 import json
 import os
+import shutil
+import sys
 from pathlib import Path
 import subprocess
-from PIL import Image, ImageOps
-import pillow_heif
-
-pillow_heif.register_heif_opener()
 ROOT = Path.cwd() / 'tmt4'
 
 def process(source):
+    from PIL import Image, ImageOps
+
     work = ROOT / 'working'
     target = work / 'tesseract' / (source.stem + '.json')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -64,6 +64,15 @@ def main():
     parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--limit',type=int)
     args=parser.parse_args()
+    if sys.platform == "emscripten":
+        parser.error("OCR requires native Python and the Tesseract executable.")
+    if not shutil.which("tesseract"):
+        parser.error("Install Tesseract and add it to PATH.")
+    try:
+        import pillow_heif
+    except ImportError:
+        parser.error("Install the optional Pillow and pillow-heif packages.")
+    pillow_heif.register_heif_opener()
     for name in ['tesseract','prepared','previews']:
         (ROOT/'working'/name).mkdir(parents=True,exist_ok=True)
     sources=sorted(p for p in ROOT.iterdir() if p.suffix.lower() in {'.jpg','.jpeg','.heic','.heif','.png','.tiff','.tif'})

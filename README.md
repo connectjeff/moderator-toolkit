@@ -1,6 +1,6 @@
 # Town Moderator’s Toolkit
 
-An agent plugin and working repository for preparing Massachusetts Town Meeting sessions from traceable sources. Natick is the initial parser implementation; moderators in other towns supply their own charter, bylaws, adopted rules and meeting documents.
+A source repository and agent plugin for preparing Massachusetts Town Meeting sessions. It includes a statewide publication index, a cache of official meeting documents, and tools that turn those documents into draft moderator briefs. Moderators supply their local charter, bylaws, adopted rules, and current motion versions.
 
 ## Who this is for
 
@@ -10,22 +10,57 @@ The plugin includes related skills for session preparation, warrant and motion s
 
 Start with [plugin setup and commands](plugins/moderator-toolkit/README.md), [workflow](docs/workflow.md), and [source policy](docs/official-source-policy.md).
 
+## Find a town and its meeting records
+
+- [Statewide source index](data/sources/massachusetts-town-meetings/README.md) lists all 292 Town Meeting municipalities, links to identified official publication pages and municipal sites, and records where committee reports were found.
+- [Statewide meeting cache](data/towns/README.md) lists the dated meeting workspaces and reports available in this checkout. Each folder includes a manifest, original documents, extracted text, moderator briefs where article headings were recovered, and a report. The [cache method](docs/statewide-meeting-cache.md) explains how sources were selected and what remains unresolved.
+- [Natick meeting workspaces](data/meetings/) and [Natick reports](data/towns/natick/reports/README.md) show the original directory layout and more fully developed examples.
+
+## Plugin skills and examples
+
+Open the repository in Codex and use the [plugin and launcher from the checkout](plugins/moderator-toolkit/README.md). Ask for a skill by name or describe the work you need. Substitute your town, meeting, and article information in these examples.
+
+| Skill | What it does | Example prompt |
+| --- | --- | --- |
+| [`moderator-toolkit`](plugins/moderator-toolkit/skills/moderator-toolkit/SKILL.md) | Coordinates preparation and selects the source, procedure, or session workflow for your stage of work. | “Use `moderator-toolkit` to prepare for my fall Town Meeting in Natick. Identify what is ready for review, which sources are missing, and what to put in the chair’s session file.” |
+| [`massachusetts-town-meeting-index`](plugins/moderator-toolkit/skills/massachusetts-town-meeting-index/SKILL.md) | Finds and refreshes the official publication locations for warrants, supporting materials, outcomes, and committee reports. | “Use `massachusetts-town-meeting-index` to find Lexington’s current warrant, action archive, and Appropriation Committee reports. Check whether the links still resolve.” |
+| [`meeting-sources`](plugins/moderator-toolkit/skills/meeting-sources/SKILL.md) | Gathers the official documents for a specific meeting and records their origin, versions, and checksums. | “Use `meeting-sources` to assemble the issued warrant, recommendation book, motions, and clerk minutes for Acushnet’s June 29, 2026 meeting. Mark which records you can verify.” |
+| [`article-scope-review`](plugins/moderator-toolkit/skills/article-scope-review/SKILL.md) | Compares a proposed motion or amendment with the actual warrant notice and identifies scope questions. | “Use `article-scope-review` to compare the attached substitute motion with Article 7 as issued. Show what each clause changes and identify the questions I should resolve before accepting the motion.” |
+| [`procedural-research`](plugins/moderator-toolkit/skills/procedural-research/SKILL.md) | Researches a floor question against current law, the town’s adopted rules, and authorized local references. | “Use `procedural-research` to research a motion to reconsider after the original vote was announced. Use our adopted rules and cite the authorities that control the timing.” |
+| [`prop-2-5-article-review`](plugins/moderator-toolkit/skills/prop-2-5-article-review/SKILL.md) | Traces how a warrant article and proposed motion relate to Proposition 2½, borrowing, and any ballot question. | “Use `prop-2-5-article-review` to review our school construction borrowing article and draft ballot question. Identify what Town Meeting would authorize and which conditions depend on the election.” |
+| [`session-preparation`](plugins/moderator-toolkit/skills/session-preparation/SKILL.md) | Produces a session plan, article briefs, floor scripts, and a list of unresolved decisions. | “Use `session-preparation` to draft the first night’s agenda and chair notes from the reviewed warrant and motions. Flag consent items and decisions that need procedural review.” |
+| [`meeting-closeout`](plugins/moderator-toolkit/skills/meeting-closeout/SKILL.md) | Reconciles the votes and adopted language with official minutes and records the follow-up. | “Use `meeting-closeout` to compare the clerk’s final minutes with the motion log. Record the adopted text, amendments, vote count, and any follow-up for each article.” |
+| [`tmt4-reference`](plugins/moderator-toolkit/skills/tmt4-reference/SKILL.md) | Audits and searches the moderator’s authorized local TMT4 OCR with page-level review status. | “Use `tmt4-reference` to find the discussion of reconsideration in my local copy. Cite the printed page and tell me whether the passage was checked against the scan.” |
+
 ## Private references
 
 Each moderator supplies an authorized local copy of Town Meeting Time. Root `tmt4/` and `.private/` are ignored local storage. No scans, book text, corrections, indexes, personal provenance, or private working papers are included in the plugin. See [TMT4 setup](data/sources/tmt4.md).
 
 The former automatic private-history export pipeline is retired. Historical public claims must be supported independently by official published evidence. Existing local legacy artifacts have been preserved in ignored storage; do not run legacy scripts as an export workflow.
 
-## Development
+## Python and dependencies
+
+Use native Python 3.10 or newer for the optional command-line tools. See the [Python downloads](https://www.python.org/downloads/) and [platform setup instructions](docs/setup.md).
+
+Install the base dependency in a virtual environment using `python -m pip install -r requirements.txt`. [requirements.txt](requirements.txt) specifies `pypdf>=6.0,<7.0` for extracting text from PDFs. [pypdf on PyPI](https://pypi.org/project/pypdf/)
+
+Private image OCR is optional:
+
+- Install `Pillow` and `pillow-heif` with `python -m pip install Pillow pillow-heif` for the comparison OCR command. [Pillow](https://pypi.org/project/Pillow/) · [pillow-heif](https://pypi.org/project/pillow-heif/)
+- Install the `tesseract` executable and its English language data and make the executable available on `PATH`. [Tesseract installation](https://tesseract-ocr.github.io/tessdoc/Installation.html)
+- The primary macOS OCR script uses the Swift toolchain and Apple Vision. [Apple Vision text recognition](https://developer.apple.com/documentation/vision/recognizing-text-in-images)
+
+## Run the tools locally
+
+From the checkout:
 
 ```sh
-python3 -m unittest discover -s tools -p 'test_*.py'
-python3 tools/build_plugin.py
+python -m pip install -r requirements.txt
+python tools/check.py
+python tools/build_town_reports.py --town-id acushnet --town-name Acushnet
 ```
 
-The build uses an explicit file allowlist and emits only the plugin archive. It never archives the repository as a whole. The archive contains tools and instructions, not meeting records or private reference data. No installation, publication or release is performed by the build command.
-
-Existing meeting examples remain repository working materials; generated summaries and parser output require source review. See [remaining development work](TODO.md).
+The last command rebuilds the HTML report and Markdown moderator packet from Acushnet’s cached meeting files. Use `--town-id natick --town-name Natick` for the original reference town. The [workflow](docs/workflow.md) describes extraction and local moderator sign-off.
 
 ## License
 

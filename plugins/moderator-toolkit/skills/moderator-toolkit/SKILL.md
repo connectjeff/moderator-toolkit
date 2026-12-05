@@ -9,6 +9,7 @@ Establish the town, meeting instance, open or representative form, preparation s
 
 Route the concrete work to the related skill:
 
+- [Massachusetts source index](../massachusetts-town-meeting-index/SKILL.md) finds or refreshes official publication links across Town Meeting municipalities.
 - [Meeting sources](../meeting-sources/SKILL.md): collect and parse official meeting documents.
 - [Article scope review](../article-scope-review/SKILL.md): compare an actual warrant article with a proposed motion or amendment.
 - [Proposition 2½ article review](../prop-2-5-article-review/SKILL.md): connect a warrant article or motion with overrides, exclusions, appropriations and ballot votes.

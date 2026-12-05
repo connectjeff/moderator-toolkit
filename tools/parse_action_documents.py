@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from meeting_review import action_kind
+
 import argparse
 import csv
 import json
@@ -227,7 +229,7 @@ def parse_source(source: dict[str, object], meeting_dir: Path) -> tuple[list[dic
     local_path = str(source.get("local_path") or "")
     if local_path.casefold().endswith(".csv"):
         return parse_csv_vote_source(source, meeting_dir)
-    if "session" not in title.casefold():
+    if "session" not in title.casefold() and source.get("document_kind") != "town_meeting_minutes":
         return [], {
             "source_id": source["id"],
             "title": source["title"],
@@ -235,7 +237,7 @@ def parse_source(source: dict[str, object], meeting_dir: Path) -> tuple[list[dic
             "outcome_count": 0,
         }
     text_path = source.get("text_path")
-    if not text_path:
+    if not text_path or not (meeting_dir / str(text_path)).is_file():
         return [], {
             "source_id": source["id"],
             "title": source["title"],
@@ -257,7 +259,7 @@ def parse_source(source: dict[str, object], meeting_dir: Path) -> tuple[list[dic
 
 def parse_csv_vote_source(source: dict[str, object], meeting_dir: Path) -> tuple[list[dict[str, object]], dict[str, object]]:
     local_path = source.get("local_path")
-    if not local_path:
+    if not local_path or not (meeting_dir / str(local_path)).is_file():
         return [], {
             "source_id": source["id"],
             "title": source["title"],
@@ -314,6 +316,10 @@ def parse_actions(manifest_path: Path) -> dict[str, object]:
         if source.get("category") != "minutes_or_actions" or not source_is_usable_action_source(source):
             continue
         parsed_outcomes, summary = parse_source(source, meeting_dir)
+        for sequence, outcome in enumerate(parsed_outcomes, start=1):
+            outcome["source_provenance"] = source_provenance(source)
+            outcome["source_sequence"] = sequence
+            outcome["action_kind"] = action_kind(outcome)
         outcomes.extend(parsed_outcomes)
         source_summaries.append(summary)
 

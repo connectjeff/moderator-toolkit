@@ -9,11 +9,14 @@ import json
 import os
 import re
 import shutil
-import stat
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from urllib.parse import quote
+
+from generate_article_briefs import article_filename
+from generate_meeting_reports import rebase_report_links
 
 
 WORKING_ARTIFACTS = (
@@ -38,13 +41,7 @@ def write_json(path: Path, payload: object) -> None:
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def remove_readonly_and_retry(function: object, path: str, _: object) -> None:
-    """Allow generated bundles in read-only-marked synced folders to be replaced."""
-    os.chmod(path, stat.S_IWRITE)
-    function(path)  # type: ignore[operator]
-
-
-def parsed_text_source(manifest: dict[str, object], category: str) -> str:
+def parsed_text_source(manifest: dict[str, object], category: str) -> str | None:
     candidates = [
         source
         for source in manifest.get("sources", [])
@@ -55,37 +52,45 @@ def parsed_text_source(manifest: dict[str, object], category: str) -> str:
         and (source.get("official") or source.get("accepted_unofficial"))
     ]
     if not candidates:
-        raise ValueError(f"no parsed {category} text source is available")
+        return None
     official = [source for source in candidates if source.get("official")]
     selected = (official or candidates)[0]
     return str(selected["text_path"])
 
 
 def run_tool(repo_root: Path, script: str, *arguments: str) -> None:
-    command = [sys.executable, str(repo_root / "tools" / script), *arguments]
-    completed = subprocess.run(command, cwd=repo_root, check=False)
-    if completed.returncode:
-        raise RuntimeError(f"{script} exited with status {completed.returncode}")
+    if sys.platform == "emscripten":
+        raise RuntimeError("Town report builds require native Python.")
+    subprocess.run(
+        [sys.executable, str(repo_root / "tools" / script), *arguments],
+        cwd=repo_root, check=True,
+    )
+
+
+def parse_meeting_input(repo_root: Path, meeting_dir: Path, manifest: dict,
+                        category: str, script: str, output: Path) -> None:
+    source = parsed_text_source(manifest, category)
+    meeting_id = str(manifest.get("meeting_id", meeting_dir.name))
+    if source is None or not (meeting_dir / source).is_file():
+        message = f"No readable parsed {category} source is available."
+        write_json(output, {"meeting_id": meeting_id, "articles": [],
+                            "open_items": [message], "warnings": [message]})
+        return
+    warrant_layout = str(manifest.get("warrant_layout", "natick"))
+    layout = ["--layout", warrant_layout] if category == "warrant" else []
+    if category == "finance_committee" and warrant_layout == "generic":
+        layout = ["--layout", "generic"]
+    run_tool(repo_root, script, "--meeting-id", meeting_id, *layout,
+             "--input", str(meeting_dir / source), "--output", str(output))
 
 
 def rebuild_meeting(repo_root: Path, meeting_dir: Path) -> None:
     manifest_path = meeting_dir / "manifest.json"
     manifest = load_json(manifest_path)
-    warrant_text = meeting_dir / parsed_text_source(manifest, "warrant")
-    fincom_text = meeting_dir / parsed_text_source(manifest, "finance_committee")
     working = meeting_dir / "working"
     articles = meeting_dir / "articles"
-
-    run_tool(
-        repo_root,
-        "parse_warrant_articles.py",
-        "--meeting-id",
-        str(manifest.get("meeting_id", meeting_dir.name)),
-        "--input",
-        str(warrant_text),
-        "--output",
-        str(working / "warrant-articles.json"),
-    )
+    parse_meeting_input(repo_root, meeting_dir, manifest, "warrant",
+                        "parse_warrant_articles.py", working / "warrant-articles.json")
     run_tool(
         repo_root,
         "build_article_source_index.py",
@@ -94,16 +99,8 @@ def rebuild_meeting(repo_root: Path, meeting_dir: Path) -> None:
         "--output",
         str(working / "article-source-index.json"),
     )
-    run_tool(
-        repo_root,
-        "parse_fincom_recommendations.py",
-        "--meeting-id",
-        str(manifest.get("meeting_id", meeting_dir.name)),
-        "--input",
-        str(fincom_text),
-        "--output",
-        str(working / "fincom-recommendations.json"),
-    )
+    parse_meeting_input(repo_root, meeting_dir, manifest, "finance_committee",
+                        "parse_fincom_recommendations.py", working / "fincom-recommendations.json")
     run_tool(
         repo_root,
         "parse_motion_documents.py",
@@ -137,17 +134,6 @@ def rebuild_meeting(repo_root: Path, meeting_dir: Path) -> None:
         str(articles),
     )
     run_tool(repo_root, "generate_meeting_reports.py", str(meeting_dir))
-
-
-def rebase_report_links(report: str, meeting_dir: Path, package_dir: Path) -> str:
-    source_prefix = os.path.relpath(meeting_dir, package_dir).replace(os.sep, "/")
-    encoded_prefix = quote(source_prefix)
-    for local_root in ("sources/", "working/"):
-        report = report.replace(
-            f'href="{quote(local_root)}',
-            f'href="{encoded_prefix}/{quote(local_root)}',
-        )
-    return report
 
 
 def artifact_summary(meeting_dir: Path) -> dict[str, object]:
@@ -192,6 +178,7 @@ Source meeting workspace: [{source_path}]({quote(source_path)})
 
 - [Moderator report](report.html)
 - [Article briefs](articles/)
+- [Markdown moderator packet](moderator-packet.md)
 - [Machine-readable review data](review-data/)
 - [Build summary](build-summary.json)
 
@@ -212,13 +199,37 @@ These artifacts are generated drafts. Review open items, source provenance, pars
 
 def package_meeting(meeting_dir: Path, reports_root: Path) -> tuple[Path, dict[str, object]]:
     summary = artifact_summary(meeting_dir)
-    package_dir = reports_root / slugify(str(summary["meeting_id"]))
-    if package_dir.exists():
-        shutil.rmtree(package_dir, onerror=remove_readonly_and_retry)
-    package_dir.mkdir(parents=True)
+    slug = slugify(str(summary["meeting_id"]))
+    if not slug:
+        raise ValueError("Meeting ID must contain letters or digits.")
+    package_dir = reports_root / slug
+    reports_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=reports_root) as staging:
+        staged = Path(staging) / "bundle"
+        write_package(meeting_dir, staged, package_dir, summary)
+        previous = Path(staging) / "previous"
+        if package_dir.exists():
+            package_dir.rename(previous)
+        try:
+            staged.rename(package_dir)
+        except BaseException:
+            if previous.exists():
+                previous.rename(package_dir)
+            raise
+    return package_dir, summary
 
-    shutil.copytree(meeting_dir / "articles", package_dir / "articles")
-    review_data = package_dir / "review-data"
+
+def write_package(meeting_dir: Path, staged: Path, package_dir: Path, summary: dict) -> None:
+    articles_dir = staged / "articles"
+    articles_dir.mkdir(parents=True)
+    warrant = load_json(meeting_dir / "working" / "warrant-articles.json")
+    for article in warrant["articles"]:
+        filename = article_filename(article)
+        source = meeting_dir / "articles" / filename
+        if source.is_symlink():
+            raise ValueError(f"Article brief is a symlink: {filename}")
+        shutil.copy2(source, articles_dir / filename)
+    review_data = staged / "review-data"
     review_data.mkdir()
     shutil.copy2(meeting_dir / "manifest.json", review_data / "manifest.json")
     for name in WORKING_ARTIFACTS:
@@ -226,7 +237,11 @@ def package_meeting(meeting_dir: Path, reports_root: Path) -> tuple[Path, dict[s
 
     report = (meeting_dir / "report.html").read_text(encoding="utf-8")
     report = rebase_report_links(report, meeting_dir, package_dir)
-    (package_dir / "report.html").write_text(report, encoding="utf-8")
+    (staged / "report.html").write_text(report, encoding="utf-8")
+    sections = [f"# {summary['meeting_id']} moderator packet"]
+    for article in warrant["articles"]:
+        sections.append((articles_dir / article_filename(article)).read_text(encoding="utf-8").rstrip())
+    (staged / "moderator-packet.md").write_text("\n\n---\n\n".join(sections) + "\n", encoding="utf-8")
 
     source_path = os.path.relpath(meeting_dir, package_dir).replace(os.sep, "/")
     summary["generated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -234,13 +249,13 @@ def package_meeting(meeting_dir: Path, reports_root: Path) -> tuple[Path, dict[s
     summary["artifact_files"] = [
         "README.md",
         "report.html",
+        "moderator-packet.md",
         "articles/",
         "review-data/",
         "build-summary.json",
     ]
-    write_json(package_dir / "build-summary.json", summary)
-    (package_dir / "README.md").write_text(package_readme(summary, source_path), encoding="utf-8")
-    return package_dir, summary
+    write_json(staged / "build-summary.json", summary)
+    (staged / "README.md").write_text(package_readme(summary, source_path), encoding="utf-8")
 
 
 def write_index(reports_root: Path, town_name: str, packages: list[tuple[Path, dict[str, object]]]) -> None:
@@ -295,7 +310,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--town-id", required=True, help="Filesystem-safe town id, such as 'natick'.")
     parser.add_argument("--town-name", required=True, help="Town name as recorded in meeting manifests.")
-    parser.add_argument("--meetings-root", default="data/meetings")
+    parser.add_argument("--meetings-root", help="Defaults to the town's meetings directory, or data/meetings.")
     parser.add_argument("--reports-root", help="Defaults to data/towns/<town-id>/reports.")
     parser.add_argument("--meeting", action="append", help="Only build this meeting id; may be repeated.")
     parser.add_argument("--package-only", action="store_true", help="Package existing artifacts without rerunning parsers.")
@@ -303,9 +318,16 @@ def main() -> int:
 
     repo_root = Path.cwd()
     reports_root = Path(args.reports_root or f"data/towns/{args.town_id}/reports")
+    if args.meetings_root is None:
+        town_meetings = Path("data/towns") / args.town_id / "meetings"
+        args.meetings_root = town_meetings if town_meetings.is_dir() else "data/meetings"
     meetings = meeting_dirs(args)
     if not meetings:
         parser.error("no matching meeting manifests found")
+
+    slugs = [slugify(str(load_json(path / "manifest.json").get("meeting_id", path.name))) for path in meetings]
+    if not all(slugs) or len(set(slugs)) != len(slugs):
+        parser.error("meeting IDs must produce distinct, nonempty report directory names")
 
     packages = []
     for meeting_dir in meetings:

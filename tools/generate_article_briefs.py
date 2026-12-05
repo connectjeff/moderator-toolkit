@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from meeting_review import disposition_label, review_statuses
+
 
 FOR_PATTERNS = (
     "support",
@@ -236,8 +238,8 @@ def action_rows(article_actions: list[dict[str, object]]) -> str:
     for action in article_actions:
         provenance = action.get("source_provenance")
         source_title = str(action.get("source_title") or action.get("source_id"))
-        if provenance == "accepted_unofficial":
-            source_title = f"{source_title} (accepted unofficial)"
+        authority = {"official": "official", "accepted_unofficial": "accepted unofficial"}
+        source_title = f"{source_title} ({authority.get(provenance, 'authority needs review')})"
         rows.append(
             f"| {action.get('status') or 'Needs review'} | {action.get('motion_label') or 'Main/unspecified'} | {action.get('vote_threshold') or 'Needs review'} | {action.get('vote_count') or 'Needs review'} | {source_title} |"
         )
@@ -258,6 +260,13 @@ def action_details(article_actions: list[dict[str, object]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def article_filename(article: dict[str, object]) -> str:
+    article_id = str(article["article"])
+    if not re.fullmatch(r"[0-9]+[A-Za-z]?", article_id):
+        raise ValueError(f"Invalid article ID: {article_id}")
+    return f"article-{article_id.zfill(2)}-{slugify(str(article['title']), 'untitled')}.md"
+
+
 def brief_markdown(
     meeting_id: str,
     article: dict[str, object],
@@ -268,6 +277,7 @@ def brief_markdown(
     fincom: dict[str, object] | None,
     fincom_by_article: dict[str, dict[str, object]],
     fincom_warnings: list[str],
+    review_status: str = "Draft · Review required",
 ) -> str:
     all_sources = meeting_sources + article_sources
     article_id = str(article["article"])
@@ -277,7 +287,7 @@ Meeting: `{meeting_id}`
 Article: `{article['article']}`
 Title: {article['title']}
 Sponsor: {article.get('sponsor') or 'Needs review'}
-Status: `draft`
+Status: {review_status}
 
 ## Official Sources
 
@@ -314,6 +324,8 @@ These sources are not official final-action records, but are accepted under the 
 
 {finance_section(article_id, fincom_by_article, fincom_warnings)}
 ## Final Action
+
+{disposition_label(article_actions)}
 
 | Status | Motion | Vote Threshold | Vote Count | Source |
 | --- | --- | --- | --- | --- |
@@ -391,7 +403,12 @@ def main() -> int:
     parser.add_argument("--motions")
     parser.add_argument("--actions")
     parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--review-file", type=Path)
+    parser.add_argument("--meeting-dir", type=Path)
     args = parser.parse_args()
+    if args.review_file and args.meeting_dir is None:
+        parser.error("--review-file requires --meeting-dir")
+    reviews = review_statuses(args.meeting_dir, args.review_file)
 
     warrant_articles = json.loads(Path(args.warrant_articles).read_text(encoding="utf-8"))
     source_index = json.loads(Path(args.article_source_index).read_text(encoding="utf-8"))
@@ -406,7 +423,7 @@ def main() -> int:
     generated = 0
     for article in warrant_articles["articles"]:
         article_id = str(article["article"])
-        filename = f"article-{article_id.zfill(2)}-{slugify(str(article['title']), 'untitled')}.md"
+        filename = article_filename(article)
         output_path = output_dir / filename
         content = brief_markdown(
                 str(warrant_articles["meeting_id"]),
@@ -418,6 +435,7 @@ def main() -> int:
                 fincom,
                 fincom_by_article,
                 fincom_warnings,
+                reviews.get(article_id, "Draft · Review required"),
             )
         content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
         output_path.write_text(content, encoding="utf-8")

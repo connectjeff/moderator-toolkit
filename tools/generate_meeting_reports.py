@@ -6,10 +6,14 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
+
+from generate_article_briefs import article_filename
+from meeting_review import disposition_label, review_statuses
 
 
 REPORT_CSS = """
@@ -214,6 +218,22 @@ def excerpt(value: object, limit: int = 300) -> str:
     return compacted[: limit - 3].rsplit(" ", 1)[0] + "..."
 
 
+def rebase_report_links(report: str, meeting_dir: Path, package_dir: Path, *, keep_packaged_briefs: bool = True) -> str:
+    source_prefix = os.path.relpath(meeting_dir, package_dir).replace(os.sep, "/")
+    encoded_prefix = quote(source_prefix)
+
+    def rebase(match: re.Match[str]) -> str:
+        href = match.group(1)
+        url = urlsplit(href)
+        if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
+            return match.group(0)
+        if keep_packaged_briefs and url.path.startswith("articles/"):
+            return match.group(0)
+        return f'href="{encoded_prefix}/{href}"'
+
+    return re.sub(r'href="([^"]*)"', rebase, report)
+
+
 def href(path_or_url: str) -> str:
     if not path_or_url:
         return ""
@@ -236,12 +256,8 @@ def badge(value: object, warn: bool = False) -> str:
 
 
 def article_file(meeting_dir: Path, article: dict[str, object]) -> str:
-    article_id = text(article.get("article"))
-    pattern = f"article-{article_id.zfill(2)}-*.md"
-    matches = sorted((meeting_dir / "articles").glob(pattern))
-    if matches:
-        return str(matches[0].relative_to(meeting_dir))
-    return ""
+    path = Path("articles") / article_filename(article)
+    return path.as_posix() if (meeting_dir / path).is_file() else ""
 
 
 def category_label(category: str) -> str:
@@ -515,13 +531,6 @@ def recommendation_label(fincom: dict[str, object] | None) -> str:
     return f"{rec} ({vote})" if vote else rec
 
 
-def action_label(actions: list[dict[str, object]]) -> str:
-    if not actions:
-        return "No parsed final action"
-    primary = actions[0]
-    status = text(primary.get("status"), "Needs review")
-    vote = text(primary.get("vote_count"))
-    return f"{status} ({vote})" if vote else status
 
 
 def motion_label(motions: list[dict[str, object]]) -> str:
@@ -623,6 +632,7 @@ def article_section(
     motions: list[dict[str, object]],
     actions: list[dict[str, object]],
     meeting_has_actions: bool,
+    review_status: str,
 ) -> str:
     article_id = text(article.get("article"))
     brief_path = article_file(meeting_dir, article)
@@ -639,13 +649,13 @@ def article_section(
 <article class="article" id="article-{esc(article_id)}">
   <div class="article-title">
     <h3>{link(f"Article {article_id}: {text(article.get('title'), 'Untitled')}", brief_path)}</h3>
-    <span>{badge(text(article.get('status'), 'draft'))}</span>
+    <span>{badge(review_status)}</span>
   </div>
   <div class="summary">
     <div class="field"><label>Sponsor</label>{esc(article.get('sponsor', 'Needs review'))}</div>
     <div class="field"><label>Finance Committee</label>{esc(recommendation_label(fincom))}</div>
     <div class="field"><label>Motions</label>{esc(motion_summary)}</div>
-    <div class="field"><label>Final Action</label>{esc(action_label(actions))}</div>
+    <div class="field"><label>Final Action</label>{esc(disposition_label(actions))}</div>
   </div>
   <p><strong>Warrant request:</strong> {esc(excerpt(article.get('warrant_text'), 500))}</p>
   <div class="trace"><strong>Article-specific traceability:</strong>{article_trace(article_sources, motions)}</div>
@@ -665,20 +675,30 @@ def dashboard_rows(
     for article in articles:
         article_id = text(article.get("article"))
         brief_path = article_file(meeting_dir, article)
+        actions = actions_by_article.get(article_id, [])
+        disposition = disposition_label(actions)
+        needs_review = not actions or "review" in disposition.casefold()
+        attention = bool(floor_attention_items(
+            fincom_by_article.get(article_id), motions_by_article.get(article_id, []),
+            actions, bool(actions_by_article),
+        ))
         rows.append(
-            "<tr>"
+            f'<tr data-motions="{str(bool(motions_by_article.get(article_id))).lower()}" '
+            f'data-fincom="{str(bool(fincom_by_article.get(article_id))).lower()}" '
+            f'data-review="{str(needs_review).lower()}" data-attention="{str(attention).lower()}">'
             f"<td>{link(article_id, brief_path)}</td>"
             f"<td>{esc(article.get('title'))}</td>"
             f"<td>{esc(article.get('sponsor', 'Needs review'))}</td>"
             f"<td>{esc(recommendation_label(fincom_by_article.get(article_id)))}</td>"
             f"<td>{esc(motion_label(motions_by_article.get(article_id, [])))}</td>"
-            f"<td>{esc(action_label(actions_by_article.get(article_id, [])))}</td>"
+            f"<td>{esc(disposition)}</td>"
             "</tr>"
         )
     return "\n".join(rows)
 
 
-def generate_report(meeting_dir: Path) -> Path:
+def generate_report(meeting_dir: Path, review_file: Path | None = None, output: Path | None = None) -> Path:
+    reviews = review_statuses(meeting_dir, review_file)
     manifest = load_json(meeting_dir / "manifest.json", {})
     warrant = load_json(meeting_dir / "working" / "warrant-articles.json", {"articles": []})
     fincom = load_json(meeting_dir / "working" / "fincom-recommendations.json", {"articles": [], "warnings": []})
@@ -730,6 +750,7 @@ def generate_report(meeting_dir: Path) -> Path:
             motions_by_article.get(text(article.get("article")), []),
             actions_by_article.get(text(article.get("article")), []),
             article_outcome_count > 0,
+            reviews.get(text(article.get("article")), "Draft · Review required"),
         )
         for article in articles
     )
@@ -791,6 +812,14 @@ def generate_report(meeting_dir: Path) -> Path:
         <p>{badge(parsed_count)} parsed source records {badge(accepted_count)} accepted unofficial records {badge(problem_count, problem_count > 0)} source or review flags</p>
       </div>
       <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
         <table>
           <thead>
             <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
@@ -824,10 +853,22 @@ def generate_report(meeting_dir: Path) -> Path:
   <footer>
     Generated from local project artifacts. Outcome records: {outcome_count}. Source policy: {esc(manifest.get('source_policy', 'not recorded'))}.
   </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {{
+      for (const row of document.querySelectorAll("tr[data-review]")) {{
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }}
+    }});
+  </script>
 </body>
 </html>
 """
-    output = meeting_dir / "report.html"
+    if output is None:
+        output = meeting_dir / "report.html"
+    else:
+        report = rebase_report_links(report, meeting_dir, output.parent, keep_packaged_briefs=False)
+        output.parent.mkdir(parents=True, exist_ok=True)
     report = "\n".join(line.rstrip() for line in report.splitlines()) + "\n"
     output.write_text(report, encoding="utf-8")
     return output
@@ -843,12 +884,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("meeting_dir", nargs="*", help="Meeting folder(s), such as 'data/meetings/SATM 2026'.")
     parser.add_argument("--all", action="store_true", help="Generate reports for every meeting under data/meetings.")
+    parser.add_argument("--review-file", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not args.all and not args.meeting_dir:
         parser.error("provide one or more meeting folders, or use --all")
 
-    for meeting_dir in meeting_dirs_from_args(args):
-        output = generate_report(meeting_dir)
+    meetings = meeting_dirs_from_args(args)
+    if (args.review_file or args.output) and len(meetings) != 1:
+        parser.error("--review-file and --output require exactly one meeting")
+    if args.review_file and args.output is None:
+        parser.error("--review-file requires an explicit --output")
+    for meeting_dir in meetings:
+        output = generate_report(meeting_dir, args.review_file, args.output)
         print(f"Generated {output}")
     return 0
 

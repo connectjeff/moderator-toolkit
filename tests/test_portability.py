@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import json
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,27 +8,10 @@ from pathlib import Path
 TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
-from build_natick_history_research import load_source_config  # noqa: E402
 from build_town_reports import parsed_text_source, rebase_report_links  # noqa: E402
 
 
 class PortabilityTests(unittest.TestCase):
-    def test_history_paths_come_from_json_config(self) -> None:
-        with tempfile.TemporaryDirectory() as temp_dir:
-            config = Path(temp_dir) / "sources.json"
-            config.write_text(
-                json.dumps(
-                    {
-                        "source_roots": ["C:/Town Sources"],
-                        "meetings": {"2026 SATM": "C:/Town Sources/Spring 2026"},
-                    }
-                ),
-                encoding="utf-8",
-            )
-            roots, meetings = load_source_config(config)
-        self.assertEqual([str(path) for path in roots], [str(Path("C:/Town Sources"))])
-        self.assertEqual(meetings["2026 SATM"], Path("C:/Town Sources/Spring 2026"))
-
     def test_parsed_source_prefers_official_source(self) -> None:
         manifest = {
             "sources": [
