@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-02 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-02 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Groton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.grotonma.gov/government/town-meeting/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 22-article warrant at 2026-05-02 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 4, Appropriate FY 2027 Contribution to the OPEB Trust Fund, Article 5, Fiscal Year 2027 Annual Operating Budget, and Article 6, Fiscal Year 2027 Capital Budget.</p>
+<p>The warrant also includes zoning and land use, led by Article 8, Community Preservation Funding Recommendations and Article 12, Amend Zoning Bylaw – Clarify Appeal Process in Site Plan Review. The warrant also includes community preservation and public facilities, led by Article 13, Funding for the Destination Groton Committee.</p>
+<p>The report includes parsed final-action records for 21 articles, making it useful for reviewing how the meeting unfolded as well as for preparation.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>22</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>21</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-01-receive-reports.md">1</a></td><td>Receive Reports</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-02-elected-officials-compensation.md">2</a></td><td>Elected Officials Compensation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-03-wage-and-classification-schedule.md">3</a></td><td>Wage and Classification Schedule</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-04-appropriate-fy-2027-contribution-to-the-opeb-trust-fund.md">4</a></td><td>Appropriate FY 2027 Contribution to the OPEB Trust Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fiscal-year-2027-annual-operating-budget.md">5</a></td><td>Fiscal Year 2027 Annual Operating Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fiscal-year-2027-capital-budget.md">6</a></td><td>Fiscal Year 2027 Capital Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-07-community-preservation-funding-accounts.md">7</a></td><td>Community Preservation Funding Accounts</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-08-community-preservation-funding-recommendations.md">8</a></td><td>Community Preservation Funding Recommendations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-09-special-act-to-exempt-certain-uncontrollable-costs-from-the-tax-levy.md">9</a></td><td>Special Act to Exempt Certain Uncontrollable Costs from the Tax Levy</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-10-amend-chapter-168-of-the-general-bylaws-stretch-energy-code.md">10</a></td><td>Amend Chapter 168 of the General Bylaws – Stretch Energy Code</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-11-squannacook-river-dam-repair.md">11</a></td><td>Squannacook River Dam Repair</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-12-amend-zoning-bylaw-clarify-appeal-process-in-site-plan-review.md">12</a></td><td>Amend Zoning Bylaw – Clarify Appeal Process in Site Plan Review</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-funding-for-the-destination-groton-committee.md">13</a></td><td>Funding for the Destination Groton Committee</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-14-transfer-within-the-water-enterprise-fund.md">14</a></td><td>Transfer within the Water Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-15-transfer-within-the-center-sewer-enterprise-fund.md">15</a></td><td>Transfer Within the Center Sewer Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-16-transfer-within-the-four-corners-sewer-enterprise-fund.md">16</a></td><td>Transfer Within the Four Corners Sewer Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-17-prior-year-bills.md">17</a></td><td>Prior Year Bills</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-18-appropriate-money-to-offset-the-snow-and-ice-deficit.md">18</a></td><td>Appropriate Money to Offset the Snow and Ice Deficit</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-19-debt-service-for-middle-school-track.md">19</a></td><td>Debt Service for Middle School Track</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-20-funding-for-main-street-traffic-study.md">20</a></td><td>Funding for Main Street Traffic Study</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="false" data-attention="false"><td><a href="articles/article-21-appropriation-to-fund-town-forest-expenses.md">21</a></td><td>Appropriation to Fund Town Forest Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-establishing-limits-for-the-various-revolving-funds.md">22</a></td><td>Establishing Limits for the Various Revolving Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-receive-reports.md">Article 1: Receive Reports</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to receive the report of the Select Board and other Town Officers and Committees, or to take any other action relative thereto. Select Board Select Board: Recommended Unanimously Finance Committee: No Position Summary: To hear reports of Town Boards, Committees and Commissions and to accept the annual report and other reports that may be presented to Town Meeting. _________________________</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-elected-officials-compensation.md">Article 2: Elected Officials Compensation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the compensation for the elected officials of the Town for the ensuing year, or to take any other action relative thereto. Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: To provide compensation for elected officials as proposed by the Town Manager. The Town Moderator is proposed to receive a salary of $1,000 in FY 2027. _________________________</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-wage-and-classification-schedule.md">Article 3: Wage and Classification Schedule</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend and adopt for Fiscal Year 2027 the Town of Groton Wage and Classification schedule as shown in Appendix B of this Warrant, or to take any other action relative thereto. Select Board Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: The purpose of this Article is to set the wage and classification schedule for the three (3) employees (Executive Assistant to the Town Manager, Human Resources Director and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-appropriate-fy-2027-contribution-to-the-opeb-trust-fund.md">Article 4: Appropriate FY 2027 Contribution to the OPEB Trust Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, and/or borrow pursuant to any applicable statute, a sum or sums of money, to be expended by the Town Manager, to be added to the Other Post- Employment Benefits Liability Trust Fund as authorized by Chapter 32B, Section 20, of the Massachusetts General Laws, or to take any other action relative thereto. Select Board Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fiscal-year-2027-annual-operating-budget.md">Article 5: Fiscal Year 2027 Annual Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, and/or borrow pursuant to any applicable statute, a sum or sums of money as may be necessary to defray the expenses of the Town for the next Fiscal Year (2027), and act upon the budget of the Finance Committee, or to take any other action relative thereto. Finance Committee Select Board Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: In accordance with...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fiscal-year-2027-capital-budget.md">Article 6: Fiscal Year 2027 Capital Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, and/or borrow pursuant to any applicable statute, a sum or sums of money, to be expended by the Town Manager in Fiscal Year 2026 and thereafter, for the purpose of funding the Fiscal Year 2027 Capital Budget, or to take any other action relative thereto. Town Manager Summary: The following is the proposed Town Manager’s Capital Budget for Fiscal Year 2027: 2026 Spring Town Meeting Warrant Item #1 –...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-community-preservation-funding-accounts.md">Article 7: Community Preservation Funding Accounts</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to make the following appropriations from the Community Preservation Fund: Allocation of Community Preservation Funds to the following sub accounts: CPC Operating Expenses: $ 34,000 Open Space and Recreation Reserve: $ 113,500 Historic Resource Reserve: $ 113,500 Community Housing Reserve: $ 113,500 Unallocated Reserve: $ 760,500 Total $1,135,000 or to take any other action relative thereto. Community Preservation Committee Select Board: Recommended Unanimously...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-community-preservation-funding-recommendations.md">Article 8: Community Preservation Funding Recommendations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt and approve the recommendations of the Community Preservation Committee for Fiscal Year 2027, and vote to implement such recommendations by appropriating a sum or sums of money from the Community Preservation Fund established pursuant to Chapter 44B of the Massachusetts General Laws, and by authorizing the Select Board, with the approval of the Community Preservation Committee, to acquire, by gift, purchase, or eminent domain, such real property...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: QUANTUM OF MOTION 1: 2/3rds Majority VOTE: Yes: 203…No: 230 Motion 1 of Article 8 failed to pass by a 2/3rds majority.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-special-act-to-exempt-certain-uncontrollable-costs-from-the-tax-levy.md">Article 9: Special Act to Exempt Certain Uncontrollable Costs from the Tax Levy</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the General Court of the Commonwealth of Massachusetts for a special act entitled “An Act Relative to Adjusting the Municipal Tax Levy Limit for the Town of Groton to Exempt Certain Uncontrollable Costs” as follows: An Act Relative to Adjusting the Municipal Tax Levy Limit for the Town of Groton to Exempt Certain Uncontrollable Costs Be it enacted by the Senate and House of Representatives in General Court assembled, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Yes: 324…No: 17 23 | P a g e Article 9 was indefinitely postponed.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-chapter-168-of-the-general-bylaws-stretch-energy-code.md">Article 10: Amend Chapter 168 of the General Bylaws – Stretch Energy Code</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt the Municipal Opt-in Specialized Stretch Energy Code, specifically 225 CMR 22 and 225 CMR 23, including Appendices RC and CC, and including future editions, amendments, or modifications thereto, to regulate the design and construction of buildings for the effective use of energy and reduction of greenhouse gas emissions, and to amend the Code of the Town of Groton by deleting Chapter 168, Stretch Energy Code, in its entirety, and inserting in its place...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Yes: 150…No: 200 Article 10 failed by a majority.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-squannacook-river-dam-repair.md">Article 11: Squannacook River Dam Repair</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, including Community Preservation funds, and/or borrow pursuant to any applicable statute, a sum or sums of money to be expended by the Town Manager for the repair of the Squannacook River Dam, including all incidental and related costs, and further, to authorize the Select Board to acquire, by gift, purchase, or eminent domain such land and easements that may be necessary to complete said project and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Yes: 136…No: 173 The vote to allow the non-voter to address the assembly failed by a majority.</li><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Yes: 112…No: 184 The vote to allow the non-voter to address the assembly failed by a majority.</li><li>Final action record may affect retrospective review: QUANTUM: 2/3s Majority VOTE: Yes: 125…No: 182 Article 11 failed to pass by a 2/3rds majority.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-amend-zoning-bylaw-clarify-appeal-process-in-site-plan-review.md">Article 12: Amend Zoning Bylaw – Clarify Appeal Process in Site Plan Review</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Groton, Chapter 218 Zoning, by adding the following in Section 218-2.5.D(2): (d) Within 90 days of the close of the public hearing, the Planning Board shall vote on a decision and authorize the filing of a written decision with the Town Clerk within 14 days. (e) Any person aggrieved by a decision of the Planning Board as site plan approval authority may appeal such decision as provided in MGL c. 40A, Section 17, within 20 days...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-funding-for-the-destination-groton-committee.md">Article 13: Funding for the Destination Groton Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, and/or borrow pursuant to any applicable statute, a sum or sums of money, to be expended by the Town Manager in Fiscal Year 2027, for the purpose of providing funding for the Destination Groton Committee to carry out the Charge of the Committee, and all costs associated and related thereto, or to take any other action relative thereto. Destination Groton Committee Select Board: Recommended Unanimously...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-transfer-within-the-water-enterprise-fund.md">Article 14: Transfer within the Water Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer a sum or sums of money from the Water Enterprise Fund Surplus to the Fiscal Year 2026 Water Department Operating Budget, or to take any other action relative thereto. Board of Water Commissioners Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: This article allows the Water Department to transfer money from its surplus account to cover any deficit in the Fiscal Year 2026 Water Department Budget. This Article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: MOTION: A motion was made and seconded that this Article be indefinitely postponed.</li><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Article 14 was indefinitely postponed via consent agenda.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-transfer-within-the-center-sewer-enterprise-fund.md">Article 15: Transfer Within the Center Sewer Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer a sum or sums of money from the Center Sewer Enterprise Fund Surplus to the Fiscal Year 2026 Center Sewer Enterprise Department Budget, or to take any other action relative thereto. Board of Sewer Commissioners Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: This article allows the Sewer Department to transfer money from its surplus account to cover any deficit in the Fiscal Year 2026 Center Sewer Budget. This...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: MOTION: A motion was made and seconded that this Article be indefinitely postponed.</li><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Article 15 was indefinitely postponed via consent agenda.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-transfer-within-the-four-corners-sewer-enterprise-fund.md">Article 16: Transfer Within the Four Corners Sewer Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer a sum or sums of money from the Four Corners Sewer Enterprise Fund Surplus to the Fiscal Year 2026 Four Corners Sewer Enterprise Department Budget, or to take any other action relative thereto. Board of Sewer Commissioners Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: This article allows the Sewer Department to transfer money from its surplus account to cover any deficit in the Fiscal Year 2026 Four Corners...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: MOTION: A motion was made and seconded that this Article be indefinitely postponed.</li><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Article 16 was indefinitely postponed via consent agenda.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-prior-year-bills.md">Article 17: Prior Year Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds a sum or sums of money for the payment of unpaid bills from prior fiscal years, or to take any other action relative thereto. Select Board Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: Town Meeting approval is required to pay bills from a prior fiscal year. A list of unpaid bills will be provided at Town Meeting. _________________________ 2026 Spring Town Meeting Warrant</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: MOTION: A motion was made and seconded that this Article be indefinitely postponed.</li><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Article 17 was indefinitely postponed via consent agenda.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-appropriate-money-to-offset-the-snow-and-ice-deficit.md">Article 18: Appropriate Money to Offset the Snow and Ice Deficit</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, and/or borrow a sum or sums of money, to be expended by the Town Manager, to reduce the deficit in the Fiscal Year 2026 Snow and Ice Budget, as approved under Article 5 of the April 26, 2025 Spring Town Meeting, or to take any other action relative thereto. Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: This article will allow the Town to fund any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-debt-service-for-middle-school-track.md">Article 19: Debt Service for Middle School Track</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate and/or transfer from available funds, a sum or sums of money, pursuant to Chapter 44B, Section 5, of the Massachusetts General Laws, for debt service for Fiscal Year 2027 for the Middle School Track Project, as authorized under Article 7 of the May 1, 2021 Spring Town Meeting, or to take any other action relative thereto. Community Preservation Committee Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-funding-for-main-street-traffic-study.md">Article 20: Funding for Main Street Traffic Study</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate and/or transfer from available funds, a sum or sums of money, to be expended by the Town Manager in Fiscal Year 2026 and thereafter, to hire an engineering consultant to conduct a traffic study of the portion of Main Street under the control of the Town, and all costs associated and related thereto, or to take any other action relative thereto. Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: MOTION: A motion was made and seconded that this Article be indefinitely postponed.</li><li>Final action record may affect retrospective review: QUANTUM: Majority VOTE: Article 20 was indefinitely postponed via consent agenda.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-appropriation-to-fund-town-forest-expenses.md">Article 21: Appropriation to Fund Town Forest Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum or sums of money from Receipts Reserved for the Town Forest to Town Forest Expenses, or to take any other action relative thereto. Town Manager Select Board: Recommended Unanimously Finance Committee: Recommended Unanimously Summary: The Town Forest Committee is seeking funds to cover the cost of removing a dead stand of Red Pines that are creating a hazard in the Town Forest. The amount needed is estimated to be $12,000 based on an estimate...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-establishing-limits-for-the-various-revolving-funds.md">Article 22: Establishing Limits for the Various Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, pursuant to the provisions of G.L. c. 44 sec 53E½ and the Revolving Fund Bylaw, to amend the Revolving Fund Bylaw to add or delete any revolving account and/or to set the FY 2027 spending limits for the various revolving funds as follows: Program or Purpose FY 2027 Spending Limit Stormwater Management $20,000 Conservation Commission $50,000 Park Commission $100,000 Building Rental Fund $50,000 Affordable Housing Marketing $20,000 Home Recycling Equipment $20,000...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-175f5a0e25">
+  <h3>Town_Meeting_approved_minutes_2026-05-02_id-17197.pdf</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-02-annual/sources/minutes-or-actions-175f5a0e25.pdf">local</a> | <a href="../../meetings/2026-05-02-annual/working/extracted-text/minutes-or-actions-175f5a0e25.txt">text</a> | <a href="https://portal.grotonma.gov/storage/Town_Meeting/Minutes/Town_Meeting_approved_minutes_2026-05-02_id-17197.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-ed846e934c">
+  <h3>2026_Spring_Town_Meeting_Warrant.pdf</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-02-annual/sources/warrant-ed846e934c.pdf">local</a> | <a href="../../meetings/2026-05-02-annual/working/extracted-text/warrant-ed846e934c.txt">text</a> | <a href="https://portal.grotonma.gov/storage/Town_Meeting/Warrants/2026_Spring_Town_Meeting_Warrant.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 63. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

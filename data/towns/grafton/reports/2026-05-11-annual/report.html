@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-11 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-11 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Grafton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.grafton-ma.gov/410/Town-Meeting-Warrants">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 28-article warrant at 2026-05-11 Annual, with business spanning budgets and town finances, community preservation and public facilities, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 2, (CONSENT AGENDA 1):, Article 3, (CONSENT AGENDA 1):, and Article 8, (CONSENT AGENDA 2):.</p>
+<p>The warrant also includes community preservation and public facilities, led by Article 13, (CONSENT AGENDA 2):, Article 21, Article 21, and Article 25, Article 25. The warrant also includes governance, bylaws, and committees, led by Article 1, (CONSENT AGENDA 1):, Article 4, (CONSENT AGENDA 2):, and Article 5, (CONSENT AGENDA 2):.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>28</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-consent-agenda-1.md">1</a></td><td>(CONSENT AGENDA 1):</td><td>Finance Director Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-consent-agenda-1.md">2</a></td><td>(CONSENT AGENDA 1):</td><td>Finance Director Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-consent-agenda-1.md">3</a></td><td>(CONSENT AGENDA 1):</td><td>Finance Director Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-consent-agenda-2.md">4</a></td><td>(CONSENT AGENDA 2):</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-consent-agenda-2.md">5</a></td><td>(CONSENT AGENDA 2):</td><td>Nelson Park and Memorial Trustees Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-consent-agenda-2.md">6</a></td><td>(CONSENT AGENDA 2):</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-consent-agenda-2.md">7</a></td><td>(CONSENT AGENDA 2):</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-consent-agenda-2.md">8</a></td><td>(CONSENT AGENDA 2):</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-consent-agenda-2.md">9</a></td><td>(CONSENT AGENDA 2):</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-consent-agenda-2.md">10</a></td><td>(CONSENT AGENDA 2):</td><td>Community Preservation Committee Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-consent-agenda-2.md">11</a></td><td>(CONSENT AGENDA 2):</td><td>Community Preservation Committee Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-consent-agenda-2.md">12</a></td><td>(CONSENT AGENDA 2):</td><td>Community Preservation Committee Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-consent-agenda-2.md">13</a></td><td>(CONSENT AGENDA 2):</td><td>Community Preservation Committee Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-article-14.md">14</a></td><td>Article 14</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-article-15.md">15</a></td><td>Article 15</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-article-16.md">16</a></td><td>Article 16</td><td>Town Administrator Required Vote: Two-Thirds Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-article-17.md">17</a></td><td>Article 17</td><td>Board of Sewer Commissioners/ Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-article-18.md">18</a></td><td>Article 18</td><td>Town Administrator/ Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-article-19.md">19</a></td><td>Article 19</td><td>Town Administrator Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-article-20.md">20</a></td><td>Article 20</td><td>Blackstone Valley Vocational Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-article-21.md">21</a></td><td>Article 21</td><td>Conservation Commission Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-article-22.md">22</a></td><td>Article 22</td><td>Conservation Commission/ Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-article-23.md">23</a></td><td>Article 23</td><td>Department of Public Works Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-article-24.md">24</a></td><td>Article 24</td><td>Select Board Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-article-25.md">25</a></td><td>Article 25</td><td>Community Preservation Committee Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-article-26.md">26</a></td><td>Article 26</td><td>Community Preservation Committee Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-article-27.md">27</a></td><td>Article 27</td><td>Finance Director Required Vote: Simple Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-article-28.md">28</a></td><td>Article 28</td><td>School Department Required Vote: Two-Thirds Majority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-consent-agenda-1.md">Article 1: (CONSENT AGENDA 1):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer and appropriate from Free Cash the sum of Ten Thousand Dollars ($10,000.00) for the Fire Department Retirement Account or take any other action relative thereto. Submitted by: Finance Director Required Vote: Simple Majority The Finance Committee recommends passage of Consent Agenda 1 as written. Article 1 allows the Town to continue the adopted practice of providing a one-time reward of $100 per year of volunteer firefighting service.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-consent-agenda-1.md">Article 2: (CONSENT AGENDA 1):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer and appropriate from Free Cash the sum of Three Hundred Ten Thousand Five Hundred Dollars ($310,500.00) for the OPEB Trust Account or take any other action relative thereto. Submitted by: Finance Director Required Vote: Simple Majority The Finance Committee recommends passage of Consent Agenda 1 as written. Article 2 allows for the transfer of funds in the FY2026 Budget. The $310,500.00 transfer from Free Cash will be used to fund a portion of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-consent-agenda-1.md">Article 3: (CONSENT AGENDA 1):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer and appropriate a sum of money from Free Cash for the purpose of adjusting certain line items within the FY2026 operational budget or take any other action relative thereto. Submitted by: Finance Director Required Vote: Simple Majority Explanation: If approved, this Article would transfer $858,000.00 from Free Cash to adjust the following line items in the following amounts: Snow &amp; Ice - $290,000.00, Sanitation - $120,000.00, and Health Insurance -...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-consent-agenda-2.md">Article 4: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear the reports of the several Town Officers, Boards and Committees, or take any other action relative thereto. Submitted by: Town Administrator Required Vote: Simple Majority Explanation: This is an annual article. Town Meeting no longer “hears” reports, however, the Town Reports are available online at www.grafton-ma.gov, or by request in the Select Board’s Office. The Finance Committee recommends passage of Consent Agenda 2 as written. Article 4 is an annual article to accept the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-consent-agenda-2.md">Article 5: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Nelson Park and Memorial Trustees Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appoint Bridget Webber as a Trustee of the Nelson Park and Memorial Library and Building Fund for a term of three years, or take any other action relative thereto. Submitted by: Nelson Park and Memorial Trustees Required Vote: Simple Majority The Finance Committee recommends passage of Consent Agenda 2 as written and supports the reappointment of Bridget Webber as a Trustee of the Nelson Park and Memorial Library and Building Fund.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-consent-agenda-2.md">Article 6: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate Seven Hundred Eighty Five Thousand Seven Hundred and Seventy Eight Dollars and Forty-Four Cents ($785,778.44) for State-Aid Highway purposes, as requested by the Select Board, to be reimbursed by the Commonwealth under the provisions of the Transportation Bond Bill, so-called, and amendments thereto, for roadway construction, reconstruction and improvements, including surface treatments and other work incidental to the above, or take any other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-consent-agenda-2.md">Article 7: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board, pursuant to Article 4, Section 9, of the Town By-Laws, to sell surplus supplies, materials, and equipment having a value in excess of Twenty-Five Thousand Dollars ($25,000.00) under such terms and conditions as it deems to be in the best interests of the Town, or take any other action relative thereto. Submitted by: Town Administrator Required Vote: Simple Majority Explanation: This is an annual article authorizing the Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-consent-agenda-2.md">Article 8: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the total expenditure limit for the following revolving funds pursuant to G.L. c. 44 Section 53E ½ for the fiscal year beginning July 1, 2026, to be expended in accordance with the bylaws heretofore approved: Fund Name Board/Department/Officer Revenue Source Funds may be authorized to expend: and Maximum expended only for: Expenditure One Grafton Town Administrator Rent and Utilities One Grafton Common Common Fund Maintenance $200,000 School School...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-consent-agenda-2.md">Article 9: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to request the funding of transportation services from the WRTA, and to contract for and provide elderly bus services for the Town of Grafton, for the period of July 1, 2026, through June 30, 2027, or take any other action relative thereto. Submitted by: Town Administrator Required Vote: Simple Majority The Finance Committee recommends passage of Consent Agenda 2 as written. Article 9 is an annual article that allows the Town to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-consent-agenda-2.md">Article 10: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate or reserve from the Community Preservation Fund Estimated Annual Revenues in the amounts recommended by the Community Preservation Committee for its administrative expenses, community preservation projects, and other expenses in fiscal year 2027, with each item to be considered a separate appropriation: Appropriations: From FY2027 estimated revenues for Community Administrative Expenses ................... $24,000 Reserves: From FY2027 estimated...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-consent-agenda-2.md">Article 11: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Fifty-Five Thousand Dollars ($55,000) from the Community Preservation Open Space Reserve account for the purpose of making the eighteenth of twenty (18th of 20) interest and principal payments on the $1.2 million bond issued for the purchase of the Pell Farm property, or take any other action relative thereto. Submitted by: Community Preservation Committee Required Vote: Simple Majority The Finance Committee recommends passage of Consent...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-consent-agenda-2.md">Article 12: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Seventy-One Thousand Four Hundred Twenty- Five Dollars ($71,425) from the Community Preservation Historical Reserve account for the purpose of making the twelfth of twenty (12th of 20) interest and principal payments on the $1.1 million bond issued for the restoration of the Grafton Town House, or take any other action relative thereto. Submitted by: Community Preservation Committee Required Vote: Simple Majority The Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-consent-agenda-2.md">Article 13: (CONSENT AGENDA 2):</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer Eighty-Eight Thousand One Hundred Twenty-Nine Dollars ($88,129) from the Community Preservation Affordable Housing Reserve account to the Grafton Affordable Housing Trust, with such funds to be used in accordance with the Community Preservation Committee Grant Agreement and the Town of Grafton Affordable Housing Trust and the CPA guidelines for community housing, or take any other action relative thereto. Submitted by: Community Preservation Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-article-14.md">Article 14: Article 14</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, and/or transfer and appropriate any sum of money as may be necessary to defray the expenses of the Town for the ensuing fiscal year, the period from July 1, 2026 to June 30, 2027, as outlined in Appendix A, or take any other action relative thereto. Submitted by: Town Administrator Required Vote: Simple Majority May 2026 Warrant Explanation: This Article covers the operational budgets for the Schools and General Government for Fiscal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-article-15.md">Article 15: Article 15</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate One Million Three Hundred Seventy Thousand Three Hundred Sixty Three Dollars ($1,370,363.00), to fund the following lines as outlined in Appendix B, in the Annual Operating Budget for the Fiscal Year beginning July 1, 2026, contingent upon the passage of a Proposition 2 ½ Ballot Question pursuant to Massachusetts General Laws Chapter 59, Section 21C, or take any other action relative thereto. Submitted by: Town Administrator Required...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-article-16.md">Article 16: Article 16</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Two-Thirds Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money in the amount of Four Million Eighty Four Thousand Eight Hundred Dollars ($4,084,800.00), or any other sum of money, toward a program of lease payments on capital items, purchases, improvements, and special articles as generally illustrated in Appendix C, or take any other action relative thereto. Submitted by: Town Administrator Required Vote: Two-Thirds Majority Explanation: This is an annual article which seeks to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-article-17.md">Article 17: Article 17</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Sewer Commissioners/ Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money in the amount of Four Million Thirty Six Thousand Two Hundred Eighty Three Dollars ($4,036,283.00) for the operating costs of the Sewer Enterprise Fund for the Fiscal Year commencing on July 1, 2026, which is inclusive of all expenses and interfund transfers as outlined in Appendix D, or take any other action relative thereto. Submitted by: Board of Sewer Commissioners/ Required Vote: Simple Majority Finance Director...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-article-18.md">Article 18: Article 18</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator/ Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money in the amount of One Million Two Hundred Eighty Five Thousand Six Hundred Seventy Five Dollars ($1,285,675.00) for the operating costs of the Waste Management Enterprise Fund for the Fiscal Year commencing on July 1, 2026, which is inclusive of all expenses and interfund transfers as outlined in Appendix E, or take any other action relative thereto. Submitted by: Town Administrator/ Required Vote: Simple Majority Finance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-article-19.md">Article 19: Article 19</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money in the amount of Four Hundred Four Thousand Five Hundred Dollars ($404,500.00) to fund the Grafton Community Television budget as recommended by the Cable Advisory Committee for the fiscal year beginning July 1, 2026, or take any other action relative thereto. Submitted by: Town Administrator Required Vote: Simple Majority Explanation: In May 2016, Town Meeting voted to accept Massachusetts General Laws Chapter 44, Section...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-article-20.md">Article 20: Article 20</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Blackstone Valley Vocational Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town of Grafton will vote to raise and appropriate a sum of money in the amount of One Million Six Hundred Eighty-Seven Thousand Four Hundred Eighty-Eight Dollars ($1,687,488) for its net operating and capital assessment by the Blackstone Valley Vocational Regional School District (the “District”) for the Fiscal Year commencing July 1, 2026, which is inclusive of $0 of Proposition 2 ½ exempted funds to be applied against debt service associated with Grafton’s previously (2024)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-article-21.md">Article 21: Article 21</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Conservation Commission Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the Grant of Open Space consisting of Parcel A, 3.26 acres of undeveloped land, Parcel B, 0.08 acres of undeveloped land, and Parcel C, 0.12 acres of undeveloped land, for a total of 3.46 acres, all within the Woodland Hill Subdivision, or take any other action relative thereto. Submitted by: Conservation Commission Required Vote: Simple Majority Explanation: The Woodland Hills Subdivision is located off Institute Road. This Article, if passed, would...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-article-22.md">Article 22: Article 22</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Conservation Commission/ Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to negotiate with property owners the acquisition by gift, purchase, or eminent Domain, of certain temporary and permanent easements to real property abutting Merriam Road necessary for the replacement of the Merriam Road Culvert over Flagg Brook, or take any other action relative thereto. Submitted by: Conservation Commission/ Required Vote: Simple Majority Department of Public Works May 2026 Warrant Explanation: If approved, this...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-article-23.md">Article 23: Article 23</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Department of Public Works Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to negotiate with property owners the acquisition by gift, purchase, or eminent Domain, of certain temporary and permanent easements to real property abutting Shrewsbury Street, Westboro Road, Manning Lane and Elm Street that are necessary for the replacement of the Shrewsbury Street Railroad Bridge number G-08-020, or take any other action relative thereto. Submitted by: Department of Public Works Required Vote: Simple Majority...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-article-24.md">Article 24: Article 24</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to repeal the vote taken relative to the Central Massachusetts Mosquito Control Project, from Article 25 of the Semi-Annual Town Meeting Warrant from October 2019 or take any other action relative thereto. Submitted by: Select Board Required Vote: Simple Majority Explanation: The Select Board discussed withdrawing from the Central Massachusetts Mosquito Control Project at their February 17, 2026 meeting. This Article, if approved, would remove the Town from the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-article-25.md">Article 25: Article 25</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Ten Thousand Five Hundred Dollars ($10,500) from the FY2027 Community Preservation Historical Reserve account for the purpose of restoring eight original, 19th century, Currier and Ives firehouse-themed prints, with such funds to be expended by June 30, 2028 unless the CPC by majority vote extends the deadline, or take any other action relative thereto. Submitted by: Community Preservation Committee Required Vote: Simple Majority The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-article-26.md">Article 26: Article 26</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Ninety Thousand Dollars ($90,000) from the FY2027 Community Preservation Budgeted Reserve account for the purpose of contributing to the funding of a Blackstone Greenway/Bikeway Feasibility and Concepts Study, with such funds to be expended by June 30, 2028 unless the CPC by majority vote extends the deadline, or take any other action relative thereto. Submitted by: Community Preservation Committee Required Vote: Simple Majority The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-article-27.md">Article 27: Article 27</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director Required Vote: Simple Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 200A, Section 9A, which would allow the Town to record any abandoned funds held in the custody of the Town as revenue to the General Fund after complying with the notice procedures in the statute, or take any other action relative thereto. Submitted by: Finance Director Required Vote: Simple Majority Explanation: If accepted, this provision of the Law would allow the Town of Grafton to keep unclaimed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-article-28.md">Article 28: Article 28</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Department Required Vote: Two-Thirds Majority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate Four Million Dollars ($4,000,000.00) by borrowing to design and construct the complete replacement of the roof at the Grafton Middle School, including all costs incidental and related thereto, and to authorize the Treasurer, with the approval of the Select Board, to issue any bonds or notes for that purpose, provided that said appropriation and debt authorization be contingent upon passage of a Proposition 2 ½ Ballot Question under...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-7db0016250">
+  <h3>May 11, 2026 Town Meeting Warrant with Finance Committee Recommendations</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-11-annual/sources/warrant-7db0016250.pdf">local</a> | <a href="../../meetings/2026-05-11-annual/working/extracted-text/warrant-7db0016250.txt">text</a> | <a href="https://www.grafton-ma.gov/DocumentCenter/View/20191/May-11-2026-Town-Meeting-Warrant-with-Finance-Committee-Recommendations-">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

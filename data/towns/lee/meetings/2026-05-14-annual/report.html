@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-14 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-14 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Lee, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://leema.gov/230/Town-Meeting-Information">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 20-article warrant at 2026-05-14 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 6, Omnibus Fiscal Year 2027 General Fund Operating Budgets, Article 7, Omnibus Fiscal Year 2027 General Fund Capital Budgets, and Article 8, Water Enterprise Fund Operating/Capital Budget.</p>
+<p>The warrant also includes zoning and land use, led by Article 23, Acceptance of MGL Chapter 90 Section 17C (Speed Limit in Thicky Settled, Article 25, ZONING: Amendment to Adaptive Reuse Overlay District (199-3.1), and Article 26, ZONING: Temporary Moratorium on Large Scale Battery Energy Storage. The warrant also includes community preservation and public facilities, led by Article 15, General Bylaw: Tax Title Payment Plans.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>20</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-omnibus-fiscal-year-2027-general-fund-operating-budgets.md">6</a></td><td>Omnibus Fiscal Year 2027 General Fund Operating Budgets</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-omnibus-fiscal-year-2027-general-fund-capital-budgets.md">7</a></td><td>Omnibus Fiscal Year 2027 General Fund Capital Budgets</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-water-enterprise-fund-operating-capital-budget.md">8</a></td><td>Water Enterprise Fund Operating/Capital Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-omnibus-fiscal-year-2027-non-departmental-appropriations-finance-committee.md">10</a></td><td>Omnibus Fiscal Year 2027 Non-Departmental Appropriations— Finance Committee</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-cpa-appropriation-fy-2027.md">11</a></td><td>CPA Appropriation FY 2027</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-public-safety-building-bond-payment-from-general-stabilization-fund-finance.md">12</a></td><td>Public Safety Building Bond Payment from General Stabilization Fund - Finance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-mill-street-bridge-land-acquisition-finance-and-capital-outlay-recommends.md">13</a></td><td>Mill Street Bridge Land Acquisition — Finance and Capital Outlay Recommends</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-msba-accelerated-repair-project-lee-elementary-and-middle-high-schools.md">14</a></td><td>MSBA Accelerated Repair Project - Lee Elementary and Middle/High Schools —</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-general-bylaw-tax-title-payment-plans.md">15</a></td><td>General Bylaw: Tax Title Payment Plans</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-wildlife-bylaw.md">16</a></td><td>Wildlife Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-amend-cpa-to-include-affordable-housing-trust.md">17</a></td><td>Amend CPA to include Affordable Housing Trust</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-general-bylaw-amendments-fines.md">18</a></td><td>General Bylaw Amendments — Fines</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-purchase-of-land-abutting-the-town-of-lee-upper-reservoir-finance-and.md">19</a></td><td>Purchase of Land abutting the Town of Lee Upper Reservoir — Finance and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-borrowing-appropriation-for-central-fire-station-re-use-2-3-vote-finance.md">20</a></td><td>Borrowing/Appropriation for Central Fire Station Re Use (2/3 VOTE) — Finance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-fire-special-stabilization-appropriation-chief-vehicle-majority-vote-finance.md">21</a></td><td>Fire Special Stabilization Appropriation — Chief Vehicle (Majority Vote) Finance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-acceptance-of-mgl-chapter-59-section-5-clause-22g.md">22</a></td><td>Acceptance of MGL Chapter 59, Section 5, Clause 22G</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-acceptance-of-mgl-chapter-90-section-17c-speed-limit-in-thicky-settled.md">23</a></td><td>Acceptance of MGL Chapter 90 Section 17C (Speed Limit in Thicky Settled</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-4-5-vote-previous-fiscal-year-invoices-finance-committee-recommends.md">24</a></td><td>(4/5 VOTE) — Previous Fiscal Year Invoices — Finance Committee Recommends</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-zoning-amendment-to-adaptive-reuse-overlay-district-199-3-1.md">25</a></td><td>ZONING: Amendment to Adaptive Reuse Overlay District (199-3.1)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-zoning-temporary-moratorium-on-large-scale-battery-energy-storage.md">26</a></td><td>ZONING: Temporary Moratorium on Large Scale Battery Energy Storage</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-omnibus-fiscal-year-2027-general-fund-operating-budgets.md">Article 6: Omnibus Fiscal Year 2027 General Fund Operating Budgets</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Finance Committee Recommends Approval To see if the Town will vote to raise and appropriate $25,570,872.91 or any other amount and transfer from overlay surplus $200,000 or any sum or sums of money for the maintenance of the several departments of the Town including the salaries of the several elected and appointed officers of the Town, including cost items for collective bargaining agreements, and make appropriations for the same as listed below, and for any other necessary changes, or pass...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-omnibus-fiscal-year-2027-general-fund-capital-budgets.md">Article 7: Omnibus Fiscal Year 2027 General Fund Capital Budgets</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Capital Outlay Committee, Board of Public Works and Finance Committee Recommends Approval To see if the Town will vote to raise and appropriate or transfer from available funds or any sum or sums of money for capital expenditures of the several departments of the Town as follows: DEPARTMENT PROJECT DESCRIPTION FY2026 TOWN BUILDINGS Improvement Contingency $12,500.00 POLICE Cruiser Replacement $70,000.00 POLICE Body Cameras $47,600.00 FIRE/EMS Communications Equipment $22,000.00 SANDY BEACH...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-water-enterprise-fund-operating-capital-budget.md">Article 8: Water Enterprise Fund Operating/Capital Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Capital Outlay, Board of Public Works and Finance Committee Recommends Approval To see if the Town will vote to make the following appropriations, or any other sum, to fund the Fiscal Year 2027 budget for the Water Department: Water Operations $1,186,409 Capital Expenditures $95,500 TOTAL $1,281,909 And further, to provide for said appropriations from the following sources of revenue and available funds, or take any other action relative thereto. User Operations $1,186,409 Retained Earnings...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-omnibus-fiscal-year-2027-non-departmental-appropriations-finance-committee.md">Article 10: Omnibus Fiscal Year 2027 Non-Departmental Appropriations— Finance Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Recommends Approval To see if the Town will vote to raise and appropriate or transfer from available funds any sum or sums of money for the following purposes: Fire/EMS Bond Payment $128,685.00 DPW Lights/Truck Telp $102,202.00 Paving Bond Payment $150,390.00 Chamber of Commerce Advertising $78,633.00 Chamber of Commerce Gateway/Downtown $14,500.00 Laurel Lake Preservation Association $2,500.00 Fireworks - Founders Day $1,000.00 Laurel Lake Invasive Species Control (50% with Lenox)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-cpa-appropriation-fy-2027.md">Article 11: CPA Appropriation FY 2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to act on the report of the Community Preservation Committee (CPC) on the fiscal 2027 Community Preservation Budget and to appropriate or reserve for later appropriation monies from Community Preservation Fund Annual Revenues or available funds for the administrative expenses of the CPC, the payment of debt service, the undertaking of CPC projects and all other necessary and proper expenses for the year(s), or take any other action relative thereto. Proposed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-public-safety-building-bond-payment-from-general-stabilization-fund-finance.md">Article 12: Public Safety Building Bond Payment from General Stabilization Fund - Finance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Committee and Capital Outlay Recommends Approval (2/3 VOTE) To see if the Town will vote to transfer the sum of $1,285,145 or any other amount, to pay the FY27 Public Safety Bond Payments from the General Stabilization Fund, or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-mill-street-bridge-land-acquisition-finance-and-capital-outlay-recommends.md">Article 13: Mill Street Bridge Land Acquisition — Finance and Capital Outlay Recommends</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Approval To see if the Town will vote to authorize the Select Board to acquire, by purchase, gift, eminent domain or otherwise, fee takings and permanent and temporary easements in certain parcels of land within, adjacent to and/or contiguous with Mill Street in the locations more or less depicted on a plan entitled “Massachusetts Department of Transportation Highway Division Plan and Profile of Mill Street over Washington Mountain Brook (Bridge No. L-05-0013) in the Town of Lee, Berkshire...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-msba-accelerated-repair-project-lee-elementary-and-middle-high-schools.md">Article 14: MSBA Accelerated Repair Project - Lee Elementary and Middle/High Schools —</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Finance and Capital Outlay Recommend Approval To see if the Town of Lee hereby appropriates the amount of Two Hundred and Thirty Five Thousand ($235,000) Dollars for the purpose of paying feasibility study and schematic design costs related to a potential Accelerated Repair Project involving a full roof replacement of the Lee Elementary Schoo! and a partial.roof replacement (all except the gymnasium) of the Lee Middle/High School located at Greylock Street in Lee, Massachusetts, including...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-general-bylaw-tax-title-payment-plans.md">Article 15: General Bylaw: Tax Title Payment Plans</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the proposed bylaw for Tax Title or take any other action relative thereto: Chapter 27.5-C ~ Tax title payment plans A. Pursuant to the provisions of MGL c. 60, § 62A, the Town Treasurer shall have the authority to enter into written payment agreements with every person entitled to redeem ownership of parcels in tax title which have been taken by the Town because of nonpayment of real estate taxes. The payment agreement shall be executed on such terms...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-wildlife-bylaw.md">Article 16: Wildlife Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the proposed general bylaw related to wildlife or take any other action relative thereto: Section 1. Purpose and Intent The Town of Lee recognizes that its location in the Berkshire Mountains brings residents into regular contact with wildi1.e. While most wildlife coexistence is safe and beneficial, problems arise when human behavior—whether intentional or unintentional—provides food sources that attract wildlife into neighborhoods. Of particular...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-amend-cpa-to-include-affordable-housing-trust.md">Article 17: Amend CPA to include Affordable Housing Trust</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article IX Section 7-33 of the Town of Lee General Bylaws by adding the words “(7) A member of the Affordable Housing Trust as designated by the trust”</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-general-bylaw-amendments-fines.md">Article 18: General Bylaw Amendments — Fines</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the following general bylaws relating to fines: Chapter 81 Section 2 Alcoholic Beverages: Replace “not less than $50” with “set by the Select Board” Chapter 84 Section 13 Animals: Replace “not less than $50 nor more than $100” with “set by the Select Board” Chapter 90 Section 6 Boats: Replace “$50 for each offense” with “set by the Select Board” Chapter 111 Section 10 Forest Lands: Replace “not less than $25 nor more than $100” with “set by the Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-purchase-of-land-abutting-the-town-of-lee-upper-reservoir-finance-and.md">Article 19: Purchase of Land abutting the Town of Lee Upper Reservoir — Finance and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Capital Outlay Recommend Approval To see if the Town will vote to appropriate $100,000 or any other amount for the purpose of acquiring by gift or purchase, the following parcels of real property for municipal purposes and described in a deed recorded at the Middle Berkshire Registry of Deeds namely approximately 25 acres of land known as 200 Reservoir Rd. (Book 400, Page 154) and to transfer from available funds the sum of $100,000 for said acquisition, or to take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-borrowing-appropriation-for-central-fire-station-re-use-2-3-vote-finance.md">Article 20: Borrowing/Appropriation for Central Fire Station Re Use (2/3 VOTE) — Finance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and Capital Outlay Recommend Approval To see if the Town will vote to appropriate $2,500,000 or any other amount for the purpose of re- designing, engineering, renovating and equipping the Central Fire Station and EMS Buildings for an adaptive re-use, performing related demolition of a portion of the EMS building, and for the payment of all other costs incidental and related thereto, and to determine whether this amount shall be raised by borrowing or otherwise or to take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-fire-special-stabilization-appropriation-chief-vehicle-majority-vote-finance.md">Article 21: Fire Special Stabilization Appropriation — Chief Vehicle (Majority Vote) Finance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Committee Recommends Approval To see if the Town will vote to transfer the sum of $89,000 or any other amount, to pay for a new Fire Chief Vehicle from the Special Fire Stabilization Fund, or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-acceptance-of-mgl-chapter-59-section-5-clause-22g.md">Article 22: Acceptance of MGL Chapter 59, Section 5, Clause 22G</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws, Chapter 59, Section 5, Clause 22G, to provide that statutory exemption for real estate that is the domicile of a person but is owned by a trustee, conservator, or fiduciary for the person’s benefit, if the real estate would be eligible for exemption under Clause 22, 22A through 22F, if the person owned the real estate, or take any other action in relation thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-acceptance-of-mgl-chapter-90-section-17c-speed-limit-in-thicky-settled.md">Article 23: Acceptance of MGL Chapter 90 Section 17C (Speed Limit in Thicky Settled</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Districts) To see if the Town will vote to accept MGL-Chapter 90 Section 17C (Section 193 of the Acts of 2016 to reduce the statutory speed limit from 30mph to 25mph on town owned roads within a thickly settled, or business district or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-4-5-vote-previous-fiscal-year-invoices-finance-committee-recommends.md">Article 24: (4/5 VOTE) — Previous Fiscal Year Invoices — Finance Committee Recommends</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Approval To see if the town will appropriate the following sum or sums or any other amount for the purpose paying previous fiscal years invoices to raise and appropriate or transfer from available funds, or take any other action relative thereto. Treasurer Department MA Interlocal Insurance Assoc FY25 $4766.08 Public Works Ampstun FY24 $250 , Page 13 of 19</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-zoning-amendment-to-adaptive-reuse-overlay-district-199-3-1.md">Article 25: ZONING: Amendment to Adaptive Reuse Overlay District (199-3.1)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (2/13 VOTE) To see if the Town will amend Chapter 199-3.1 (Adaptive Reuse Overlay District) by removing | the strike-out text and adding the underlined text or take any other action relative thereto. .§ 199-3.1. Adaptive Reuse Overlay District (AROD). | A. Purpose of district. The purpose of the Adaptive Reuse Overlay District (AROD) is to: 40) Provide specific regulations allowing for the reuse of previously developed land containing privately owned buildings, municipal buildings, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-zoning-temporary-moratorium-on-large-scale-battery-energy-storage.md">Article 26: ZONING: Temporary Moratorium on Large Scale Battery Energy Storage</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Systems To see if the Town of Lee will vote to amend the Town’s Zoning Bylaws by inserting a new section, 199-9.14, titled “Temporary Moratorium on the Construction of Commercial Battery Energy Storage Systems (BESS) or take any other action relative thereto. 199-9.14 Temporary Moratorium on the Construction of Comu .ervial Battery Energy Storage Systems (BESS) Authority and Purpose The Town of Lee recognizes the increasing interest in the development of Battery Energy Storage Systems...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-b5b07a5a4a">
+  <h3>Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-b5b07a5a4a.pdf">local</a> | <a href="working/extracted-text/warrant-b5b07a5a4a.txt">text</a> | <a href="https://leema.gov/DocumentCenter/View/5273">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

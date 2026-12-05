@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-06-06 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-06-06 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Kingston, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://kingstonma.gov/794/Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 41-article warrant at 2026-06-06 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Supplement FY26 Operating Budget – Accounting &amp; Payroll, Article 5, Reinstate Prior Year Special Articles, and Article 6, Transfer from Free Cash &amp; Stabilization Fund for Snow and Ice Deficit.</p>
+<p>The warrant also includes zoning and land use, led by Article 33, Amend Zoning Bylaws Section 7.8 Residential Accessory Dwelling Units, Article 34, Proposed Changes to the Zoning Bylaw, and Article 35, Proposed Changes to the Zoning Bylaw. The warrant also includes community preservation and public facilities, led by Article 1, Prior Years’ Bills and Article 37, Amend General Bylaw 7-48 Open Space.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>41</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-prior-years-bills.md">1</a></td><td>Prior Years’ Bills</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-supplement-fy26-operating-budget-accounting-payroll.md">2</a></td><td>Supplement FY26 Operating Budget – Accounting &amp; Payroll</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy26-unpaid-electrical-credits-water-department.md">3</a></td><td>FY26 UNPAID ELECTRICAL CREDITS – WATER DEPARTMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fy26-unpaid-electrical-credits-town.md">4</a></td><td>FY26 UNPAID ELECTRICAL CREDITS – TOWN</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-reinstate-prior-year-special-articles.md">5</a></td><td>Reinstate Prior Year Special Articles</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-transfer-from-free-cash-stabilization-fund-for-snow-and-ice-deficit.md">6</a></td><td>Transfer from Free Cash &amp; Stabilization Fund for Snow and Ice Deficit</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy27-general-fund-operating-budget.md">7</a></td><td>FY27 General Fund Operating Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-fy27-transfer-to-employment-liability-reserve-fund.md">8</a></td><td>FY27 Transfer to Employment Liability Reserve Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fy27-transfer-to-other-post-employment-opeb-health-insurance-liability-fund.md">9</a></td><td>FY27 Transfer to Other Post Employment (OPEB) Health Insurance Liability Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fy27-transfer-to-capital-stabilization-fund.md">10</a></td><td>FY27 Transfer to Capital Stabilization Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fy27-transfer-to-municipal-building-insurance-fund.md">11</a></td><td>FY27 Transfer to Municipal Building Insurance Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-fy27-renewable-energy-enterprise-fund-budget.md">12</a></td><td>FY27 Renewable Energy Enterprise Fund Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-water-department-well-cleaning.md">13</a></td><td>Water Department Well Cleaning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-fy27-federal-stormwater-permit.md">14</a></td><td>FY27 Federal Stormwater Permit</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-chapter-90-apportionment.md">15</a></td><td>Chapter 90 Apportionment</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-revolving-funds.md">16</a></td><td>Revolving Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-fy27-wastewater-department-enterprise-fund-and-retained-earnings-appropriations.md">17</a></td><td>FY27 Wastewater Department Enterprise Fund and Retained Earnings Appropriations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-fy27-water-department-enterprise-fund-budget-and-retained-earnings-appropriations.md">18</a></td><td>FY27 Water Department Enterprise Fund Budget and Retained Earnings Appropriations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-water-tank-maintenance.md">19</a></td><td>Water Tank Maintenance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-fy27-capital-equipment-project-funding.md">20</a></td><td>FY27 Capital Equipment/Project Funding</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-purchase-and-equip-a-new-ambulance.md">21</a></td><td>Purchase and Equip a New Ambulance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-fy27-sampson-fund-appropriations.md">22</a></td><td>FY27 Sampson Fund Appropriations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-fy27-elected-officials-compensation.md">23</a></td><td>FY27 Elected Officials Compensation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-fy27-wage-and-personnel-bylaw-amendments-and-compensation-schedule.md">24</a></td><td>FY27 Wage and Personnel Bylaw; Amendments and Compensation Schedule</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-fund-lieutenants-of-the-kingston-police-department-agreement.md">25</a></td><td>Fund Lieutenants of the Kingston Police Department Agreement</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-waterways-improvement-funds-appropriation.md">26</a></td><td>Waterways Improvement Funds Appropriation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-fy27-community-preservation-committee-administrative-budget.md">27</a></td><td>FY27 Community Preservation Committee Administrative Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-community-preservation-fund-appropriations-for-recommended-projects.md">28</a></td><td>Community Preservation Fund Appropriations for Recommended Projects</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-town-wide-communication-plan-implementation.md">29</a></td><td>Town-Wide Communication Plan Implementation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-acceptance-of-chapter-653-40-of-the-acts-of-1989.md">30</a></td><td>Acceptance of Chapter 653, §40 of the Acts of 1989</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-establish-a-police-revolving-fund-for-receipt-of-opiate-settlement-funds-from-outside-communities-to.md">31</a></td><td>Establish a Police Revolving Fund for Receipt of Opiate Settlement Funds from Outside Communities to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-establish-a-police-and-fire-special-injury-leave-indemnity-fund-for-receipt-of-111f-funds.md">32</a></td><td>Establish a Police and Fire Special Injury Leave Indemnity Fund for receipt of 111F Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-amend-zoning-bylaws-section-7-8-residential-accessory-dwelling-units.md">33</a></td><td>Amend Zoning Bylaws Section 7.8 Residential Accessory Dwelling Units</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-proposed-changes-to-the-zoning-bylaw.md">34</a></td><td>Proposed Changes to the Zoning Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-proposed-changes-to-the-zoning-bylaw.md">35</a></td><td>Proposed Changes to the Zoning Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-amend-dog-control-bylaw.md">36</a></td><td>Amend Dog Control Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-amend-general-bylaw-7-48-open-space.md">37</a></td><td>Amend General Bylaw 7-48 Open Space</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-long-term-lease-authorization.md">38</a></td><td>Long-Term Lease Authorization</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-39-acceptance-of-provisions-of-mgl-c-33-59.md">39</a></td><td>Acceptance of Provisions of MGL c.33, § 59</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-40-street-acceptance-timber-ridge-subdivision.md">40</a></td><td>Street Acceptance Timber Ridge Subdivision</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-41-street-acceptance-captain-jones-subdivision.md">41</a></td><td>Street Acceptance Captain Jones Subdivision</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-prior-years-bills.md">Article 1: Prior Years’ Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 4/5th Majority Vote Motion By: School Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer the sum of $3,707.86 from available funds to be expended for the purpose of paying prior year outstanding bills from various Town Departments listed below DEPARTMENT REASON AMOUNT FUNDING SOURCE Kingston Intermediate Hoadley Plumbing and Heating $1,865.81 Free Cash Kingston Intermediate Hoadley Plumbing and Heating...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-supplement-fy26-operating-budget-accounting-payroll.md">Article 2: Supplement FY26 Operating Budget – Accounting &amp; Payroll</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee 4-0-1 Favorable Vote To see if the Town will vote to transfer the sum of money from free cash to be expended to defray Town charges for FY26; and to authorize the Town Accountant to allocate said sums to the appropriate budgets Accounting / Payroll $60,000 or take any other action relative thereto. Description: This article supplements the Town’s operating budget for Fiscal Year 2026. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy26-unpaid-electrical-credits-water-department.md">Article 3: FY26 UNPAID ELECTRICAL CREDITS – WATER DEPARTMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Water Commission Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Water Commission – 3-0-0 Favorable Vote To see if the Town will transfer from Water Retained Earnings a total of $6,923.14 to fund FY25 unpaid electrical credits or take any other action relative thereto. Description: Upon analysis of the energy credits received from Eversource for the towns electric bills it has been determined that $6,923.14 of FY25 energy credits...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fy26-unpaid-electrical-credits-town.md">Article 4: FY26 UNPAID ELECTRICAL CREDITS – TOWN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will transfer from free cash a total of $ 59,560.00 to the renewal energy enterprise fund to fund FY25 unpaid electrical credits or take any other action relative thereto. Description: Upon analysis of the energy credits received from Eversource for the towns electric bills it has been determined that $ 59,560.00 of FY25 energy credits were not...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-reinstate-prior-year-special-articles.md">Article 5: Reinstate Prior Year Special Articles</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Water Commission Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Water Commission – 3-0-0 Favorable Vote To see if the Town will vote to transfer from the FY25 Water Retained Earnings a total of $256,132.69 to reinstate articles depleted to correct an error made at the 2025 ATM, or take any other action relative thereto. Description: The Water Department is requesting the restoration of these funds so they may be available for their...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-transfer-from-free-cash-stabilization-fund-for-snow-and-ice-deficit.md">Article 6: Transfer from Free Cash &amp; Stabilization Fund for Snow and Ice Deficit</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2/3 Vote Motion By: Finance Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer the sum of $500,000.00, from the Stabilization Fund and $318,113.89 from Free Cash to fund the fiscal year 2026 snow and ice deficit; or take any other action relative thereto. Annual Town Meeting Warrant June 6, 2026 Description: This article transfers funds from the Town’s Stabilization Fund and from Free Cash to cover the fiscal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy27-general-fund-operating-budget.md">Article 7: FY27 General Fund Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Finance Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 0-0-0 Favorable Vote To see if the Town will vote to raise and appropriate or transfer from available funds, a sum of money for the Town’s annual operating budget, substantially in the following amounts: General Government $ 4,090,779 Public Safety $ 10,479,896 Silver Lake Regional School District Assessment $ 17,732,817 Education $ 16,092,782 Public Works $ 2,684,251 Human Services $...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-fy27-transfer-to-employment-liability-reserve-fund.md">Article 8: FY27 Transfer to Employment Liability Reserve Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer from Free Cash a sum of $150,000 to the Employment Liability Reserve Fund; or take any other action relative thereto. Description: This article funds an account that is used when an employee is entitled to a payout of accrued and unused sick and vacation buybacks in the event of an employee’s separation of service from the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fy27-transfer-to-other-post-employment-opeb-health-insurance-liability-fund.md">Article 9: FY27 Transfer to Other Post Employment (OPEB) Health Insurance Liability Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Finance Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer from Free Cash a sum of $50,000 to the Other Post-Employment Benefits (OPEB) Health Insurance Liability Trust Fund account; or take any other action relative thereto. Description: The Town is liable for an employee’s postemployment benefits, other than pensions (referred to as other postemployment benefits or “OPEB”), such as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fy27-transfer-to-capital-stabilization-fund.md">Article 10: FY27 Transfer to Capital Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Finance Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer $100,000 from Free Cash to the Capital Stabilization Fund; or take any other action relative thereto. Description: This article transfers a sum of money from Free Cash into the Capital Stabilization Fund. A stabilization fund is the Town’s “savings account.” It is a mechanism for setting aside money that may be used for capital...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fy27-transfer-to-municipal-building-insurance-fund.md">Article 11: FY27 Transfer to Municipal Building Insurance Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Finance Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer from Free Cash a sum of $10,000 to the Municipal Building Insurance Fund; or take any other action relative thereto. Description: This article transfers a sum of money from Free Cash into the Municipal Building Insurance Fund. This fund is used for insurance deductibles on municipal property. As of March 31, 2026, the balance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-fy27-renewable-energy-enterprise-fund-budget.md">Article 12: FY27 Renewable Energy Enterprise Fund Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to raise and appropriate to the Renewable Energy Enterprise Fund a sum of $500,000 to be expended pursuant to M.G.L., c.44, § 53F½ for partial costs associated with the generation of electricity under the Town’s Power Purchase Agreements to be expended by the Board of Selectmen, in accordance with the provisions of Chapter 80 of the Acts...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-water-department-well-cleaning.md">Article 13: Water Department Well Cleaning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Water Commission Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Water Commission – 3-0-0 Favorable Vote To see if the Town will vote to transfer from Water Retained Earnings a total of $75,000 to be used to fund well cleaning and pump replacement as necessary or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-fy27-federal-stormwater-permit.md">Article 14: FY27 Federal Stormwater Permit</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to transfer from free cash the sum of $70,000 to be expended for consulting services in support of compliance with the Town’s MS4 (Municipal Separate Storm Sewer System) issued by the Environmental Protection Agency; or take any other action relative thereto. Description: This article provides funding to support the collection and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-chapter-90-apportionment.md">Article 15: Chapter 90 Apportionment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee 4-0-1 Favorable Vote To see if the Town will vote to accept and expend Massachusetts Chapter 90 funds for highway and roadway improvements, maintenance, and related public works purposes in accordance with the provisions of Massachusetts General Laws Chapter 90 or take any other action relative thereto. Description: This article authorizes the Town to accept and spend Massachusetts Chapter...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-revolving-funds.md">Article 16: Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to authorize the approval of limits on annual expenditures from each revolving fund during any fiscal year, established pursuant to M.G.L., c. 44, § 53E½ as follows: Fund Approved Total Recommendation Expenditures Board of Selectmen – 5-0-0 Recreation Programs $ 700,000 Finance Committee – 4-0-1 Inspectional Services $ 150,000 Board of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-fy27-wastewater-department-enterprise-fund-and-retained-earnings-appropriations.md">Article 17: FY27 Wastewater Department Enterprise Fund and Retained Earnings Appropriations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Sewer Commissioners Board of Selectmen – 4-0-1 Finance Committee – 4-0-1 Sewer Commissioners – 3-0-0 To see if the Town will vote to transfer from available funds in the treasury or borrow a sum of $5,373,227 to be expended pursuant to M.G.L, c. 44, § 53F½ for expenditures of the Wastewater Department, including those for the operation and maintenance, debt service, betterment receipts, asset depreciation, costs, engineering services, and capital costs; And further,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-fy27-water-department-enterprise-fund-budget-and-retained-earnings-appropriations.md">Article 18: FY27 Water Department Enterprise Fund Budget and Retained Earnings Appropriations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Water Commissioners Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 5-0-0 Favorable Vote Water Commission – 3-0-0 Favorable Vote To see if the Town will vote to raise and appropriate, transfer from available funds in the treasury, or borrow a sum of $2,754,704 to be expended pursuant to M.G.L., c. 44, § 53F½ for expenditures of the Water Department, including those for the operation and maintenance, debt service, wages, engineering services, and capital...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-water-tank-maintenance.md">Article 19: Water Tank Maintenance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Water Commission Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Water Commission – 1-0-0 Favorable Vote To see if the Town will transfer from Water Surplus Retained Earnings a total of $220,291.17 to fund Water Tank Maintenance; or take any other action relative thereto. Annual Town Meeting Warrant June 6, 2026</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-fy27-capital-equipment-project-funding.md">Article 20: FY27 Capital Equipment/Project Funding</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Motions by: Capital Planning Committee To see if the Town will vote to transfer from available funds in the treasury, borrow, or otherwise provide the sum of money $1,886,215.94 to be expended for the capital equipment and capital projects for the various Town departments and to trade or dispose of any used equipment of those departments in the best interest of the Town, and further to fund existing lease purchase financing agreements as follows: PROPOSED CAPITAL PROJECTS &amp; EQUIPMENT FOR...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-purchase-and-equip-a-new-ambulance.md">Article 21: Purchase and Equip a New Ambulance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2/3 Vote Motion by: Capital Planning Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Capital Planning Committee – 4-0-0 To see if the Town will vote to raise and appropriate or transfer from available funds, borrow, lease/purchase or otherwise provide the sum of $700,000.00 to purchase and equip a new Ambulance including items and all costs incidental or related thereto, or take any other action relative thereto. Description: With one of our...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-fy27-sampson-fund-appropriations.md">Article 22: FY27 Sampson Fund Appropriations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion by: Sampson Fund Trustees Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to accept the recommendations of the Trustees of the Elizabeth B. Sampson Memorial Fund to appropriate a sum of $134,000 from the income of said fund to be expended for the purposes the Trustees recommend ORGANIZATION/DEPARTMENT PURPOSE RECOMMENDED AMOUNT Veterans Office Memorial Day Parade $7,000 Kingston Police National Night Out...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-fy27-elected-officials-compensation.md">Article 23: FY27 Elected Officials Compensation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Finance Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to set the salaries of elected officers, effective July 1, 2026, and to fund those salaries, to raise and appropriate a sum of $7,849 therefore; and to authorize the Town Accountant to allocate such sums to the appropriate operating budgets as follows: Elected Official Stipend (Included in FY27 operating budget) Moderator $100 Chairman,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-fy27-wage-and-personnel-bylaw-amendments-and-compensation-schedule.md">Article 24: FY27 Wage and Personnel Bylaw; Amendments and Compensation Schedule</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Wage and Personnel Board Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Wage and Personnel – 3-0-0 Favorable Vote To see of the Town will amend the Wage and Personnel Bylaw as follows: BY SUBSTITUTING: 1. In Section 2, Definitions – a. For the definitions of exempt employee, non-exempt employee, and overtime, the attached new definitions. Purpose: To clarify the definitions of exempt and non-exempt employees with respect to the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-fund-lieutenants-of-the-kingston-police-department-agreement.md">Article 25: Fund Lieutenants of the Kingston Police Department Agreement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 0-0-0 Favorable Vote Finance Committee – 0-0-0 Favorable Vote To see if the Town will vote to raise and appropriate a sum of money to fund the first year of a 3-year Agreement by and between the Town of Kingston and the Lieutenants of the Kingston Police Department for FY27; and/or take any other action relative thereto. Description: This article funds the first year of the Police Lieutenants’ three (3) year contract.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-waterways-improvement-funds-appropriation.md">Article 26: Waterways Improvement Funds Appropriation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Waterfront Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will transfer the sum of $35,000 from the Waterways Improvement Funds to be used for unforeseen expenses to maintain, dredge, clean, and improve harbors, inland waters, and great ponds of the Commonwealth, the public access thereto, the breakwaters, retaining walls, piers, wharves, and moorings thereof any law enforcement and fire prevention and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-fy27-community-preservation-committee-administrative-budget.md">Article 27: FY27 Community Preservation Committee Administrative Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion by: Community Preservation Committee Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote Community Preservation Committee – 7-0-0 Favorable Vote To see if the Town will vote to hear and act upon the report of the Community Preservation Committee on the FY27 Community Preservation budget and to appropriate from the Community Preservation Fund estimated revenues a sum of $19,775 to meet the administrative expenses and all other necessary and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-community-preservation-fund-appropriations-for-recommended-projects.md">Article 28: Community Preservation Fund Appropriations for Recommended Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion by: Community Preservation Committee Request 1: Community Preservation Fund Appropriation to fund the Affordable Housing Trust General Fund Board of Selectmen – 4-1-0 Favorable Vote Finance Committee – 2-2-1 Vote Community Preservation Committee – 7-0-0 Favorable Vote To see if the Town will vote to appropriate from available Community Preservation Act Community Housing Funds, a sum of money for $43,120 to fund the Kingston Affordable Housing Trust to initiate projects...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-town-wide-communication-plan-implementation.md">Article 29: Town-Wide Communication Plan Implementation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen – 4-1-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to appropriate the sum of $40,000 to be expended under the direction of the Town Administrator for the implementation of a town-wide communication plan, including but not limited to website updates, social media coordination, community notification systems, and quarterly electronic newsletters; or take any other action relative thereto. Description: This...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-acceptance-of-chapter-653-40-of-the-acts-of-1989.md">Article 30: Acceptance of Chapter 653, §40 of the Acts of 1989</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Assessors Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 3-1-1 Favorable Vote To see if the Town will vote to accept the provisions of G.L. c. 59, § 2A(a), second sentence, as enacted by Chapter 653, Section 40 of the Acts of 1989, authorizing the assessment of new construction and other real property improvements occurring after January 1 and before July 1 for purposes of the next fiscal year’s tax levy, said acceptance to take effect...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-establish-a-police-revolving-fund-for-receipt-of-opiate-settlement-funds-from-outside-communities-to.md">Article 31: Establish a Police Revolving Fund for Receipt of Opiate Settlement Funds from Outside Communities to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Fund the Family Services Unit Majority Vote Motion By: Board of Selectmen Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to amend Chapter 4, Article 20, Section 4-20-5 of the General Bylaws (Chapter 20, Article III, Section 10 of the newly codified bylaws) to establish the following revolving fund for the Police Department pursuant to M.G.L. c.44, §53E 1/2 : Fund Revenue Authority to Use of Funds Fiscal Years Source Spend Funds...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-establish-a-police-and-fire-special-injury-leave-indemnity-fund-for-receipt-of-111f-funds.md">Article 32: Establish a Police and Fire Special Injury Leave Indemnity Fund for receipt of 111F Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen Board of Selectmen – 4-0-1 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will vote to accept the provisions of the fourth paragraph of M.G.L. c.41, §111F and establish a Special Injury Leave Indemnity Fund for payment of injury leave compensation or medical bills incurred under this section of under section 100 of said Chapter 41. Monies deposited into fund will be derived from insurance proceeds or restitution from...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-amend-zoning-bylaws-section-7-8-residential-accessory-dwelling-units.md">Article 33: Amend Zoning Bylaws Section 7.8 Residential Accessory Dwelling Units</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Planning Board Board of Selectmen – 5-0-0 Favorable Vote Planning Board – 4-0-0 Favorable Vote To see if the town will vote to amend the Zoning Bylaw Section 7.8 as follows : 7.8: RESIDENTIAL ACCESSORY DWELLING UNITS (Added Annual Town Meeting 2024, Article 34, Modified Annual TM 2025, Article 30) 7.8.1 Purpose The creation of a residential accessory dwelling unit (ADU) within, or on the same lot, as an owner occupied one family detached a principal dwelling unit may...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-proposed-changes-to-the-zoning-bylaw.md">Article 34: Proposed Changes to the Zoning Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2/3 Vote Motion By: Planning Board Board of Selectmen – 5-0-0 Favorable Vote Planning Board – 4-0-0 Favorable Vote To see if the Town will vote to amend the Town of Kingston Zoning Bylaws by making the following changes: 1. Modifying Section 5 Table of Uses, the following uses: Bottling or packaging of previously prepared products; Industrial Park; Manufacturing, processing or research; Office Park; Professional or business office; Auto, truck, vehicular service &amp; repair shops not including...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-proposed-changes-to-the-zoning-bylaw.md">Article 35: Proposed Changes to the Zoning Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2/3 Vote Motion By: Planning Board Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 0-0-0 Favorable Vote Planning Board – 4-0-0 Favorable Vote To see if the Town will vote to amend the Town of Kingston Zoning Bylaws as follows or take any other action relative thereto. 1. Modifying the Intensity &amp; Dimensional Table in Section 8 by adding a footnote reference to Section 9.1 Accessory Buildings and Uses, Section 9.1.B. Dimensional Regulation; and 2. Modifying Section 9.1 Accessory...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-amend-dog-control-bylaw.md">Article 36: Amend Dog Control Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Board of Selectmen – 0-0-0 Favorable Vote To see if the Town will vote to accept Section 139(c) of Chapter 140 of the Massachusetts General Laws to waive the license fees for dog owners aged seventy (70) years or over, and further to amend Chapter 115 of the General Bylaws titled Animal Control to incorporate such acceptance as well as to include Annual Town Meeting Warrant June 6, 2026 revisions to the bylaw consistent with updated dog licensing and kennel laws,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-amend-general-bylaw-7-48-open-space.md">Article 37: Amend General Bylaw 7-48 Open Space</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Conservation Commission Board of Selectmen – 5-0-0 Favorable Vote Conservation Commission – 0-0-0 To see if the Town will vote to amend General Bylaw section 7-48 to transfer appointment authority for Open Space Committee members to the Board of Selectmen as follows: Existing: § 7-48 Composition. There shall be an Open Space Committee consisting of five members appointed by the Moderator for three-year staggered terms. Proposed: § 7-48 Composition. There shall be an...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-long-term-lease-authorization.md">Article 38: Long-Term Lease Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2/3rd Vote Motion By: (Board of Selectmen) Board of Selectmen – 5-0-0 Favorable Vote Finance Committee – 4-0-1 Favorable Vote To see if the Town will authorize the Board of Selectmen to solicit and execute lease agreements for the site of communications towers and wireless communication facilities on the Elm St Water Tank for a term not to exceed 25 years, said lease agreements to be entered into in accordance with MGL c.30B, or take any action relative thereto. Description: The purpose of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-39">
+  <div class="article-title">
+    <h3><a href="articles/article-39-acceptance-of-provisions-of-mgl-c-33-59.md">Article 39: Acceptance of Provisions of MGL c.33, § 59</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Citizens Petition Board of Selectmen – 0-0-0 Favorable Vote Finance Committee – 3-1-1 Favorable Vote To see if the Town will vote to accept the provisions of MGL c.33, § 59, effect of military service on Salary, Seniority and Leave of Absence of Public Employees; or take any other action relative thereto. Description: Acceptance of MGL c.33, §59 would authorize the Town to provide statutory military leave benefits and protections to eligible municipal employees...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-40">
+  <div class="article-title">
+    <h3><a href="articles/article-40-street-acceptance-timber-ridge-subdivision.md">Article 40: Street Acceptance Timber Ridge Subdivision</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Citizen Petition Board of Selectmen – 0-0-0 Favorable Vote Finance Committee – 2-2-1 Vote Planning Board – 0-5-0 Favorable Vote To see if the Town will vote to accept as public ways those streets named Timber Ridge Lane and Sequioa Drive as shown on a Definitive Plan of Land Entitled “Comprehensive Permit Plan, Tall Timber Estates (Phase V) Kingston, Massachusetts prepared by McKenzie Engineering Group of Norwell, Massachusetts, endorsed on September 5, 2018 and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-41">
+  <div class="article-title">
+    <h3><a href="articles/article-41-street-acceptance-captain-jones-subdivision.md">Article 41: Street Acceptance Captain Jones Subdivision</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote Motion By: Citizen Petition Board of Selectmen – 0-0-0 Favorable Vote Finance Committee – 1-2-2 Non-Favorable Vote Planning Board – 0-5-0 Favorable Vote To see if the Town will vote to accept as public ways those streets named Captain Jones Way and Barrows Brook Circle as shown on a Roadway As-Built Plan of Land Entitled “Jones River Estates,” Kingston, Massachusetts prepared by McKenzie Engineering Group of Norwell, Massachusetts, dated January 1, 2024, and, further, to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-2be5b21526">
+  <h3>2026 Annual Town Meeting Warrant 5 28 2026 (PDF)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-2be5b21526.pdf">local</a> | <a href="working/extracted-text/warrant-2be5b21526.txt">text</a> | <a href="https://kingstonma.gov/DocumentCenter/View/7513/2026-Annual-Town-Meeting-Warrant--5-28-2026-PDF">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

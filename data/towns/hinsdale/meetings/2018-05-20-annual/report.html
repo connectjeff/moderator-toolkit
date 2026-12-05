@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2018-05-20 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2018-05-20 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Hinsdale, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.hinsdalema.gov/1218/Town-Meeting-Warrants">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 32-article warrant at 2018-05-20 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3A, Voted to set the salaries of all elected officials of the Town as provided by, Article 3B, Voted to raise and appropriate the sum of $2,098,660.00 for the operating, and Article 5, Voted to raise and appropriate the sum of $20,176.00 as follows for Debt.</p>
+<p>The warrant also includes zoning and land use, led by Article 25, Voted to amend it Zoning Bylaws by adding a new section 5‑C entitled and Article 28, Voted to authorize the Hinsdale Select Board to negotiate and enter into a. The warrant also includes community preservation and public facilities, led by Article 26, Voted to replace General Bylaw, section # 31, with the text below..</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>32</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-accepted-the-sum-of-155-974-00-and-any-other-funding-that-may-become.md">2</a></td><td>Accepted the sum of $155,974.00, and any other funding that may become</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3A-voted-to-set-the-salaries-of-all-elected-officials-of-the-town-as-provided-by.md">3A</a></td><td>Voted to set the salaries of all elected officials of the Town as provided by</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3B-voted-to-raise-and-appropriate-the-sum-of-2-098-660-00-for-the-operating.md">3B</a></td><td>Voted to raise and appropriate the sum of $2,098,660.00 for the operating</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-voted-to-raise-and-appropriate-the-sum-of-20-176-00-as-follows-for-debt.md">5</a></td><td>Voted to raise and appropriate the sum of $20,176.00 as follows for Debt</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-voted-to-transfer-the-sum-of-61-839-65-from-free-cash-to-balance-the-fiscal.md">6</a></td><td>Voted to transfer the sum of $61,839.65 from Free Cash to balance the Fiscal</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-voted-to-transfer-the-sum-of-55-329-49-from-free-cash-for-the-town-to.md">7</a></td><td>Voted to transfer the sum of $55,329.49 from Free Cash for the Town to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-voted-to-transfer-the-sum-of-7-585-12-from-free-cash-for-the-final-lease.md">8</a></td><td>Voted to transfer the sum of $7,585.12 from Free Cash for the final lease</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-voted-to-transfer-the-sum-of-29-500-00-from-free-cash-to-complete-the.md">9</a></td><td>Voted to transfer the sum of $29,500.00 from Free Cash to complete the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-voted-to-transfer-the-sum-of-20-000-00-from-free-cash-to-purchase-and.md">10</a></td><td>Voted to transfer the sum of $20,000.00 from Free Cash to purchase and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-voted-to-transfer-the-sum-of-8-000-00-from-free-cash-to-cover-the-costs-of.md">11</a></td><td>Voted to transfer the sum of $8,000.00 from Free Cash to cover the costs of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-voted-to-transfer-the-sum-of-15-000-00-from-free-cash-for-an-industrial.md">12</a></td><td>Voted to transfer the sum of $15,000.00 from Free Cash for an industrial</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-voted-to-transfer-the-sum-of-30-000-00-from-free-cash-for-trimming-and.md">13</a></td><td>Voted to transfer the sum of $30,000.00 from Free Cash for trimming and/</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-voted-to-transfer-the-sum-of-10-000-00-from-free-cash-to-pay-for-fy19.md">14</a></td><td>Voted to transfer the sum of $10,000.00 from Free Cash to pay for FY19</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-voted-to-transfer-the-sum-of-10-000-00-from-free-cash-to-pay-for-repairs.md">15</a></td><td>Voted to transfer the sum of $10,000.00 from Free Cash to pay for repairs</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-voted-to-transfer-the-sum-of-6-000-00-from-free-cash-to-pay-for-the-belmont.md">16</a></td><td>Voted to transfer the sum of $6,000.00 from Free Cash to pay for the Belmont</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-voted-to-transfer-the-sum-of-50-000-00-from-free-cash-to-capital-stabilization.md">17</a></td><td>Voted to transfer the sum of $50,000.00 from Free Cash to Capital Stabilization.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-article-18.md">18</a></td><td>Article 18</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-voted-to-accept-200-000-00-of-the-state-s-reimbursement-of-funds-that.md">19</a></td><td>Voted to accept $200,000.00 of the State’s reimbursement of funds that</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-voted-to-transfer-from-available-funds-in-the-sewer-betterment-reserve.md">20</a></td><td>Voted to transfer from available funds in the Sewer Betterment Reserve,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21A-voted-to-raise-and-appropriate-the-sum-of-77-290-00-as-follows-for-the.md">21A</a></td><td>Voted to raise and appropriate the sum of $77,290.00 as follows for the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21B-voted-to-raise-and-appropriate-the-sum-of-12-152-00-as-follows-for-the.md">21B</a></td><td>Voted to raise and appropriate the sum of $12,152.00 as follows for the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21C-voted-to-raise-and-appropriate-the-sum-of-133-180-00-as-follows-for-the.md">21C</a></td><td>Voted to raise and appropriate the sum of $133,180.00 as follows for the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-voted-to-transfer-the-sum-of-49-000-00-from-sewer-i-and-sewer-iii-surplus.md">22</a></td><td>Voted to transfer the sum of $49,000.00 from Sewer I and Sewer III surplus</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-voted-to-raise-and-appropriate-the-sum-of-268-464-00-as-follows-for-the.md">23</a></td><td>Voted to raise and appropriate the sum of $268,464.00 as follows for the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-voted-to-authorize-the-select-board-to-petition-the-general-court-for-special.md">24</a></td><td>Voted to authorize the Select Board to petition the General Court for special</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-voted-to-amend-it-zoning-bylaws-by-adding-a-new-section-5-c-entitled.md">25</a></td><td>Voted to amend it Zoning Bylaws by adding a new section 5‑C entitled</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-voted-to-replace-general-bylaw-section-31-with-the-text-below.md">26</a></td><td>Voted to replace General Bylaw, section # 31, with the text below.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-article-27.md">27</a></td><td>Article 27</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-voted-to-authorize-the-hinsdale-select-board-to-negotiate-and-enter-into-a.md">28</a></td><td>Voted to authorize the Hinsdale Select Board to negotiate and enter into a</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-voted-pursuant-to-chapter-44-section-530v2-of-the-massachusetts-gen.md">29</a></td><td>Voted, pursuant to Chapter 44, Section 530V2 of the Massachusetts Gen-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-voted-to-authorize-the-hinsdale-select-board-to-negotiate-and-enter-into-one.md">30</a></td><td>Voted to authorize the Hinsdale Select Board to negotiate and enter into one</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-to-notify-and-warn-all-residents-of-the-town-qualified-by-law-in-the-elec.md">31</a></td><td>To notify and warn all residents of the Town qualified by law in the Elec-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-accepted-the-sum-of-155-974-00-and-any-other-funding-that-may-become.md">Article 2: Accepted the sum of $155,974.00, and any other funding that may become</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> available, from the Commonwealth of Massachusetts under the provisions of Chapter 90 of General Laws, and appropriate funds as needed, to pay for such costs as allowed by appropriate legislation in connection with the maintenance, repair, and construction of Town ways and bridges. Motion made and seconded to accept the article as written. Motion made and seconded to amend the article to include the words, “... to be used only for road work.” Vote on the amendment ‑ Passed unanimously by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3A">
+  <div class="article-title">
+    <h3><a href="articles/article-3A-voted-to-set-the-salaries-of-all-elected-officials-of-the-town-as-provided-by.md">Article 3A: Voted to set the salaries of all elected officials of the Town as provided by</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Section 108 of Chapter 41 of the Massachusetts General Laws as amended. Approval ELECTED OFFICIAL’S Proposed Select Finance SALARY FY2018 FY 2019 Board Comm Assessor Chairman 2,285.00 2,285.00 Yes Yes Assessor Member 1,665.00 1,665.00 Yes Yes Moderator 50.00 50.00 Yes Yes Select Board Chair 2,000.00 2,000.00 Yes Yes Select Board Member 1,800.00 1,800.00 Yes Yes Town Clerk 6,500.00 6,695.00 Yes Yes Tree Warden 1,500.00 1,500.00 Yes Yes (Please Note: These salary amounts are included in the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3B">
+  <div class="article-title">
+    <h3><a href="articles/article-3B-voted-to-raise-and-appropriate-the-sum-of-2-098-660-00-for-the-operating.md">Article 3B: Voted to raise and appropriate the sum of $2,098,660.00 for the operating</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> expenses of the Town for Fiscal Year 2019 as follows. Proposed DEPARTMENT/ACCOUNT FY2018 FY 2019 Legal Counsel 20,000.00 30,000.00 Moderator 50.00 50.00 Select Board &amp; Administration 114,845.00 120,831.00 Board of Assessors 62,483.00 62,383.00 Treasurer 54,175.00 49,427.00 Tax Collector 32,970.00 24,286.00 Town Clerk &amp; Elections 13,838.00 21,580.00 Accounting &amp; Auditing 61,993.00 62,917.00 Finance Committee 300.00 300.00 Planning Board 500.00 500.00 Conservation Commission 11,034.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-voted-to-raise-and-appropriate-the-sum-of-20-176-00-as-follows-for-debt.md">Article 5: Voted to raise and appropriate the sum of $20,176.00 as follows for Debt</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and Interest. Proposed Debt &amp; Interest FY2018 FY2019 Town Hall Loan, Principal 6,868.83 7,195.10 Interest ‑ Long Term Debt 11,307.17 10,980.90 Interest ‑ Short Term Debt 2,000.00 2,000.00 Total Debt &amp; Interest 20,176.00 20,176.00 Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-voted-to-transfer-the-sum-of-61-839-65-from-free-cash-to-balance-the-fiscal.md">Article 6: Voted to transfer the sum of $61,839.65 from Free Cash to balance the Fiscal</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Year 2018 Winter Road Wages ($2,600.23) and Winter Road Maintenance ($59,239.42) budget lines. Motion made and seconded to accept the article as writtenand corrected. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-voted-to-transfer-the-sum-of-55-329-49-from-free-cash-for-the-town-to.md">Article 7: Voted to transfer the sum of $55,329.49 from Free Cash for the Town to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> make the final lease payment on a Mack Truck for the Highway Department. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-voted-to-transfer-the-sum-of-7-585-12-from-free-cash-for-the-final-lease.md">Article 8: Voted to transfer the sum of $7,585.12 from Free Cash for the final lease</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> payment on a Police Department Cruiser. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-voted-to-transfer-the-sum-of-29-500-00-from-free-cash-to-complete-the.md">Article 9: Voted to transfer the sum of $29,500.00 from Free Cash to complete the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ADA Compliant entryways at the main entrances on each floor of the Town Hall and fix both ramps on the upper floors for the two side exits, as well as to finish the safety renovations to the Police Station. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-voted-to-transfer-the-sum-of-20-000-00-from-free-cash-to-purchase-and.md">Article 10: Voted to transfer the sum of $20,000.00 from Free Cash to purchase and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> install an automatic‑on generator for the Town Hall. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-voted-to-transfer-the-sum-of-8-000-00-from-free-cash-to-cover-the-costs-of.md">Article 11: Voted to transfer the sum of $8,000.00 from Free Cash to cover the costs of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the Town’s Economic Development and Planning agreement with BRPC, a prior commitment. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-voted-to-transfer-the-sum-of-15-000-00-from-free-cash-for-an-industrial.md">Article 12: Voted to transfer the sum of $15,000.00 from Free Cash for an industrial</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> washing machine for the Fire Department. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-voted-to-transfer-the-sum-of-30-000-00-from-free-cash-for-trimming-and.md">Article 13: Voted to transfer the sum of $30,000.00 from Free Cash for trimming and/</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> or removing hazardous trees on town property or a town right‑of‑way. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-voted-to-transfer-the-sum-of-10-000-00-from-free-cash-to-pay-for-fy19.md">Article 14: Voted to transfer the sum of $10,000.00 from Free Cash to pay for FY19</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Infrastructure and Engineering costs. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-voted-to-transfer-the-sum-of-10-000-00-from-free-cash-to-pay-for-repairs.md">Article 15: Voted to transfer the sum of $10,000.00 from Free Cash to pay for repairs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> at the Community Center. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-voted-to-transfer-the-sum-of-6-000-00-from-free-cash-to-pay-for-the-belmont.md">Article 16: Voted to transfer the sum of $6,000.00 from Free Cash to pay for the Belmont</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Dam Inspection costs. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-voted-to-transfer-the-sum-of-50-000-00-from-free-cash-to-capital-stabilization.md">Article 17: Voted to transfer the sum of $50,000.00 from Free Cash to Capital Stabilization.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-article-18.md">Article 18: Article 18</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the sum of $10,000.00 from the Assessors Overlay Fund into the Assessors FY 19 Expense Account to pay for the costs of the Cyclical Inspection and certification of CAMA to Vision for the Town’s FY 19 Revaluation. Motion made and seconded to accept the article as written. Hand count vote: Yes ‑ 29 No ‑ 44 Article is defeated</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-voted-to-accept-200-000-00-of-the-state-s-reimbursement-of-funds-that.md">Article 19: Voted to accept $200,000.00 of the State’s reimbursement of funds that</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> residents approved to pay for the Plunkett Reservoir Gate Valve Replace- ment from the Town’s Stabilization Fund (see STM Warrant, February 28, 2018), and then appropriate and transfer said funds into the Town’s Road Stabilization Fund and further, to accept all additional reimbursement of said funds into the Stabilization Account. Motion made and seconded to accept the article as written and corrected. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-voted-to-transfer-from-available-funds-in-the-sewer-betterment-reserve.md">Article 20: Voted to transfer from available funds in the Sewer Betterment Reserve,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the sum of $147,619.99 for Sewer Phase III Loan payments. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21A">
+  <div class="article-title">
+    <h3><a href="articles/article-21A-voted-to-raise-and-appropriate-the-sum-of-77-290-00-as-follows-for-the.md">Article 21A: Voted to raise and appropriate the sum of $77,290.00 as follows for the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Hinsdale Sewer I Operating Expenses, the amount of which will be offset with fees collected from Sewer I users. Sewer I Proposed Operating Expenses FY2018 FY 2019 Select Board Finance Sewer I Salaries 12,350.00 12,140.00 Recommends Recommends Sewer I Expenses 68,960.00 65,150.00 Recommends Recommends Total 81,310.00 77,290.00 Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21B">
+  <div class="article-title">
+    <h3><a href="articles/article-21B-voted-to-raise-and-appropriate-the-sum-of-12-152-00-as-follows-for-the.md">Article 21B: Voted to raise and appropriate the sum of $12,152.00 as follows for the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sewer II (Beachwood) Operating Expenses, the amount of which will be offset with fees collected from Sewer II users. Sewer II (Beachwood) Proposed Operating Expenses FY2018 FY 2019 Select Board Finance Sewer II Expenses 12,152.00 12,152.00 Recommends Recommends TOTAL 12,152.00 12,152.00 Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21C">
+  <div class="article-title">
+    <h3><a href="articles/article-21C-voted-to-raise-and-appropriate-the-sum-of-133-180-00-as-follows-for-the.md">Article 21C: Voted to raise and appropriate the sum of $133,180.00 as follows for the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Hinsdale Sewer III Operating Expenses, the amount of which will be offset with fees collected from Sewer III users. Hinsdale Sewer III Proposed Operating Expenses FY2018 FY 2019 Select Board Finance Sewer III Salaries 26,770.00 27,030.00 Recommends Recommends Sewer III Expenses 105,025.00 106,150.00 Recommends Recommends Total 131,795.00 133,180.00 Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-voted-to-transfer-the-sum-of-49-000-00-from-sewer-i-and-sewer-iii-surplus.md">Article 22: Voted to transfer the sum of $49,000.00 from Sewer I and Sewer III surplus</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> accounts (equally) to complete Phase 2 of the Infiltration and Inflow analysis to locate leaks, which is mandated by the State. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-voted-to-raise-and-appropriate-the-sum-of-268-464-00-as-follows-for-the.md">Article 23: Voted to raise and appropriate the sum of $268,464.00 as follows for the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Hinsdale Water Department Operating Expenses, the amount of which will be offset with fees collected from Water users. water department Proposed Operating Expenses FY2018 FY 2019 Select Board Finance Water Department Salaries 69,180.00 71,080.00 Recommends Recommends Water Department Expenses 56,041.70 40,550.00 Recommends Recommends Water Bond Payments 161,141.61 156,834.00 Recommends Recommends TOTAL 286,363.31 268,464.00 Motion made and seconded to accept the article as written. Passed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-voted-to-authorize-the-select-board-to-petition-the-general-court-for-special.md">Article 24: Voted to authorize the Select Board to petition the General Court for special</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> legislation to change the positions of treasurer and collector from two ap- pointed positions to a combined treasurer‑collector position to be appointed by the Select Board in the form set forth below; provided that the General Court may make clerical or editorial changes of form only to the bill, unless the Select Board approves amendments to the bill before enactment by the General Court, and that the Select Board is hereby authorized to approve amendments which shall be within the scope...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-voted-to-amend-it-zoning-bylaws-by-adding-a-new-section-5-c-entitled.md">Article 25: Voted to amend it Zoning Bylaws by adding a new section 5‑C entitled</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> “Open Space Residential Development (OSRD)” to provide for flexibility and creativity in the design of residential development while encouraging development that consumes less open land, allows for permanent preser- vation of agricultural land, wildlife habitat, and historical or archeological resources, a copy of which is posted on the Town website at https://www. hinsdalemass.com/planning-board‑zba and on file with the Town Clerk, and further to amend the Table of Contents to add section...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-voted-to-replace-general-bylaw-section-31-with-the-text-below.md">Article 26: Voted to replace General Bylaw, section # 31, with the text below.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Hinsdale Bylaw 31. VEHICLES, BOATS &amp; RECREATIONAL TRAILERS: No Person, except those duly licensed, shall store, maintain or keep or permit the storage, maintenance or keeping of more than one (1) unregis- tered, junked, dilapidated or inoperable motor vehicle, boat, or recreational trailer or parts thereof on premises owned or controlled by such person in Hinsdale. Any such vehicle, boat or recreational trailer, stored, main- tained or kept on such premises shall be screened to the extent...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-article-27.md">Article 27: Article 27</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town of Hinsdale will vote to accept M.G.L. c.64N, s. 3, to impose an excise on the retail sales of marijuana for adult use at a rate of 3 percent. Motion made and seconded to accept the article as written. Passed unanimously.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-voted-to-authorize-the-hinsdale-select-board-to-negotiate-and-enter-into-a.md">Article 28: Voted to authorize the Hinsdale Select Board to negotiate and enter into a</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> payment in lieu of tax agreement (“PILOT”), pursuant to the provisions of M.G.L. Chapter 59, Section 38H(b), and Chapter 164, Section 1, or any other enabling authority, between the Town and Eversource, or its suc- cessors or assigns, for real and/or personal property attributable to solar photovoltaic facilities to be installed and operated in the Town of Hinsdale on an approximately 29.03 acre portion of a parcel of land located at 1110 New Windsor Road, Hinsdale, Massachusetts, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-voted-pursuant-to-chapter-44-section-530v2-of-the-massachusetts-gen.md">Article 29: Voted, pursuant to Chapter 44, Section 530V2 of the Massachusetts Gen-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> eral Laws, to amend the Town’s General Bylaws by inserting a new bylaw (Chapter/Section 57) establishing various revolving funds, specifying the departmental receipts to be credited to each fund, the departmental purposes or programs for which each fund may be expended, and the entity authorized to expend each fund, such bylaw to provide as follows, or take any other action thereon: Hinsdale Bylaw 57 ‑ There are hereby established in the Town of Hinsdale, pursuant to the provisions of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-voted-to-authorize-the-hinsdale-select-board-to-negotiate-and-enter-into-one.md">Article 30: Voted to authorize the Hinsdale Select Board to negotiate and enter into one</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> or more agreements for a term of up to thirty (30) years with Solect Energy Development, LLC (or its assigns, successors or affiliates) for the purchase of energy and corresponding net metering credits generated by one or more privately‑owned solar photovoltaic facilities to be installed on the rooftops of the Fire Department and DPW buildings, such agreements to be on such terms and conditions, and for such consideration, as the Select Board deems in the best interest of the Town, and to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-to-notify-and-warn-all-residents-of-the-town-qualified-by-law-in-the-elec.md">Article 31: To notify and warn all residents of the Town qualified by law in the Elec-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> tions, to meet in the Hinsdale Town Hall, 39 South Street on Saturday, May 20, 2018, between the hours of 10:00 A.M. and 6:00 P.M. to choose and elect the following Town Officers: (1) Town Moderator for a 3‑year term (1) Select Board member for a 3‑year term (3) Finance Committee member for a 3‑year term (1) Assessor for a 3‑year term (1) Planning Board member for a 5‑year term (1) Planning Board member for a 1‑year term Motion made and seconded to accept the article as written and corrected...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-901fc5d99a">
+  <h3>2018 ATM Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-901fc5d99a.pdf">local</a> | <a href="working/extracted-text/warrant-901fc5d99a.txt">text</a> | <a href="https://www.hinsdalema.gov/DocumentCenter/View/346/2018-ATM-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

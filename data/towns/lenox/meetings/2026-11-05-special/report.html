@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-11-05 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-11-05 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Lenox, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.townoflenox.com/1503/2026-Special-Town-Meeting-Materials">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 14-article warrant at 2026-11-05 Special, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 7, APPROPRIATION OF SHORT-TERM RENTAL TAX FROM FREE CASH TO, Article 8, APPROPRIATION FROM FREE CASH FOR LIBRARY DOME ROOM., and Article 9, APPROPRIATION FROM FREE CASH FOR FIRE DEPARTMENT ENGINE.</p>
+<p>The warrant also includes zoning and land use, led by Article 12, ZONING BY-LAW AMENDMENT: STREET AND LOT LINE DEFINITION, Article 13, ZONING BY-LAW AMENDMENT: SITE PLAN REVIEW OF, and Article 14, ZONING BY-LAW AMENDMENT: GAS STATIONS AND MOTOR. The warrant also includes community preservation and public facilities, led by Article 5, - ACCEPTANCE OF SCHOOL BUS STOP ARM VIOLATION DETECTION.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>14</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>1</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag warn">1</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-waiver-of-reading-and-return-of-service.md">1</a></td><td>WAIVER OF READING AND RETURN OF SERVICE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-convey-easement-for-electric-service-at-wastewater.md">2</a></td><td>CONVEY EASEMENT FOR ELECTRIC SERVICE AT WASTEWATER</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-acceptance-of-property-and-easements-at-main-street.md">3</a></td><td>ACCEPTANCE OF PROPERTY AND EASEMENTS AT MAIN STREET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-acceptance-of-future-easements-by-selectboard-for-fy27.md">4</a></td><td>ACCEPTANCE OF FUTURE EASEMENTS BY SELECTBOARD FOR FY27</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-acceptance-of-school-bus-stop-arm-violation-detection.md">5</a></td><td>- ACCEPTANCE OF SCHOOL BUS STOP ARM VIOLATION DETECTION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-acceptance-of-seasonal-community-designation.md">6</a></td><td>ACCEPTANCE OF SEASONAL COMMUNITY DESIGNATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-appropriation-of-short-term-rental-tax-from-free-cash-to.md">7</a></td><td>APPROPRIATION OF SHORT-TERM RENTAL TAX FROM FREE CASH TO</td><td>THE AFFORDABLE HOUSING TRUST</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-appropriation-from-free-cash-for-library-dome-room.md">8</a></td><td>APPROPRIATION FROM FREE CASH FOR LIBRARY DOME ROOM.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-appropriation-from-free-cash-for-fire-department-engine.md">9</a></td><td>APPROPRIATION FROM FREE CASH FOR FIRE DEPARTMENT ENGINE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-appropriation-from-free-cash-for-road-paving-program.md">10</a></td><td>~ APPROPRIATION FROM FREE CASH FOR ROAD PAVING PROGRAM</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-appropriation-from-free-cash-for-spring-lawn-property.md">11</a></td><td>APPROPRIATION FROM FREE CASH FOR SPRING LAWN PROPERTY</td><td>THE HISTORICAL COMMISSION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-zoning-by-law-amendment-street-and-lot-line-definition.md">12</a></td><td>ZONING BY-LAW AMENDMENT: STREET AND LOT LINE DEFINITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-zoning-by-law-amendment-site-plan-review-of.md">13</a></td><td>ZONING BY-LAW AMENDMENT: SITE PLAN REVIEW OF</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-zoning-by-law-amendment-gas-stations-and-motor.md">14</a></td><td>ZONING BY-LAW AMENDMENT: GAS STATIONS AND MOTOR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-waiver-of-reading-and-return-of-service.md">Article 1: WAIVER OF READING AND RETURN OF SERVICE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to waive the reading of the warrant and return of service thereof; or take any other action in relation thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-convey-easement-for-electric-service-at-wastewater.md">Article 2: CONVEY EASEMENT FOR ELECTRIC SERVICE AT WASTEWATER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TREATMENT PLANT To see if the Town will vote to authorize the Select Board to grant and convey to NStar Electric Company d/b/a Eversource Energy and Verizon New England, Inc. a permanent easement on a portion or portions of the ‘Town-owned property known as 239 Crystal Street, being Assessor’s Parcel 8-100-0, on such terms and conditions as the Sclect Board deems appropriate, which portion or portions of the ‘Town-owned property ace approximately shown on the plan entitled “Easement Plan...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-acceptance-of-property-and-easements-at-main-street.md">Article 3: ACCEPTANCE OF PROPERTY AND EASEMENTS AT MAIN STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MUNICIPAL PARKING LOT To see if the Town will vote to authorize the Select Board to acquire, by gift, the following property interests: (a) a fee simple interest in property located at 0 Main Street, being Parcel 43-18-1, for the purpose of parking, including the installation of electric vehicle charging stations, (b) a permanent access easement on property located at 25 Main Street, being Parcel 43-19-0, for the purpose of vehicular and pedestrian travel, (©) a permanent casement on...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-acceptance-of-future-easements-by-selectboard-for-fy27.md">Article 4: ACCEPTANCE OF FUTURE EASEMENTS BY SELECTBOARD FOR FY27</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ‘to see if the Town will vote to authorize the Select Board, during the remainder of Fiscal Year 2027, to accept any and all easements for sidewalk, drainage, utilities, public access to trails, or other public purposes as they may deem in the Town’s best interests; or take any other action in relation thereto. APPROVED BY THE SELECT BOARD</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-acceptance-of-school-bus-stop-arm-violation-detection.md">Article 5: - ACCEPTANCE OF SCHOOL BUS STOP ARM VIOLATION DETECTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SYSTEM To see if the Town will accept the provisions of Massachusetts General Laws Chapter 40 Section 71 to enter into an agreement with a private vendor or manufacturer to provide a school bus stop arm/light violation detection monitoring system, or take any other action related thereto. APPROVED BY THE SELECT BOARD APPROVED BY THE SCHOOL COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-acceptance-of-seasonal-community-designation.md">Article 6: ACCEPTANCE OF SEASONAL COMMUNITY DESIGNATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ‘To see if the Town will vote to accept designation as a Seasonal Community pursuant to Section 32(b) of Chapter 23B of the General Laws (as added by Section 5 of Chapter 150 of the Acts of 2024) and applicable regulations of the Executive Office of Housing and Livable Communities or take any other action relative thereto, APPROVED BY THE SELECT BOARD APPROVED BY THE PLANNING BOARD APPROVED BY THE AFFORDABLE IIOUSING TRUST</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-appropriation-of-short-term-rental-tax-from-free-cash-to.md">Article 7: APPROPRIATION OF SHORT-TERM RENTAL TAX FROM FREE CASH TO</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE AFFORDABLE HOUSING TRUST</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AFFORDABLE HOUSING TRUST To see if the Town will vote to transfer the sum of $156,472.26 to the Lenox Affordable Housing Trust from available funds; or take any other action in relation thereto. APPROVED BY THE SELECT BOARD APPROVED BY THE FINANCE COMMITTEE SPONSORED BY THE AFFORDABLE HOUSING TRUST</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-appropriation-from-free-cash-for-library-dome-room.md">Article 8: APPROPRIATION FROM FREE CASH FOR LIBRARY DOME ROOM.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PROJECT To see if the Town will vote to transfer the sum of $800,000 from Free Cash, so called, as Certified on. July 1, 2026 for capital expenditures in the Library Department; or take any other action in relation thereto. APPROVED BY THE SELECT BOARD APPROVED BY THE FINANCE COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-appropriation-from-free-cash-for-fire-department-engine.md">Article 9: APPROPRIATION FROM FREE CASH FOR FIRE DEPARTMENT ENGINE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> #1 REPAIR To see if the Town will vote to transfer a sum not to exceed $50,000 from Free Cash, so called, as Certified on July 1, 2026 for capital expenditures in the Fire Department; or take any other action in relation thereto. APPROVED BY THE SELECT BOARD APPROVED BY THE FINANCE COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-appropriation-from-free-cash-for-road-paving-program.md">Article 10: ~ APPROPRIATION FROM FREE CASH FOR ROAD PAVING PROGRAM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ‘To see if the Town will vote to transfer the sum of $250,000 from Free Cash, so called, as Certified on July 1, 2026 for capital expenditures in the Department of Public Works; or take any other action in relation thereto. APPROVED BY THE SELECT BOARD APPROVED BY THE FINANCE COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-appropriation-from-free-cash-for-spring-lawn-property.md">Article 11: APPROPRIATION FROM FREE CASH FOR SPRING LAWN PROPERTY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE HISTORICAL COMMISSION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ASSESSMENT To see if the Town will vote to transfer a sum not to exceed $20,000 from available Free Cash, so called, as Certified on July 1, 2026, for the Lenox Historical Commission to perform an independent architectural, construction and structural assessment of the Spring Lawn Estate/Mansion, so called; or take any other action in relation thereto. APPROVED BY ‘THLE SELECT’ BOARD APPROVED BY THE FINANCE COMMITTEE SPONSORED BY THE HISTORICAL COMMISSION</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-zoning-by-law-amendment-street-and-lot-line-definition.md">Article 12: ZONING BY-LAW AMENDMENT: STREET AND LOT LINE DEFINITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CHANGES ‘To see if the Town will vote to amend Section 4 “Definitions” of the Zoning Bylaw to revise the definitions for “Frontage Lot Line,” “Lot Width,” “Setback,” “Building Setback,” remove definitions for “Street Setback” and “Street Line,” and add a new definition for “District Boundary Line Setback,” as well as associated amendments to Section 2, 5, 6, 7,8, 9, and 10 for overall bylaw consistency and clarity, as set out in a handout at Town Meeting, in substantially the same form as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-zoning-by-law-amendment-site-plan-review-of.md">Article 13: ZONING BY-LAW AMENDMENT: SITE PLAN REVIEW OF</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> INSTITUTIONAL USES To see if the Town will vote to amend the Zoning Bylaw by striking Section 8.8 “Educational and Religious Uses” and replacing it with a new section titled “Limited Site Plan Review for Certain Institutional and Exempt Uses,” as well as associated changes to Section 4, 5, and 7, as set out in a handout at Town Meeting, in substantially the same form as discussed at the Planning Board Public Hearing on October 13, 2026, with such nonsubstantive changes to numbering,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-zoning-by-law-amendment-gas-stations-and-motor.md">Article 14: ZONING BY-LAW AMENDMENT: GAS STATIONS AND MOTOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> VEHICLE REPAIR ‘To see if the Town will vote to amend Section 5.2 of the Zoning Bylaw to allow the “Gas Station, which may include a convenience store” use by Special Permit from the Zoning Board of Appeals in the “C-1A” zoning district, and to allow the “Motor Vehicle Light Service” use by Special Permit from the Zoning Board of Appeals in the “C-1A” and “C” zoning districts, and as a “by-right” use in the Industrial “I” zoning district, as sct out in a handout at Town Meeting, in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-ef0dec1b57">
+  <h3>2026 Lenox Special Town Meeting Minutes 11-5-26</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-ef0dec1b57.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-ef0dec1b57.txt">text</a> | <a href="https://www.townoflenox.com/DocumentCenter/View/3981/2026-Lenox-Special-Town-Meeting-Minutes-11-5-26">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-adf956996b">
+  <h3>Lenox Special Town Meeting Warrant 11-5-2026</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-adf956996b.pdf">local</a> | <a href="working/extracted-text/warrant-adf956996b.txt">text</a> | <a href="https://www.townoflenox.com/DocumentCenter/View/3856/Lenox-Special-Town-Meeting-Warrant-11-5-2026">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>At least one document needs OCR or visual inspection.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

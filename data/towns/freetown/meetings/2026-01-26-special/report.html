@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-01-26 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-01-26 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Freetown, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.freetownma.gov/1697/Special-Town-Meeting-Warrant-12626">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 28-article warrant at 2026-01-26 Special, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 10, Supplement the Tree Warden’s Budget and Article 14, Supplement Board of Health Budget.</p>
+<p>The warrant also includes zoning and land use, led by Article 17, MBTA Communities Multi-Family Overlay District (MCMOD), Article 25, Amend Zoning Bylaw § 300-5.11, and Article 26, Amend the Zoning Bylaw § 300-5.1 Eliminating Accessory Apartments from Use Table. The warrant also includes community preservation and public facilities, led by Article 1, Fund Installation of Additional Fence at Freetown Elementary School, Article 8, Fund Replacement of Freetown Elementary School Boiler, and Article 15, Approve Transfer and Sale of Map 210 Lot 108.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>28</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-fund-installation-of-additional-fence-at-freetown-elementary-school.md">1</a></td><td>Fund Installation of Additional Fence at Freetown Elementary School</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-fund-the-purchase-of-an-all-terrain-vehicle-for-the-police-department.md">2</a></td><td>Fund the Purchase of an All-Terrain Vehicle for the Police Department</td><td>the Police Chief</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fund-completion-of-land-survey-of-quaker-hill-cemetery.md">3</a></td><td>Fund Completion of Land Survey of Quaker Hill Cemetery</td><td>Cemetery Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fund-replacement-of-communication-center-radio-equipment.md">4</a></td><td>Fund Replacement of Communication Center Radio Equipment</td><td>Police Chief</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fund-review-of-subdivision-stormwater-management-rules-and-regulations.md">5</a></td><td>Fund Review of Subdivision &amp; Stormwater Management Rules and Regulations</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-paying-prior-fiscal-year-invoices.md">6</a></td><td>Paying Prior Fiscal Year Invoices</td><td>Department Heads Noted Above</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fund-purchase-of-equipment-for-water-sewer-commission.md">7</a></td><td>Fund Purchase of Equipment for Water/Sewer Commission</td><td>Water &amp; Sewer Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-fund-replacement-of-freetown-elementary-school-boiler.md">8</a></td><td>Fund Replacement of Freetown Elementary School Boiler</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fund-the-purchase-of-a-fire-engine.md">9</a></td><td>Fund the Purchase of a Fire Engine</td><td>the Fire Chief</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-supplement-the-tree-warden-s-budget.md">10</a></td><td>Supplement the Tree Warden’s Budget</td><td>the Tree Warden</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fund-resurfacing-parking-areas-of-fire-station-2-county-road.md">11</a></td><td>Fund Resurfacing Parking Areas of Fire Station #2 County Road</td><td>Highway Surveyor</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-approve-north-main-street-sidewalk-project.md">12</a></td><td>Approve North Main Street Sidewalk Project</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-fund-engineering-to-modify-the-existing-bleeder-pits.md">13</a></td><td>Fund Engineering to Modify the Existing Bleeder Pits</td><td>Water &amp; Sewer Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-supplement-board-of-health-budget.md">14</a></td><td>Supplement Board of Health Budget</td><td>the Board of Health</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-approve-transfer-and-sale-of-map-210-lot-108.md">15</a></td><td>Approve Transfer and Sale of Map 210 Lot 108</td><td>the Treasurer/Tax Collector</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-transfer-map-211-lot-35-from-treasurer-collector-to-conservation-commission.md">16</a></td><td>Transfer Map 211 Lot 35 from Treasurer/Collector to Conservation Commission</td><td>Conservation Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-mbta-communities-multi-family-overlay-district-mcmod.md">17</a></td><td>MBTA Communities Multi-Family Overlay District (MCMOD)</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-update-by-law-for-disposal-of-personal-property.md">18</a></td><td>Update By-law for Disposal of Personal Property</td><td>the Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-approve-road-layout-for-assonet-four-corners.md">19</a></td><td>Approve Road Layout for Assonet Four Corners</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-accepting-fallbrook-lane-and-algonquin-way-as-town-roads.md">20</a></td><td>Accepting Fallbrook Lane and Algonquin Way as Town Roads</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-solar-pilot-agreement.md">21</a></td><td>Solar PILOT Agreement</td><td>Board of Assessors</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-approve-electricity-bill-credit-agreement.md">22</a></td><td>Approve Electricity Bill Credit Agreement</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-update-position-title-in-personnel-by-law.md">23</a></td><td>Update Position Title in Personnel By-law</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-add-employment-position-to-by-laws.md">24</a></td><td>Add Employment Position to By-laws</td><td>the Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-amend-zoning-bylaw-300-5-11.md">25</a></td><td>Amend Zoning Bylaw § 300-5.11</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-amend-the-zoning-bylaw-300-5-1-eliminating-accessory-apartments-from-use-table.md">26</a></td><td>Amend the Zoning Bylaw § 300-5.1 Eliminating Accessory Apartments from Use Table</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-amend-the-zoning-bylaw-300-1-4-accessory-apartment-definition.md">27</a></td><td>Amend the Zoning Bylaw § 300-1.4 Accessory Apartment Definition</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-amend-the-zoning-bylaw-300-6-1-for-adus.md">28</a></td><td>Amend the Zoning Bylaw § 300-6.1 for ADUs</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-fund-installation-of-additional-fence-at-freetown-elementary-school.md">Article 1: Fund Installation of Additional Fence at Freetown Elementary School</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of Thirty-Five Thousand Dollars ($35,000.00) to supply and install a fence for the Elementary School preschool area and repair the gate on the Memorial Drive side of the property, including any incidental costs and expenses; and/or take any action relative thereto. Submitted by the Board of Selectmen Requires Majority Vote Recommended by the Board of Selectmen. Finance Committee does not recommend Explanation of Article:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-fund-the-purchase-of-an-all-terrain-vehicle-for-the-police-department.md">Article 2: Fund the Purchase of an All-Terrain Vehicle for the Police Department</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Police Chief</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds, the sum of Thirty-Four Thousand Dollars ($34,000.00) for the purpose supporting and supplementing grant funds to purchase and equip an All- Terrain Vehicle for the Police Department, including any incidental costs and expenses; and/or take any action relative thereto. Submitted by the Police Chief Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: The Police Department’s...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fund-completion-of-land-survey-of-quaker-hill-cemetery.md">Article 3: Fund Completion of Land Survey of Quaker Hill Cemetery</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Cemetery Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of Three Thousand Five Hundred Fifty Dollars ($3,550.00) to allow the completion of land survey work at the Quaker Hill Cemetery, including any incidental costs and expenses; and/or take any action relative thereto. Submitted by Cemetery Commission Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: When the American Legion put their property up for sale, the Cemetery...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fund-replacement-of-communication-center-radio-equipment.md">Article 4: Fund Replacement of Communication Center Radio Equipment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Police Chief</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of Twelve Thousand Five Hundred Dollars ($12,500.00) for the purpose of upgrading the Communications Department’s backup radio communication system, including any incidental costs and expenses; and/or take any action relative thereto. Submitted by Police Chief Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: The Town’s Communication Center currently relies on backup...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fund-review-of-subdivision-stormwater-management-rules-and-regulations.md">Article 5: Fund Review of Subdivision &amp; Stormwater Management Rules and Regulations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of Nineteen Thousand Three Hundred Dollars ($19,300.00) for the purpose of contracting with a firm to conduct a review of, and make recommendations for updates to, the Town’s Subdivision and Stormwater Management Rules and Regulations, and/or take any action relative thereto. Submitted by the Planning Board Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-paying-prior-fiscal-year-invoices.md">Article 6: Paying Prior Fiscal Year Invoices</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Department Heads Noted Above</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum Six Thousand Forty-Three Dollars and Forty-Five Cents ($6,043.45) to the listed department accounts to pay prior year invoices as follows; and/or take any action relative thereto: Department Vendor Amount Board of Health River Hawk Environmental $1,843.75 Board of Health Greater New Bedford Regional Refuse $973.62 Animal Control Interstate Batteries $252.95 Water &amp; Sewer Commission Eversource $761.43 Water &amp; Sewer...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fund-purchase-of-equipment-for-water-sewer-commission.md">Article 7: Fund Purchase of Equipment for Water/Sewer Commission</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Water &amp; Sewer Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Thirty Thousand Dollars ($30,000.00) in the Water &amp; Sewer Enterprise Fund for purchasing needed tools and laptops to be funded from the certified retained earnings of the Water &amp; Sewer Enterprise Fund; and/or take any action relative thereto. Submitted by Water &amp; Sewer Commission Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: The request is to fund the purchase of necessary...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-fund-replacement-of-freetown-elementary-school-boiler.md">Article 8: Fund Replacement of Freetown Elementary School Boiler</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of One Million Two Hundred Fifty Thousand Dollars ($1,250,000.00) for the architectural design, structural engineering, and replacement of the boiler at Freetown Elementary School, including any incidental costs and expenses; and/or take any action relative thereto. Submitted by the Board of Selectmen Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: This article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fund-the-purchase-of-a-fire-engine.md">Article 9: Fund the Purchase of a Fire Engine</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Fire Chief</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of One Million One Hundred Seventy Thousand Dollars ($1,170,000.00) to purchase and equip a new engine for the Fire Department, including any related or incidental costs and expenses, and/or take any action relative thereto. Submitted by the Fire Chief Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: Engine 3, our primary apparatus at Station 3, is a 2014 unit that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-supplement-the-tree-warden-s-budget.md">Article 10: Supplement the Tree Warden’s Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Tree Warden</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of Six Thousand Dollars ($6,000.00) to supplement the budget of the Tree Warden for Fiscal Year 2026, said sum to be divided as Two Thousand Dollars ($2,000.00) for salary and Four Thousand Dollars ($4,000.00) for expenses, and/or take any action relative thereto. Submitted by the Tree Warden Requires a Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: Due to unexpected storm...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fund-resurfacing-parking-areas-of-fire-station-2-county-road.md">Article 11: Fund Resurfacing Parking Areas of Fire Station #2 County Road</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Highway Surveyor</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of One Hundred Thousand Dollars ($100,000.00) to resurface the driveways and parking areas, and to upgrade drainage at Fire Station 2 on County Road, including any and all incidental costs and expenses, and/or take any action relative thereto. Submitted by Highway Surveyor Requires Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: This article will allow repaving the driveway...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-approve-north-main-street-sidewalk-project.md">Article 12: Approve North Main Street Sidewalk Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to designate from existing Highway Department funds the sum of Two Hundred Seventy-Five Thousand Dollars ($275,000.00) for design, engineering, procurement, removal, and installation of the sidewalk from Elm/Water Streets to 27 North Main Street, including any incidental costs and expenses, and/or take any action relative thereto. Submitted by the Board of Selectmen Requires Majority Vote Recommended by the Board of Selectmen. Finance Committee Takes no action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fund-engineering-to-modify-the-existing-bleeder-pits.md">Article 13: Fund Engineering to Modify the Existing Bleeder Pits</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Water &amp; Sewer Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Fifty Thousand Dollars ($50,000.00) in the Water &amp; Sewer Enterprise Fund for engineering services to develop a modification to the Town’s existing bleeder pits to filter the water flowing through them, to be funded from the certified retained earnings of the Water &amp; Sewer Enterprise Fund, including any incidental costs and expenses; and/or take any action relative thereto. Submitted by Water &amp; Sewer Commission Requires Majority Vote...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-supplement-board-of-health-budget.md">Article 14: Supplement Board of Health Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Health</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of Thirty Thousand Dollars ($30,000) to supplement the Board of Health Budget for the purpose of hiring an engineer to test wells surrounding the transfer station due to DEP-required Post-Dump Closure procedures, including any incidental costs and expenses, and/or take any action relative thereto. Submitted by the Board of Health Requires a Majority Vote Recommended by the Board of Selectmen and Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-approve-transfer-and-sale-of-map-210-lot-108.md">Article 15: Approve Transfer and Sale of Map 210 Lot 108</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Treasurer/Tax Collector</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the care, custody, management, and control of the parcel described below from the tax title custodian for tax title purposes to the Board of Selectmen for the purpose of disposition by sale, lease, or otherwise, and further, to authorize the Board of Selectmen to convey to the Commonwealth of Massachusetts, Department of Conservation and Recreation, for consideration of not less than Thirty-six Thousand Dollars ($36,000) and on such other terms and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-transfer-map-211-lot-35-from-treasurer-collector-to-conservation-commission.md">Article 16: Transfer Map 211 Lot 35 from Treasurer/Collector to Conservation Commission</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Conservation Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the care, custody, management, and control of a parcel of land shown on Assessors’ Map 211 as Lot 35 and acquired by Foreclosure in Tax Lien Case recorded with the Bristol (Fall River) Registry of Deeds in Book 11370, Page 210 from the tax title custodian for tax title purposes to the Conservation Commission for open space and conservation purposes pursuant to the provisions of M.G.L. Chapter 40, Section 8C, and subject to the protections of Article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-mbta-communities-multi-family-overlay-district-mcmod.md">Article 17: MBTA Communities Multi-Family Overlay District (MCMOD)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Freetown Zoning Bylaws and Zoning Map to create and to regulate a new Overlay District, being the MBTA Communities Multi-Family Overlay District (MCMOD), all as set forth in and depicted on the document entitled “MBTA Communities Multi-Family Overlay District (MCMOD) Zoning Bylaw and Map Amendments” on file in the Office of the Town Clerk and the Planning Board; and/or take any action relative thereto. Submitted by the Planning Board Requires...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-update-by-law-for-disposal-of-personal-property.md">Article 18: Update By-law for Disposal of Personal Property</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town’s General By-laws Chapter 43, § 43-2(N), by deleting the text in its entirety, and inserting in place thereof the text set forth below; and/or take any action relative thereto. “The Board of Selectmen shall be authorized to dispose of tangible surplus supplies owned by the Town pursuant to M.G.L. c. 30B, the Uniform Procurement Act.” Submitted by the Town Administrator Requires Majority Vote Recommended by the Board of Selectmen. Finance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-approve-road-layout-for-assonet-four-corners.md">Article 19: Approve Road Layout for Assonet Four Corners</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the relocated and altered layouts of North Main Street, South Main Street, Water Street, and Elm Street as public ways, as heretofore relocated and/or altered by the Board of Selectmen and shown on a plan entitled “‘Four Corners’ North Main Street, South Main Street, Water Street &amp; Elm Street, Freetown, Massachusetts”, dated July 30, 2025, prepared by Merrill Engineering and Land Surveyors, a copy of which is on file with the Town Clerk, and to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-accepting-fallbrook-lane-and-algonquin-way-as-town-roads.md">Article 20: Accepting Fallbrook Lane and Algonquin Way as Town Roads</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the layouts of the roadways known as Fallbrook Lane and Algonquin Way as public ways, as heretofore laid out by the Board of Selectmen and shown on the plan entitled “Fallbrook Residential Subdivision Street as Built Plans in the Town of Freetown,” prepared by W. Engineering LLC, dated July 28, 2025, a copy of which is on file with the Town Clerk, and to authorize the Board of Selectmen to acquire on behalf of the Town by gift, purchase, or eminent...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-solar-pilot-agreement.md">Article 21: Solar PILOT Agreement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Assessors</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Assessors to enter into agreements for Payments- In-Lieu-Of-Taxes (“PILOT”), pursuant to the provisions of Massachusetts General Laws Chapter 59, Section 5, Clause 45th, as amended by Section 61 of Chapter 8 of the Acts of 2021, on such terms and conditions and for a term of years as the Board of Assessors deems in the best interest of the Town with the owner(s) of solar facilities located or to be located at: 18 USRV Way, Assonet;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-approve-electricity-bill-credit-agreement.md">Article 22: Approve Electricity Bill Credit Agreement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to enter into an Electricity Bill Agreement for the term of twenty years with two possible extension periods of five years each upon such terms and conditions as the Board of Selectmen determines to be in the best interest of the Town; and/or take any action relative thereto, Submitted by the Board of Selectmen Requires a Majority Vote Recommended by the Board of Selectmen and Finance Committee Explanation of Article: By...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-update-position-title-in-personnel-by-law.md">Article 23: Update Position Title in Personnel By-law</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Personnel Bylaws, Chapter 48, Personnel Classification and Compensation Plan, §48-8 A, General positions, by deleting therefrom the strikethrough language and inserting in place thereof the bold language as shown below, and/or take any action relative thereto. Confidential secretary, Police Department Administrative Assistant, Police Department Submitted by the Board of Selectmen Requires Majority Vote Recommended by the Board of Selectmen. Finance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-add-employment-position-to-by-laws.md">Article 24: Add Employment Position to By-laws</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the General By-laws, Chapter 48, Personnel Classification and Compensation Plan, § 48-8, Positions, by adding the following position to the list of positions contained therein: Assistant Animal Control Officer; and/or take any action relative thereto. Submitted by the Town Administrator Requires Majority Vote Recommended by the Board of Selectmen. Finance Committee Takes no action Explanation of Article: This Article will add the position of Assistant...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-amend-zoning-bylaw-300-5-11.md">Article 25: Amend Zoning Bylaw § 300-5.11</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Freetown Zoning Bylaws by deleting the existing § 300-5.11 regulating Accessory Apartments in its entirety and inserting in place thereof a new § 300-5.11 regulating Accessory Dwelling Units (ADU), the text of which is on file in the Office of the Town Clerk and the Planning Board; and/or take any action relative thereto. Submitted by the Planning Board Requires Majority Vote Recommended by the Planning Board, Board of Selectmen. Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-amend-the-zoning-bylaw-300-5-1-eliminating-accessory-apartments-from-use-table.md">Article 26: Amend the Zoning Bylaw § 300-5.1 Eliminating Accessory Apartments from Use Table</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Freetown Zoning Bylaws, § 300-5.1 Table of Use Regulations, by deleting the text shown in strikethrough as follows; and/or take any action relative thereto. . District Use R B I½ G OSR VR VB STOD Accessory SP N N N SP SP SP N Apartment Submitted by the Planning Board Requires 2/3 Vote Recommended by the Planning Board, Board of Selectmen. Finance Committee Takes no action Explanation of Article: If the Town votes to eliminate the Accessory Apartments...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-amend-the-zoning-bylaw-300-1-4-accessory-apartment-definition.md">Article 27: Amend the Zoning Bylaw § 300-1.4 Accessory Apartment Definition</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Freetown Zoning Bylaws, § 300-1.4 Definitions and Word Use, by deleting the language shown in strike through as follows; and/or take any action relative thereto. ACCESSORY APARTMENT An &quot;accessory apartment&quot; is a second dwelling unit located within a structure originally designed, constructed and occupied as a detached single-family dwelling unit, subordinate in size to the principal dwelling unit in a manner that maintains the appearance of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-amend-the-zoning-bylaw-300-6-1-for-adus.md">Article 28: Amend the Zoning Bylaw § 300-6.1 for ADUs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Freetown Zoning Bylaws, § 300-6.1.G. Setback requirements, by deleting the language shown in strikethrough and inserting the language shown in bold and italics as follows; and/or take any action relative thereto. Section 300-6.1.G.Setback Requirements (2) Setbacks for all other circumstances Use by District Side Rear Front Residential Accessory building greater than 300 200 square feet in 10 20 10 20 50 area Residential accessory building less than...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-5b831cb00a">
+  <h3>STM Warrant Final 1.26.26.pdf</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-5b831cb00a.pdf">local</a> | <a href="working/extracted-text/warrant-5b831cb00a.txt">text</a> | <a href="https://www.freetownma.gov/DocumentCenter/View/7780/STM-Warrant-Final-12626pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

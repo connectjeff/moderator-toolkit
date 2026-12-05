@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-04-27 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-04-27 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Hingham, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.hingham-ma.gov/1138/2026-Town-Meeting-Results">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 23-article warrant at 2026-04-27 Annual, with business spanning budgets and town finances, community preservation and public facilities, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 3, REPORTS OF VARIOUS TOWN COMMITTEES, Article 4, REPORT OF THE PERSONNEL BOARD, and Article 6, BUDGETS.</p>
+<p>The warrant also includes community preservation and public facilities, led by Article 2, ASSUME LIABILITY FOR DCR ON RIVERS, HARBORS, ETC., Article 19, HIGH SCHOOL LIFE SAFETY SYSTEM AND EAST SCHOOL ENERGY RECOVERY UNITS REPLACEMENT, and Article 20, CLIMATE ACTION COMMISSION. The warrant also includes governance, bylaws, and committees, led by Article 1, HANNAH LINCOLN WHITING FUND, Article 5, SALARIES OF CERTAIN TOWN OFFICERS, and Article 26, WEIR RIVER WATER SYSTEM – PFAS FUNDS.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>23</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-hannah-lincoln-whiting-fund.md">1</a></td><td>HANNAH LINCOLN WHITING FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-assume-liability-for-dcr-on-rivers-harbors-etc.md">2</a></td><td>ASSUME LIABILITY FOR DCR ON RIVERS, HARBORS, ETC.</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-reports-of-various-town-committees.md">3</a></td><td>REPORTS OF VARIOUS TOWN COMMITTEES</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-report-of-the-personnel-board.md">4</a></td><td>REPORT OF THE PERSONNEL BOARD</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-salaries-of-certain-town-officers.md">5</a></td><td>SALARIES OF CERTAIN TOWN OFFICERS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-budgets.md">6</a></td><td>BUDGETS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-transfer-from-the-stabilization-fund.md">7</a></td><td>TRANSFER FROM THE STABILIZATION FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-disbursement-of-electric-light-department-receipts.md">8</a></td><td>DISBURSEMENT OF ELECTRIC LIGHT DEPARTMENT RECEIPTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-building-department-revolving-fund.md">9</a></td><td>BUILDING DEPARTMENT REVOLVING FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-of-the-hingham-general-by-laws-and-is-compliant-with-m-g-l-c-44-53e1.md">18</a></td><td>of the Hingham General By-laws and is compliant with M.G.L. c. 44 § 53E1 ½.</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-high-school-life-safety-system-and-east-school-energy-recovery-units-replacement.md">19</a></td><td>HIGH SCHOOL LIFE SAFETY SYSTEM AND EAST SCHOOL ENERGY RECOVERY UNITS REPLACEMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-climate-action-commission.md">20</a></td><td>CLIMATE ACTION COMMISSION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-sale-of-230-north-street.md">21</a></td><td>SALE OF 230 NORTH STREET</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-sale-of-8-short-street.md">22</a></td><td>SALE OF 8 SHORT STREET</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-sale-lease-or-conveyance-of-86-central-street.md">23</a></td><td>SALE, LEASE OR CONVEYANCE OF 86 CENTRAL STREET</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-fire-civil-service.md">24</a></td><td>FIRE CIVIL SERVICE</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-police-civil-service.md">25</a></td><td>POLICE CIVIL SERVICE</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-weir-river-water-system-pfas-funds.md">26</a></td><td>WEIR RIVER WATER SYSTEM – PFAS FUNDS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-weir-river-water-system-capital-projects.md">27</a></td><td>WEIR RIVER WATER SYSTEM - CAPITAL PROJECTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-hingham-municipal-lighting-plant-hmlp-capital-improvements.md">28</a></td><td>HINGHAM MUNICIPAL LIGHTING PLANT (HMLP) CAPITAL IMPROVEMENTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-transfer-of-funds-for-employee-health-care-cost-subsidy.md">29</a></td><td>TRANSFER OF FUNDS FOR EMPLOYEE HEALTH CARE COST SUBSIDY</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-route-3a-project.md">30</a></td><td>ROUTE 3A PROJECT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-97-requirements-including-possible-acquisition-of-land-interest-in-land-or-conservation-restrictions-in-private.md">97</a></td><td>requirements, including possible acquisition of land, interest in land, or conservation restrictions in private</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-hannah-lincoln-whiting-fund.md">Article 1: HANNAH LINCOLN WHITING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town choose all necessary Town Officers, other than those to be elected by ballot, including the following: • One member of the Committee to have charge of the income of the Hannah Lincoln Whiting Fund for a term of three years, or act on anything relating thereto? (Inserted by the Select Board) COMMENT: This Fund was established in 1915 pursuant to the will of Ada B.W. Bacon in memory of her mother, “to be expended in relieving the necessities of the deserving poor or unfortunate...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-assume-liability-for-dcr-on-rivers-harbors-etc.md">Article 2: ASSUME LIABILITY FOR DCR ON RIVERS, HARBORS, ETC.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town, in accordance with, and only to the extent permitted by, Massachusetts General Laws (M.G.L.) Chapter 91, Section 29, as amended, assume liability for all damages that may be incurred by work to be performed by the Department of Conservation and Recreation of the Commonwealth of Massachusetts for the improvement, development, maintenance, and protection of tidal and non-tidal rivers and streams, harbors, tide waters, foreshores, and shores along a public beach within the Town,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-reports-of-various-town-committees.md">Article 3: REPORTS OF VARIOUS TOWN COMMITTEES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To receive the reports, if any, of the following: Affordable Housing Trust; Audit Committee; Capital Outlay Committee; Center for Active Living Building Committee; Climate Action Commission; Commission on Disabilities; Community Preservation Committee; Conservation Commission; Country Club Management Committee; Council on Aging; Energy Action Committee; GAR Hall Trustees; Harbor Development Committee; Historic Districts Commission; Historical Commission; Board of Managers of Lincoln...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-report-of-the-personnel-board.md">Article 4: REPORT OF THE PERSONNEL BOARD</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town accept the report of the Personnel Board appointed under the Classification and Salary Plan, or act on anything relating thereto? (Inserted by the Select Board) COMMENT: The Personnel Board is established pursuant to the Town of Hingham Personnel By-Law and is comprised of five members appointed by the Moderator. This Article provides funds to pay for currently undetermined financial obligations of the Town relating to salary increases, fringe benefit changes, and job...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-salaries-of-certain-town-officers.md">Article 5: SALARIES OF CERTAIN TOWN OFFICERS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town fix the salaries of the following Town Officers: 1. Members of the Select Board 2. Members of the Assessors 3. Town Clerk 4. Members of the Municipal Light Board; or act on anything relating thereto? (Inserted by the Select Board) COMMENT: This Article fixes the salaries of the elected Town Officers listed above. The Advisory Committee and the Select Board voted unanimously in favor of this Article. RECOMMENDED: That the salary from July 1, 2026, through June 30, 2027, for each...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-budgets.md">Article 6: BUDGETS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town raise and appropriate, or transfer from available funds, sums of money to defray the expenses of the Town for the 12-month period beginning July 1, 2026, or act on anything relating thereto? (Inserted by the Select Board) COMMENT: The Town’s FY27 budget has been prepared in accordance with the Town of Hingham FY24 Override Framework and FY24-28 Financial Management Plan, also known as the Memorandum of Understanding (MOU), which was presented at the 2023 Annual Town Meeting in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-transfer-from-the-stabilization-fund.md">Article 7: TRANSFER FROM THE STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town transfer a sum of money from the Stabilization Fund and/or from available reserves for the purpose of paying debt service for excluded debt in order to reduce the need to raise said funds through the FY26 tax rate, or act on anything relating thereto? (Inserted by the Select Board) COMMENT: The Stabilization Fund, with a balance of approximately $1.8 million as of December 31, 2025, contains premiums related to the issuance of excluded debt bonds for multiple school capital...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-disbursement-of-electric-light-department-receipts.md">Article 8: DISBURSEMENT OF ELECTRIC LIGHT DEPARTMENT RECEIPTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town appropriate, from the receipts of the Hingham Municipal Lighting Plant (“HMLP”), money for the maintenance and operation of the Plant for the 12-month period commencing July 1, 2026, pursuant to Sections 57 and 57A of Chapter 164 of the Massachusetts General Laws, and provide for the disposition of any surplus receipts, and will the Town transfer from available funds to HMLP any Monetized Tax Credits received by the Town for HMLP eligible projects, or act on anything relating...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-building-department-revolving-fund.md">Article 9: BUILDING DEPARTMENT REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town limit the total amount that may be spent from the Building Department Revolving Fund, established under Article 18 of the General By-laws, to $265,000 during FY27, or act on anything relating thereto? (Inserted by the Select Board) COMMENT: The Building Department Revolving Fund is credited with all fees from plumbing, gas, and electrical inspections performed by Inspectors. This fund is used to pay wages, salaries, and fringe benefits (as applicable) to these Building...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-of-the-hingham-general-by-laws-and-is-compliant-with-m-g-l-c-44-53e1.md">Article 18: of the Hingham General By-laws and is compliant with M.G.L. c. 44 § 53E1 ½.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Each year, Town Meeting must vote to limit the total amount that may be spent from this revolving fund. In recent years, the total spending cap has been as high as $280,000. However, a determination was made in FY26 to begin lowering the spending cap in order to continue to bring the revolving fund more in line with its revenue and maintain a positive balance in the revolving fund. The spending cap for FY27 is $265,000. The Advisory Committee and the Select Board voted unanimously in favor...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-high-school-life-safety-system-and-east-school-energy-recovery-units-replacement.md">Article 19: HIGH SCHOOL LIFE SAFETY SYSTEM AND EAST SCHOOL ENERGY RECOVERY UNITS REPLACEMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to raise and appropriate, borrow, or transfer from available funds, a sum of money to be expended by the School Committee for a replacement Life Safety System (new fire detection and alarm system) at Hingham High School and/or for the replacement of Energy Recovery Units (new rooftop HVAC units) at East Elementary School, or act on anything relating thereto? (Inserted at the request of the Select Board) COMMENT: The purpose of this article is to authorize up to $2,605,437...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-climate-action-commission.md">Article 20: CLIMATE ACTION COMMISSION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to dissolve the Energy Action Committee established under Article 41 of the 2008 Hingham Annual Town Meeting and to transfer all the duties of said Energy Action Committee to the Climate Action Commission established under Article 23 of the 2023 Hingham Annual Town Meeting, and further, will the Town vote to reorganize the Climate Action Commission as follows: Said Climate Action Commission shall have thirteen voting members, each to serve a two year term and thereafter...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-sale-of-230-north-street.md">Article 21: SALE OF 230 NORTH STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town authorize, but not require, pursuant to M.G.L. c. 40, § 3, c. 40, § 15A and Article 5A, Section 4A of the Town of Hingham General By-laws and all other applicable laws, the Select Board to sell the property, with all buildings thereon, located at 230 North Street, Hingham, MA, for any use allowed or permitted in the applicable zoning district under the Town of Hingham Zoning By-laws and subject to a Preservation Restriction under M.G.L. c. 184, §§31-33 to be held by a qualified...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-sale-of-8-short-street.md">Article 22: SALE OF 8 SHORT STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town authorize, but not require, pursuant to M.G.L. c. 40, § 3, c. 40, § 15A and Article 5A, Section 4A of the Town of Hingham General By-laws and all other applicable laws, the Select Board to sell the property, with all buildings thereon, located at 8 Short Street, Hingham, MA, for any use allowed or permitted in the applicable zoning district under the Town of Hingham Zoning By laws and subject to a Preservation Restriction under M.G.L. c. 184, §§31-33 to be held by a qualified...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-sale-lease-or-conveyance-of-86-central-street.md">Article 23: SALE, LEASE OR CONVEYANCE OF 86 CENTRAL STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town authorize, but not require, pursuant to M.G.L. c. 40, § 3, c. 40, § 15A and Article 5A, Section 4A of the Town of Hingham General By-laws and all other applicable laws, the Select Board to sell, lease or otherwise convey the property, with all buildings thereon, located at 86 Central Street, Hingham, MA, for community housing purposes as defined in M.G.L. c. 44B, § 2 and to authorize the Select Board to impose an Affordable Housing Restriction on said property under M.G.L. c....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-fire-civil-service.md">Article 24: FIRE CIVIL SERVICE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to rescind its vote under Article 34 of the 1944 Town of Hingham Annual Town Meeting by which the Town accepted M.G.L. c. 31, § 48 applying Civil Service laws, rules and regulations to the regular or permanent members of the Town of Hingham Fire Department, provided that said revocation shall not affect the existing Civil Service rights of any of said members employed as of the date of this vote, and transfer from available funds a sum of money to compensate said members...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-police-civil-service.md">Article 25: POLICE CIVIL SERVICE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to rescind its vote under Article 33 of the 1943 Town of Hingham Annual Town Meeting by which the Town accepted M.G.L. c. 31, § 48 applying Civil Service laws, rules and regulations to the regular or permanent members of the Town of Hingham Police Department, provided that said revocation shall not affect the existing Civil Service rights of any of said members employed as of the date of this vote, and transfer from available funds a sum of money to compensate said members...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-weir-river-water-system-pfas-funds.md">Article 26: WEIR RIVER WATER SYSTEM – PFAS FUNDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to appropriate a sum of money from the PFAS Fund (Town of Hingham Fund No. 2709) to be expended by the Weir River Water System for any required expenditure under the PFAS settlement agreements and/or any legal purpose allowed under Massachusetts General Law, or act on anything relating thereto? (Inserted at the request of the Board of Water Commissioners) COMMENT: Per- and polyfluoroalkyl substances (PFAS) are a group of chemicals commonly referred to as “forever...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-weir-river-water-system-capital-projects.md">Article 27: WEIR RIVER WATER SYSTEM - CAPITAL PROJECTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to raise and appropriate, borrow or transfer from available funds, a sum of money to pay for the costs of designing, engineering, constructing, reconstructing, repairing and/or improving the Weir River Water System, including the payment of all costs incidental and related thereto, or act on anything relating thereto? (Inserted at the request of the Board of Water Commissioners) COMMENT: When the Town purchased the Weir River Water System (“WRWS”) in 2020, it committed to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-hingham-municipal-lighting-plant-hmlp-capital-improvements.md">Article 28: HINGHAM MUNICIPAL LIGHTING PLANT (HMLP) CAPITAL IMPROVEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town of Hingham vote to borrow, pursuant to M.G.L. c. 44, § 8(8) and all other applicable laws, a sum necessary up to Seventy Million Dollars ($70,000,000), together with the costs of borrowing, for the purpose of extending and enlarging the Hingham Municipal Lighting Plant’s transmission and substation distribution facilities, or act on anything relating thereto? (Inserted at the request of the Hingham Municipal Light Plant) COMMENT: The Hingham Municipal Light Plant (“HMLP”), one...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-transfer-of-funds-for-employee-health-care-cost-subsidy.md">Article 29: TRANSFER OF FUNDS FOR EMPLOYEE HEALTH CARE COST SUBSIDY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town transfer from available funds a sum of money to the FY27 Group Insurance Budget for the sole purpose of allowing the Town to temporarily increase the employer paid portion of health insurance premiums from fifty percent (50%) to sixty percent (60%) of the total health insurance premium costs during FY27 only, and further will the town transfer from available funds a sum of money to complete a study regarding the Town’s options for funding health insurance premiums in future...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-route-3a-project.md">Article 30: ROUTE 3A PROJECT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to: (a) authorize the Select Board and any other board or officer having custody of certain parcels of land described herein to grant and/or acquire by gift, purchase, eminent domain or otherwise, on such terms and conditions as the Select Board (and such other board or officer, if applicable) deems appropriate, the fee to and/or permanent and temporary easements in, on, under and over certain parcels of land abutting and/or near Route 3A for the reconstruction,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-97">
+  <div class="article-title">
+    <h3><a href="articles/article-97-requirements-including-possible-acquisition-of-land-interest-in-land-or-conservation-restrictions-in-private.md">Article 97: requirements, including possible acquisition of land, interest in land, or conservation restrictions in private</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> land or transfer of care, custody, and control of Town-owned parcels. Mitigation funds, once final appraisals are provided by MassDOT, will be directed toward these purposes or deposited into the Town’s conservation fund. Approval of this article will authorize the Select Board to acquire and grant the easements shown on the current version of the Right-of-Way plans which are currently with DOT for review and approval, to petition the Legislature as required for Article 97 purposes, and to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-8d8f2462c2">
+  <h3>Warrant Supplement</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-04-27-annual/sources/warrant-8d8f2462c2.pdf">local</a> | <a href="../../meetings/2026-04-27-annual/working/extracted-text/warrant-8d8f2462c2.txt">text</a> | <a href="https://www.hingham-ma.gov/DocumentCenter/View/27235/2026-Town-Meeting-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-20 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-20 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Ipswich, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.ipswichma.gov/633/Town-Meeting-Elections">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 17-article warrant at 2026-10-20 Special, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, Transfer Increased State Aid to Ipswich Public Schools, Article 2, Capital Stabilization Fund Transfer for School Projects, and Article 3, Appropriation to Essex Tech.</p>
+<p>The warrant also includes zoning and land use, led by Article 4, Amend Definition of “Structure” – Ipswich Protective Zoning Bylaw, Article 5, Amend Definition of “Residential Mixed Use” – Ipswich Protective Zoning Bylaw, and Article 6, Accessory Dwelling Unit (ADU) Bylaw Amendments – Ipswich Protective Zoning. The warrant also includes governance, bylaws, and committees, led by Article 9, Sewer Easement for Wastewater Infrastructure Work, Article 14, Eliminate Maximum Age Restriction for New Police Officer Hires, and Article 15, Amend Part II General Bylaws – Regulatory, Chapter 109: Animals.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 1, Transfer Increased State Aid to Ipswich Public Schools, with a Finance Committee recommendation of Finance Committee Recommend: 7-0, Article 2, Capital Stabilization Fund Transfer for School Projects, with a Finance Committee recommendation of Finance Committee Recommend: 7-0, Article 4, Amend Definition of “Structure” – Ipswich Protective Zoning Bylaw, with a Finance Committee recommendation of Finance Committee Recommend: 7-0, and Article 5, Amend Definition of “Residential Mixed Use” – Ipswich Protective Zoning Bylaw, with a Finance Committee recommendation of Finance Committee Recommend: 7-0.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>17</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>15</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-01-transfer-increased-state-aid-to-ipswich-public-schools.md">1</a></td><td>Transfer Increased State Aid to Ipswich Public Schools</td><td>School Department</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-02-capital-stabilization-fund-transfer-for-school-projects.md">2</a></td><td>Capital Stabilization Fund Transfer for School Projects</td><td>School Department</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-appropriation-to-essex-tech.md">3</a></td><td>Appropriation to Essex Tech</td><td>Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-04-amend-definition-of-structure-ipswich-protective-zoning-bylaw.md">4</a></td><td>Amend Definition of “Structure” – Ipswich Protective Zoning Bylaw</td><td>Planning Board</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-05-amend-definition-of-residential-mixed-use-ipswich-protective-zoning-bylaw.md">5</a></td><td>Amend Definition of “Residential Mixed Use” – Ipswich Protective Zoning Bylaw</td><td>Planning Board</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-06-accessory-dwelling-unit-adu-bylaw-amendments-ipswich-protective-zoning.md">6</a></td><td>Accessory Dwelling Unit (ADU) Bylaw Amendments – Ipswich Protective Zoning</td><td>Planning Board &amp; Building Department</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-07-amend-dimensional-density-regulations-for-business-districts-ipswich-protective.md">7</a></td><td>Amend Dimensional &amp; Density Regulations for Business Districts – Ipswich Protective</td><td>Planning Board</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-08-3-candlewood-road-land-acquisition-for-open-space-and-water-supply-protection.md">8</a></td><td>3 Candlewood Road Land Acquisition for Open Space and Water Supply Protection</td><td>Open Space Program</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-09-sewer-easement-for-wastewater-infrastructure-work.md">9</a></td><td>Sewer Easement for Wastewater Infrastructure Work</td><td>Wastewater Department</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-10-water-infrastructure-upgrades.md">10</a></td><td>Water Infrastructure Upgrades</td><td>Water Department</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-11-capital-stabilization-fund-transfer-for-removal-of-defunct-wind-turbine.md">11</a></td><td>Capital Stabilization Fund Transfer for Removal of Defunct Wind Turbine</td><td>Town Manager</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-capital-stabilization-fund-transfer-for-town-wharf-project.md">12</a></td><td>Capital Stabilization Fund Transfer for Town Wharf Project</td><td>Town Manager &amp; Police Department</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-13-purchase-of-police-boat-trailer.md">13</a></td><td>Purchase of Police Boat &amp; Trailer</td><td>Police Department</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-14-eliminate-maximum-age-restriction-for-new-police-officer-hires.md">14</a></td><td>Eliminate Maximum Age Restriction for New Police Officer Hires</td><td>Police Department</td><td>Finance Committee Recommend: 6-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-15-amend-part-ii-general-bylaws-regulatory-chapter-109-animals.md">15</a></td><td>Amend Part II General Bylaws – Regulatory, Chapter 109: Animals</td><td>Animal Control</td><td>Finance Committee Recommend: 6-1</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-16-acceptance-of-g-l-c-138-12d-conversion-of-local-alcohol-licenses.md">16</a></td><td>Acceptance of G.L. c.138, §12D – Conversion of Local Alcohol Licenses</td><td>Town Manager</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-17-adjustment-of-electric-light-commission-election-date.md">17</a></td><td>Adjustment of Electric Light Commission Election Date</td><td>Town Manager</td><td>Finance Committee Recommend: 7-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-transfer-increased-state-aid-to-ipswich-public-schools.md">Article 1: Transfer Increased State Aid to Ipswich Public Schools</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: School Department To see if the Town will vote to supplement the FY2027 School Budget approved under Article 4 at the May 12, 2026 Annual Town Meeting by appropriating the additional sum of $131,463; or take any other action relative thereto. Summary: The FY2027 State budget has been finalized, and the Town will receive additional State Aid through its education funding accounts; primarily, Chapter 70 funding. These funds will be used to offset the cost of school expenses....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-capital-stabilization-fund-transfer-for-school-projects.md">Article 2: Capital Stabilization Fund Transfer for School Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: School Department To see if the Town will vote to transfer from the Capital Stabilization Fund the sum of $240,000 to support the following critical improvements needed at the Winthrop Elementary School; or take any action relative thereto.  Univent upgrades for air handling (air quality, health) - $100,000  Kitchen equipment upgrades and replacements (food preparation) - $8,350  Exhaust fan replacements (air quality, health) - $10,000  Exterior metal door replacements...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-appropriation-to-essex-tech.md">Article 3: Appropriation to Essex Tech</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Town Manager To see if the Town will vote to modify the amount appropriated under Article 6 at the May 12, 2026 Annual Town Meeting by reducing or increasing the Town’s share of the budget for the FY2027 annual operating budget and debt service expenses of the Essex North Shore Agricultural &amp; Technical School District; or take any action relative thereto. Summary: The Essex North Shore Agricultural &amp; Technical School District Estimated FY27 Budget was voted at the Annual Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-amend-definition-of-structure-ipswich-protective-zoning-bylaw.md">Article 4: Amend Definition of “Structure” – Ipswich Protective Zoning Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Planning Board To see if the Town will vote to amend the Ipswich Protective Zoning Bylaw by revising Section III, Definitions, to update the definition of “Structure” as set forth below; or take any action relative thereto. [Note: Strikethrough = Language to be Deleted / Bold Italics = New Language] STRUCTURE: Any constructed, erected, or placed material or combination of materials in or upon the ground to give support or shelter, including, but not limited to, buildings,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-amend-definition-of-residential-mixed-use-ipswich-protective-zoning-bylaw.md">Article 5: Amend Definition of “Residential Mixed Use” – Ipswich Protective Zoning Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Planning Board To see if the Town will vote to amend the Ipswich Protective Zoning Bylaw by revising Section III, Definitions, to update the definition of “Use, Residential Mixed” as set forth below; or take any action relative thereto. [Note: Strikethrough = Language to be Deleted / Bold Italics = New Language] VI: Protective Zoning Bylaw – Article III. Definitions Item: “Use, Residential-Mixed” USE, RESIDENTIAL-MIXED: A building which contains two or more principal uses, at...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-accessory-dwelling-unit-adu-bylaw-amendments-ipswich-protective-zoning.md">Article 6: Accessory Dwelling Unit (ADU) Bylaw Amendments – Ipswich Protective Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board &amp; Building Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw Submitted By: Planning Board &amp; Building Department To see if the Town will vote to amend the Town of Ipswich Protective Zoning Bylaw by (1) deleting Section IX.J Accessory Apartments, (2) deleting Section IX P. Conversion of Accessory Buildings into Residential Units, (3) deleting Section IX.U Detached Accessory Units, (4) adding new provision Section IX.U – Protected Use Accessory Dwelling Unit (5) amending the other provisions of the Ipswich Protective Zoning Bylaw to be consistent...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-amend-dimensional-density-regulations-for-business-districts-ipswich-protective.md">Article 7: Amend Dimensional &amp; Density Regulations for Business Districts – Ipswich Protective</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Zoning Bylaw Submitted By: Planning Board To see if the Town will vote to amend the Town of Ipswich Protective Zoning Bylaw, Section VI, Dimensional &amp; Density Regulations, by updating and replacing the Table of Dimensional &amp; Density Regulations for the Central Business (CB), General Business (GB), and Highway Business (HB) Districts, including revisions to the dimensional and density standards for Residential Mixed Use and other principal uses, all as set forth in the table below; or take...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-3-candlewood-road-land-acquisition-for-open-space-and-water-supply-protection.md">Article 8: 3 Candlewood Road Land Acquisition for Open Space and Water Supply Protection</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Open Space Program</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Open Space Program To see if the Town will vote to authorize the expenditure of up to Eight Hundred Fifty Thousand Dollars ($850,000) to purchase a Conservation Restriction over an approximately 26.2 acre parcel of an approximately 29.2 acre parcel of land in Ipswich known as 3 Candlewood Road, (the “Property”) as described more particularly in a deed recorded with the Essex South District Registry of Deeds in Book 42767, Page 490, and shown on Assessors Map 63B, Parcel 003 0;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-sewer-easement-for-wastewater-infrastructure-work.md">Article 9: Sewer Easement for Wastewater Infrastructure Work</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Wastewater Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Wastewater Department To see if the Town will authorize the Select Board to acquire by purchase, voluntary conveyance, or eminent domain, certain permanent and temporary easements at 34-36 County Street, Ipswich, Massachusetts, as more particularly shown on a plan entitled “Easement Plan for Town of Ipswich over land of Ascension Memorial Church” dated August 24, 2026 and prepared by Survey and Mapping, LLC to construct, install, operate, access, and maintain piping and other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-water-infrastructure-upgrades.md">Article 10: Water Infrastructure Upgrades</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Water Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Water Department To see if the Town will vote to appropriate the sum of $3,000,000 to survey, design, permit and construct improvements to the Town’s water system, including the payment of costs incidental or related thereto; and to raise this appropriation by authorizing the Treasurer, with the approval of the Select Board, to issue bonds or serial notes under the provisions of Massachusetts General Laws Chapter 44, as amended, or any other borrowing authority; or take any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-capital-stabilization-fund-transfer-for-removal-of-defunct-wind-turbine.md">Article 11: Capital Stabilization Fund Transfer for Removal of Defunct Wind Turbine</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Town Manager To see if the Town will vote to transfer from the Capital Stabilization Fund the sum of $175,000 to fund the demolition of the Wind II wind turbine located at 180 Town Farm Road; or take any action relative thereto. Summary: Wind II, which has been inoperable since a 2018 equipment failure and requires full decommissioning and site restoration, will be removed through a cost‑sharing arrangement in which the Town funds 70% of the project and the Electric Light...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-capital-stabilization-fund-transfer-for-town-wharf-project.md">Article 12: Capital Stabilization Fund Transfer for Town Wharf Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Manager &amp; Police Department</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Town Manager &amp; Police Department To see if the Town will vote to transfer from the Capital Stabilization Fund the sum of $94,035 to fund the Town’s required match for the Seaport Economic Council FY27 grant application, which will support Phase 2 design, permitting, and engineering work for the Ipswich Town Wharf Improvements Project; or take any other action relative thereto. Summary: This article would authorize the transfer of $94,035 from the Capital Stabilization Fund to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-purchase-of-police-boat-trailer.md">Article 13: Purchase of Police Boat &amp; Trailer</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Police Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Police Department To see if the Town will vote to transfer from the Waterways Improvement Fund the sum of $30,000 for the purpose of purchasing a 16-foot aluminum boat and trailer, and that any remaining funds be transferred back to the Waterways Improvement Fund; or take any other action relative thereto. Summary: The current 16-foot aluminum boat used on the waterways for patrolling our clam flats, doing water testing, and patrolling in the shallow estuaries of Ipswich leaks...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-eliminate-maximum-age-restriction-for-new-police-officer-hires.md">Article 14: Eliminate Maximum Age Restriction for New Police Officer Hires</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Police Department</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 6-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Police Department To see if the Town will vote to revoke its prior acceptance of Massachusetts General Laws Chapter 31, Section 58A, which establishes a maximum age of 32 for original appointment to the position of police officer, thereby eliminating the maximum hiring age for new police officer appointments in the Town of Ipswich; and further to authorize the Select Board to petition the General Court to enact this revocation, if necessary; or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 6-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-amend-part-ii-general-bylaws-regulatory-chapter-109-animals.md">Article 15: Amend Part II General Bylaws – Regulatory, Chapter 109: Animals</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Animal Control</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 6-1</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Animal Control To see if the Town will vote to amend the Town of Ipswich General Bylaws, Chapter 109 Animals, by adding the following language in bold to Section 109‑4 Definitions and by inserting new Section 109‑14 Dangerous Outdoor Cats, and to renumber existing sections accordingly, or take any action relative thereto. [Note: Strikethrough = Language to be Deleted / Bold Italics = New Language] S 109-4. Definitions The following words as used in Chapter 109, Articles II and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 6-1; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-acceptance-of-g-l-c-138-12d-conversion-of-local-alcohol-licenses.md">Article 16: Acceptance of G.L. c.138, §12D – Conversion of Local Alcohol Licenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Town Manager To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 138, Section 12D, which would authorize the Select Board, acting as the local licensing authority, to permit holders of on‑premises wine‑and‑malt beverage licenses to convert such licenses into on‑premises all‑alcohol licenses in accordance with the requirements of Chapter 138; or take any action relative thereto. Summary: This article asks Town Meeting to accept G.L. c.138,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-adjustment-of-electric-light-commission-election-date.md">Article 17: Adjustment of Electric Light Commission Election Date</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommend: 7-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted By: Town Manager To see if the Town will vote to authorize the Select Board to petition the General Court to amend the Home Rule petition approved under Article 15 of the May 12, 2026 Annual Town Meeting by updating the initial election date for the Electric Light Commissioners, striking the reference to the November 2026 state election and inserting May 2027 annual municipal election, all as set forth below; and further, to authorize the General Court to make clerical or editorial...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommend: 7-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-24271d3b36">
+  <h3>FY2027 STM Finance Committee Report 10-20-2026</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/finance-committee-24271d3b36.pdf">local</a> | <a href="working/extracted-text/finance-committee-24271d3b36.txt">text</a> | <a href="https://www.ipswichma.gov/DocumentCenter/View/19284/FY2027-STM-Finance-Committee-Report-10-20-2026">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-1a25471a91">
+  <h3>October 20, 2026 Special Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-1a25471a91.pdf">local</a> | <a href="working/extracted-text/warrant-1a25471a91.txt">text</a> | <a href="https://www.ipswichma.gov/DocumentCenter/View/19242">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

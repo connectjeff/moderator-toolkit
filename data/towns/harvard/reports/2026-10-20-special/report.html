@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-20 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-20 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Harvard, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.harvard-ma.gov/368/Town-Meeting-Warrants-Minutes">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 9-article warrant at 2026-10-20 Special, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, PAY BILLS OF PRIOR FISCAL YEARS, Article 3, CAPITAL PLANNING AND INVESTMENT COMMITTEE RECOMMENDED, and Article 6, AMEND CHAPTER 125 (PROTECTIVE BYLAW) TO CONFORM WITH M.G.L. CH. 40A.</p>
+<p>The warrant also includes zoning and land use, led by Article 2, SCHOOL ESSER GRANT DEFICIT, Article 5, REPLACE CURRENT §125-53 WITH NEW CLEAN ENERGY FACILITIES BYLAW, and Article 7, REORGANIZATION OF CHAPTER 125 PERTAINING TO USE REGULATIONS. The warrant also includes governance, bylaws, and committees, led by Article 4, AMEND GENERAL BYLAW – CHAPTER 78 PERSONNEL BYLAW SECTIONS 78-6C.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>9</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-pay-bills-of-prior-fiscal-years.md">1</a></td><td>PAY BILLS OF PRIOR FISCAL YEARS</td><td>Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-school-esser-grant-deficit.md">2</a></td><td>SCHOOL ESSER GRANT DEFICIT</td><td>School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-capital-planning-and-investment-committee-recommended.md">3</a></td><td>CAPITAL PLANNING AND INVESTMENT COMMITTEE RECOMMENDED</td><td>the Capital Planning and Investment Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-amend-general-bylaw-chapter-78-personnel-bylaw-sections-78-6c.md">4</a></td><td>AMEND GENERAL BYLAW – CHAPTER 78 PERSONNEL BYLAW SECTIONS 78-6C</td><td>Personnel Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-replace-current-125-53-with-new-clean-energy-facilities-bylaw.md">5</a></td><td>REPLACE CURRENT §125-53 WITH NEW CLEAN ENERGY FACILITIES BYLAW</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-amend-chapter-125-protective-bylaw-to-conform-with-m-g-l-ch-40a.md">6</a></td><td>AMEND CHAPTER 125 (PROTECTIVE BYLAW) TO CONFORM WITH M.G.L. CH. 40A</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-reorganization-of-chapter-125-pertaining-to-use-regulations.md">7</a></td><td>REORGANIZATION OF CHAPTER 125 PERTAINING TO USE REGULATIONS</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-reorganization-of-chapter-125-pertaining-to-dimensional.md">8</a></td><td>REORGANIZATION OF CHAPTER 125 PERTAINING TO DIMENSIONAL</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-revise-125-60-mbta-communities-multi-family-overlay-district.md">9</a></td><td>REVISE §125-60 MBTA COMMUNITIES MULTI-FAMILY OVERLAY DISTRICT</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-pay-bills-of-prior-fiscal-years.md">Article 1: PAY BILLS OF PRIOR FISCAL YEARS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds a sum of money to pay bills from Fiscal Year 2026, or pass any vote or votes in relation thereto. (Inserted by Finance Director) Summary: Town Meeting approval is required to pay bills from a prior fiscal year. A list of unpaid bills will be provided at Town Meeting. Select Board Recommendations: The Board unanimously recommends this Article. Finance Committee Recommendations: The Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-school-esser-grant-deficit.md">Article 2: SCHOOL ESSER GRANT DEFICIT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds the sum of $14,934 in order to cover the deficit resulting from the overspending of the Fiscal Year 2022 ESSER III grant funds in Fiscal Year 2026. (Inserted by School Committee) Summary: During the current closeout and reconciliation of the ESSER III grant, an issue was identified related to professional staff expenditures and it was found that payment of the MTRS contributions was not completed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-capital-planning-and-investment-committee-recommended.md">Article 3: CAPITAL PLANNING AND INVESTMENT COMMITTEE RECOMMENDED</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Capital Planning and Investment Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> EXPENDITURE To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, the following sums of money to be expended by the following boards and officials for the capital projects and acquisitions described and numbered below, each of which shall be a separate appropriation, and to provide for said appropriations from the Capital Stabilization Fund, and that any funds remaining will be returned to their funding source, or pass any vote or votes in relation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-amend-general-bylaw-chapter-78-personnel-bylaw-sections-78-6c.md">Article 4: AMEND GENERAL BYLAW – CHAPTER 78 PERSONNEL BYLAW SECTIONS 78-6C</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Personnel Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PROBLEM RESOLUTION AND 78-7 EMPLOYEE BENEFITS To see if the Town will vote to amend Chapter 78 of the Code of the Town of Harvard, Personnel Bylaw by making the following revision to Section 78-6C and deleting Section 78-7 in its entirety; or take any other action relative thereto. October 20, 2026 Special Town Meeting Warrant (Inserted by Personnel Board) § 78-6 Problem resolution. C. If this conference fails to clear up any question to the satisfaction of the employee, he the employee may...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-replace-current-125-53-with-new-clean-energy-facilities-bylaw.md">Article 5: REPLACE CURRENT §125-53 WITH NEW CLEAN ENERGY FACILITIES BYLAW</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 125 (Protective Bylaw) of the Town of Harvard as follows: 1. Replace §125-53 (Large-Scale Ground-Mounted Solar Photovoltaic Facilities Overlay District, added 11-9-2010 STM by Art. 2, amended 8-29-2012 STM by Art. 2) in its entirety; and 2. Insert a new §125-53 titled &quot;Clean Energy Facilities,&quot; as set forth in the document on file with the Town Clerk, incorporating standards for Solar Photovoltaic Installations, Battery Energy Storage Systems,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amend-chapter-125-protective-bylaw-to-conform-with-m-g-l-ch-40a.md">Article 6: AMEND CHAPTER 125 (PROTECTIVE BYLAW) TO CONFORM WITH M.G.L. CH. 40A</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 125 (Protective Bylaw) of the Town of Harvard as follows:  Amend §§125-3 (Non-conforming Structures and Uses), 125-4 (Exis ng Lots), 125-45 (Board of Appeals), 125-46 (Special Permits), and 125-49 (Enforcement) to conform to recent amendments to the Zoning Act, M.G.L. Chapter 40A, enacted by the FY2027 state budget (House Bill 5555, effec ve July 1, 2026), including revised variance standards, dura ons, and extension periods; protec ons for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-reorganization-of-chapter-125-pertaining-to-use-regulations.md">Article 7: REORGANIZATION OF CHAPTER 125 PERTAINING TO USE REGULATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 125 (Protective Bylaw) of the Town of Harvard as follows: 1. Replace §125-6 (Intent), §125-7 (Agricultural uses), §125-8 (Single residence use), §125-9 (Mul ple residence use), §125-10 (Conversion for mul ple residence), §125-11 (Conversion of seasonal residence), §125-12 (Small-scale commercial uses), §125-13 (Medium-scale commercial uses), §125-14 (Large-scale commercial uses), §125-15 (Earthmoving), §125-16 (Ins tu onal uses), §125-17...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-reorganization-of-chapter-125-pertaining-to-dimensional.md">Article 8: REORGANIZATION OF CHAPTER 125 PERTAINING TO DIMENSIONAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> REGULATIONS To see if the Town will vote to amend Chapter 125 (Protective Bylaw) of the Town of Harvard as follows: 1. Replace §§125-29 and 125-30 in its entirety; and 2. Insert a new table under §125-29; or take any other action relative thereto. (Inserted by Planning Board) Summary: This article replaces the Town&#x27;s current lot size and setback rules (§§125-29 and 125- 30) with a reorganized §125-29 that consolidates all dimensional standards into a single table by zoning district. It...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-revise-125-60-mbta-communities-multi-family-overlay-district.md">Article 9: REVISE §125-60 MBTA COMMUNITIES MULTI-FAMILY OVERLAY DISTRICT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 125 (Protective Bylaw) of the Town of Harvard as follows: 1. Amend §125-60, MBTA Communi es Mul -Family Overlay District, to clarify the applicability of the inclusionary zoning requirement within the overlay district and to make other clarifying and correc ve revisions to the provisions of that sec on. or take any other action relative thereto. (Inserted by Planning Board) Summary: This amendment clarifies how the inclusionary affordable housing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-7ccb22d49c">
+  <h3>STM Warrant - October 20, 2026</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-20-special/sources/warrant-7ccb22d49c.pdf">local</a> | <a href="../../meetings/2026-10-20-special/working/extracted-text/warrant-7ccb22d49c.txt">text</a> | <a href="https://www.harvard-ma.gov/DocumentCenter/View/3148/STM-Warrant---October-20-2026">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-05 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-05 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Harvard, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.harvard-ma.gov/Archive.aspx?ADID=461">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 30-article warrant at 2026-05-05 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3, SCHOOL RENTAL REVOLVING FUND RECEIPTS TRANSFER, Article 4, TRANSFER FROM CERTIFIED FREE CASH TO THE STABILIZATION ACCOUNT, and Article 5, TRANSFER FROM CERTIFIED FREE CASH TO THE CAPITAL STABILIZATION AND.</p>
+<p>The warrant also includes zoning and land use, led by Article 23, AUTHORIZE APPLICATION FOR LAND AND WATER CONSERVATION FUND (LWCF), Article 27, AMEND THE PROTECTIVE BYLAW ARTICLE IX, 125-42 LARGE-SCALE GROUND, and Article 28, PLANNING BOARD – AMEND PROTECTIVE BYLAW TO ADD SECTION 125-61,. The warrant also includes community preservation and public facilities, led by Article 1, ANNUAL REPORTS and Article 8, PERFORMANCE-BASED WAGE ADJUSTMENTS.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>30</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-annual-reports.md">1</a></td><td>ANNUAL REPORTS</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-pay-bills-of-prior-fiscal-years.md">2</a></td><td>PAY BILLS OF PRIOR FISCAL YEARS</td><td>Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-school-rental-revolving-fund-receipts-transfer.md">3</a></td><td>SCHOOL RENTAL REVOLVING FUND RECEIPTS TRANSFER</td><td>School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-transfer-from-certified-free-cash-to-the-stabilization-account.md">4</a></td><td>TRANSFER FROM CERTIFIED FREE CASH TO THE STABILIZATION ACCOUNT</td><td>Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-transfer-from-certified-free-cash-to-the-capital-stabilization-and.md">5</a></td><td>TRANSFER FROM CERTIFIED FREE CASH TO THE CAPITAL STABILIZATION AND</td><td>Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-appropriate-cable-franchise-fees.md">6</a></td><td>APPROPRIATE CABLE FRANCHISE FEES</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-omnibus-budget.md">7</a></td><td>OMNIBUS BUDGET</td><td>Select Board and Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-performance-based-wage-adjustments.md">8</a></td><td>PERFORMANCE-BASED WAGE ADJUSTMENTS</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-capital-planning-and-investment-committee-recommended.md">9</a></td><td>CAPITAL PLANNING AND INVESTMENT COMMITTEE RECOMMENDED</td><td>the Capital Planning and Investment Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-eldridge-road-culvert-debt-exclusion-authorization.md">10</a></td><td>ELDRIDGE ROAD CULVERT DEBT EXCLUSION AUTHORIZATION</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-capital-planning-and-investment-committee-debt-payment.md">11</a></td><td>CAPITAL PLANNING AND INVESTMENT COMMITTEE DEBT PAYMENT</td><td>Finance Committee and Capital Planning and Investment Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-community-preservation-committee-report.md">12</a></td><td>COMMUNITY PRESERVATION COMMITTEE REPORT</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-community-preservation-committee.md">13</a></td><td>COMMUNITY PRESERVATION COMMITTEE</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-fy2027-enterprise-fund-budgets.md">14</a></td><td>FY2027 ENTERPRISE FUND BUDGETS</td><td>Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-establish-cruiser-use-maintenance-revolving-fund.md">15</a></td><td>ESTABLISH CRUISER USE MAINTENANCE REVOLVING FUND</td><td>Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-revolving-funds.md">16</a></td><td>REVOLVING FUNDS</td><td>Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-acceptance-of-highway-funds.md">17</a></td><td>ACCEPTANCE OF HIGHWAY FUNDS</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-acceptance-of-transportation-network-company-tnc-charges.md">18</a></td><td>ACCEPTANCE OF TRANSPORTATION NETWORK COMPANY (TNC) CHARGES</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-adopt-m-g-l-chapter-83-sections-16a-16f-lien-unpaid-sewer-charges.md">19</a></td><td>ADOPT M.G.L. CHAPTER 83, SECTIONS 16A-16F – LIEN UNPAID SEWER CHARGES</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-alter-the-layouts-of-ayer-road-gebo-lane-and-poor-farm-road.md">20</a></td><td>ALTER THE LAYOUTS OF AYER ROAD, GEBO LANE, AND POOR FARM ROAD</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-acquire-fee-and-easement-interests-on-ayer-road.md">21</a></td><td>ACQUIRE FEE AND EASEMENT INTERESTS ON AYER ROAD</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-revise-charge-of-the-cable-committee.md">22</a></td><td>REVISE CHARGE OF THE CABLE COMMITTEE</td><td>Cable Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-authorize-application-for-land-and-water-conservation-fund-lwcf.md">23</a></td><td>AUTHORIZE APPLICATION FOR LAND AND WATER CONSERVATION FUND (LWCF)</td><td>the Park and Recreation Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-adopt-m-g-l-chapter-59-section-5-clauses-22i-and-22j-the-hero-act.md">24</a></td><td>ADOPT M.G.L. CHAPTER 59, SECTION 5, CLAUSES 22I AND 22J - THE HERO ACT</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-lease-for-solar-farm.md">25</a></td><td>LEASE FOR SOLAR FARM</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-amend-the-protective-bylaw-article-ix-125-53-large-scale-ground.md">26</a></td><td>AMEND THE PROTECTIVE BYLAW, ARTICLE IX, 125-53 LARGE-SCALE GROUND</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-amend-the-protective-bylaw-article-ix-125-42-large-scale-ground.md">27</a></td><td>AMEND THE PROTECTIVE BYLAW ARTICLE IX, 125-42 LARGE-SCALE GROUND</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-planning-board-amend-protective-bylaw-to-add-section-125-61.md">28</a></td><td>PLANNING BOARD – AMEND PROTECTIVE BYLAW TO ADD SECTION 125-61,</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-amend-the-protective-bylaw-125-42-zoning-map.md">29</a></td><td>AMEND THE PROTECTIVE BYLAW 125-42 ZONING MAP</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-planning-board-amend-the-protective-bylaw-article-x-sections.md">30</a></td><td>PLANNING BOARD – AMEND THE PROTECTIVE BYLAW, ARTICLE X, SECTIONS</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-annual-reports.md">Article 1: ANNUAL REPORTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear the reports of the Select Board, School Committee, and any other officers or committees that may be ready to make a report and act thereon. (Inserted by Select Board) Select Board Recommendations: The Board did not take a position on this Article. Finance Committee Recommendations: The Committee did not take a position on this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-pay-bills-of-prior-fiscal-years.md">Article 2: PAY BILLS OF PRIOR FISCAL YEARS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds a sum of money to pay bills of Fiscal Year 2025, or pass any vote or votes in relation thereto. (Inserted by Finance Director) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee recommends this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-school-rental-revolving-fund-receipts-transfer.md">Article 3: SCHOOL RENTAL REVOLVING FUND RECEIPTS TRANSFER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $45,410 collected from school building rental from Free Cash to be expended by the School Department to be placed in the School Building Rental Revolving Account. (Inserted by School Committee) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee recommends this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-transfer-from-certified-free-cash-to-the-stabilization-account.md">Article 4: TRANSFER FROM CERTIFIED FREE CASH TO THE STABILIZATION ACCOUNT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer a sum of money from Fiscal Year 2025 Certified Free Cash to the Stabilization Account, in accordance with the Town Code, or pass any vote or votes in relation thereto. (Inserted by Finance Committee) Select Board Recommendations: THE SELECT BOARD DEFERS - making a recommendation on this article as it does not have enough information prior to the printing of the Finance Committee Book, to make an informed recommendation. The Board will be in a position...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-transfer-from-certified-free-cash-to-the-capital-stabilization-and.md">Article 5: TRANSFER FROM CERTIFIED FREE CASH TO THE CAPITAL STABILIZATION AND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> INVESTMENT FUND To see if the Town will vote to transfer a sum of money from Fiscal Year 2025 Certified Free Cash to the Capital Stabilization and Investment Fund, or pass any vote or votes in relation thereto. (Inserted by Finance Committee) Select Board Recommendations: THE SELECT BOARD DEFERS - making a recommendation on this article as it does not have enough information prior to the printing of the Finance Committee Book, to make an informed recommendation. The Board will be in a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-appropriate-cable-franchise-fees.md">Article 6: APPROPRIATE CABLE FRANCHISE FEES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate $71,000 of cable franchise fees and other cable related revenues to support Public, Education, and Government access services, cable related expenses, and oversight of the cable franchise agreements for Fiscal Year 2027, which begins on July 1, 2026, or pass any vote or votes in relation thereto. (Inserted by Select Board) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-omnibus-budget.md">Article 7: OMNIBUS BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, such sums of money as may be necessary to defray expenses for the ensuing fiscal year, a portion of which appropriation shall be contingent upon the passage of a so-called Proposition Two and One Half Levy Limit Override referendum ballot question at the Town Election to be held on May 5, 2026 or pass any vote or votes in relation thereto. (Inserted by Select Board and Finance Committee) Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-performance-based-wage-adjustments.md">Article 8: PERFORMANCE-BASED WAGE ADJUSTMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, a sum of money to supplement the funds appropriated under Article 7 of the Warrant for the 2026 Annual Town Meeting for salaries and wages of non-school officials and employees in order to fund performance-based wage adjustments for Fiscal Year 2027, or pass any vote or votes in relation thereto. (Inserted by Select Board) Select Board Recommendations: The Board unanimously supports this Article....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-capital-planning-and-investment-committee-recommended.md">Article 9: CAPITAL PLANNING AND INVESTMENT COMMITTEE RECOMMENDED</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Capital Planning and Investment Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> EXPENDITURES To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, the following sums of money to be expended by the following boards and officials for the capital projects and acquisitions described and numbered below, each of which shall be a separate appropriation, and to provide for said appropriations from the Capital Stabilization Fund, and that any funds remaining will be returned to their funding source, or pass any vote or votes in relation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-eldridge-road-culvert-debt-exclusion-authorization.md">Article 10: ELDRIDGE ROAD CULVERT DEBT EXCLUSION AUTHORIZATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will appropriate $800,000 or any other greater or lesser amount, to be expended by the Public Works Director, to pay costs of the demolition, construction or reconstruction of the Eldridge Road culvert, including all appurtenances, and for the payment of all other costs incidental and related thereto; to determine whether this appropriation shall be raised by borrowing or otherwise provided, or to take any other action relative thereto. (Inserted by Select Board) Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-capital-planning-and-investment-committee-debt-payment.md">Article 11: CAPITAL PLANNING AND INVESTMENT COMMITTEE DEBT PAYMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Committee and Capital Planning and Investment Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, $58,838 to be expended by the Town Treasurer, with the approval of the Select Board, to fund the Capital Planning and Investment Committee’s debt service for Fiscal Year 2027, or pass any vote or votes in relation thereto. (Inserted by Finance Committee and Capital Planning and Investment Committee) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-community-preservation-committee-report.md">Article 12: COMMUNITY PRESERVATION COMMITTEE REPORT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the report and recommendations of the Community Preservation Committee on the Fiscal Year 2027 Community Preservation budget as printed on pages 25 - 26 of the 2026 Finance Committee Report, or pass any vote or votes in relation thereto. (Inserted by the Community Preservation Committee) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee did not take a position on this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-community-preservation-committee.md">Article 13: COMMUNITY PRESERVATION COMMITTEE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer the following sums of money to be expended by the following boards and officials for the projects and purposes described and numbered below, each of which shall be a separate appropriation and transfer, and to provide for said appropriations by transferring said sums from the Fiscal Year 2027 Community Preservation Fund Estimated Annual Revenue with expenditures to begin in Fiscal Year 2027, or pass any vote or votes in relation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-fy2027-enterprise-fund-budgets.md">Article 14: FY2027 ENTERPRISE FUND BUDGETS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds sums of money to defray the regular expenses of the Town Sewer, Water, Ambulance, and Transfer Station Enterprise Funds, in accordance with the provisions of Massachusetts General Laws Chapter 44, Section 53F ½ for Fiscal Year 2027, or pass any vote or votes in relation thereto. (Inserted by Finance Director) Sewer Water Ambulance Transfer Station Revenue User Charges $56,000 $70,000 $217,682 $288,103...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-establish-cruiser-use-maintenance-revolving-fund.md">Article 15: ESTABLISH CRUISER USE MAINTENANCE REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 21 of the Town Code, Departmental Revolving Funds, by adding thereto the following new section to authorize the establishment of a revolving fund, pursuant to the provisions of Massachusetts General Laws Chapter 44, Section 53E1/2, for the Cruiser Use Maintenance Fund, or pass any vote or votes in relation thereto. (Submitted by Finance Director) Chapter 21, Section 5.11 - Cruiser Use Maintenance Revolving Fund A. Fund name. There shall be a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-revolving-funds.md">Article 16: REVOLVING FUNDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the following limits on the amounts to be expended from the following revolving funds during Fiscal Year 2027, or pass any vote or votes in relation thereto. (Inserted by Finance Committee) Expenditure Limit Revolving Fund FY2026 FY2027 Council on Aging $35,000 $35,000 Fourth of July Committee $40,000 $40,000 Fire Department S.A.F.E Program $30,000 $30,000 Application Review Advertising &amp; Professional Cost $1,000 $1,000 Harvard Community Cable Access...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-acceptance-of-highway-funds.md">Article 17: ACCEPTANCE OF HIGHWAY FUNDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept State funds to be used for reconstruction and improvements of public ways, or pass any vote or votes in relation thereto. (Inserted by Select Board) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee did not take a position on this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-acceptance-of-transportation-network-company-tnc-charges.md">Article 18: ACCEPTANCE OF TRANSPORTATION NETWORK COMPANY (TNC) CHARGES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To appropriate a dollar amount, to be expended under the direction of the Director of Public Works, to address the impact of transportation network services on municipal roads, bridges and other transportation infrastructure, or pass any vote or votes in relation thereto. (Inserted by Select Board) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee recommends this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-adopt-m-g-l-chapter-83-sections-16a-16f-lien-unpaid-sewer-charges.md">Article 19: ADOPT M.G.L. CHAPTER 83, SECTIONS 16A-16F – LIEN UNPAID SEWER CHARGES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To accept M.G.L. Chapter 83, Sections 16A-16F to allow the town collector to lien unpaid sewer charges, or pass any vote or votes in relation thereto. (Inserted by Select Board) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee did not take a position on this Article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-alter-the-layouts-of-ayer-road-gebo-lane-and-poor-farm-road.md">Article 20: ALTER THE LAYOUTS OF AYER ROAD, GEBO LANE, AND POOR FARM ROAD</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (PORTIONS) To see if the Town will vote to accept the altered layouts of portions of Ayer Road, Gebo Lane, and Poor Farm Road as public ways, as heretofore altered by the Select Board and shown more particularly on a plan entitled “Easement Plan of Land in Harvard, Massachusetts”, dated January 16, 2026, prepared by Hancock Associates, on file with the Town Clerk, as said plans may be amended from time to time, or pass any vote or votes in relation thereto. (Inserted by Select Board) Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-acquire-fee-and-easement-interests-on-ayer-road.md">Article 21: ACQUIRE FEE AND EASEMENT INTERESTS ON AYER ROAD</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to (a) authorize the Select Board to acquire, by purchase, gift and/or eminent domain, on such terms as the Select Board deems appropriate, the land and/or permanent and temporary easements in, on, under, over, across and along certain parcels of land located on or near Ayer Road and approximately shown on plans entitled “Massachusetts Department of Transportation Highway Division Plan and Profile of Ayer Road in the Town of Harvard Worcester County,” prepared by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-revise-charge-of-the-cable-committee.md">Article 22: REVISE CHARGE OF THE CABLE COMMITTEE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Cable Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Delete in its entirety: CABLE COMMITTEE CHARGE PROPOSED UPDATE MAY 2, 2026 TOWN MEETING (1) replace the present ad hoc Cable TV Advisory Committee with a standing committee of seven people to be known as the Community Cable Access Committee, to be appointed by the Board of Selectmen for overlapping terms of three years, with the following charge: a. promote and manage public access to Community Access Television; b. arrange for the continued public availability of access studio locations...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-authorize-application-for-land-and-water-conservation-fund-lwcf.md">Article 23: AUTHORIZE APPLICATION FOR LAND AND WATER CONSERVATION FUND (LWCF)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Park and Recreation Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> GRANT PROGRAM AND ACCEPTANCE OF GRANT To see if the Town will vote to affirm the dedication, in perpetuity, of Harvard Park and Track, also known as Harvard Park, as park land pursuant to G.L. c. 45, §3, Harvard Park being that property comprising 33.85 acres, more or less, located at 34 Lancaster County Road, described in an Order of Taking recorded with the Worcester South District Registry of Deeds in Book 20209, Page 218, which property was previously transferred to the care, custody,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-adopt-m-g-l-chapter-59-section-5-clauses-22i-and-22j-the-hero-act.md">Article 24: ADOPT M.G.L. CHAPTER 59, SECTION 5, CLAUSES 22I AND 22J - THE HERO ACT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will accept the provisions of M.G.L. Chapter 59, Section 5, Clauses 22I and 22J as created by Chapter 178 of the Acts of 2024, commonly referred to as the “HERO Act”, which if accepted, would increase the amount of tax exemption granted to veterans beginning in Fiscal Year 2027, on their domiciles under M.G.L. c. 59, § 5, Clauses 22, 22A, 22B, 22C, 22E and 22F annually by a cost-of-living adjustment (COLA) determined by the Department of Revenue (DOR) based on the consumer...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-lease-for-solar-farm.md">Article 25: LEASE FOR SOLAR FARM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer a portion or portions of the parcel of land located at Stow Road, commonly known as the Gravel Pit, being Assessor’s Map 32, Parcel 56, from the board or commission having custody thereof for the purposes for which the property is currently held to the Select Board for the purpose of leasing a portion or portions of such property and/or structures thereon for the installation of a solar photovoltaic array and further to authorize the Select Board to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-amend-the-protective-bylaw-article-ix-125-53-large-scale-ground.md">Article 26: AMEND THE PROTECTIVE BYLAW, ARTICLE IX, 125-53 LARGE-SCALE GROUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MOUNTED SOLAR PHOTOVOLTAIC FACILITIES OVERLAY DISTRICT To see if the Town will vote to amend Chapter 125, the Protective Bylaw, of the Code of the Town of Harvard, by adding the bold underlined text below, or take any vote or votes in relation thereto. (Inserted by Planning Board) § 125-53. Large-Scale Ground-Mounted Solar Photovoltaic Facilities Overlay District. [Added 11-9-2010 STM by Art. 2] A. Purpose and objectives. The purpose of this section is to allow the creation of new large-...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-amend-the-protective-bylaw-article-ix-125-42-large-scale-ground.md">Article 27: AMEND THE PROTECTIVE BYLAW ARTICLE IX, 125-42 LARGE-SCALE GROUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MOUNTED SOLAR PHOTOVOLTAIC FACILITIES OVERLAY DISTRICT ZONING MAP To see if the Town will vote to amend Chapter 125, the Protective Bylaw, of the Code of the Town of Harvard, to add the Large-Scale Ground Mounted Solar Photovoltaic Facilities Map to Section 125-42 of the Zoning Map, or take any vote or votes in relation thereto. (Inserted by Planning Board) Select Board Recommendations: The Board unanimously supports this Article. Finance Committee Recommendations: The Committee did not take...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-planning-board-amend-protective-bylaw-to-add-section-125-61.md">Article 28: PLANNING BOARD – AMEND PROTECTIVE BYLAW TO ADD SECTION 125-61,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TOWN CENTER OVERLAY DISTRICT To see if the Town will vote to amend Chapter 125 of the Protective Bylaw of the Code of the Town of Harvard by adding the following Section 125-61, Town Center Overlay District, or take any vote or votes in relation thereto. (Inserted by Planning Board) A. Purpose Harvard’s Master Plan calls out the importance of the Town Center as “the heart of Harvard.” The Town Center functions as the civic, social, and cultural center of the community. The Town Center is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-amend-the-protective-bylaw-125-42-zoning-map.md">Article 29: AMEND THE PROTECTIVE BYLAW 125-42 ZONING MAP</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 125, the Protective Bylaw, of the Code of the Town of Harvard, to add the Town Center Overlay District Map to Section 125-42 of the Zoning Map, or take any vote or votes in relation thereto. (Inserted by Planning Board) Select Board Recommendations: THE SELECT BOARD DEFERS - making a recommendation on this article as it does not have enough information prior to the printing of the Finance Committee Book, to make an informed recommendation. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-planning-board-amend-the-protective-bylaw-article-x-sections.md">Article 30: PLANNING BOARD – AMEND THE PROTECTIVE BYLAW, ARTICLE X, SECTIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 125-70 THROUGH 125-72 - FORM BASED CODE To see if the Town will vote to amend Chapter 125 of the Protective Bylaw of the Code of the Town of Harvard by adding the thereto following Sections 125-70 through 125-73 Form Based Code, or take any vote or votes in relation thereto. (Inserted by Planning Board) Section 70 B(5)(a) FROM: Any project for which a valid and complete application for a permit was received prior to the effective date of this Form-Based Code remains valid and, at the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-52382ec868">
+  <h3>2026 Finance Committee Booklet (PDF)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-52382ec868.pdf">local</a> | <a href="working/extracted-text/warrant-52382ec868.txt">text</a> | <a href="https://www.harvard-ma.gov/ArchiveCenter/ViewFile/Item/461">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
