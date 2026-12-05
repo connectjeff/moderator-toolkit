@@ -74,6 +74,8 @@ See the [workflow](docs/workflow.md) for source extraction and local moderator s
 
 This project is provided as-is for municipal government use. The plugin conveys no rights to third-party source materials.
 
+To use the toolkit’s TMT4 features, you must purchase and provide your own licensed copy of *Town Meeting Time*, fourth edition (TMT4). [Purchase TMT4 from the Massachusetts Moderators Association](https://massmoderators.org/tmt4/).
+
 ## Author and maintainer
 
 Jeff Alderson, Town Moderator for the Town of Natick, Massachusetts, originally authored this toolkit and maintains it. [Official Natick Town Moderator page](https://www.natickma.gov/642/Moderator) · [Natick Town Meeting information](https://www.natickma.gov/375/Town-Meeting-Information)
