@@ -12,4 +12,4 @@ python plugins/moderator-toolkit/scripts/toolkit.py --list
 python plugins/moderator-toolkit/scripts/toolkit.py --workspace /path/to/meeting-work parse_warrant_articles --help
 ```
 
-Initialization adds privacy ignores and sets up the working folders. The [command reference](references/commands.md) describes the document workflow. The [repository setup](../../docs/setup.md) covers Python dependencies. [Private reference preparation](references/private-reference.md) describes optional OCR.
+Initialization adds privacy ignores and sets up the working folders. The [command reference](references/commands.md) describes the document workflow. The [repository setup](../../docs/setup.md) covers Python dependencies. See [private reference setup](references/private-reference.md) for working with your authorized local copy.
