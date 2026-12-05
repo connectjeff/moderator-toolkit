@@ -14,7 +14,6 @@ Start with [plugin setup and commands](plugins/moderator-toolkit/README.md), [wo
 
 - [Statewide source index](data/sources/massachusetts-town-meetings/README.md) lists all 292 Town Meeting municipalities, links to identified official publication pages and municipal sites, and records where committee reports were found.
 - [Statewide meeting cache](data/towns/README.md) lists the dated meeting workspaces and reports available in this checkout. Each folder includes a manifest, original documents, extracted text, moderator briefs where article headings were recovered, and a report. The [cache method](docs/statewide-meeting-cache.md) explains how sources were selected and what remains unresolved.
-- [Natick meeting workspaces](data/meetings/) and [Natick reports](data/towns/natick/reports/README.md) show the original directory layout and more fully developed examples.
 
 ## Plugin skills and examples
 
@@ -22,7 +21,7 @@ Open the repository in Codex and use the [plugin and launcher from the checkout]
 
 | Skill | What it does | Example prompt |
 | --- | --- | --- |
-| [`moderator-toolkit`](plugins/moderator-toolkit/skills/moderator-toolkit/SKILL.md) | Coordinates preparation and selects the source, procedure, or session workflow for your stage of work. | “Use `moderator-toolkit` to prepare for my fall Town Meeting in Natick. Identify what is ready for review, which sources are missing, and what to put in the chair’s session file.” |
+| [`moderator-toolkit`](plugins/moderator-toolkit/skills/moderator-toolkit/SKILL.md) | Coordinates preparation and selects the source, procedure, or session workflow for your stage of work. | “Use `moderator-toolkit` to prepare for my town’s fall Town Meeting. Identify what is ready for review, which sources are missing, and what to put in the chair’s session file.” |
 | [`massachusetts-town-meeting-index`](plugins/moderator-toolkit/skills/massachusetts-town-meeting-index/SKILL.md) | Finds and refreshes the official publication locations for warrants, supporting materials, outcomes, and committee reports. | “Use `massachusetts-town-meeting-index` to find Lexington’s current warrant, action archive, and Appropriation Committee reports. Check whether the links still resolve.” |
 | [`comparative-town-meeting-research`](plugins/moderator-toolkit/skills/comparative-town-meeting-research/SKILL.md) | Compares how other towns proposed, reviewed, amended, and voted on a similar issue. | “Use `comparative-town-meeting-research` to find Massachusetts towns that considered creating a housing trust. Compare the committee recommendations and the final vote.” |
 | [`meeting-sources`](plugins/moderator-toolkit/skills/meeting-sources/SKILL.md) | Gathers the official documents for a specific meeting and records their origin, versions, and checksums. | “Use `meeting-sources` to assemble the issued warrant, recommendation book, motions, and clerk minutes for Acushnet’s June 29, 2026 meeting. Mark which records you can verify.” |
@@ -60,16 +59,27 @@ Private image OCR is optional:
 
 ## Run the tools locally
 
-From the checkout:
+Install dependencies and run the local checks from the repository checkout.
 
 ```sh
 python -m pip install -r requirements.txt
 python tools/check.py
+```
+
+### Acushnet report rebuild example
+
+This example uses Acushnet’s cached meeting files to rebuild its HTML reports and Markdown moderator packets. To use another town’s cache, choose its folder ID and town name from the [statewide meeting cache](data/towns/README.md).
+
+```sh
 python tools/build_town_reports.py --town-id acushnet --town-name Acushnet
 ```
 
-The last command rebuilds the HTML report and Markdown moderator packet from Acushnet’s cached meeting files. Use `--town-id natick --town-name Natick` for the original reference town. The [workflow](docs/workflow.md) describes extraction and local moderator sign-off.
+See the [workflow](docs/workflow.md) for source extraction and local moderator sign-off.
 
 ## License
 
 This project is provided as-is for municipal government use. The plugin conveys no rights to third-party source materials.
+
+## Author and maintainer
+
+Jeff Alderson, Town Moderator for the Town of Natick, Massachusetts, originally authored this toolkit and maintains it. [Official Natick Town Moderator page](https://www.natickma.gov/642/Moderator) · [Natick Town Meeting information](https://www.natickma.gov/375/Town-Meeting-Information)
