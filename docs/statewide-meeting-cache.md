@@ -18,7 +18,9 @@ This pass does not establish universal two-meeting coverage. Municipal sites may
 - `sources/` under a meeting holds the original public files.
 - `working/extracted-text/` holds source text, and `working/` also holds parser outputs.
 - `articles/` and `report.html` hold generated moderator-facing drafts when the parser recovers usable headings.
+- `public-records.md` can provide a meeting-level inventory of archived files and gaps. `research/` holds meeting-specific Markdown reviews based on published evidence.
 - `data/towns/<town-id>/reports/` holds the town review index, bundled report, Markdown packet, and review data for each cached meeting.
+- `data/towns/<town-id>/history/` can hold shareable, source-cited historical reports spanning meetings.
 
 To rebuild reports from the repository root, replace `YOURTOWNID` with the town’s folder ID and `YOURTOWNNAME` with its display name. Find both in the [town cache index](../data/towns/README.md).
 

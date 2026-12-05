@@ -2,7 +2,7 @@
 
 ## Priority 1: Source And Meeting Structure
 
-- Done: Create per-meeting folders using names such as `SATM 2026` and `FATM 2025`.
+- Done: Use dated meeting workspaces and matching report folders in each town archive.
 - Done: Maintain a source manifest for each meeting.
 - Done: Track which documents have been downloaded, parsed, summarized, and reviewed.
 - Done: Separate official sources from background or discovery-only sources in generated briefs.

@@ -7,6 +7,8 @@ description: Coordinate a Town Moderator’s preparation using the related sourc
 
 Establish the town, meeting instance, open or representative form, preparation stage, requested deliverable and available evidence. Infer these from the working folder when clear; ask only for consequential missing context.
 
+Start from the town’s [archive workspace](../../../../docs/statewide-meeting-cache.md) and current manifest. Use the [archive search](../../references/archive-research.md) to locate prior meetings by town and subject.
+
 Route the concrete work to the related skill:
 
 - [Massachusetts source index](../massachusetts-town-meeting-index/SKILL.md) finds or refreshes official publication links across Town Meeting municipalities.

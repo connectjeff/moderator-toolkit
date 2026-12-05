@@ -1,209 +1,24 @@
-# Running the tools
+# Toolkit commands
 
-Prefer the launcher: `python3 <plugin>/scripts/toolkit.py --workspace <work> <command> <arguments>`. Command names are the script stems without `.py`. The examples below show the equivalent direct scripts; run them with the working folder as the current directory. Replace example identifiers and filenames with the actual source records. Run a command with `--help` to inspect arguments before processing a new meeting.
-
-PDF extraction requires `pypdf`; the other official-document commands use the Python standard library. Install dependencies in the working environment, not the plugin cache. Downloads change the local source manifest and should preserve earlier source versions when they differ. Do not send private documents to external OCR services.
-
-# Official document commands
-
-This workflow builds source-backed draft article briefs for a Natick Town Meeting folder.
-
-## 1. Build Or Refresh The Manifest
-
-Fetch the official meeting page and create `manifest.json`:
+Use commands from the checkout with native Python. The launcher can run supported commands against a separate moderator workspace. Run `--list` to see available commands and `--help` on a command for its arguments.
 
 ```sh
-python3 <repo>/tools/ingest_natick_meeting.py \
-  --meeting-id "SATM 2026" \
-  --title "2026 Spring Annual Town Meeting" \
-  --url "https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting" \
-  --meeting-dir "data/towns/natick/meetings/2026-04-28-annual"
+python "/path/to/checkout/plugins/moderator-toolkit/scripts/toolkit.py" --workspace "/path/to/workspace" init
+python "/path/to/checkout/plugins/moderator-toolkit/scripts/toolkit.py" --workspace "/path/to/workspace" search_meeting_archive --town "YOURTOWNNAME"
 ```
 
-To regenerate from already archived HTML:
+Use a meeting folder under the [archive layout](../../../docs/statewide-meeting-cache.md), and take its meeting ID from `manifest.json`. The [workflow](../../../docs/workflow.md) describes how to assemble, rebuild, and sign off on that evidence.
 
-```sh
-python3 <repo>/tools/ingest_natick_meeting.py \
-  --meeting-id "SATM 2026" \
-  --title "2026 Spring Annual Town Meeting" \
-  --url "https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting" \
-  --meeting-dir "data/towns/natick/meetings/2026-04-28-annual" \
-  --html-file "data/towns/natick/meetings/2026-04-28-annual/sources/official-meeting-page.html"
-```
+| Task | Command |
+| --- | --- |
+| Import a reviewed public archive selection | `python tools/import_town_meeting_cache.py --help` |
+| Search public evidence across meetings | `search_meeting_archive` |
+| Download sources named in a manifest | `archive_manifest_sources` |
+| Extract archived PDF text | `extract_archived_pdf_text` |
+| Extract warrant articles and committee positions | `parse_warrant_articles`, `parse_fincom_recommendations` |
+| Attach article-specific sources and parse motions and actions | `build_article_source_index`, `parse_motion_documents`, `parse_action_documents` |
+| Generate Markdown article briefs and an HTML meeting report | `generate_article_briefs`, `generate_meeting_reports` |
+| Build a town’s review bundles from the checkout | `python tools/build_town_reports.py --town-id "YOURTOWNID" --town-name "YOURTOWNNAME"` |
+| Obtain an evidence revision for a private moderator review | `meeting_review` |
 
-## Private TMT4 Reference Preparation
-
-Use root `tmt4/` for a moderator-supplied authorized local copy and any organized reference files derived from it. Follow [private TMT4 setup guidance](private-reference.md). This folder and its contents are excluded from Git and must also be excluded from public exports and deployment packages. Reference preparation is a separate local task; the command below only processes public footnote links.
-
-## TMT4 Footnote Sources
-
-Refresh the official TMT4 footnote web-resource registry:
-
-```sh
-python3 <repo>/tools/ingest_tmt4_footnotes.py
-```
-
-Outputs:
-
-- `data/sources/tmt4-footnotes.json`
-- `data/sources/tmt4-footnotes.md`
-
-Record unavailable official sources as gaps in the source registry.
-
-## Historical and private evidence
-
-Use official published records for public historical analysis. The legacy scripts that transformed private working files into public synthesis are disabled. Authorized private session drafts remain in `.private/`; TMT4-derived references remain in `tmt4/`. Never import or mirror an external private source collection. A public deliverable derived from private materials requires explicit authorization for that deliverable.
-
-## 2. Archive High-Value Official Sources
-
-Download and checksum the official warrant and Finance Committee recommendation book:
-
-```sh
-python3 <repo>/tools/archive_manifest_sources.py \
-  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
-  --categories warrant finance_committee \
-  --official-only
-```
-
-## 3. Extract PDF Text
-
-Use Python with `pypdf` installed in the working environment:
-
-```sh
-python3 \
-  tools/extract_archived_pdf_text.py \
-  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
-  --categories warrant finance_committee
-```
-
-## 4. Parse Warrant Articles
-
-```sh
-python3 <repo>/tools/parse_warrant_articles.py \
-  --meeting-id "SATM 2026" \
-  --input "data/towns/natick/meetings/2026-04-28-annual/working/extracted-text/2026-satm-warrant-approved-3-2-2026-docx-1-1.txt" \
-  --output "data/towns/natick/meetings/2026-04-28-annual/working/warrant-articles.json"
-```
-
-## 5. Build Article Source Index
-
-```sh
-python3 <repo>/tools/build_article_source_index.py \
-  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
-  --output "data/towns/natick/meetings/2026-04-28-annual/working/article-source-index.json"
-```
-
-## 6. Parse Finance Committee Recommendations
-
-```sh
-python3 <repo>/tools/parse_fincom_recommendations.py \
-  --meeting-id "SATM 2026" \
-  --input "data/towns/natick/meetings/2026-04-28-annual/working/extracted-text/fincom-recommendation-book-satm26.txt" \
-  --output "data/towns/natick/meetings/2026-04-28-annual/working/fincom-recommendations.json"
-```
-
-The parser extracts:
-
-- Recommendation.
-- Vote quantum.
-- Unanimity status.
-- Date voted.
-- Motion vote threshold.
-- Discussion text.
-
-If the FinCom book header does not match the meeting ID, generated briefs will show a source warning and will not merge the mismatched recommendation records.
-
-## 7. Parse Motion And Amendment Documents
-
-Archive official motion and amendment PDFs:
-
-```sh
-python3 <repo>/tools/archive_manifest_sources.py \
-  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
-  --categories motion_or_amendment \
-  --official-only
-```
-
-Extract PDF text:
-
-```sh
-python3 \
-  tools/extract_archived_pdf_text.py \
-  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
-  --categories motion_or_amendment
-```
-
-Parse motion records:
-
-```sh
-python3 <repo>/tools/parse_motion_documents.py \
-  --manifest "data/towns/natick/meetings/2026-04-28-annual/manifest.json" \
-  --output "data/towns/natick/meetings/2026-04-28-annual/working/motions.json"
-```
-
-The parser classifies motion records as `motion`, `procedural_motion`, `substitute_motion`, `amendment`, `memo`, `handout`, or `document`. Archived consent agenda motions are kept as meeting source material, but the toolkit does not assemble or recommend consent agendas.
-
-## 8. Parse Final Actions From Official Minutes
-
-Archive official minutes/action PDFs:
-
-```sh
-python3 <repo>/tools/archive_manifest_sources.py \
-  --manifest "data/towns/natick/meetings/2025-10-21-annual/manifest.json" \
-  --categories minutes_or_actions \
-  --official-only
-```
-
-Extract PDF text:
-
-```sh
-python3 \
-  tools/extract_archived_pdf_text.py \
-  --manifest "data/towns/natick/meetings/2025-10-21-annual/manifest.json" \
-  --categories minutes_or_actions
-```
-
-Parse official final actions:
-
-```sh
-python3 <repo>/tools/parse_action_documents.py \
-  --manifest "data/towns/natick/meetings/2025-10-21-annual/manifest.json" \
-  --output "data/towns/natick/meetings/2025-10-21-annual/working/actions.json"
-```
-
-The parser currently extracts article outcomes from official session-minutes documents. Raw voting-system reports are archived and extracted, but are not treated as final article outcomes unless a later parser can reliably map the vote columns to article actions.
-
-## 9. Generate Draft Article Briefs
-
-```sh
-python3 <repo>/tools/generate_article_briefs.py \
-  --warrant-articles "data/towns/natick/meetings/2026-04-28-annual/working/warrant-articles.json" \
-  --article-source-index "data/towns/natick/meetings/2026-04-28-annual/working/article-source-index.json" \
-  --fincom-recommendations "data/towns/natick/meetings/2026-04-28-annual/working/fincom-recommendations.json" \
-  --motions "data/towns/natick/meetings/2026-04-28-annual/working/motions.json" \
-  --actions "data/towns/natick/meetings/2026-04-28-annual/working/actions.json" \
-  --output-dir "data/towns/natick/meetings/2026-04-28-annual/articles"
-```
-
-## 10. Generate Moderator HTML Reports
-
-Generate a report for every meeting folder from already archived and parsed local artifacts:
-
-```sh
-python3 <repo>/tools/generate_meeting_reports.py --all
-```
-
-Or generate one meeting report:
-
-```sh
-python3 <repo>/tools/generate_meeting_reports.py "data/towns/natick/meetings/2026-04-28-annual"
-```
-
-Each report is written to `report.html` in its meeting folder and includes:
-
-- AI-generated local-news style meeting preview based on parsed local artifacts.
-- Meeting overview and source-coverage counts.
-- Moderator preparation table by article.
-- Article-level links to briefs, Finance Committee recommendation status, motions, final action status, and source traceability.
-- Manifest source cards with local archived artifacts, extracted text, and original source URLs when available.
-- Open source, parser, and reviewer items.
+Use only verified public records in shared outputs. The [private reference guide](private-reference.md) covers the separate TMT4 commands.

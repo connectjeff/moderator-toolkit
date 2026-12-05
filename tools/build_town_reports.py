@@ -333,7 +333,8 @@ def meeting_dirs(args: argparse.Namespace) -> list[Path]:
     for path in candidates:
         manifest = load_json(path / "manifest.json")
         meeting_id = str(manifest.get("meeting_id", path.name))
-        if selected and meeting_id not in selected:
+        identifiers = {meeting_id, *manifest.get("meeting_aliases", [])}
+        if selected and selected.isdisjoint(identifiers):
             continue
         if str(manifest.get("town", "")).casefold() != args.town_name.casefold():
             continue

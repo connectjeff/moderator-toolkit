@@ -7,6 +7,8 @@ description: Evaluate whether a proposed Town Meeting motion or amendment falls 
 
 Obtain the complete issued warrant article and the exact proposed motion, including all operative clauses and incorporated text. A motion title, sponsor’s explanation or paraphrase is insufficient evidence of the warrant’s scope. Establish relevant town rules and legal procedure; retrieve current primary legal sources before giving a legal conclusion.
 
+Use the meeting’s [archive manifest](../../../../docs/manifest-schema.md) to locate the issued warrant and its associated versions of the motion and amendments. Verify the operative wording in the originals.
+
 Build a clause-by-clause comparison: proposed action, object affected, geography or class affected, enabling article language, possible limitation, and resulting notice question. Compare both section citations and substantive descriptions. A mistaken section number may matter; neither the mismatch alone nor the sponsor’s intention resolves notice. Determine what the issued warrant actually informed the meeting it could consider, using applicable authority. Avoid assuming broad catch-all wording cures every departure.
 
 For zoning, distinguish the Town Meeting warrant question from the separate statutory hearing/publication process. Obtain the hearing notice and relevant proposal/version when that issue matters. Do not infer hearing sufficiency from a favorable board recommendation.

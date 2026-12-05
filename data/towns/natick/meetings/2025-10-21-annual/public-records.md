@@ -1,6 +1,6 @@
 # 2025-10-21 Fall Annual Town Meeting
 
-[Official publication](<https://www.natickma.gov/2287/2025-Fall-Annual-Town-Meeting>) · [Draft meeting report](../../reports/fatm-2025/report.html)
+[Official publication](<https://www.natickma.gov/2287/2025-Fall-Annual-Town-Meeting>) · [Draft meeting report](../../reports/2025-10-21-annual/report.html)
 
 Check the original documents before relying on draft extracts. An electronic tally labeled unofficial is separate from the clerk’s record.
 

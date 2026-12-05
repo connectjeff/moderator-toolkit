@@ -15,16 +15,9 @@ Use these sources when available:
 
 Town Meeting Time is a parliamentary handbook, not a statute or government ruling. Its authority depends on applicable law and local adoption. Keep the privately supplied book separate from official public evidence; verify passages and current controlling law before reliance.
 
-## Natick Test Sources
+## Find public records
 
-Natick source manifests should start from:
-
-- Town Meeting Information: https://www.natickma.gov/375/Town-Meeting-Information
-- 2026 Spring Annual Town Meeting: https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting
-- 2025 Fall Annual Town Meeting: https://www.natickma.gov/2287/2025-Fall-Annual-Town-Meeting
-- 2025 Spring Annual Town Meeting: https://www.natickma.gov/2228/2025-Spring-Annual-Town-Meeting
-- Natick Finance Committee: https://sites.google.com/natickma.org/fincom
-- Massachusetts General Laws: https://malegislature.gov/Laws/GeneralLaws
+Use the [statewide source index](../data/sources/massachusetts-town-meetings/README.md) to locate official publication pages and the [town archives](../data/towns/README.md) to locate meeting-level manifests. See [Massachusetts General Laws](https://malegislature.gov/Laws/GeneralLaws) for the statutory text.
 
 ## Handling Non-Official Sources
 
@@ -32,10 +25,10 @@ Non-official sources may be useful for discovery, but they must not be used as f
 
 ### Accepted Unofficial Vote Results
 
-Unofficial vote-result files may be included for Natick testing when all of the following are true:
+Unofficial vote-result files may be cited as provisional evidence when all of the following are true:
 
-- The source is linked from the official Natick Town Meeting page.
-- The file is hosted in the Finance Committee Google workspace or another town-controlled workspace.
+- The source is linked from the official meeting page.
+- The original publisher or town-controlled workspace can be verified.
 - The manifest marks the source as `official: false` and `accepted_unofficial: true`.
 - Generated briefs label the source as accepted unofficial and do not describe it as an official final action.
 

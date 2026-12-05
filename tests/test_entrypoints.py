@@ -9,10 +9,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-RETIRED = {
-    "answer_natick_history_question.py", "build_natick_history_research.py",
-    "build_public_natick_synthesis.py", "deep_extract_natick_history.py",
-}
 HELPERS = {"pyodide_workaround.py", "tmt4_reviews.py"}
 
 
@@ -29,11 +25,7 @@ class ScriptEntrypointTests(unittest.TestCase):
                     text=True,
                     check=False,
                 )
-                if script.name in RETIRED:
-                    self.assertNotEqual(completed.returncode, 0)
-                    self.assertIn("Legacy private-history export is disabled", completed.stderr)
-                else:
-                    self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,8 @@ Each Town Meeting folder should contain a `manifest.json` file generated from of
 
 ## Top-Level Fields
 
-- `meeting_id`: Short meeting identifier, such as `SATM 2026`.
+- `meeting_id`: Canonical identifier based on the date and type, such as `YYYY-MM-DD Annual`. Add a number when distinct meetings of the same type share a date.
+- `meeting_aliases`: Optional previous identifiers used to look up migrated meetings.
 - `town`: Town name.
 - `meeting_date`: ISO calendar date when the public source identifies one.
 - `statewide_bootstrap`: True for generated statewide cache workspaces. Source verification and local parser coverage remain review items.
@@ -24,7 +25,7 @@ Each Town Meeting folder should contain a `manifest.json` file generated from of
 - `url`: Absolute URL.
 - `category`: Normalized category, such as `warrant`, `finance_committee`, `motion_or_amendment`, `presentation`, `minutes_or_actions`, `resource`, or `meeting_page`.
 - `source_type`: `web_page`, `document`, `spreadsheet`, `video`, or `unknown`.
-- `official`: Boolean. For Natick meeting manifests, links from the official Town Meeting page are treated as official unless marked otherwise.
+- `official`: Boolean indicating whether the document is authoritative for its recorded role. A town can publish a provisional tally without certifying it.
 - `accepted_unofficial`: Optional boolean. Use only for non-official sources that the project has explicitly accepted under `docs/official-source-policy.md`, such as Finance Committee Google workspace vote-result files linked from an official meeting page.
 - `acceptance_basis`: Optional string explaining why an accepted unofficial source may be used and how it must be labeled.
 - `listed_on_official_page`: Boolean.

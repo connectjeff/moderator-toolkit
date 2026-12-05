@@ -78,6 +78,7 @@ def archive_document(source: dict, meeting_dir: Path, cache_root: Path) -> dict:
         "category": role,
         "source_type": "document",
         "official": source.get("official", True),
+        **({"listed_on_official_page": True} if source.get("listed_on_official_page") else {}),
         "verification_basis": source["match"],
         "meeting_date_basis": source["date_status"],
         "retrieved_at": source.get("retrieved_at", NOW.isoformat()),

@@ -4,10 +4,10 @@ This directory is the reference layout for town-specific toolkit output. Each me
 
 ## Meetings
 
-- [FATM 2026](fatm-2026/): 17 articles, 1 motion records, 0 articles with parsed outcomes.
-- [SATM 2026](satm-2026/): 18 articles, 9 motion records, 0 articles with parsed outcomes.
-- [FATM 2025](fatm-2025/): 33 articles, 21 motion records, 33 articles with parsed outcomes.
-- [SATM 2025](satm-2025/): 25 articles, 10 motion records, 25 articles with parsed outcomes.
+- [2026-10-20 Annual](2026-10-20-annual/): 17 articles, 1 motion records, 0 articles with parsed outcomes.
+- [2026-04-28 Annual](2026-04-28-annual/): 18 articles, 9 motion records, 0 articles with parsed outcomes.
+- [2025-10-21 Annual](2025-10-21-annual/): 33 articles, 21 motion records, 33 articles with parsed outcomes.
+- [2025-04-22 Annual](2025-04-22-annual/): 25 articles, 10 motion records, 25 articles with parsed outcomes.
 - [2024-10-15 Annual](2024-10-15-annual/): 32 articles, 0 motion records, 32 articles with parsed outcomes.
 - [2024-04-23 Special](2024-04-23-special/): 2 articles, 0 motion records, 0 articles with parsed outcomes.
 - [2024-04-23 Annual](2024-04-23-annual/): 31 articles, 0 motion records, 32 articles with parsed outcomes.

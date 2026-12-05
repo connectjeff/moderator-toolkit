@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-20 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-20 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Natick, MA</span>
+      <span>Retrieved 2026-09-21</span>
+      <span><a href="https://www.natickma.gov/2380/2026-Fall-Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 17-article warrant at 2026-10-20 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, Fiscal Year 2027 Omnibus Budget, Article 2, Unpaid Bills, and Article 3, Stabilization Funds.</p>
+<p>The warrant also includes zoning and land use, led by Article 12, Amend Zoning Bylaws: Non-residential Uses within Residential Mixed-use Development and Article 13, Amend Zoning Bylaws: Off-street Parking (§ V-D.3 and V-D.4). The warrant also includes community preservation and public facilities, led by Article 7, Lilja Elementary School Accelerated Repair Program - Feasibility Study and Schematic Design.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 1, Fiscal Year 2027 Omnibus Budget, with a Finance Committee recommendation of No Action (13-0-0), Article 2, Unpaid Bills, with a Finance Committee recommendation of No Action (13-0-0), Article 8, Community Preservation Funds: Appropriate Community Preservation Funds for Identified Projects, with a Finance Committee recommendation of C: Refer to Sponsor (8-5-0), and Article 11, Bylaw Article 3 Procedure at Town Meetings, with a Finance Committee recommendation of A&amp;B: Favorable (took the following action: B: 13-0-0).</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>17</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>17</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>1</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>41</strong><span>official source entries</span></div>
+        <div class="stat"><strong>27</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">4</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag warn">27</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-01-fiscal-year-2027-omnibus-budget.md">1</a></td><td>Fiscal Year 2027 Omnibus Budget</td><td>Town Administrator</td><td>No Action (13-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-02-unpaid-bills.md">2</a></td><td>Unpaid Bills</td><td>Town Administrator</td><td>No Action (13-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-03-stabilization-funds.md">3</a></td><td>Stabilization Funds</td><td>Town Administrator</td><td>Favorable (12-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-04-peg-access-and-cable-related-fund.md">4</a></td><td>PEG Access and Cable Related Fund</td><td>Town Administrator</td><td>Favorable (13-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-05-establish-and-authorize-revolving-fund-for-low-income-community-shared-solar.md">5</a></td><td>Establish and Authorize Revolving Fund for Low Income Community Shared Solar</td><td>Select Board</td><td>Favorable (15-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-06-capital-equipment-and-improvement.md">6</a></td><td>Capital Equipment and Improvement</td><td>Town Administrator</td><td>Favorable - All Motions (B: 14-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-07-lilja-elementary-school-accelerated-repair-program-feasibility-study-and-schematic-design.md">7</a></td><td>Lilja Elementary School Accelerated Repair Program - Feasibility Study and Schematic Design</td><td>Superintendent of Schools</td><td>Favorable (14-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-08-community-preservation-funds-appropriate-community-preservation-funds-for-identified-projects.md">8</a></td><td>Community Preservation Funds: Appropriate Community Preservation Funds for Identified Projects</td><td>Community Preservation Committee</td><td>C: Refer to Sponsor (8-5-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-09-amend-bylaw-article-50-section-13-indecent-or-profane-language.md">9</a></td><td>Amend Bylaw Article 50, Section 13: Indecent or Profane Language</td><td>Select Board</td><td>Favorable (13-0-1)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-10-amend-bylaw-article-54-sex-offenders.md">10</a></td><td>Amend Bylaw Article 54 Sex Offenders</td><td>Select Board</td><td>Favorable (14-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-11-bylaw-article-3-procedure-at-town-meetings.md">11</a></td><td>Bylaw Article 3 Procedure at Town Meetings</td><td>Town Moderator</td><td>A&amp;B: Favorable (took the following action: B: 13-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-12-amend-zoning-bylaws-non-residential-uses-within-residential-mixed-use-development.md">12</a></td><td>Amend Zoning Bylaws: Non-residential Uses within Residential Mixed-use Development</td><td>Planning Board</td><td>Referral to Sponsor (12-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-13-amend-zoning-bylaws-off-street-parking-v-d-3-and-v-d-4.md">13</a></td><td>Amend Zoning Bylaws: Off-street Parking (§ V-D.3 and V-D.4)</td><td>Planning Board</td><td>Refer to Sponsor (12-0-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-14-hybrid-town-meeting.md">14</a></td><td>Hybrid Town Meeting</td><td>Hybrid Town Meeting Committee</td><td>All Motions: Favorable (took the following action: B &amp; C: 11-0-3)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-15-natural-and-synthetic-turf-field-study-group-report.md">15</a></td><td>Natural and Synthetic Turf Field Study Group Report</td><td>Select Board</td><td>Favorable (10-2-1)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-16-sidewalk-snow-removal-study-committee.md">16</a></td><td>Sidewalk Snow Removal Study Committee</td><td>Angela Chen et al.</td><td>No Recommendation (7-5-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-17-a-resolution-to-recognize-diversity-and-promote-harmony.md">17</a></td><td>A Resolution to Recognize Diversity and Promote Harmony</td><td>Michael Linehan et al.</td><td>Indefinite Postponement (11-3-0)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-fiscal-year-2027-omnibus-budget.md">Article 1: Fiscal Year 2027 Omnibus Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action (13-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Town To see what sum of money the Town will vote to raise and appropriate, transfer from available funds or otherwise provide for the operation of the government of the Town of Natick, including debt and interest, during Fiscal Year 2027 (July 1, 2026 through June 30, 2027); Libraries To see what sum of money the Town will vote to raise and appropriate, transfer from available funds or otherwise provide for the maintenance and operation of the Morse Institute Library and the Bacon Free...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-unpaid-bills.md">Article 2: Unpaid Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action (13-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sum of money the Town will vote to raise and appropriate, transfer from available funds, or otherwise provide for the payment of unpaid bills of previous years, incurred by the departments, boards and officers of the Town of Natick; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-stabilization-funds.md">Article 3: Stabilization Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable (12-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> General Stabilization To see what sum of money the Town will vote to raise and appropriate, transfer from available funds or otherwise provide for the purpose of supplementing the Stabilization Fund established under Article 22 of 1961 Annual Town Meeting, as authorized by Chap ter 40, Section 5B of the General Laws, as amended; Operational Stabilization To see what sum of money the Town will vote to raise and appropriate, transfer from available funds or otherwise provide for the purpose of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-peg-access-and-cable-related-fund.md">Article 4: PEG Access and Cable Related Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable (13-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sum of money the Town will vote to appropriate from the PEG Access and Cable Related Fund, established under Article 1 of the 2019 Special Town Meeting #1 as authorized by Chapter 44, Section 53F ¾ of the General Laws, as amended, to fund PEG access programming, as well as certain other municipal cable related expenses; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-establish-and-authorize-revolving-fund-for-low-income-community-shared-solar.md">Article 5: Establish and Authorize Revolving Fund for Low Income Community Shared Solar</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable (15-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 41A (Revolving Funds) of the Natick Town Bylaws as provided for under Massachusetts General Laws Chapter 44, section 53E 1/2, by adding a new section to establish and/or authorize a revolving fund to utilize monies from low income community shared solar projects to subsidize the electricity costs of income-eligible customers through the Town’s municipal aggregation program; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-capital-equipment-and-improvement.md">Article 6: Capital Equipment and Improvement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable - All Motions (B: 14-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sum of money the Town will vote to raise and appropriate, transfer from available funds, borrow or otherwise provide to implement a Capital Improvement Program as may be required for capital equipment for the various departments of the Town of Natick; to protect the physical infrastructure of the Town of Natick, to add new physical infrastructure, or to improve community assets; and further to determine whether this appropriation shall be raised by borrowing; or otherwise act...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-lilja-elementary-school-accelerated-repair-program-feasibility-study-and-schematic-design.md">Article 7: Lilja Elementary School Accelerated Repair Program - Feasibility Study and Schematic Design</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Superintendent of Schools</div>
+    <div class="field"><label>Finance Committee</label>Favorable (14-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town of Natick will vote to appropriate, borrow, or transfer from available funds an amount of money to be expended under the direction of the Town Administrator for feasibility study and schematic design costs related to a heat pump conversion project at Lilja Elementary School, located at 41 Bacon Street, Natick, MA, which will: replace the school’s aging boiler system; provide air conditioning and improved ventilation in all classrooms; materially extend the useful life of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-community-preservation-funds-appropriate-community-preservation-funds-for-identified-projects.md">Article 8: Community Preservation Funds: Appropriate Community Preservation Funds for Identified Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>C: Refer to Sponsor (8-5-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate or reserve from the Community Preservation Fund annual revenues and prior year fund balance in the amounts recommended by the Community Preservation Committee for identified community preservation projects in Fiscal Year 2027, with each item to be considered a separate appropriation, in accordance with Massachusetts General Law (MGL) Chapter 44B; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is C: Refer to Sponsor; confirm how this affects the motion expected on the floor.</li><li>Vote threshold may require attention: Each Requires a Majority Vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-amend-bylaw-article-50-section-13-indecent-or-profane-language.md">Article 9: Amend Bylaw Article 50, Section 13: Indecent or Profane Language</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable (13-0-1)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Natick Town Bylaws Article 50, Section 13: Indecent or Profane Language; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-bylaw-article-54-sex-offenders.md">Article 10: Amend Bylaw Article 54 Sex Offenders</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable (14-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Natick Town Bylaws Article 54 Sex Offenders; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-bylaw-article-3-procedure-at-town-meetings.md">Article 11: Bylaw Article 3 Procedure at Town Meetings</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Moderator</div>
+    <div class="field"><label>Finance Committee</label>A&amp;B: Favorable (took the following action: B: 13-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 3 of the General Bylaws of the Town of Natick by adding a new section to allow for the use of a Consent Agenda at Town Meeting, to clarify the purpose of the Take No Action motion, or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is A&amp;B: Favorable; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-amend-zoning-bylaws-non-residential-uses-within-residential-mixed-use-development.md">Article 12: Amend Zoning Bylaws: Non-residential Uses within Residential Mixed-use Development</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Referral to Sponsor (12-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Natick Zoning Bylaws by amending § III-E.2.d to clarify the permitted non-residential uses within Residential Mixed-use Developments in the Downtown Mixed-use (DM) Zoning District; amending § III-EE.2.e to clarify the permitted non-residential uses within Residential Mixed-use Developments in the Center Gateway (CG) Zoning District; or otherwise act thereon. 5</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Referral to Sponsor; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-amend-zoning-bylaws-off-street-parking-v-d-3-and-v-d-4.md">Article 13: Amend Zoning Bylaws: Off-street Parking (§ V-D.3 and V-D.4)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Refer to Sponsor (12-0-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Natick Zoning Bylaws by amending § V-D.3.z) Residential Mixed-use Developments and Mixed-use Developments; amending § V-D.3 Table 1: Incremental Parking Credit Schedule; amending § V-D.4 Table 2: Incremental Parking Credit Schedule; and to make any other related or conforming amendments to the Zoning Bylaws as may be necessary; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Refer to Sponsor; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-hybrid-town-meeting.md">Article 14: Hybrid Town Meeting</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Hybrid Town Meeting Committee</div>
+    <div class="field"><label>Finance Committee</label>All Motions: Favorable (took the following action: B &amp; C: 11-0-3)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town will take to hear and discuss the Final Report of the Hybrid Town Meeting Committee; to consider recommendations arising from that report, including a Home Rule Petition requesting special legislation authorizing the Town of Natick to conduct Representative Town Meetings in a hybrid format, and a non -binding resolution expressing the sense of Town Meeting regarding implementation of Hybrid Town Meeting; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is All Motions: Favorable; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-natural-and-synthetic-turf-field-study-group-report.md">Article 15: Natural and Synthetic Turf Field Study Group Report</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Favorable (10-2-1)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear and/or discuss the report of the Natural and Synthetic Turf Field Study Group; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-sidewalk-snow-removal-study-committee.md">Article 16: Sidewalk Snow Removal Study Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Angela Chen et al.</div>
+    <div class="field"><label>Finance Committee</label>No Recommendation (7-5-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town will take to ensure passable sidewalks along public ways during winter by chartering a study committee to research, consult, engage the public, and develop future recommendations to Town Meeting and other Town agencies, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Recommendation; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-a-resolution-to-recognize-diversity-and-promote-harmony.md">Article 17: A Resolution to Recognize Diversity and Promote Harmony</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Michael Linehan et al.</div>
+    <div class="field"><label>Finance Committee</label>Indefinite Postponement (11-3-0)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to Adopt the following Resolution; WHEREAS, every Elected and Appointed Board and Committee of the Town of Natick is composed of citizen members elected (or selected) by fellow citizens to represent them in all relevant matters that will or might come before that specific Board/Committee, and 6 WHEREAS, the Citizens, and other Residents, of the Town of Natick hold a wide DIVERSITY of beliefs, perspectives, and opinions on a variety of topics, including but not...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Indefinite Postponement; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-https-sites-google-com-natickma-org-fincom-32e7a5d7">
+  <h3>https://sites.google.com/natickma.org/fincom</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://sites.google.com/natickma.org/fincom">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-finance-committee-18b96d8161">
+  <h3>FATM 2026 Finance Committee Recommendation Book</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/finance-committee-18b96d8161.pdf">local</a> | <a href="../../meetings/2026-10-20-annual/working/extracted-text/finance-committee-18b96d8161.txt">text</a> | <a href="https://natickma.gov/DocumentCenter/View/22784/2026-FATM_FinCom_Recommendation-Book">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Finance Committee Hearing Record</h3><div class="source-list">
+<article class="source-card" id="source-fincom-agenda-_09032026-7170">
+  <h3>Finance Committee agenda: _09032026-7170</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09032026-7170.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09032026-7170">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09082026-7176">
+  <h3>Finance Committee agenda: _09082026-7176</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09082026-7176.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09082026-7176">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09102026-7187">
+  <h3>Finance Committee agenda: _09102026-7187</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09102026-7187.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09102026-7187">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09152026-7200">
+  <h3>Finance Committee agenda: _09152026-7200</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09152026-7200.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09152026-7200">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09152026-7201">
+  <h3>Finance Committee agenda: _09152026-7201</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09152026-7201.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09152026-7201">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09152026-7202">
+  <h3>Finance Committee agenda: _09152026-7202</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09152026-7202.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09152026-7202">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09152026-7203">
+  <h3>Finance Committee agenda: _09152026-7203</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09152026-7203.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09152026-7203">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09172026-7206">
+  <h3>Finance Committee agenda: _09172026-7206</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09172026-7206.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09172026-7206">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-agenda-_09222026-7220">
+  <h3>Finance Committee agenda: _09222026-7220</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-agenda-_09222026-7220.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Agenda/_09222026-7220">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-minutes-_09032026-7170">
+  <h3>Finance Committee minutes: _09032026-7170</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-minutes-_09032026-7170.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Minutes/_09032026-7170">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-minutes-_09082026-7176">
+  <h3>Finance Committee minutes: _09082026-7176</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-minutes-_09082026-7176.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Minutes/_09082026-7176">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+
+<article class="source-card" id="source-fincom-minutes-_09102026-7187">
+  <h3>Finance Committee minutes: _09102026-7187</h3>
+  <p><span class="tag">Finance Committee Hearing Record</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fincom-minutes-_09102026-7187.pdf">local</a> | <a href="https://natickma.gov/AgendaCenter/ViewFile/Minutes/_09102026-7187">source URL</a></p>
+  <p>Linked from official Finance Committee Agenda Center. Agenda is notice only; committee minutes are not Town Meeting final action.</p>
+</article>
+</div><h3>Meeting Page</h3><div class="source-list">
+<article class="source-card" id="source-official-meeting-page">
+  <h3>2026 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Meeting Page</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/official-meeting-page.html">local</a> | <a href="https://www.natickma.gov/2380/2026-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Official Natick Town Meeting page used as source manifest entry point.</p>
+</article>
+</div><h3>Motions And Amendments</h3><div class="source-list">
+<article class="source-card" id="source-use-of-consent-agenda-at-fatm-2026-2e6167e1">
+  <h3>Use of Consent Agenda at FATM 2026</h3>
+  <p><span class="tag">Motions And Amendments</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/use-of-consent-agenda-at-fatm-2026-a9347b49.pdf">local</a> | <a href="../../meetings/2026-10-20-annual/working/extracted-text/use-of-consent-agenda-at-fatm-2026.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/22728/Use-of-Consent-Agenda-at-FATM-2026">source URL</a></p>
+  <p>Listed under page section: Motions &amp; Amendments</p>
+</article>
+</div><h3>Related Document</h3><div class="source-list">
+<article class="source-card" id="source-intent-to-call-2026-fall-annual-town-meeting-ef66c424">
+  <h3>Intent to Call 2026 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Related Document</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/DocumentCenter/View/22498/Intent-to-Call-2026-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Related Documents</p>
+</article>
+</div><h3>Resources</h3><div class="source-list">
+<article class="source-card" id="source-coffee-with-a-purpose-bf5297fa">
+  <h3>Coffee with a Purpose</h3>
+  <p><span class="tag">Resources</span> <span class="tag warn">needs verification</span> <span class="tag warn">identified</span></p>
+  <p><a href="https://www.youtube.com/@coffeewithapurposenatickma3121">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-administration-fy2027-budget-book-ae667722">
+  <h3>Town Administration FY2027 Budget Book</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/DocumentCenter/View/21851">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-natick-public-schools-fy2027-budget-book-d5618545">
+  <h3>Natick Public Schools FY2027 Budget Book</h3>
+  <p><span class="tag">Resources</span> <span class="tag warn">needs verification</span> <span class="tag warn">identified</span></p>
+  <p><a href="https://aptg.co/VHpQjZ">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-meeting-members-contact-list-pdf-84e3c79d">
+  <h3>Town Meeting Members Contact List (PDF)</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/DocumentCenter/View/19476/TMM-List--Master-Spring-2025">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-meeting-member-handbook-pdf-722c3b4f">
+  <h3>Town Meeting Member Handbook (PDF)</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/DocumentCenter/View/11789/TMM-handbook-Draft-07202021">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-meeting-motion-form-595e759e">
+  <h3>Town Meeting Motion Form</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/DocumentCenter/View/8048/Town-Meeting-Motion-Form">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-meeting-new-member-orientation-pdf-c7c79435">
+  <h3>Town Meeting New Member Orientation (PDF)</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/DocumentCenter/View/19549/Town-Meeting-Member-Orientation">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-meeting-time-40e7aaa9">
+  <h3>Town Meeting Time</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://massmoderators.org/tmt4/">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-town-moderator-2bc0b0e3">
+  <h3>Town Moderator</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/642/Moderator">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-attorney-general-approvals-08c2a414">
+  <h3>Attorney General Approvals</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1503/Attorney-General-Approvals">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2026-spring-annual-town-meeting-6f77dd89">
+  <h3>2026 Spring Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/2347/2026-Spring-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2025-fall-annual-town-meeting-c725d2a2">
+  <h3>2025 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/2287/2025-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2025-spring-annual-town-meeting-1c66b2e0">
+  <h3>2025 Spring Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/2228/2025-Spring-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2024-fall-annual-town-meeting-ed7e560d">
+  <h3>2024 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/2170/2024-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2024-spring-annual-town-meeting-caae36be">
+  <h3>2024 Spring Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/2092/2024-Spring-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2024-special-town-meeting-2909202e">
+  <h3>2024 Special Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/2259/2024-Special-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2023-fall-annual-town-meeting-5f0aa38d">
+  <h3>2023 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1999/2023-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2023-spring-annual-town-meeting-8ad599b5">
+  <h3>2023 Spring Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1895/2023-Spring-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2022-fall-annual-town-meeting-34338325">
+  <h3>2022 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1871/2022-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2022-spring-annual-town-meeting-b0f64f1d">
+  <h3>2022 Spring Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1822/2022-Spring-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2021-fall-annual-town-meeting-8b314942">
+  <h3>2021 Fall Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1796/2021-Fall-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-2021-spring-annual-town-meeting-b1df986c">
+  <h3>2021 Spring Annual Town Meeting</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1765/2021-Spring-Annual-Town-Meeting">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-prior-town-meetings-0f7868a9">
+  <h3>Prior Town Meetings</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">identified</span></p>
+  <p><a href="https://www.natickma.gov/1902/Prior-Town-Meetings">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-natick-public-schools-18ff15e3">
+  <h3>Natick Public Schools</h3>
+  <p><span class="tag">Resources</span> <span class="tag warn">needs verification</span> <span class="tag warn">identified</span></p>
+  <p><a href="https://www.natickps.org/">source URL</a></p>
+  <p>Listed under page section: Resource Materials</p>
+</article>
+
+<article class="source-card" id="source-bylaw-article-3">
+  <h3>bylaw-article-3</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/bylaw-article-3.pdf">local</a> | <a href="https://www.natickma.gov/DocumentCenter/View/15729/Article-3---Procedures-at-TM">source URL</a></p>
+  <p>Official town bylaw consulted for review.</p>
+</article>
+
+<article class="source-card" id="source-bylaw-article-23">
+  <h3>bylaw-article-23</h3>
+  <p><span class="tag">Resources</span> <span class="tag">official</span> <span class="tag">archived</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/bylaw-article-23.pdf">local</a> | <a href="https://www.natickma.gov/DocumentCenter/View/15736/Article-23---Finance-Committee">source URL</a></p>
+  <p>Official town bylaw consulted for review.</p>
+</article>
+</div><h3>Vote Counts</h3><div class="source-list">
+<article class="source-card" id="source-vote-counts-df28810ed2">
+  <h3>UNOFFICIAL VOTE COUNTS</h3>
+  <p><span class="tag">Vote Counts</span> <span class="tag warn">needs verification</span> <span class="tag warn">parsed</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/vote-counts-df28810ed2.pdf">local</a> | <a href="../../meetings/2026-10-20-annual/working/extracted-text/vote-counts-df28810ed2.txt">text</a> | <a href="https://docs.google.com/document/d/1TkBQsiPeDluCmOpmlGsCU99OxAj_XcU0/edit?usp=sharing&amp;ouid=114835184605465269307&amp;rtpof=true&amp;sd=true">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-fatm-2026-warrant-signed-1ab32b77">
+  <h3>FATM 2026 Warrant (Signed)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/fatm-2026-warrant-signed-335b31a2.pdf">local</a> | <a href="../../meetings/2026-10-20-annual/working/extracted-text/fatm-2026-warrant-signed.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/22654/2026-FATM-Warrant-Signed">source URL</a></p>
+  <p>Listed under page section: Related Documents</p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Review the manifest categories before generating article briefs.</li><li>Download and parse warrant, motions, Finance Committee recommendation book, and minutes/action documents.</li><li>Mark external links as official only when they are official town-linked materials or otherwise independently verified.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>This parser uses extracted PDF text and should be reviewer-checked.</li><li>The next feature should merge these article records with the manifest article-source index.</li><li>Review parsed sections before using them as final moderator briefing text.</li><li>Recommendation summaries are extracted from official text but are not legal or procedural advice.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

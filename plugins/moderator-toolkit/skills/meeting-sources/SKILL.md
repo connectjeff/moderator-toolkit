@@ -9,7 +9,7 @@ Start from the town’s official meeting page and exact meeting identifier. Reco
 
 For older sessions or undated questions, use the [full archive search](../../references/archive-research.md) to find every relevant meeting workspace and its source manifest.
 
-For Natick, use [commands](../../references/commands.md). The repository provides Natick and Lexington warrant parsers and a generic draft extractor; check their output against source pages. For other towns, keep the same evidence schema but inspect/adapt parsing to actual documents. Do not run a Natick parser and silently assume completeness.
+Save the meeting in the [archive layout](../../../../docs/statewide-meeting-cache.md) and use the [shared commands](../../references/commands.md) for extraction and reporting. Start with the generic draft extractor for new records. Inspect how each document organizes its articles and check the output against the source pages.
 
 Extract PDFs with page boundaries. Visually review image-only pages, missing articles, garbled text, columns and blank templates. Match article numbers and full titles across sources; verify amounts, vote thresholds, dates and operative language. A blank form is not a substantive motion; a recommendation is not an adopted action. Count parsed articles against the warrant and record gaps.
 

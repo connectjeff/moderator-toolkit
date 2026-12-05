@@ -37,7 +37,7 @@ def main():
         if missing:
             with ignores.open('a') as f:
                 f.write(('\n' if existing and not existing.endswith('\n') else '') + '\n'.join(missing) + '\n')
-        for folder in ['.private', 'tmt4', 'data/meetings']:
+        for folder in ['.private/town-archives', 'tmt4']:
             (workspace / folder).mkdir(parents=True, exist_ok=True)
         print(f'Prepared workspace: {workspace}'); return
     if not workspace.is_dir():

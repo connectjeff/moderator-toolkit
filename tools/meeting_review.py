@@ -93,7 +93,8 @@ def review_statuses(meeting_dir: Path, review_file: Path | None) -> dict[str, st
         return {}
     record = json.loads(review_file.read_text(encoding="utf-8"))
     manifest = json.loads((meeting_dir / "manifest.json").read_text(encoding="utf-8"))
-    if record["meeting_id"] != manifest["meeting_id"]:
+    identifiers = {manifest["meeting_id"], *manifest.get("meeting_aliases", [])}
+    if record["meeting_id"] not in identifiers:
         raise ValueError("Review ledger does not match this meeting.")
     current = record["source_revision"] == evidence_revision(meeting_dir)
     return {

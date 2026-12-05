@@ -10,7 +10,7 @@ python tools/search_meeting_archive.py --town "YOURTOWNNAME" \
   --term "debt exclusion" --term "outside the levy limit"
 ```
 
-Repeat `--town` for a comparison group. Include an adopter’s local public archive with `--archive-root "/path/to/local/archive"`. The launcher also searches the workspace it is run against. Default discovery combines `data/meetings/`, `data/towns/*/meetings/`, and the workspace’s `.private/town-archives/`. The last location is for locally archived **public** records.
+Repeat `--town` for a comparison group. Include an adopter’s local public archive with `--archive-root "/path/to/local/archive"`. The launcher also searches the workspace it is run against. New collections use `data/towns/*/meetings/` or the workspace’s ignored `.private/town-archives/` for locally archived public records. Discovery also accepts existing workspaces that still have manifests under `data/meetings/`.
 
 The JSON includes each matching town’s meeting manifests, whether or not their sources matched. With a term, it returns title matches and line-numbered hits in manifest-listed public source text. Without a term, it inventories the public source metadata for each meeting. Join by meeting identity and article number. When the same meeting appears in multiple locations, merge their source evidence and count the meeting once.
 

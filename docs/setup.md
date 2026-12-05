@@ -50,7 +50,7 @@ Run the checks locally on your platform.
 The report builder reruns the local parser/generator pipeline with the active Python interpreter and creates the standard per-town review layout:
 
 ```sh
-python tools/build_town_reports.py --town-id natick --town-name Natick
+python tools/build_town_reports.py --town-id "YOURTOWNID" --town-name "YOURTOWNNAME"
 ```
 
-Use `--package-only` to rebuild review bundles from existing derived meeting artifacts without rerunning parsers. Use one or more `--meeting "SATM 2026"` arguments to limit the run.
+Use `--package-only` to rebuild review bundles from existing derived meeting artifacts. To limit the run, pass one or more `--meeting "MEETINGID"` arguments using the IDs in the manifests.

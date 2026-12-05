@@ -161,7 +161,7 @@ class TownBuildTests(unittest.TestCase):
                         self.assertTrue((report.parent / target).exists(), target)
                     self.assertTrue((report.parent / "moderator-packet.md").is_file())
 
-            package = packages / "fatm-2025"
+            package = packages / "2025-10-21-annual"
             old_report = (package / "report.html").read_bytes()
             brief = next((canary.parent).glob("article-*.md"))
             brief.unlink()

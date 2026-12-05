@@ -97,6 +97,7 @@ def search(roots: list[Path], towns: set[str], terms: list[str],
                 })
             meetings.append({
                 "town": town, "meeting_id": str(manifest.get("meeting_id") or path.parent.name),
+                "meeting_aliases": manifest.get("meeting_aliases", []),
                 "date": manifest.get("meeting_date"), "manifest": str(path),
                 "public_source_count": len(public), "searchable_source_count": available, "sources": matching,
             })

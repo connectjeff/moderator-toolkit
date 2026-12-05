@@ -7,6 +7,8 @@ description: Reconcile Town Meeting decisions with official minutes and adopted 
 
 Collect official clerk minutes/action reports and the final motion/amendment versions. Reconcile article outcomes, amendments, dollar amounts, vote quantum, voting method, continuation/referral and effective dates. Treat unofficial voting-system exports as provisional until matched to the actual question and official record.
 
+Use the meeting’s [archive manifest](../../../../docs/manifest-schema.md) to link each decision to its source. Record later approvals and ballot results as separate events associated with the same article.
+
 Separate what the meeting adopted from sponsor intent and pre-meeting recommendations. Where sources conflict, retain both, describe the discrepancy and identify the clerk/counsel question rather than silently selecting an outcome.
 
 Produce an action register with article, adopted action, source/version and pinpoint, responsible body if documented, statutory or local follow-up, verified deadline and unresolved status. Research current primary authority before computing filing/publication/referendum deadlines. Distinguish arithmetic from legal assumptions about the triggering event.
