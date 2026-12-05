@@ -6,17 +6,17 @@
 | --- | ---: |
 | At least one meeting-specific page or document located | 290 |
 | Warrants or warrant articles located | 271 |
-| Supporting materials located | 148 |
+| Supporting materials located | 149 |
 | Outcome sources located | 217 |
-| Finance or advisory reports or recommendations located | 105 |
-| Committee page located, report still unresolved | 152 |
+| Finance or advisory reports or recommendations located | 107 |
+| Committee page located, report still unresolved | 150 |
 
 **—** means a source for that category remains unresolved. A year identifies a dated example where the source gives one. The finance column shows where a report or recommendations were located. See the [research method and verification status](method.md) or the [structured records](town-sources.json).
 
 | Town and municipal site | Meeting or clerk | Warrants | Supporting materials | Outcomes | Finance or advisory reports |
 | --- | --- | --- | --- | --- | --- |
-| [Abington](https://www.abingtonma.gov/) | [Town Meeting page](https://www.abingtonma.gov/page/town-meeting) | [Warrants / articles](https://www.abingtonma.gov/page/town-meeting) | — | [Minutes / results](https://www.abingtonma.gov/page/town-meeting) | [Committee site](https://www.abingtonma.gov/page/finance/) · report unresolved |
-| [Acton](https://www.actonma.gov/) | [Town Meeting page](https://www.acton-ma.gov/Archive.aspx?AMID=54) | [Warrant links](https://www.acton-ma.gov/Archive.aspx?AMID=54) | [Article motions](https://www.actonma.gov/townmeeting) | [Minutes, vote records or actions](https://www.actonma.gov/townmeeting) | [Committee site](https://www.actonma.gov/98/Finance-Committee) · report unresolved |
+| [Abington](https://www.abingtonma.gov/) | [Town Meeting page](https://www.abingtonma.gov/page/town-meeting) | [Warrants / articles](https://www.abingtonma.gov/page/town-meeting) | [Budget and override materials (2026)](https://www.abingtonma.gov/documents/government/town-manager/town-meeting/2026-town-meeting/26160643) | [Minutes / results](https://www.abingtonma.gov/page/town-meeting) | [In warrant packet](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4608/Toa/40617722-5441-40cc-b192-6e5820d5520b/Warrant-for-Annual-Town-Meeting-w-KBA-%26-FinCom-recommendations-for-POSTING-April-24.pdf?disposition=inline) · [Committee site](https://www.abingtonma.gov/page/finance/) |
+| [Acton](https://www.actonma.gov/) | [Town Meeting page](https://www.acton-ma.gov/Archive.aspx?AMID=54) | [Warrant links](https://www.acton-ma.gov/Archive.aspx?AMID=54) | [Article motions](https://www.actonma.gov/townmeeting) | [Minutes, vote records or actions](https://www.actonma.gov/townmeeting) | [In warrant packet](https://www.acton-ma.gov/DocumentCenter/View/11543/FINAL-2026-ATM-WARRANT) · [Committee site](https://www.actonma.gov/98/Finance-Committee) |
 | [Acushnet](https://www.acushnet.ma.us/) | [Town Meeting page](https://www.acushnet.ma.us/1192/Town-Meeting) | [Warrant links](https://www.acushnet.ma.us/1192/Town-Meeting) | [Meeting handouts](https://www.acushnet.ma.us/1307/Town-Meeting-Information) | [Minutes / results](https://www.acushnet.ma.us/1192/Town-Meeting) | [Committee site](https://www.acushnet.ma.us/1284/Finance-Committee) · report unresolved |
 | [Adams](https://www.town.adams.ma.us/) (RTM) | [Town Meeting page](https://www.town.adams.ma.us/1244/Town-Meeting) | [Warrants / articles](https://www.town.adams.ma.us/DocumentCenter/View/2665/Annual-Town-Meeting-Warrant) | — | — | [Committee site](https://www.town.adams.ma.us/1248/Finance-Committee) · report unresolved |
 | [Alford](https://townofalford.org/) | [Town Clerk’s Annual Town Meeting page](https://townofalford.org/1283/Annual-Town-Meeting) | [Warrants / articles](https://townofalford.org/1283/Annual-Town-Meeting) | — | [Official annual meeting minutes](https://townofalford.org/1283/Annual-Town-Meeting) | [Committee site](https://townofalford.org/1221/Finance-Committee) · report unresolved |

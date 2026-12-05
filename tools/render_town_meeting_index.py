@@ -14,6 +14,7 @@ REFERENCE_DIR = Path(__file__).resolve().parents[1] / "data/sources/massachusett
 MEETING_ROLES = {"meeting", "warrant", "supporting", "outcomes"}
 FINANCE_LABELS = {
     "meeting_page": "On meeting page",
+    "warrant_packet": "In warrant packet",
     "committee_page": "On committee page",
     "separate_report": "Separate report or archive",
 }

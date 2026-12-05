@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-04-07 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-04-07 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Abington, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.abingtonma.gov/page/town-meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 21-article warrant at 2025-04-07 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 6, Establish Residential Waste Pickup &amp; Hauling Enterprise Fund: To see if the Town will vote to accept, Article 7, FY 2026 Operating Budget: To see if the Town will vote to raise and appropriate, or transfer from, and Article 8, Funding of Capital Plan: To see if the Town will vote to raise and appropriate or transfer from available.</p>
+<p>The warrant also includes zoning and land use, led by Article 20, Accessory Dwelling Unit (“ADU”) Zoning Bylaw: To see if the Town will vote to amend the Zoning, Article 21, Delete “Accessory Apartments” from Zoning Use Chart and change the single family use in some, and Article 22, Correct a typographical error under the Transitional Commercial (TC) zoning district column: To. The warrant also includes community preservation and public facilities, led by Article 13, Acceptance of Gift to Town of 20± acres of land from Trufant Family: To see if the Town will vote.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>21</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-establish-residential-waste-pickup-hauling-enterprise-fund-to-see-if-the-town-will-vote-to-accept.md">6</a></td><td>Establish Residential Waste Pickup &amp; Hauling Enterprise Fund: To see if the Town will vote to accept</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy-2026-operating-budget-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">7</a></td><td>FY 2026 Operating Budget: To see if the Town will vote to raise and appropriate, or transfer from</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-funding-of-capital-plan-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from-available.md">8</a></td><td>Funding of Capital Plan: To see if the Town will vote to raise and appropriate or transfer from available</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-community-preservation-budget-to-see-if-the-town-will-vote-to-adopt-the-report-of-the-community.md">9</a></td><td>Community Preservation Budget: To see if the Town will vote to adopt the report of the Community</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-payment-of-sick-leave-buy-back-to-see-if-the-town-will-vote-to-transfer-from-available-funds-the.md">10</a></td><td>Payment of Sick Leave Buy Back: To see if the Town will vote to transfer from available funds the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fy23-opioid-settlement-housekeeping-to-see-if-the-town-will-vote-to-raise-and-appropriate-or.md">11</a></td><td>FY23 Opioid Settlement (Housekeeping): To see if the Town will vote to raise and appropriate or</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-hillside-cemetery-to-see-if-the-town-will-vote-pursuant-to-the-provisions-of-mgl-chapter-114.md">12</a></td><td>Hillside Cemetery: To see if the Town will vote pursuant to the provisions of MGL Chapter 114,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-acceptance-of-gift-to-town-of-20-acres-of-land-from-trufant-family-to-see-if-the-town-will-vote.md">13</a></td><td>Acceptance of Gift to Town of 20± acres of land from Trufant Family: To see if the Town will vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-demolition-of-building-at-22-bedford-street-to-see-if-the-town-will-vote-to-raise-and-appropriate.md">14</a></td><td>Demolition of Building at 22 Bedford Street: To see if the Town will vote to raise and appropriate</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-hancock-chestnut-street-intersection-improvement-project-to-see-if-the-town-will-vote-to-a.md">15</a></td><td>Hancock/Chestnut Street Intersection Improvement Project: To see if the Town will vote to (a)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-south-shore-vocational-technical-high-school-agreement-amendment-to-see-if-the-town-will-vote.md">16</a></td><td>South Shore Vocational Technical High School Agreement Amendment: To see if the Town will vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-establishment-of-a-revolving-fund-for-ev-charging-stations-maintenance-to-see-if-the-town-will.md">17</a></td><td>Establishment of a Revolving Fund for EV Charging Stations Maintenance: To see if the Town will</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-false-alarm-bylaw-to-see-if-the-town-will-vote-to-amend-the-town-s-general-bylaws-by-adding-a.md">18</a></td><td>False Alarm Bylaw: To see if the Town will vote to amend the Town’s General Bylaws by adding a</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-town-meeting-quorum-bylaw-change-to-see-if-the-town-will-vote-to-amend-the-section-152-4-of.md">19</a></td><td>Town Meeting Quorum Bylaw Change: To see if the Town will vote to amend the Section 152-4 of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-accessory-dwelling-unit-adu-zoning-bylaw-to-see-if-the-town-will-vote-to-amend-the-zoning.md">20</a></td><td>Accessory Dwelling Unit (“ADU”) Zoning Bylaw: To see if the Town will vote to amend the Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-delete-accessory-apartments-from-zoning-use-chart-and-change-the-single-family-use-in-some.md">21</a></td><td>Delete “Accessory Apartments” from Zoning Use Chart and change the single family use in some</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-correct-a-typographical-error-under-the-transitional-commercial-tc-zoning-district-column-to.md">22</a></td><td>Correct a typographical error under the Transitional Commercial (TC) zoning district column: To</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-abutters-notice-requirements-to-see-if-the-town-will-vote-to-amend-the-zoning-bylaws-175-82e.md">23</a></td><td>Abutters Notice Requirements: To see if the Town will vote to amend the Zoning Bylaws §175-82E</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-ground-mounted-solar-to-see-if-the-town-will-vote-to-amend-the-town-of-abington-zoning-bylaw.md">24</a></td><td>Ground Mounted Solar: To see if the Town will vote to amend the Town of Abington Zoning Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-amend-dimensional-and-density-regulations-to-see-if-the-town-will-vote-to-amend-the-town-of.md">25</a></td><td>Amend Dimensional and Density Regulations: To see if the Town will vote to amend the Town of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-snow-and-ice-costs-to-see-if-the-town-will-vote-to-transfer-from-available-funds-a-sum-of-money-to.md">26</a></td><td>Snow and Ice Costs: To see if the Town will vote to transfer from available funds a sum of money to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-establish-residential-waste-pickup-hauling-enterprise-fund-to-see-if-the-town-will-vote-to-accept.md">Article 6: Establish Residential Waste Pickup &amp; Hauling Enterprise Fund: To see if the Town will vote to accept</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the provisions of Massachusetts General Laws, Chapter 44, Section 53F ½ to establish a solid waste hauling enterprise fund beginning on July 1, 2025, for the purpose of collecting residential waste hauling fees, with the generated funds allocated towards covering both direct and indirect costs associated with residential and municipal waste collection, and to raise and appropriate or transfer from available funds the sum of $1.2 million dollars to provide funding for the initial start-up and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy-2026-operating-budget-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">Article 7: FY 2026 Operating Budget: To see if the Town will vote to raise and appropriate, or transfer from</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> available funds, and appropriate from departmental receipts such sums as necessary to defray salaries and expenses of the Town for the fiscal year 2026, including without limitation, enterprise and special revenue funds, all as set forth in the attached handout entitled “Proposed FY2026 Town Budget”, or take any other action relative thereto. By Town Manager The Finance Committee moves approval of this article; a detailed motion will be read at Town Meeting to list all required funding...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-funding-of-capital-plan-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from-available.md">Article 8: Funding of Capital Plan: To see if the Town will vote to raise and appropriate or transfer from available</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> funds, borrow, lease/purchase or otherwise provide for the following capital items, including the purchase of all related equipment and services, and all costs incidental or related thereto, or take any other action relative thereto. CAPITAL PLAN DEPARTMENT AMOUNT FUNDING SOURCE A POLICE DEPARTMENT: 1 Cruiser Replacement (purchase &amp; equip)* $ 89,500.00 *Lease/Purchase 2 Update Wi-Fi at Police Station $ 19,000.00 (3 yrs or more) 3 Police Gym Equipment $ 20,000.00 4 Taser Replacement $...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-community-preservation-budget-to-see-if-the-town-will-vote-to-adopt-the-report-of-the-community.md">Article 9: Community Preservation Budget: To see if the Town will vote to adopt the report of the Community</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Preservation Committee for the Fiscal Year 2026 Community Preservation Budget and to appropriate or reserve for later appropriation monies from the Community Preservation Fund Estimated Annual Revenues for the administrative expenses of the Community Preservation Committee, reserve allocations as required, for the specific projects as presented below, and for all other necessary and proper expenses for the fiscal year, or take any other action relative thereto. PROPOSED COMMUNITY...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-payment-of-sick-leave-buy-back-to-see-if-the-town-will-vote-to-transfer-from-available-funds-the.md">Article 10: Payment of Sick Leave Buy Back: To see if the Town will vote to transfer from available funds the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> sum of $ 50,000.00 to pay for Sick Leave Buy Back for two retiring Water Department employees, with like amount to be funded by Rockland, or take any other action relative thereto. By Water Department The Finance Committee moves approval of this article as presented, and to transfer the sum of $50,000.00 from the Water Enterprise Retained Earnings to fund this article Majority Vote Required Town Manager comment: The Water Department is required by contract to “buy back” the unused sick time...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fy23-opioid-settlement-housekeeping-to-see-if-the-town-will-vote-to-raise-and-appropriate-or.md">Article 11: FY23 Opioid Settlement (Housekeeping): To see if the Town will vote to raise and appropriate or</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> transfer from available funds the sum of $106,161.85, which sum represents the amount received by the Town in connection with its participation in national litigation stemming from the opioid crisis, for the purpose of expending funds consistent with the FY23 Opioid Settlement, a copy of which is available on the Town’s website at www.AbingtonMA.gov, or take any other action relative thereto. By Finance Director The Finance Committee moves approval of this article as presented, and that the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-hillside-cemetery-to-see-if-the-town-will-vote-pursuant-to-the-provisions-of-mgl-chapter-114.md">Article 12: Hillside Cemetery: To see if the Town will vote pursuant to the provisions of MGL Chapter 114,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sections 16 and 18 and MGL Chapter 115, Section 9 to raise and appropriate or transfer from available funds the sum of $1,000.00 for the purpose of caring for and maintaining the Hillside Cemetery, so called, which has been abandoned and/or neglected by its owners, which cemetery is located on Randolph Street, identified on Assessors Map 62 as Lot 4, contains 0.78 acres, and is described in a deed recorded in the Plymouth County Registry of Deeds in Book 163, Page 132, and based on available...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-acceptance-of-gift-to-town-of-20-acres-of-land-from-trufant-family-to-see-if-the-town-will-vote.md">Article 13: Acceptance of Gift to Town of 20± acres of land from Trufant Family: To see if the Town will vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> to authorize the Board of Selectmen to accept from the Ashland Realty Trust II (the Trufant family) a gift of approximately 20 acres of vacant land on the southerly side of Ashland Street, which land abuts the Town-owned Strawberry Valley Golf Course, subject to restrictions that said parcels be used for open space, agriculture, and/or active and passive recreation purposes, and as further set forth in the proposed deed to the Town on file with the Town Clerk, with the majority of said land...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-demolition-of-building-at-22-bedford-street-to-see-if-the-town-will-vote-to-raise-and-appropriate.md">Article 14: Demolition of Building at 22 Bedford Street: To see if the Town will vote to raise and appropriate</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and/or transfer from available funds a sum of money for the purpose of demolishing the building located at 22 Bedford Street and identified on Assessors Map 5 as Plot 20, removing debris therefrom, and restoring the land, and any and all costs and expenses incidental and/or related thereto, or take any other action relative thereto. By the Board of Selectmen The Finance Committee moves approval of this article as presented in the Warrant, and to transfer the sum of $__,000 from Golf Course...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-hancock-chestnut-street-intersection-improvement-project-to-see-if-the-town-will-vote-to-a.md">Article 15: Hancock/Chestnut Street Intersection Improvement Project: To see if the Town will vote to (a)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> authorize the Board of Selectmen to acquire, by purchase, gift and/or eminent domain, on such terms as the Board of Selectmen deems appropriate, land and/or permanent and temporary easements in, on, under, over, across and along certain parcels of land located on or near Hancock Street and Chestnut Street and approximately shown on plans entitled “Massachusetts Department of Transportation Highway Division Plan and Profile of Intersection Improvements at Hancock Street and Chestnut Street in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-south-shore-vocational-technical-high-school-agreement-amendment-to-see-if-the-town-will-vote.md">Article 16: South Shore Vocational Technical High School Agreement Amendment: To see if the Town will vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> to approve the amended South Shore Regional Vocational School District regional agreement, a copy which is on file in the Town Clerk’s office, or to take any other action relative thereto. By the Town Manager The Finance Committee moves approval of this article as presented in the Warrant Majority Vote Required Town Manager Comment: The South Shore Regional Vocational School District&#x27;s member towns are Abington, Cohasset, Hanover, Hanson, Norwell, Rockland, Scituate and Whitman; the Town of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-establishment-of-a-revolving-fund-for-ev-charging-stations-maintenance-to-see-if-the-town-will.md">Article 17: Establishment of a Revolving Fund for EV Charging Stations Maintenance: To see if the Town will</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> vote, in accordance with MGL c. 44 §53 E ½, to amend §124-1 of the Town’s General bylaws, Revolving Funds, to establish the following new revolving fund, and further to set spending limit and use of such fund as follows: Revolving Fund Authorized to Spend Revenue Source Use of Funds Spending Limit Payments from use of The funds will be used for municipal electronic EVcharger revenue Town Manager maintenance and repair of $10,000 vehicle (EV) charging municipal EVchargers stations or to take...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-false-alarm-bylaw-to-see-if-the-town-will-vote-to-amend-the-town-s-general-bylaws-by-adding-a.md">Article 18: False Alarm Bylaw: To see if the Town will vote to amend the Town’s General Bylaws by adding a</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> new bylaw entitled “Security Alarm Systems”, for the purpose of establishing requirements for the operation and maintenance of security alarm systems, and penalties for property owners who fail to properly maintain their security alarm systems resulting in unnecessary responses by the Abington Police Department, as shown below, and further to authorize the Town Clerk to assign such numbering and to make non-substantive changes to the format of this bylaw in order that it be in compliance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-town-meeting-quorum-bylaw-change-to-see-if-the-town-will-vote-to-amend-the-section-152-4-of.md">Article 19: Town Meeting Quorum Bylaw Change: To see if the Town will vote to amend the Section 152-4 of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the Town’s General By-Laws, relating to the quorum requirement for Annual and Special Town Meetings, so as to reduce the quorum requirement from 150 to 75 registered voters, by striking Section 152-4 Quorum in its entirety and inserting in place thereof the following new “Section 152-4. Quorum. The quorum for any Annual or Special Town meeting shall be 75 registered voters of the Town.” or take any other action relative thereto. By Board of Selectmen The Finance Committee moves approval of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-accessory-dwelling-unit-adu-zoning-bylaw-to-see-if-the-town-will-vote-to-amend-the-zoning.md">Article 20: Accessory Dwelling Unit (“ADU”) Zoning Bylaw: To see if the Town will vote to amend the Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw by deleting Section 175-32(I) in its entirety and replacing it with a new Section 175-32(I) as follows, or to take any other action relative thereto: I. It is the intent of this section to allow Protected Use Accessory Dwelling Units (“ADU”) as defined in G.L. c. 40A, § 1A and 760 CMR 71.02 in Single Family Residential Zoning Districts. To achieve this goal and to promote the other objectives of this bylaw one Protected Use ADU per Primary Dwelling may be allowed in accordance with the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-delete-accessory-apartments-from-zoning-use-chart-and-change-the-single-family-use-in-some.md">Article 21: Delete “Accessory Apartments” from Zoning Use Chart and change the single family use in some</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> zones to &quot;N&quot;: To see if the Town will vote to amend the Town of Abington Zoning Bylaw §175-21 “Table of Use Regulations” as follows: to replace the letters that are struck through with the letters in bold and to completely delete line “A. Residential Uses (1a) Accessory Uses” (as shown struck through), or to take any action relative thereto: Town of Abington Table of Use Regulations (§ 175-21) (copy of relevant portion) Zoning Districts Principal Uses R-20 R-30 R-40 GC HC I BD FW CBD TOD TC...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-correct-a-typographical-error-under-the-transitional-commercial-tc-zoning-district-column-to.md">Article 22: Correct a typographical error under the Transitional Commercial (TC) zoning district column: To</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> see if the Town will vote to amend the Town of Abington Zoning Bylaw Chapter 175: §175-21 A(2) Residential Uses, under “One 2- family or one duplex dwelling on a separate lot” by changing SP to Y, in order to be consistent with the text of the TC zoning bylaw at §175-40, or to take any other action relative thereto: Town of Abington Table of Use Regulations (§ 175-21) (copy of relevant portion) Zoning Districts Principal Uses R-20 R-30 R-40 GC HC I BD FW CBD TOD TC MUPDD A. Residential Uses...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-abutters-notice-requirements-to-see-if-the-town-will-vote-to-amend-the-zoning-bylaws-175-82e.md">Article 23: Abutters Notice Requirements: To see if the Town will vote to amend the Zoning Bylaws §175-82E</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> “Board of Appeals”, “Public Hearings” by striking the words shown below in order to comply with state law, or to take any action relative thereto: § 175-82. Board of Appeals E. Public hearings. The Board of Appeals or the special permit granting authority as the case may be shall hold a public hearing within 65 days from the receipt of an appeal or a petition, or a request for a special permit, give notice thereof in a newspaper of general circulation in the Town once in each of two...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-ground-mounted-solar-to-see-if-the-town-will-vote-to-amend-the-town-of-abington-zoning-bylaw.md">Article 24: Ground Mounted Solar: To see if the Town will vote to amend the Town of Abington Zoning Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Chapter 175: §175-21G(10) by striking what is struck through and replace it with what is bolded or to take any other action relative thereto: Town of Abington Table of Use Regulations (§ 175-21) (copy of relevant portion) Zoning Districts Principal Uses R-20 R-30 R-40 GC HC I BD FW CBD TOD TC MUPDD G. Industrial, Wholesale and Transportation Uses (cont’d) (9) Large-scale ground-mounted solar N N N N SP Y N N N N N SP photovoltaic installations (10) Small-scale roof-mounted solar Equipment...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-amend-dimensional-and-density-regulations-to-see-if-the-town-will-vote-to-amend-the-town-of.md">Article 25: Amend Dimensional and Density Regulations: To see if the Town will vote to amend the Town of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Abington Zoning Bylaw Chapter 175: §175-29 “Dimensional and Density Regulations” by adding an additional note 16 as follows, or to take any other action relative thereto: (16) Any proposed structure or accessory structure shall have a minimum distance of 10 feet from any type of easement By the Inspectional Services Department The Finance Committee defers to the Planning Board to make a motion for this zoning article Majority Vote Required to Pass Over; 2/3 Vote Required to Approve Planning...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-snow-and-ice-costs-to-see-if-the-town-will-vote-to-transfer-from-available-funds-a-sum-of-money-to.md">Article 26: Snow and Ice Costs: To see if the Town will vote to transfer from available funds a sum of money to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> cover the FY2025 snow and ice deficit, or take any other action relative thereto. By Town Manager The Finance Committee moves approval of this article and that the sum of $200,000.00 be transferred from Free Cash to fund this article Majority Vote Town Manager comment: This is an annual article to authorize the payment of the balance due for snow &amp; ice expenses for the town, after totaling all expenses known to date. Bd of Selectmen: Voted 5-0 to endorse this article END of WARRANT Annual...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-6af533154d">
+  <h3>2025 Annual Town Meeting warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2025-04-07-annual/sources/warrant-6af533154d.pdf">local</a> | <a href="../../meetings/2025-04-07-annual/working/extracted-text/warrant-6af533154d.txt">text</a> | <a href="https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4608/toa/5468119/Warrant_for_Annual_Town_Meeting_April_7_2025_TO_BE_POSTED.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

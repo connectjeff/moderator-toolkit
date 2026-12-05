@@ -1,13 +1,13 @@
 # Massachusetts Town Meeting cache
 
-Research cutoff **2026-12-05**. The bootstrap pass cached **379 meeting instances across 209 towns**, in addition to the existing Natick reference.
+Research cutoff **2026-12-05**. The bootstrap pass cached **381 meeting instances across 210 towns**, in addition to the existing Natick reference.
 
 The table shows the newest qualifying source dates identified during the pass. Site coverage and source dates vary, and a published meeting can be newer than the newest file successfully matched.
 See the [source index](../sources/massachusetts-town-meetings/README.md) and [cache method](../../docs/statewide-meeting-cache.md).
 
 | Town | Cached meeting dates | Warrants | Committee reports | Draft article records |
 | --- | --- | ---: | ---: | ---: |
-| Abington | No qualifying download matched during this pass | — | — | — |
+| [Abington](abington/README.md) | 2026-05-04 Annual, 2025-04-07 Annual | 2 | 0 | 37 |
 | [Acton](acton/README.md) | 2026-05-04 Annual, 2025-05-05 Annual | 2 | 0 | 38 |
 | [Acushnet](acushnet/README.md) | 2026-06-29 Annual, 2025-11-03 Special | 2 | 0 | 50 |
 | [Adams](adams/README.md) | 2022-06-21 Annual, 2021-06-21 Annual | 0 | 2 | 0 |
