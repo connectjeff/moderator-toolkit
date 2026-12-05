@@ -8,7 +8,7 @@ The December 5, 2026 bootstrap searched the municipal publication pages, warrant
 
 Public PDFs, Word files, and occasional text-bearing municipal pages are cached in their original formats. The source manifest records the URL, publication page, retrieval date, meeting date evidence, and SHA-256 checksum. The extracted text and all downstream outputs are drafts. Poppler retained page boundaries for the bootstrap extraction. Tesseract supplied draft text for selected image-only PDFs, with the OCR status recorded in each manifest. Review the original warrant before relying on an article extract, and use the official clerk record for outcomes.
 
-This pass does not establish universal two-meeting coverage. Municipal sites may block direct downloads, post scans without identifiable dates, change URLs, or publish records in a newer location the search did not find. The coverage file records one-meeting and no-qualified-download cases and records discovery counts. The newest cached date may precede a newer published meeting. Natick retains its existing reference history.
+This pass does not establish universal two-meeting coverage. Municipal sites may block direct downloads, post scans without identifiable dates, change URLs, or publish records in a newer location the search did not find. The coverage file records one-meeting and no-qualified-download cases and records discovery counts. The newest cached date may precede a newer published meeting.
 
 ## Folder layout
 
@@ -18,13 +18,13 @@ This pass does not establish universal two-meeting coverage. Municipal sites may
 - `articles/` and `report.html` hold generated moderator-facing drafts when the parser recovers usable headings.
 - `data/towns/<town-id>/reports/` holds the town review index, bundled report, Markdown packet, and review data for each cached meeting.
 
-Rebuild Acushnet’s reports from the repository root:
+To rebuild reports from the repository root, replace `YOURTOWNID` with the town’s folder ID and `YOURTOWNNAME` with its display name. Find both in the [town cache index](../data/towns/README.md).
 
 ```sh
-python tools/build_town_reports.py --town-id acushnet --town-name Acushnet
+python tools/build_town_reports.py --town-id "YOURTOWNID" --town-name "YOURTOWNNAME"
 ```
 
-The builder picks the town-specific meeting folders when present. Use `--meeting "2026-06-29 Annual"` to select one meeting, or `--package-only` to refresh the review bundle from existing parser outputs. Local review records belong under ignored `.private/`.
+The builder picks the town-specific meeting folders when present. To select one meeting, use `--meeting "MEETINGID"` and replace `MEETINGID` with the meeting’s ID as listed in its `manifest.json`. Use `--package-only` to refresh the review bundle from existing parser outputs. Local review records belong under ignored `.private/`.
 
 ## Import a reviewed selection
 
