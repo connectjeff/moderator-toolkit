@@ -43,8 +43,6 @@ In Codex, ask for `$comparative-town-meeting-research` and give it an issue, pro
 
 Each moderator supplies an authorized local copy of *Town Meeting Time*, fourth edition. The copy and its reference files stay in ignored local storage under `tmt4/`. Private working papers stay in `.private/`. See [TMT4 setup](data/sources/tmt4.md).
 
-The former automatic private-history export pipeline is retired. Historical public claims must be supported independently by official published evidence. Existing local legacy artifacts have been preserved in ignored storage; do not run legacy scripts as an export workflow.
-
 ## Python and dependencies
 
 Use native Python 3.10 or newer for the optional command-line tools. See the [Python downloads](https://www.python.org/downloads/) and [platform setup instructions](docs/setup.md).
