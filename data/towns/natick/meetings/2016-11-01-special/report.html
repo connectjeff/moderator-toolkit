@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2016-11-01 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2016-11-01 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Natick, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.natickma.gov/1377/2016-Fall-Annual-Town-Meeting-Special-2">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 12-article warrant at 2016-11-01 Special, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 6, Appropriation of Insurance Proceeds - Camp Arrowhead.</p>
+<p>The warrant also includes zoning and land use, led by Article 1, Middlesex Garage Feasibility Analysis, Article 4, Amend the Natick Zoning By-Law to Create a Transitional Overlay Option Plan (TOOP), and Article 5, Include Certain Parcels of Land Located on the Southerly Side of East Central Street, the Easterly Side of Lincoln Street, the Easterly and Westerly Side of Wilson Street and the Westerly Side of Grant Street in the Transitional Overlay Option Plan (TOOP). The warrant also includes community preservation and public facilities, led by Article 3, Acquisition of the CSX Saxonville Branch.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 1, Middlesex Garage Feasibility Analysis, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION, Article 2, Appropriate Funds for the Design and Development of the Cochituate Rail Trail, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION, Article 3, Acquisition of the CSX Saxonville Branch, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION, and Article 4, Amend the Natick Zoning By-Law to Create a Transitional Overlay Option Plan (TOOP), with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>12</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>12</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>6</strong><span>official source entries</span></div>
+        <div class="stat"><strong>2</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">4</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag warn">2</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-01-middlesex-garage-feasibility-analysis.md">1</a></td><td>Middlesex Garage Feasibility Analysis</td><td>Town Administrator</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-02-appropriate-funds-for-the-design-and-development-of-the-cochituate-rail-trail.md">2</a></td><td>Appropriate Funds for the Design and Development of the Cochituate Rail Trail</td><td>Board of Selectmen</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-03-acquisition-of-the-csx-saxonville-branch.md">3</a></td><td>Acquisition of the CSX Saxonville Branch</td><td>Board of Selectmen</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-04-amend-the-natick-zoning-by-law-to-create-a-transitional-overlay-option-plan-toop.md">4</a></td><td>Amend the Natick Zoning By-Law to Create a Transitional Overlay Option Plan (TOOP)</td><td>Arthur B. Fair III, et al</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-05-include-certain-parcels-of-land-located-on-the-southerly-side-of-east-central-street-the-easterly-side-of-lincoln-street-the-easterly-and-westerly-side-of-wilson-street-and-the-westerly-side-of-grant-street-in-the-transitional-ove-59219958c4.md">5</a></td><td>Include Certain Parcels of Land Located on the Southerly Side of East Central Street, the Easterly Side of Lincoln Street, the Easterly and Westerly Side of Wilson Street and the Westerly Side of Grant Street in the Transitional Overlay Option Plan (TOOP)</td><td>Arthur B. Fair III, et al</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-06-appropriation-of-insurance-proceeds-camp-arrowhead.md">6</a></td><td>Appropriation of Insurance Proceeds - Camp Arrowhead</td><td>Town Administrator</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-07-amend-zoning-by-laws-spga-designation-industrial-i-ii.md">7</a></td><td>Amend Zoning By-Laws: SPGA Designation – Industrial I &amp; II</td><td>Wesley Potter et al.</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-08-amend-zoning-by-laws-motor-vehicles.md">8</a></td><td>Amend Zoning By-Laws: Motor Vehicles</td><td>Mary Collins et al.</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-09-amend-zoning-by-laws-remove-ambiguous-wording-from-section-323-3.md">9</a></td><td>Amend Zoning By-Laws: Remove Ambiguous Wording from Section 323.3</td><td>John Ciccariello et al</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-10-amend-zoning-by-laws-55-years-of-age-amenity-housing.md">10</a></td><td>Amend Zoning By-Laws: 55 Years of Age Amenity Housing</td><td>John Ciccariello et al</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-11-amend-zoning-by-laws-elderly-family-residence.md">11</a></td><td>Amend Zoning By-Laws: Elderly Family Residence</td><td>John Ciccariello et al</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-12-supplement-fy-2017-funding-for-the-bacon-free-library.md">12</a></td><td>Supplement FY 2017 Funding for the Bacon Free Library</td><td>Cathleen Collins, et al</td><td>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-middlesex-garage-feasibility-analysis.md">Article 1: Middlesex Garage Feasibility Analysis</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide, a sum of money for a Feasibility Analysis regarding development of a parking garage on essentially the same footprint as the former so-called Middlesex Garage, located generally between Middlesex Avenue, North Main Street, Summer Street and Spring Street; said Feasibility Analysis to include but not be limited to (1) review, analysis and utilization of information and recommendations from previously completed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-appropriate-funds-for-the-design-and-development-of-the-cochituate-rail-trail.md">Article 2: Appropriate Funds for the Design and Development of the Cochituate Rail Trail</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to fund design and development of the Cochituate Rail Trail, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-acquisition-of-the-csx-saxonville-branch.md">Article 3: Acquisition of the CSX Saxonville Branch</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to acquire by gift, purchase, or otherwise, for general municipal purposes, including without limitation recreational and non- motorized transportation purposes, land known as the Saxonville Branch line and adjoining parcels, owned now or formerly by CSX Transportation, Inc., and shown on Natick Assessors Map 41, Lot RR1; Map 17, Lots 13, 14, 18 and 19; Map 26, Lots 40A and 116A; Map 35, Lot 296; and Map 43, Lots 413A and 413B;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-amend-the-natick-zoning-by-law-to-create-a-transitional-overlay-option-plan-toop.md">Article 4: Amend the Natick Zoning By-Law to Create a Transitional Overlay Option Plan (TOOP)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Arthur B. Fair III, et al</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning By Laws of the Town of Natick, by adding thereto, a new section, that would create and establish a zoning overlay district to be known as the Transitional Overlay Option Plan (TOOP) for the purpose of allowing a transitional redevelopment of properties located along the Major Arterial Roadways of the Town, or act on anything relating thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-include-certain-parcels-of-land-located-on-the-southerly-side-of-east-central-street-the-easterly-side-of-lincoln-street-the-easterly-and-westerly-side-of-wilson-street-and-the-westerly-side-of-grant-street-in-the-transitional-ove-59219958c4.md">Article 5: Include Certain Parcels of Land Located on the Southerly Side of East Central Street, the Easterly Side of Lincoln Street, the Easterly and Westerly Side of Wilson Street and the Westerly Side of Grant Street in the Transitional Overlay Option Plan (TOOP)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Arthur B. Fair III, et al</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to designate those parcels of land, located on the southerly side of East Central Street, the easterly of Lincoln Street, the easterly and westerly side of Wilson Street and the westerly side of Grant Street and being on shown on Assessors Map 44, as Lots 180, 181, 182, 195, 196, 197, 198, 216 and 217, and depicted on the attached plan entitled “Transitional Overlay Option Plan – For Reference”, dated August 15, 2016, or however they shall be otherwise bounded...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-appropriation-of-insurance-proceeds-camp-arrowhead.md">Article 6: Appropriation of Insurance Proceeds - Camp Arrowhead</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer and appropriate from available funds, or otherwise provide, the sum of one hundred eighty-seven thousand one hundred ninety- three dollars and eighty-two cents ($187,193.82), or such other amount, for the purpose of design, repair, construction, reconstruction, restoration and/or replacement of real property and/or personal property held or owned by the Town, including, without limitation, any buildings, furniture, fixtures, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-amend-zoning-by-laws-spga-designation-industrial-i-ii.md">Article 7: Amend Zoning By-Laws: SPGA Designation – Industrial I &amp; II</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Wesley Potter et al.</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to change the Special Permit Granting Authority (SPGA) designation in the Industrial I and Industrial II zones.; or otherwise act thereon. Purpose The purpose of this article is to consolidate the functions of Special Permits and Site Plans with the Planning Board on industrial lots so as to end the current practice of these functions being split with the Zoning Board of Appeals by criteria of use, location, and size Motion...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-amend-zoning-by-laws-motor-vehicles.md">Article 8: Amend Zoning By-Laws: Motor Vehicles</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Mary Collins et al.</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to add a new use of &quot;Motor Vehicle Storage or Detailing&quot;; or otherwise act thereon. Purpose The purpose of this article is to allow, by special permit, the storage, transit, modification, or preparation of motor vehicles for sale or re-sale. Motion substantially as follows: It is moved that the Zoning Bylaws be amended by adding a new use “Motor Vehicle Storage or Detailing” as follows: In Section 200 – DEFINITIONS insert: “Motor...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-amend-zoning-by-laws-remove-ambiguous-wording-from-section-323-3.md">Article 9: Amend Zoning By-Laws: Remove Ambiguous Wording from Section 323.3</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>John Ciccariello et al</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to remove wording from Section 323.3; or otherwise act thereon. Purpose The purpose of this article is to clarify allowed uses in the Highway Overlay District by removing ambiguous language from Section 323.3 Certain Multi-family Residential Uses. Motion: Move that the Zoning Bylaws be amended as follows: In Section III – USE REGULATIONS, Section 323.3 Certain Multi-family Residential Uses, delete the words “, and similar multi-family...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-zoning-by-laws-55-years-of-age-amenity-housing.md">Article 10: Amend Zoning By-Laws: 55 Years of Age Amenity Housing</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>John Ciccariello et al</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to add a new use “55 Years of Age Amenity Housing” in the Highway Overlay Districts; or otherwise act thereon. Purpose The purpose of this article is to clarify allowed uses in the Highway Overlay District and add a new use for 55 Years of Age Amenity Housing. Motion substantially as follows: Move that the Zoning Bylaws be amended as follows: -In Section 200 Definitions, add a new definition: 55 Years of Age Amenity Housing: Dwelling...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-zoning-by-laws-elderly-family-residence.md">Article 11: Amend Zoning By-Laws: Elderly Family Residence</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>John Ciccariello et al</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to add a new use “Elderly Family Residence” in the Highway Overlay Districts; or otherwise act thereon. Purpose The purpose of this article is to clarify allowed uses in the Highway Overlay District and add a new use for Elderly Family Residence. Motion substantially as follows: Move that the Zoning Bylaws be amended as follows: -In Section 200 Definitions, add a new definition: “Elderly Family Residence: Dwelling unit(s) for a family...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-supplement-fy-2017-funding-for-the-bacon-free-library.md">Article 12: Supplement FY 2017 Funding for the Bacon Free Library</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Cathleen Collins, et al</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sum of money the Town will vote to raise and appropriate, or transfer from available funds, for the maintenance and operation of the Bacon Free Library for Fiscal Year 2017 (July 1, 2016 through June 30, 2017); or otherwise act thereon. The above articles are to be acted upon and determined exclusively by Town Meeting Members in accordance with Chapter 2 of the Acts of 1938 and Amendments thereto and the Town Charter and subject to the referendum provided thereby. You are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION, DISCUSSION AND INFORMATION; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Attorney General</h3><div class="source-list">
+<article class="source-card" id="source-attorney-general-0a7c1236f6">
+  <h3>AG approval 2016 Special No 2</h3>
+  <p><span class="tag">Attorney General</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/attorney-general-0a7c1236f6.pdf">local</a> | <a href="working/extracted-text/attorney-general-0a7c1236f6.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/5964/AG-approval-2016-Special--No-2">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-eb59f89c89">
+  <h3>Finance Committee&#x27;s Recommendation Booket for Special #2</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/finance-committee-eb59f89c89.pdf">local</a> | <a href="working/extracted-text/finance-committee-eb59f89c89.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/4033">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-1120c5c3e8">
+  <h3>November 1, 2016 Session 1 Special TM #2</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-1120c5c3e8.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-1120c5c3e8.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/4302">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-79acde66cb">
+  <h3>November 10, 2016 Session 3 Special TM #2</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="sources/minutes-or-actions-79acde66cb.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-79acde66cb.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/4304">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-bdac1a9cd3">
+  <h3>November 3, 2016 Session 2 Special TM #2</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/minutes-or-actions-bdac1a9cd3.pdf">local</a> | <a href="working/extracted-text/minutes-or-actions-bdac1a9cd3.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/7049/Special-TM-NOve-3-session-rev">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-b4c2d3fd1b">
+  <h3>2016 Fall Special Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-b4c2d3fd1b.pdf">local</a> | <a href="working/extracted-text/warrant-b4c2d3fd1b.txt">text</a> | <a href="https://www.natickma.gov/DocumentCenter/View/3980">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>At least one document needs OCR or visual inspection.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>This parser uses extracted PDF text and should be reviewer-checked.</li><li>The next feature should merge these article records with the manifest article-source index.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
