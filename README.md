@@ -17,14 +17,14 @@ Start with [plugin setup and commands](plugins/moderator-toolkit/README.md), [wo
 
 ## Plugin skills and examples
 
-Open the repository in Codex and use the [plugin and launcher from the checkout](plugins/moderator-toolkit/README.md). Ask for a skill by name or describe the work you need. Substitute your town, meeting, and article information in these examples.
+Open the repository in Codex and use the [plugin and launcher from the checkout](plugins/moderator-toolkit/README.md). Ask for a skill by name or describe the work you need. Replace `YOURTOWNNAME`, `MEETINGDATE`, and `PEERTOWN1` through `PEERTOWN3` placeholders with the details for your meeting or research.
 
 | Skill | What it does | Example prompt |
 | --- | --- | --- |
-| [`moderator-toolkit`](plugins/moderator-toolkit/skills/moderator-toolkit/SKILL.md) | Coordinates preparation and selects the source, procedure, or session workflow for your stage of work. | “Use `moderator-toolkit` to prepare for my town’s fall Town Meeting. Identify what is ready for review, which sources are missing, and what to put in the chair’s session file.” |
-| [`massachusetts-town-meeting-index`](plugins/moderator-toolkit/skills/massachusetts-town-meeting-index/SKILL.md) | Finds and refreshes the official publication locations for warrants, supporting materials, outcomes, and committee reports. | “Use `massachusetts-town-meeting-index` to find Lexington’s current warrant, action archive, and Appropriation Committee reports. Check whether the links still resolve.” |
+| [`moderator-toolkit`](plugins/moderator-toolkit/skills/moderator-toolkit/SKILL.md) | Coordinates preparation and selects the source, procedure, or session workflow for your stage of work. | “Use `moderator-toolkit` to prepare for the fall Town Meeting in YOURTOWNNAME. Identify what is ready for review, which sources are missing, and what to put in the chair’s session file.” |
+| [`massachusetts-town-meeting-index`](plugins/moderator-toolkit/skills/massachusetts-town-meeting-index/SKILL.md) | Finds and refreshes the official publication locations for warrants, supporting materials, outcomes, and committee reports. | “Use `massachusetts-town-meeting-index` to find the current warrant, action archive, and finance or advisory committee reports for YOURTOWNNAME. Check whether the links still resolve.” |
 | [`comparative-town-meeting-research`](plugins/moderator-toolkit/skills/comparative-town-meeting-research/SKILL.md) | Compares how other towns proposed, reviewed, amended, and voted on a similar issue. | “Use `comparative-town-meeting-research` to find Massachusetts towns that considered creating a housing trust. Compare the committee recommendations and the final vote.” |
-| [`meeting-sources`](plugins/moderator-toolkit/skills/meeting-sources/SKILL.md) | Gathers the official documents for a specific meeting and records their origin, versions, and checksums. | “Use `meeting-sources` to assemble the issued warrant, recommendation book, motions, and clerk minutes for Acushnet’s June 29, 2026 meeting. Mark which records you can verify.” |
+| [`meeting-sources`](plugins/moderator-toolkit/skills/meeting-sources/SKILL.md) | Gathers the official documents for a specific meeting and records their origin, versions, and checksums. | “Use `meeting-sources` to assemble the issued warrant, recommendation book, motions, and clerk minutes for the Town Meeting in YOURTOWNNAME on MEETINGDATE. Mark which records you can verify.” |
 | [`article-scope-review`](plugins/moderator-toolkit/skills/article-scope-review/SKILL.md) | Compares a proposed motion or amendment with the actual warrant notice and identifies scope questions. | “Use `article-scope-review` to compare the attached substitute motion with Article 7 as issued. Show what each clause changes and identify the questions I should resolve before accepting the motion.” |
 | [`procedural-research`](plugins/moderator-toolkit/skills/procedural-research/SKILL.md) | Researches a floor question against current law, the town’s adopted rules, and authorized local references. | “Use `procedural-research` to research a motion to reconsider after the original vote was announced. Use our adopted rules and cite the authorities that control the timing.” |
 | [`prop-2-5-article-review`](plugins/moderator-toolkit/skills/prop-2-5-article-review/SKILL.md) | Traces how a warrant article and proposed motion relate to Proposition 2½, borrowing, and any ballot question. | “Use `prop-2-5-article-review` to review our school construction borrowing article and draft ballot question. Identify what Town Meeting would authorize and which conditions depend on the election.” |
@@ -37,7 +37,7 @@ Open the repository in Codex and use the [plugin and launcher from the checkout]
 In Codex, ask for `$comparative-town-meeting-research` and give it an issue, proposed motion, or warrant article. Add peer towns, a date range, or a meeting form if those matter to your comparison. The skill searches the local cache and follows up with official municipal sources for missing and newer records. It returns a cited comparison of what was proposed, who recommended what, what reached the floor, and how Town Meeting acted. It flags missing evidence and explains differences that affect how an example applies to your town.
 
 - “Use `$comparative-town-meeting-research` to find how Massachusetts towns handled citizen petitions to add accessory dwelling units. Include withdrawn or referred articles if the official record establishes what happened.”
-- “Use `$comparative-town-meeting-research` to compare our proposed land purchase motion with similar articles in Acton, Lexington, and Wellesley since 2023. Cite the warrant, finance or advisory report, motion as voted, and recorded result for each match.”
+- “Use `$comparative-town-meeting-research` to compare our proposed land purchase motion with similar articles in PEERTOWN1, PEERTOWN2, and PEERTOWN3 since 2023. Cite the warrant, finance or advisory report, motion as voted, and recorded result for each match.”
 
 ## Private references
 
@@ -60,12 +60,12 @@ python -m pip install -r requirements.txt
 python tools/check.py
 ```
 
-### Acushnet report rebuild example
+### Town report rebuild example
 
-This example uses Acushnet’s cached meeting files to rebuild its HTML reports and Markdown moderator packets. To use another town’s cache, choose its folder ID and town name from the [statewide meeting cache](data/towns/README.md).
+This command rebuilds HTML reports and Markdown moderator packets from a town’s cached meeting files. Replace `YOURTOWNID` with the town’s folder ID and `YOURTOWNNAME` with its display name. Find both in the [statewide meeting cache](data/towns/README.md).
 
 ```sh
-python tools/build_town_reports.py --town-id acushnet --town-name Acushnet
+python tools/build_town_reports.py --town-id "YOURTOWNID" --town-name "YOURTOWNNAME"
 ```
 
 See the [workflow](docs/workflow.md) for source extraction and local moderator sign-off.
