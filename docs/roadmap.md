@@ -54,7 +54,7 @@ Next:
 
 Next:
 
-- Build a reliable parser for raw voting-system reports so SATM 2026 can get final-action rows even without prose minutes.
+- Use official vote records to complete final-action rows when prose minutes are unavailable. Verify the article and disposition against the published record.
 - Distinguish final main-motion result from intermediate procedural outcomes in a compact article status field.
 
 ## Priority 6: User Interface
@@ -63,8 +63,7 @@ Next:
 - Done: Filter the dashboard by unresolved actions, motions received, Finance Committee coverage, and floor attention items.
 - Consider PDF or Word export after practical use of the Markdown packet.
 
-## Priority 7: Multi-Town Configuration
+## Priority 7: Document Handling Across Meetings
 
-- Done: Pilot the Lexington 2025 warrant and select its layout in the manifest.
-- Extend the pilot to Lexington’s recommendation and vote records before defining a larger town profile.
-- Keep Natick as the regression test profile while allowing another moderator to configure their own town.
+- Use the shared extraction workflow for new meeting records. Document layouts can vary between towns and from meeting to meeting within the same town.
+- Treat extracted article boundaries, recommendations, and outcomes as drafts. Check them against the published source and record unresolved items in the meeting manifest.

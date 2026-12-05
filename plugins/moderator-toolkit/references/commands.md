@@ -48,7 +48,7 @@ Outputs:
 - `data/sources/tmt4-footnotes.json`
 - `data/sources/tmt4-footnotes.md`
 
-If an official source is not publicly available, add it to `TODO.md` instead of using an unofficial replacement.
+Record unavailable official sources as gaps in the source registry.
 
 ## Historical and private evidence
 
