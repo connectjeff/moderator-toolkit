@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-05-13 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-05-13 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Pembroke, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.pembroke-ma.gov/1956/Past-Town-Meeting-Warrants">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 30-article warrant at 2025-05-13 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, WAGE &amp; CLASSIFICATION PLAN, Article 2, OPERATING BUDGET, and Article 3, WATER ENTERPRISE OPERATING BUDGET.</p>
+<p>The warrant also includes zoning and land use, led by Article 13, VOTE TO AMEND ZONING BYLAW “MEDICAL MARIJUANA OVERLAY, Article 18, AMEND GENERAL BYLAWS TO CLARIFY ROOFS AS EXTERIOR, and Article 21, AMEND ZONING BYLAWS RE: ACCESORY DWELLING UNITS. The warrant also includes community preservation and public facilities, led by Article 10, SCHOOL BUS CAMERA ENFORCEMENT SYSTEMS, Article 16, VOTE TO ELIMINATE COMMITTEES MADE REDUNDANT BY TOWN, and Article 24, COMMUNITY PRESERVATION FUNDED PROJECT PROPOSALS.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>30</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-wage-classification-plan.md">1</a></td><td>WAGE &amp; CLASSIFICATION PLAN</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-operating-budget.md">2</a></td><td>OPERATING BUDGET</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-water-enterprise-operating-budget.md">3</a></td><td>WATER ENTERPRISE OPERATING BUDGET</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-solid-waste-operating-budget.md">4</a></td><td>SOLID WASTE OPERATING BUDGET</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-capital-budget.md">5</a></td><td>CAPITAL BUDGET</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-trust-fund-transfers.md">6</a></td><td>TRUST FUND TRANSFERS</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-community-preservation-fund-allocations.md">7</a></td><td>COMMUNITY PRESERVATION FUND ALLOCATIONS</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-revolving-fund-limits.md">8</a></td><td>REVOLVING FUND LIMITS</td><td>the Town Clerk, Board of Health, Conservation Commission, Council on Aging, D.P.W.,</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fund-collective-bargaining-agreements.md">9</a></td><td>FUND COLLECTIVE BARGAINING AGREEMENTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-school-bus-camera-enforcement-systems.md">10</a></td><td>SCHOOL BUS CAMERA ENFORCEMENT SYSTEMS</td><td>the School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-transfer-closed-firestation-3-at-380-washington-st-to.md">11</a></td><td>TRANSFER CLOSED FIRESTATION #3 AT 380 WASHINGTON ST TO</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-transfer-small-land-portions-to-conform-water-dept-lot.md">12</a></td><td>TRANSFER SMALL LAND PORTIONS TO CONFORM WATER DEPT LOT</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-vote-to-amend-zoning-bylaw-medical-marijuana-overlay.md">13</a></td><td>VOTE TO AMEND ZONING BYLAW “MEDICAL MARIJUANA OVERLAY</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-amend-general-bylaws-article-xx-police-regulations.md">14</a></td><td>AMEND GENERAL BYLAWS, ARTICLE XX – POLICE REGULATIONS,</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-amend-general-bylaws-article-xx-strike-section-14b.md">15</a></td><td>AMEND GENERAL BYLAWS ARTICLE XX, STRIKE SECTION 14B</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-vote-to-eliminate-committees-made-redundant-by-town.md">16</a></td><td>VOTE TO ELIMINATE COMMITTEES MADE REDUNDANT BY TOWN</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-amend-town-bylaws-add-new-section-27-to-article-xxiii.md">17</a></td><td>AMEND TOWN BYLAWS: ADD NEW SECTION 27 TO ARTICLE XXIII –</td><td>the Select Board’s Bylaw Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-amend-general-bylaws-to-clarify-roofs-as-exterior.md">18</a></td><td>AMEND GENERAL BYLAWS TO CLARIFY ROOFS AS EXTERIOR</td><td>the Select Board’s Bylaw Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-amend-general-bylaw-article-x-advisory-committee.md">19</a></td><td>AMEND GENERAL BYLAW ARTICLE X – ADVISORY COMMITTEE</td><td>the Select Board’s Bylaw Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-amend-general-bylaw-article-xx-allow-variance-by.md">20</a></td><td>AMEND GENERAL BYLAW ARTICLE XX – ALLOW VARIANCE BY</td><td>the Select Board’s Bylaw Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-amend-zoning-bylaws-re-accesory-dwelling-units.md">21</a></td><td>AMEND ZONING BYLAWS RE: ACCESORY DWELLING UNITS</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-amend-zoning-bylaws.md">22</a></td><td>AMEND ZONING BYLAWS</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-amend-zoning-bylaws.md">23</a></td><td>AMEND ZONING BYLAWS</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-community-preservation-funded-project-proposals.md">24</a></td><td>COMMUNITY PRESERVATION FUNDED PROJECT PROPOSALS</td><td>the Pembroke Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-accept-roadway-bristol-estates.md">25</a></td><td>ACCEPT ROADWAY: BRISTOL ESTATES</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-accept-town-reports.md">26</a></td><td>ACCEPT TOWN REPORTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-annual-town-election.md">27</a></td><td>ANNUAL TOWN ELECTION</td><td>the Town Clerk</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-citizen-s-petition.md">28</a></td><td>CITIZEN’S PETITION</td><td>Maureen Jasie and Others</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-citizen-s-petition.md">29</a></td><td>CITIZEN’S PETITION</td><td>Scott O’Brien and Others</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-citizen-s-petition.md">30</a></td><td>CITIZEN’S PETITION</td><td>Nicole Pelletier and Others</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-wage-classification-plan.md">Article 1: WAGE &amp; CLASSIFICATION PLAN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend schedules A, B and C of the Classification and Compensation By-laws according to the schedules listed in Appendix A attached to this warrant and to raise and appropriate, transfer from available funds, or otherwise provide a sum of money to fund any changes thereto, or take any action relative thereto. Submitted by the Town Manager ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION: This article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-operating-budget.md">Article 2: OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sums the Town will raise by taxation or otherwise to pay Town Debts and for the purpose of funding personal services and expenses for Town operations as may be necessary for the ensuing Fiscal Year commencing July 1, 2025 and to fix the salary and compensation of all elective officers and employees of the Town, as provided by Section 108 and 108A of Chapter 41, Mass. General Laws, and applicable amendments thereto, and appropriate the same, as shown in Appendix B attached to this...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-water-enterprise-operating-budget.md">Article 3: WATER ENTERPRISE OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to raise and appropriate and/or transfer from available funds a sum of money to operate the Water Enterprise Fund for the ensuing Fiscal Year commencing July 1, 2025 as shown in Appendix C attached to this warrant, or take any other action relative thereto. Submitted by the Town Manager ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION: This Article sets the Fiscal Year 2026 operating budget for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-solid-waste-operating-budget.md">Article 4: SOLID WASTE OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to raise and appropriate and/or transfer from available funds a sum of money to operate the Solid Waste Enterprise Fund for the ensuing Fiscal Year commencing July 1, 2025 as shown in Appendix D attached to this warrant, or take any other action relative thereto. Submitted by the Town Manager ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION: This Article sets the Fiscal Year 2026 operating budget for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-capital-budget.md">Article 5: CAPITAL BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, transfer from the Water Enterprise Fund, the Stabilization Fund, or other available funds, and/or authorize borrowing or leasing, a sum or sums of money for capital projects and/or equipment in accordance with the capital budget schedule, which is incorporated by reference herein, and further to authorize the Select Board, acting as Water Commissioners, to impose betterments pursuant to M.G.L. Chapters 80 and 83 (see Appendix E attached to this...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-trust-fund-transfers.md">Article 6: TRUST FUND TRANSFERS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of money to be deposited into the OPEB Trust Fund, Separation Pay Fund, Special Injury Leave Fund, Workers’ Compensation Insurance Fund, Capital Stabilization Fund, Water Stabilization Fund and the Stabilization Fund, or take any other action relative thereto. Submitted by the Town Manager ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-community-preservation-fund-allocations.md">Article 7: COMMUNITY PRESERVATION FUND ALLOCATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and/or reserve from the Community Preservation annual estimated revenues the following amounts recommended by the Community Preservation Committee for committee administrative expenses, community preservation projects and other expenses in fiscal year 2026, with each item to be considered a separate appropriation: Appropriations: From FY26 estimated revenues for Historic Resources Reserves $ 50,000 From FY26 estimated revenues for Community Housing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-revolving-fund-limits.md">Article 8: REVOLVING FUND LIMITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Clerk, Board of Health, Conservation Commission, Council on Aging, D.P.W.,</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the FY2026 annual spending limits on the Revolving Funds set forth in Article X-A of the Town of Pembroke General Bylaws in accordance with Massachusetts General Laws Chapter 44, § 53E½ as follows, or take any other action relative thereto. Revolving Fund Limit on Spending LIBRARY $25,000 TOWN LANDING $25,000 TREASURER/COLLECTOR $50,000 DPW CEMETERY $10,000 DPW TREE $10,000 CONSERVATION 3 $20,000 COUNCIL ON AGING 1 $110,000 BOARD OF HEALTH $5,000 HISTORIC...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fund-collective-bargaining-agreements.md">Article 9: FUND COLLECTIVE BARGAINING AGREEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or otherwise provide a sum of money for the purpose of funding the cost of items of the first year of any new collective bargaining agreements between the Town and the Pembroke Permanent Firefighters Association, or take any other action relative thereto. Submitted by the Select Board ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION: This article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-school-bus-camera-enforcement-systems.md">Article 10: SCHOOL BUS CAMERA ENFORCEMENT SYSTEMS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Chapter 399 of the Acts of 2024, or any other applicable laws, to permit the installation, operation, and maintenance of school bus violation detection monitoring systems on school buses, or take any action related thereto. Submitted by the School Committee ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION: This article adopts Chapter 399 of the Acts of 2024, An Act Concerning...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-transfer-closed-firestation-3-at-380-washington-st-to.md">Article 11: TRANSFER CLOSED FIRESTATION #3 AT 380 WASHINGTON ST TO</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> GENERAL MUNICIPAL PURPOSES FOR THE PURPOSES OF SALE OR LEASE To see if the Town will transfer the care, custody and control of the property located at 380 Washington Street, identified as Assessor’s Parcels E12-13A and E12-12A and described in deeds recorded with the Plymouth County Registry of Deeds in Book 2021 Page 398, and Book 4437 Page 352, respectively, from the board or officer currently having custody thereof for fire station or other purposes to the Select Board for general...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-transfer-small-land-portions-to-conform-water-dept-lot.md">Article 12: TRANSFER SMALL LAND PORTIONS TO CONFORM WATER DEPT LOT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the care, custody and control of certain portions of the Town- owned property located at 161 Pleasant Street and described in a deed recorded with the Plymouth County Registry of Deeds in Book 41255, Page 60, which portions are approximately shown as “Parcel A” (containing 8,838+ sf) and “Parcel E” (containing 1,903+ sf) on a plan entitled “Plan of Land Assessors Map F12 – Lot 15, 15B &amp; 17”, dated October 4, 2024, prepared by Grady Consulting, L.L.C.,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-vote-to-amend-zoning-bylaw-medical-marijuana-overlay.md">Article 13: VOTE TO AMEND ZONING BYLAW “MEDICAL MARIJUANA OVERLAY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> DISTRICT”; AMEND GENERAL BYLAW ARTICLE XX SECTION 14B(c); AND ACCEPT G.L. c. 64N, § 3 TO IMPOSE AN EXCISE ON THE RETAIL SALES OF MARIJUANA A. To see if the Town will amend Section IV(10) of the Town’s Zoning Bylaws by adding the underlined text and removing the text shown as strikethrough as follows or take any action relative thereto: 10. MEDICAL MARIJUANA OVERLAY DISTRICT: 1. Establishment: The Medical Marijuana Overlay District is established as an overlay district. The boundaries of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-amend-general-bylaws-article-xx-police-regulations.md">Article 14: AMEND GENERAL BYLAWS, ARTICLE XX – POLICE REGULATIONS,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SECTION 14A To see if the Town will amend Article XX, Police Regulations, Section 14A of the Town’s General Bylaws by adding the underlined text and removing the text shown as strikethrough as follows: SECTION 14A. No person shall smoke, vaporize, ingest or otherwise consume any marijuana, as defined in 105 Massachusetts CMR 725.00 Chapter 94C, Section 1 of the General Laws, while in or upon any public way or any way to which the public has a right of access, or any place to which members of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-amend-general-bylaws-article-xx-strike-section-14b.md">Article 15: AMEND GENERAL BYLAWS ARTICLE XX, STRIKE SECTION 14B</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend Section 14B of the Town’s General Bylaws by striking said section in its entirety: SECTION 14B. No person, other than those covered under 105 Massachusetts CMR 725.00 and duly prescribed, shall possess or consume any quantity of Marijuana or Marijuana products as defined in Massachusetts General Law 94C Section 32L. Any person violating this by-law shall be fined not more than three hundred dollars ($300). (Article 19 - ATM 04/22/2014) or take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-vote-to-eliminate-committees-made-redundant-by-town.md">Article 16: VOTE TO ELIMINATE COMMITTEES MADE REDUNDANT BY TOWN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MANAGER ACT THAT WERE VOTED AT PREVIOUS TOWN MEETINGS To see if the Town will vote to amend its General Bylaws, Article III – Drainage Commission by deleting said article in its entirety, and further, to eliminate the following Town boards or committee, whose functions have been assigned to other Town Departments or consolidated in the Town Manager under the Town Manager Act, or take any other action relative thereto: The Town Landing Committee, created under Article 15 of the 1949 Annual...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-amend-town-bylaws-add-new-section-27-to-article-xxiii.md">Article 17: AMEND TOWN BYLAWS: ADD NEW SECTION 27 TO ARTICLE XXIII –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board’s Bylaw Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MISCELLANEOUS To see if the Town will vote to amend the General Bylaws of the Town of Pembroke by adding new Section 27 to Article XXIII, Miscellaneous, entitled “ELIMINATION OF BLACK PLASTIC IN RESTAURANT CARRY OUT PACKAGING ”, or take any action relative thereto. Article XXIII – Miscellaneous Section 27 ELIMINATION OF BLACK PLASTIC IN RESTAURANT CARRY OUT PACKAGING Section 1 – Purpose and Intent Purpose: Recycling –The recycling of our waste is an important process. The Town is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amend-general-bylaws-to-clarify-roofs-as-exterior.md">Article 18: AMEND GENERAL BYLAWS TO CLARIFY ROOFS AS EXTERIOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board’s Bylaw Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FEATURE IN HISTORIC DISTRICTS To see if the Town will vote to amend the General Bylaws of the Town of Pembroke, Article XXXI – Historic District Bylaw, Section 3, relative to the alteration of a roof in the Historic Districts as shown below by adding the words shown in bold and underlined; or take any other action relative thereto. SECTION 3. Administration of historic districts No building or structure within the historic district shall be constructed, demolished, moved or altered in any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-amend-general-bylaw-article-x-advisory-committee.md">Article 19: AMEND GENERAL BYLAW ARTICLE X – ADVISORY COMMITTEE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board’s Bylaw Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its General Bylaws, Article X – Advisory Committee, by deleting text shown as stuck through and inserting new text shown as underlined, as follows, or take any other action relative thereto. ARTICLE X - Advisory Committee SECTION 1. Membership and Organization. There shall be a committee called the Advisory Committee, (for purposes of this Article X, the “Committee”) which shall consider any and all municipal questions for the purpose of making reports...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-general-bylaw-article-xx-allow-variance-by.md">Article 20: AMEND GENERAL BYLAW ARTICLE XX – ALLOW VARIANCE BY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board’s Bylaw Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SELECT BOARD FOR LIQUOR SERVICE AT NEW COMMUNITY CENTER (FUNCTIONS) To see if the Town will vote to amend its General Bylaws, Article X – Advisory Committee, by inserting new text shown as underlined, as follows, or take any other action relative thereto. ARTICLE XX – POLICE REGULATIONS SECTION 14. Nno person shall drink any alcoholic beverages as defined in Massachusetts General Laws Chapter 138, Section 1, while in or upon any public way or any way to which the public has a right of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-amend-zoning-bylaws-re-accesory-dwelling-units.md">Article 21: AMEND ZONING BYLAWS RE: ACCESORY DWELLING UNITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its Zoning Bylaws, by amending provisions applicable to Accessory Dwelling Units and related sections thereto to be consistent with the Massachusetts Affordable Homes Act, by deleting language shown as strikethrough and inserting text shown as underlined as follows, or take any action relative thereto: A. By amending Section II - DEFINITIONS, by inserting, in alphabetical order, the following new definition of Accessory Dwelling Unit shown as underlined:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-amend-zoning-bylaws.md">Article 22: AMEND ZONING BYLAWS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its Zoning Bylaws, Section III – Establishment of Districts, 4 – Business B District, subparagraph G by deleting text shown as strike through and inserting text shown as underlined below, or take any other action relative thereto: III 4. G. Washington Street: Having a rear boundary line 450&#x27; 800’ from and parallel to the current layout and travelled way of Washington Street, beginning at a point 100&#x27; south north of Pudding Brook and thence southerly to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-amend-zoning-bylaws.md">Article 23: AMEND ZONING BYLAWS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its Zoning Bylaws, Section II – Definitions, Section IV - Use and Dimensional Regulations, and Section VI – Administration for the purpose of defining and adding a new use, “Public Utility”, to be allowed by special permit from the Planning Board in the Residence A, Residential-Commercial, Business District A, and Center Protection Districts and to authorize the Planning Board to grant waivers related to same, by adding text shown as underlined as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-community-preservation-funded-project-proposals.md">Article 24: COMMUNITY PRESERVATION FUNDED PROJECT PROPOSALS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Pembroke Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to adopt and approve the following recommendations of the Pembroke Community Preservation Committee for fiscal year 2026, and to see if the town will vote to implement such recommendations by appropriating a sum or sums of money from the Community Preservation Fund for the purposes stated below. Each recommendation is to be voted on individually. Submitted by the Pembroke Community Preservation Committee Recommendation A: To appropriate the sum of $500,000.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-accept-roadway-bristol-estates.md">Article 25: ACCEPT ROADWAY: BRISTOL ESTATES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will accept as a Town way, the roadway known and shown as “Bristol Road” on the street layout plans entitled “As-Built Plan” Bristol Estates Pembroke, Massachusetts,” dated August 5, 2024, revised March 19, 2025 prepared by Merrill Engineers and Land Surveyors and on file with the Town Clerk, as heretofore laid out by the Select Board, and to authorize the Select Board to acquire, by purchase, gift, and/or eminent domain, the fee to or an easement in said roadway for all...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-accept-town-reports.md">Article 26: ACCEPT TOWN REPORTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear and act on the Reports of the Town Officers and Committees, or take any action relative thereto. Submitted by the Select Board ADVISORY COMMITTEE RECOMMENDATION: Favorable Action SELECT BOARD RECOMMENDATION: Favorable Action EXPLANATION: This article allows any standing Board or Committee the opportunity to inform the Town of any important developments in accordance with Town of Pembroke General Bylaws Article IV, Section 1. All reports for the calendar year that were submitted by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-annual-town-election.md">Article 27: ANNUAL TOWN ELECTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Clerk</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To bring to the Election Officers their vote, all on one ballot, for the following named Officers and Committees, to Wit: One Select Board member for three years; one Assessor for three years, one Board of Health member for three years; two Library Trustees for three years; one Planning Board member for five years; one Constable for three years; one School Committee member for three years; one Water (DPW) Commissioner for three years; one Housing Authority member for five years; or take any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-citizen-s-petition.md">Article 28: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Maureen Jasie and Others</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to discontinue the flouridation of the public water supply in the Town of Pembroke and to direct the BOH to cease any further flouridation treatment in accordance with M.G.L. §8C, or or take any other action relative thereto. Submitted by Maureen Jasie and Others ADVISORY COMMITTEE RECOMMENDATION: Town Meeting Floor SELECT BOARD RECOMMENDATION: Town Meeting Floor EXPLANATION:</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-citizen-s-petition.md">Article 29: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Scott O’Brien and Others</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote the Revocation of Section 26 of Article XXIII, or take any other action relative thereto. Submitted by Scott O’Brien and Others ADVISORY COMMITTEE RECOMMENDATION: Take No Action SELECT BOARD RECOMMENDATION: Town Meeting Floor EXPLANATION: “One of the common arguments against single-use plastic bags is their environmental footprint. However, studies show that paper bags have a larger carbon footprint than plastic bags. For instance, plastic grocery bags consume 40...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-citizen-s-petition.md">Article 30: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Nicole Pelletier and Others</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of $1,053,000 for the purposes of increasing departmental budgets for Fiscal Year 2026 in the following amounts: Advisory Committee ($1,500), Animal Control ($25,800), Assessors ($1,750), Commission on Disabilities ($50), Fire Department ($6,743), Herring Fisheries ($100), Historical Commission ($100), Memorial Committee ($500), Pembroke Library ($4,250), Police ($96,142), Recreation ($500), School...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-9c3845ea79">
+  <h3>May 13, 2025 Annual Town Meeting (PDF)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2025-05-13-annual/sources/warrant-9c3845ea79.pdf">local</a> | <a href="../../meetings/2025-05-13-annual/working/extracted-text/warrant-9c3845ea79.txt">text</a> | <a href="https://ma-pembroke.civicplus.com/DocumentCenter/View/736/May-13-2025-Annual-Town-Meeting-PDF">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-04-11 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-04-11 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Plymouth, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.plymouth-ma.gov/1141/Town-Meeting-Archive">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 24-article warrant at 2026-04-11 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Motion: Revolving Fund Spending Limits, Article 16, Motion: Rescind Debt Authorization, and Article 20, Motion: Town Promotion Fund.</p>
+<p>The warrant also includes zoning and land use, led by Article 22, Motion Codification of Zoning By-Laws. The warrant also includes community preservation and public facilities, led by Article 25, Motion CPC – Historic Preservation Plan, Article 26, Motion: CPC – Revise Funding Source – Plymouth Area Coalition for the Homeless, and Article 28, Motion: CPC – Old Colony Digitization Project.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>24</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-motion-reports-of-boards-officers-and-committees.md">1</a></td><td>Motion: Reports of Boards, Officers, and Committees:</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-motion-revolving-fund-spending-limits.md">2</a></td><td>Motion: Revolving Fund Spending Limits</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-motion-continuation-of-committees.md">3</a></td><td>Motion: Continuation of Committees</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-motion-salaries-of-elected-town-officials.md">4</a></td><td>Motion: Salaries of Elected Town Officials.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-motion-rescind-debt-authorization.md">16</a></td><td>Motion: Rescind Debt Authorization</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-motion-chapter-90-roads.md">17</a></td><td>Motion: Chapter 90 Roads</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-motion-town-promotion-fund.md">20</a></td><td>Motion: Town Promotion Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-withdrawn.md">21</a></td><td>WITHDRAWN.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-motion-codification-of-zoning-by-laws.md">22</a></td><td>Motion Codification of Zoning By-Laws</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-motion-tax-title-property-conveyance.md">23</a></td><td>Motion Tax Title Property Conveyance</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-motion-easement-white-horse-cemetery.md">24</a></td><td>Motion Easement – White Horse Cemetery</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-motion-cpc-historic-preservation-plan.md">25</a></td><td>Motion CPC – Historic Preservation Plan</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-motion-cpc-revise-funding-source-plymouth-area-coalition-for-the-homeless.md">26</a></td><td>Motion: CPC – Revise Funding Source – Plymouth Area Coalition for the Homeless</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-motion-cpc-revise-funding-source-jenney-pond-town-brook-trails.md">27</a></td><td>Motion: CPC–Revise Funding Source – Jenney Pond/Town Brook Trails</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-motion-cpc-old-colony-digitization-project.md">28</a></td><td>Motion: CPC – Old Colony Digitization Project</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-motion-cpc-cpa-fund-budget-account-set-aside.md">29</a></td><td>Motion CPC – CPA Fund Budget/Account Set-Aside</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-motion-school-carport-solar-project.md">30</a></td><td>Motion School Carport Solar Project</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-dpw-rooftop-solar-project-no-motion-no-action.md">31</a></td><td>DPW Rooftop Solar Project - NO MOTION. NO ACTION.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-motion-library-carport-solar-project.md">32</a></td><td>Motion Library Carport Solar Project</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-motion-dpw-headquarters-carport-solar-project.md">33</a></td><td>Motion DPW Headquarters Carport Solar Project</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-motion-pilot-agreements-for-renewable-energy-facilities.md">34</a></td><td>Motion PILOT Agreements for Renewable Energy Facilities</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-motion-military-service.md">35</a></td><td>Motion Military Service</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-motion-citizen-s-petition-billington-sea-weed-treatment.md">36</a></td><td>Motion Citizen’s Petition: Billington Sea Weed Treatment</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-motion-citizen-s-petition-plymouth-community-trust-by-law.md">37</a></td><td>Motion Citizen’s Petition: PLYMOUTH COMMUNITY TRUST BY-LAW.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-motion-reports-of-boards-officers-and-committees.md">Article 1: Motion: Reports of Boards, Officers, and Committees:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to receive the reports of several Boards, Officers, and Committees of the Town thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-motion-revolving-fund-spending-limits.md">Article 2: Motion: Revolving Fund Spending Limits</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to establish the maximum amount that may be spent from each fund during fiscal year 2027, beginning on July 1, 2026, for the revolving funds established in town bylaws for certain departments, boards, committees, agencies, or officers in accordance with G.L. c. 44, §53E ½ as follows: FY 2027 Revolving Fund Spending Cap Manomet Village Parking $ 1 Cedarville Village Parking $ 1 West Plymouth Village Parking $ 1 No. Plymouth Village Parking $ 1 Plymouth...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-motion-continuation-of-committees.md">Article 3: Motion: Continuation of Committees</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to, pursuant to Chapter 173 of the General By-Laws, to authorize the 1749 Court Street Committee, the Plymouth Energy Committee and the North Plymouth Steering Committee to continue, with a review in three years at the 2029 Annual Town Meeting.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-motion-salaries-of-elected-town-officials.md">Article 4: Motion: Salaries of Elected Town Officials.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote, pursuant to G.L. c. 41, §108, to authorize the annual stipends/salaries of elected Town Officials as follows: Chair of Select Board: $4,500 Select Board: $4,000 each Moderator: $2,000</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-motion-rescind-debt-authorization.md">Article 16: Motion: Rescind Debt Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that, effective in FY2026, the Town rescinds the $2,437,500 remaining borrowing authority on Article 4B1 of the 2023 Special Town Meeting for the DPW – Engineering – Bartlett Road Bridge Construction project.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-motion-chapter-90-roads.md">Article 17: Motion: Chapter 90 Roads</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town votes to accept a sum of money that the State declares as available funds as the State’s share of the cost of work under G.L. c. 90, said funds to be expended under the supervision of the Town Manager.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-motion-town-promotion-fund.md">Article 20: Motion: Town Promotion Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to transfer the sum of $1,336,320 from the Town Promotion Fund created pursuant to Chapter 4 of the Acts of 1993, for programs and projects that enhance the beautification, recreational resources, public safety, promotional and marketing activities, events, services, and public improvements. Consent Agenda Main Motion: Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 146-1-0 ARTICLE 5 Motion: Unpaid Bills of a Prior Year Mr. Lalley...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-withdrawn.md">Article 21: WITHDRAWN.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-motion-codification-of-zoning-by-laws.md">Article 22: Motion Codification of Zoning By-Laws</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to transfer the sum of $10,800 from Free Cash for a comprehensive codification of the Town’s Zoning Bylaws. Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 134-2-0 MOTION to adjourn: Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion failed: 32-114-1</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-motion-tax-title-property-conveyance.md">Article 23: Motion Tax Title Property Conveyance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to transfer the care, custody, management, and control of the parcels listed below, as on file with the Town Clerk, from the Town Treasurer for tax title purposes to the Conservation Commission for conservation purposes pursuant to M.G.L. c. 40, § 8C; subject to an existing drainage easement located on Lot 8 of Assessors Map 60, and an access easement for the 18 Motions as Voted 4-11-26 Spring Town Meeting Plymouth Fire Department to Jakes Pond, and for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-motion-easement-white-horse-cemetery.md">Article 24: Motion Easement – White Horse Cemetery</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote accept an Access Easement from Cedar Road to the White Horse Cemetery, located on Map 44 Lot A-44. The 12-foot-wide access easement over Map 44 Lot 5-546 is to be granted to the Town of Plymouth by Elaine Mahoney Family Revocable Trust, Elaine Mahoney &amp; Jillian Dwyer, Trustees. As shown on plan entitled “Public Access Easement” prepared by the Plymouth Department of Public Works dated December 16, 2025, as on file with the Town Clerk. Quantum of Vote:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-motion-cpc-historic-preservation-plan.md">Article 25: Motion CPC – Historic Preservation Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to appropriate $85,000 from the Community Preservation Act Historic Preservation Reserve Fund for the purposes of funding a Townwide Historic Preservation Plan for historic purposes pursuant to the Community Preservation Act, based on the recommendation of the Community Preservation Committee pursuant to M.G.L. c. 44B. Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 139-1-0 19 Motions as Voted 4-11-26 Spring Town Meeting</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-motion-cpc-revise-funding-source-plymouth-area-coalition-for-the-homeless.md">Article 26: Motion: CPC – Revise Funding Source – Plymouth Area Coalition for the Homeless</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to revise the funding sources and hereby amends the vote taken under Article 16A, 2024 Spring Town Meeting for the purpose of constructing 26 family shelter units and education center, deed restricted for affordable housing purposes, located at 54 Industrial Park Road, Plymouth, Massachusetts, as previously amended, by reducing the amount to be borrowed by the amount of $2,489,359 to $111,827, such reduction effective on July 1, 2026, by appropriating...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-motion-cpc-revise-funding-source-jenney-pond-town-brook-trails.md">Article 27: Motion: CPC–Revise Funding Source – Jenney Pond/Town Brook Trails</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> NO MOTION. NO ACTION.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-motion-cpc-old-colony-digitization-project.md">Article 28: Motion: CPC – Old Colony Digitization Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to appropriate $70,530 from the Community Preservation Act Historic Preservation Reserve Fund for the purposes of funding the Old Colony Digitization Project for historic purposes pursuant to the Community Preservation Act, based on the recommendation of the Community Preservation Committee pursuant to M.G.L. c. 44B. Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 143-3-0</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-motion-cpc-cpa-fund-budget-account-set-aside.md">Article 29: Motion CPC – CPA Fund Budget/Account Set-Aside</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to appropriate the sum of $1,322,806 from the Fiscal Year 2027 estimated annual revenues of the Community Preservation Fund for the Fiscal Year 2027 Community Preservation Budget, Debt Service and to set aside sums for future appropriation as follows: $166,140 for Administrative Budget (and all other necessary and proper expenses), $558,834 for Annual Debt Service Budget, $415,351 Set Aside for Historic Resources Reserve, and $182,481 set aside for FY2027...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-motion-school-carport-solar-project.md">Article 30: Motion School Carport Solar Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to: 1. Transfer the parcels of land identified below (such parcels hereinafter referred to, collectively, as the “Property”) (a) from the School Committee for school purposes (b) to the School Committee for such purposes and also to the Select Board for the purpose of leasing portions of such parcels and/or structures thereon for the installation of privately owned carport solar photovoltaic generation and/or storage facilities; and 2. Authorize the Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-dpw-rooftop-solar-project-no-motion-no-action.md">Article 31: DPW Rooftop Solar Project - NO MOTION. NO ACTION.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-motion-library-carport-solar-project.md">Article 32: Motion Library Carport Solar Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to: 1. Transfer the parcel of land identified below (hereinafter referred to as the “Property”) (a) from the Plymouth Public Library Board of Trustees for library purposes (b) to such board for such purposes and also to the Select Board for the purpose of leasing portions of such parcel and/or structures thereon for the installation of privately owned carport solar photovoltaic generation and/or storage facilities; and 2. Authorize the Select Board and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-motion-dpw-headquarters-carport-solar-project.md">Article 33: Motion DPW Headquarters Carport Solar Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to: 1. Transfer the parcel of land identified below (hereinafter referred to as the “Property”) (a) from the Select Board for public works purposes (b) to the Select Board for such purposes and for the purpose of leasing portions of such parcel and/or structures thereon for the installation of privately owned carport solar photovoltaic generation and/or storage facilities; and 21 Motions as Voted 4-11-26 Spring Town Meeting 2. Authorize the Select Board to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-motion-pilot-agreements-for-renewable-energy-facilities.md">Article 34: Motion PILOT Agreements for Renewable Energy Facilities</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to authorize the Select Board to (i) enter into one or more agreements for “payments in lieu of taxes” (or “PILOT”) pursuant to M.G.L. c. 59, § 5 (Clause Forty- Fifth), or any other enabling authority, with the owners of renewable energy facilities located within the boundaries of the Town for terms of up to 30 years from the date such facilities begin commercial operation, and (ii) take any actions and execute any other documents or ancillary agreements...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-motion-military-service.md">Article 35: Motion Military Service</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to accept the provisions of M.G.L. c. 33, §59, which allows for municipalities to grant employees military leave (up to 40 days) with pay and without loss of ordinary remuneration for those employees in the service of the armed forces of the Commonwealth or a reserve component of the armed forces of the United States. Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 139-4-3</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-motion-citizen-s-petition-billington-sea-weed-treatment.md">Article 36: Motion Citizen’s Petition: Billington Sea Weed Treatment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town of Plymouth appropriate the sum of $28,492.32 from the 2027 Tax Levy for the purpose of a weed treatment at Billington Sea Pond in Plymouth MA. Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 145-0-0</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-motion-citizen-s-petition-plymouth-community-trust-by-law.md">Article 37: Motion Citizen’s Petition: PLYMOUTH COMMUNITY TRUST BY-LAW.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Mr. Lalley moved that the Town vote to accept the Plymouth Community Trust By-law as presented in the 2026 Spring Annual Town Meeting Warrant. 22 Motions as Voted 4-11-26 Spring Town Meeting Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 78-60-3 Motion to Dissolve: Mr. Lalley moved to dissolve this Plymouth Annual Town Meeting. Quantum of Vote: Majority / Roll Call Town Meeting Vote: Motion carried, 117-2-1 Town Meeting was dissolved at 5:07 PM 23 Motions as Voted...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-24c00dea97">
+  <h3>Motions</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-04-11-annual/sources/warrant-24c00dea97.pdf">local</a> | <a href="../../meetings/2026-04-11-annual/working/extracted-text/warrant-24c00dea97.txt">text</a> | <a href="https://www.plymouth-ma.gov/DocumentCenter/View/10437/Motions-As-Voted-Packet-Spring-Annual-2026-Town-Meeting">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

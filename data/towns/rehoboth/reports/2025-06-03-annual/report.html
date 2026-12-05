@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-06-03 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-06-03 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Rehoboth, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.rehobothma.gov/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2025-06-03 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, SET SALARIES AND COMPENSATION OF ELECTED OFFICIALS, Article 4, REAUTHORIZE REVOLVING ACCOUNTS EXPENDITURES, and Article 5, COMMUNITY PRESERVATION BUDGET &amp; APPROPRIATION OF MONIES.</p>
+<p>The warrant also includes zoning and land use, led by Article 17, MEETING HOUSE MEMORIAL GARDEN-LAKE FAMILY LOT, Article 20, REHOBOTH ZONING BYLAW AMENDMENT TO SECTION 270-6.7, and Article 21, REHOBOTH GENERAL LEGISLATION BYLAW AMENDMENT TO ADOPT. The warrant also includes community preservation and public facilities, led by Article 16, CPC FUNDS FROM THE HISTORICAL PRESERVATION RESERVE FOR, Article 25, GENERAL LEGISLATION BYLAW AMENDMENT CHAPTER 200 SCENIC, and Article 26, GENERAL LEGISLATION BYLAW CHAPTER 200 SCENIC ROADS.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-annual-town-surplus-equipment-auction-authorization.md">1</a></td><td>ANNUAL TOWN SURPLUS EQUIPMENT AUCTION AUTHORIZATION</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-set-salaries-and-compensation-of-elected-officials.md">2</a></td><td>SET SALARIES AND COMPENSATION OF ELECTED OFFICIALS</td><td>FINANCE COMMITTEE</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-board-of-health-transfer-station-offset-receipts.md">3</a></td><td>BOARD OF HEALTH TRANSFER STATION OFFSET RECEIPTS</td><td>BOARD OF HEALTH</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-reauthorize-revolving-accounts-expenditures.md">4</a></td><td>REAUTHORIZE REVOLVING ACCOUNTS EXPENDITURES</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-community-preservation-budget-appropriation-of-monies.md">5</a></td><td>COMMUNITY PRESERVATION BUDGET &amp; APPROPRIATION OF MONIES</td><td>COMMUNITY PRESERVATION COMMITTEE</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-acceptance-of-report.md">6</a></td><td>ACCEPTANCE OF REPORT</td><td>BOARD OF HEALTH</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fiscal-year-2026-town-budget-recommendations-from-the.md">7</a></td><td>FISCAL YEAR 2026 TOWN BUDGET RECOMMENDATIONS FROM THE</td><td>FINANCE COMMITTEE</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-fiscal-year-2026-dighton-rehoboth-regional-school-budget.md">8</a></td><td>FISCAL YEAR 2026 DIGHTON REHOBOTH REGIONAL SCHOOL BUDGET</td><td>FINANCE COMMITTEE</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fiscal-year-2026-bristol-plymouth-regional-technical-high.md">9</a></td><td>FISCAL YEAR 2026 BRISTOL PLYMOUTH REGIONAL TECHNICAL HIGH</td><td>FINANCE COMMITTEE</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fiscal-year-2026-bristol-county-agricultural-high-school.md">10</a></td><td>FISCAL YEAR 2026 BRISTOL COUNTY AGRICULTURAL HIGH SCHOOL</td><td>FINANCE COMMITTEE</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-peg-access-and-cable-fund-pursuant-mgl-c-44-s-53f-3-4.md">11</a></td><td>PEG ACCESS AND CABLE FUND PURSUANT MGL C. 44 S. 53F 3/4</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-fiscal-year-2026-capital-budget-town.md">12</a></td><td>FISCAL YEAR 2026 CAPITAL BUDGET-TOWN</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-contribute-to-capital-stabilization-fund.md">13</a></td><td>CONTRIBUTE TO CAPITAL STABILIZATION FUND</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-authorization-to-pay-bills-of-a-prior-year.md">14</a></td><td>AUTHORIZATION TO PAY BILLS OF A PRIOR YEAR</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-cpc-funds-from-the-undesignated-fund-for-related.md">15</a></td><td>CPC FUNDS FROM THE UNDESIGNATED FUND FOR RELATED</td><td>COMMUNITY PRESERVATION COMMISSION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-cpc-funds-from-the-historical-preservation-reserve-for.md">16</a></td><td>CPC FUNDS FROM THE HISTORICAL PRESERVATION RESERVE FOR</td><td>HISTORICAL COMMISSION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-meeting-house-memorial-garden-lake-family-lot.md">17</a></td><td>MEETING HOUSE MEMORIAL GARDEN-LAKE FAMILY LOT</td><td>CEMETERY COMMISSION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-street-acceptances-ciana-road-and-chelsea-circle.md">18</a></td><td>STREET ACCEPTANCES: CIANA ROAD AND CHELSEA CIRCLE</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-article-19.md">19</a></td><td>Article 19</td><td>FIRE DEPARTMENT</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-rehoboth-zoning-bylaw-amendment-to-section-270-6-7.md">20</a></td><td>REHOBOTH ZONING BYLAW AMENDMENT TO SECTION 270-6.7</td><td>PLANNING BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-rehoboth-general-legislation-bylaw-amendment-to-adopt.md">21</a></td><td>REHOBOTH GENERAL LEGISLATION BYLAW AMENDMENT TO ADOPT</td><td>PETITION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-rehoboth-general-legislation-bylaw-amendment-to-ch.md">22</a></td><td>REHOBOTH GENERAL LEGISLATION BYLAW AMENDMENT TO CH</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-rehoboth-zoning-bylaw-amendment-to-chapter-270-article.md">23</a></td><td>REHOBOTH ZONING BYLAW AMENDMENT TO CHAPTER 270-ARTICLE</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-administrative-legislation-bylaw-amendment-chapter-60.md">24</a></td><td>ADMINISTRATIVE LEGISLATION BYLAW AMENDMENT CHAPTER 60-</td><td>BOARD OF SELECTMEN</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-general-legislation-bylaw-amendment-chapter-200-scenic.md">25</a></td><td>GENERAL LEGISLATION BYLAW AMENDMENT CHAPTER 200 SCENIC</td><td>HISTORICAL COMMISSION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-general-legislation-bylaw-chapter-200-scenic-roads.md">26</a></td><td>GENERAL LEGISLATION BYLAW CHAPTER 200 SCENIC ROADS</td><td>HISTORICAL COMMISSION</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-general-legislation-veterans-clause-22i-hero-act.md">27</a></td><td>GENERAL LEGISLATION VETERANS’ CLAUSE 22I HERO ACT</td><td>VETERANS AGENT</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-general-legislation-veterans-clause-22j-hero-act.md">28</a></td><td>GENERAL LEGISLATION VETERANS’ CLAUSE 22J HERO ACT</td><td>VETERANS AGENT</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-transact-other-business-as-may-legally-come-before.md">29</a></td><td>TRANSACT OTHER BUSINESS AS MAY LEGALLY COME BEFORE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-annual-town-surplus-equipment-auction-authorization.md">Article 1: ANNUAL TOWN SURPLUS EQUIPMENT AUCTION AUTHORIZATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to authorize the disposal of surplus Town equipment and materials from any Town departments by bid, auction or scrap pursuant to Massachusetts General Law Chapter 30B, or by donation or other disposition pursuant to applicable law, or take any other action relative thereto. ___Approved ___Disapproved Finance Committee Recommends: No Recommendation Board of Selectmen Recommends: Approval Comment: It is the custom of the Town to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-set-salaries-and-compensation-of-elected-officials.md">Article 2: SET SALARIES AND COMPENSATION OF ELECTED OFFICIALS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: FINANCE COMMITTEE To see if the Town will vote to fix the salary and compensation of the elected officials of the Town, as provided by the Massachusetts General Law c. 41, §108 for Fiscal Year 2026 as follows: Board of Assessors (per person) $20,725 Board of Selectmen (per person) $ 2,652 Town Clerk $92,331 Town Moderator $ 200 Tree Warden $29,348 Or to take any other action relative thereto. ___Approved ___Disapproved Finance Committee Recommends: Approval Comment: These...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-board-of-health-transfer-station-offset-receipts.md">Article 3: BOARD OF HEALTH TRANSFER STATION OFFSET RECEIPTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF HEALTH</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF HEALTH To see if the Town will vote to reauthorize an “offset receipts” account for the Solid Waste Handling Facility and Recycling Area and its operation pursuant to M.G.L. c. 44, §53E. Fees collected for the use of the Solid Waste Handling Facility and Recycling Area will be deposited in this fund. The account shall be for the expenses and improvements incurred for the operation, maintenance, monitoring and / or compliance requirements of the Solid Waste Handling...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-reauthorize-revolving-accounts-expenditures.md">Article 4: REAUTHORIZE REVOLVING ACCOUNTS EXPENDITURES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to authorize the total expenditure limits for the following revolving funds pursuant to M.G.L. Chapter 44 Section 53E ½ for the fiscal year beginning July 1, 2026 to be expended in accordance with the bylaws heretofore approved. Fund Approved Total Expenditures Parks Commission $ 15,000 Town Events Committee $ 50,000 Conservation Commission $ 75,000 Tree Warden $ 10,000 Palmer River Improvements and Herring Regulation $ 3,500...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-community-preservation-budget-appropriation-of-monies.md">Article 5: COMMUNITY PRESERVATION BUDGET &amp; APPROPRIATION OF MONIES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>COMMUNITY PRESERVATION COMMITTEE</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FROM COMMUNITY PRESERVATION FUND ANNUAL REVENUES SUBMITTED BY: COMMUNITY PRESERVATION COMMITTEE To see if the Town will vote to act on the report of the Community Preservation Committee on the Fiscal Year 2026 Community Preservation Budget and to appropriate or reserve for later appropriation monies from the Community Preservation Fund Estimated Annual Revenues in the amount of $355,177 for the administrative expenses of the Community Preservation Committee, the undertaking of Community...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-acceptance-of-report.md">Article 6: ACCEPTANCE OF REPORT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF HEALTH</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF HEALTH To see if the Town will vote to receive the report of the Board of Health, Blanding Library, and Housing Authority, or take any other action relative thereto. ___Approved ___Disapproved Page 13 of 40 NON-CONSENT AGENDA ARTICLES</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fiscal-year-2026-town-budget-recommendations-from-the.md">Article 7: FISCAL YEAR 2026 TOWN BUDGET RECOMMENDATIONS FROM THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FINANCE COMMITTEE – ACCEPTANCE OF REPORT SUBMITTED BY: FINANCE COMMITTEE To see if the Town will vote to receive the Report of the Finance Committee, and to raise and appropriate or transfer from available funds the sum of $14,807,270 to defray the expenses of Town government and for the ensuing fiscal year and to make all appropriations therefore, or take any other action relative thereto. ___Approved ___Disapproved Finance Committee Recommends: Approval Source of Funds: Taxation Comment:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-fiscal-year-2026-dighton-rehoboth-regional-school-budget.md">Article 8: FISCAL YEAR 2026 DIGHTON REHOBOTH REGIONAL SCHOOL BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> RECOMMENDATIONS FROM THE FINANCE COMMITTEE – ACCEPTANCE OF REPORT SUBMITTED BY: FINANCE COMMITTEE To see if the Town will vote to receive the Report of the Finance Committee, and to raise and appropriate or transfer from available funds the sum of $24,191,236 to pay the assessments of the Dighton/Rehoboth Regional School System, for the ensuing fiscal year and to make all appropriations therefore, or take any other action relative thereto. ___Approved ___Disapproved Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fiscal-year-2026-bristol-plymouth-regional-technical-high.md">Article 9: FISCAL YEAR 2026 BRISTOL PLYMOUTH REGIONAL TECHNICAL HIGH</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SCHOOL BUDGET RECOMMENDATIONS FROM THE FINANCE COMMITTEE – ACCEPTANCE OF REPORT SUBMITTED BY: FINANCE COMMITTEE To see if the Town will vote to receive the Report of the Finance Committee, and to raise and appropriate or transfer from available funds the sum of $1,087,387 to defray the expenses of Bristol Plymouth Regional Technical High School for the ensuing fiscal year and to make all appropriations therefore, or take any other action relative thereto. Page 14 of 40 ___Approved...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fiscal-year-2026-bristol-county-agricultural-high-school.md">Article 10: FISCAL YEAR 2026 BRISTOL COUNTY AGRICULTURAL HIGH SCHOOL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BUDGET RECOMMENDATIONS FROM THE FINANCE COMMITTEE – ACCEPTANCE OF REPORT SUBMITTED BY: FINANCE COMMITTEE To see if the Town will vote to receive the Report of the Finance Committee, and to raise and appropriate or transfer from available funds a sum of $405,470 to defray the expenses for Bristol County Agricultural High School for the ensuing fiscal year and to make all appropriations therefore, or take any other action relative thereto. ___Approved ___Disapproved Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-peg-access-and-cable-fund-pursuant-mgl-c-44-s-53f-3-4.md">Article 11: PEG ACCESS AND CABLE FUND PURSUANT MGL C. 44 S. 53F 3/4</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to appropriate, pursuant to MGL C. 44, S. 53F ¾, $362,500 from the PEG Access and Cable Fund for the purpose of supporting cable access services for the Town of Rehoboth; or take any other action relative thereto. ___Approved ___Disapproved Finance Committee Recommends: No Recommendation Source of Funds: PEG Access and Cable Fund Comments: This article ensures the Town’s compliance to MGL C. 44 S. 53 ¾ that requires approval at...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-fiscal-year-2026-capital-budget-town.md">Article 12: FISCAL YEAR 2026 CAPITAL BUDGET-TOWN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to raise and appropriate or transfer from available funds a sum of $1,285,986 for the purposes of funding FY26 Capital Items as follows; or take any other action relative thereto. BUILDING CAPITAL Requested Amount 1 Parking lot lights at Highway $13,875 Increase visibility to protect assets of town Source of Funds: Free Cash 2 Waste Oil Furnace &amp; labor $14,150 Heats highway, incl labor to remove existing and install new Source of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-contribute-to-capital-stabilization-fund.md">Article 13: CONTRIBUTE TO CAPITAL STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to raise and appropriate or transfer from available funds the amount of $150,000 into the Town’s Capital Stabilization Fund or take any other action relative thereto. ____Approved ___Disapproved Finance Committee Recommends: Approval Source of Funds: Free Cash Comment: This will enable the Town to build the capital stabilization fund to ensure funds are available for future capital needs of the Town.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-authorization-to-pay-bills-of-a-prior-year.md">Article 14: AUTHORIZATION TO PAY BILLS OF A PRIOR YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will raise and appropriate or transfer from available funds a sum of $625 for the purpose of paying a prior year bill, or take any other action relative thereto. ___Approve ___Disapprove Finance Committee Recommends: Approval Source of Funds: Free Cash Comments: Selectmen Pereira did not receive the 4th quarter Board of Selectmen payment for FY2024 after he was elected.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-cpc-funds-from-the-undesignated-fund-for-related.md">Article 15: CPC FUNDS FROM THE UNDESIGNATED FUND FOR RELATED</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>COMMUNITY PRESERVATION COMMISSION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> EXPENSES OF THE 11 ACRES ON SPRAGUE ROAD, MAP 63, LOT 16 SUBMITTED BY: COMMUNITY PRESERVATION COMMISSION To see if the Town will vote to appropriate up to $20,000 in legal and acquisition costs, and $33,000 in land purchase expense, for a total appropriation of up to $53,000 to enable the Town of Rehoboth to acquire for purposes of conservation and passive recreation under Chapter 44B, the Community Preservation Act, and to authorize the Board of Selectmen to accept the deed to the town of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-cpc-funds-from-the-historical-preservation-reserve-for.md">Article 16: CPC FUNDS FROM THE HISTORICAL PRESERVATION RESERVE FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>HISTORICAL COMMISSION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> THE REPAIR OF HORNBINE SCHOOL AND OUTHOUSE ROOF PROJECT SUBMITTED BY: HISTORICAL COMMISSION To see if the town will vote to appropriate the use of $16,000 from the Historic Preservation Reserve of the Community Preservation Act ( CPA) to replace the roof on the Hornbine School and outhouse located at 144 Hornbine Rd. Rehoboth, MA 02769, or take any other action relative thereto. ___Approve ___Disapprove Finance Committee Recommends:No Recommendation Historical Commission Recommends: Approval...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-meeting-house-memorial-garden-lake-family-lot.md">Article 17: MEETING HOUSE MEMORIAL GARDEN-LAKE FAMILY LOT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>CEMETERY COMMISSION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: CEMETERY COMMISSION To see if the town will vote to approve the expense of up to $6,000 from available Community Preservation Funds, for the development of a scatter garden called the Meeting House Memorial Garden at the former Lake Family Lot on Lake Street which is part of the historic Palmer’s River Churchyard lot. The expense is for masonry work to install a center patio, landscaping supplies to develop walkways, purchase and install plantings, and purchase and install...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-street-acceptances-ciana-road-and-chelsea-circle.md">Article 18: STREET ACCEPTANCES: CIANA ROAD AND CHELSEA CIRCLE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to accept as Town public ways the following roadways: Ciana Road: as laid out by the vote of the Board of Selectmen on March 10, 2025, and as shown on Assessor’s Map 37, a copy of which was filed with the Town Clerk not later than seven days prior to Town Meeting, and to authorize the Board of Selectmen to accept or take by eminent domain deeds or easements to use such public way for all purposes for which public ways are used in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-article-19.md">Article 19: Article 19</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FIRE DEPARTMENT</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TO AMEND TOWN OF REHOBOTH GENERAL BYLAWS-CHAPTER 7 – PART 2 ARTICLE III TOWN OFFICIALS SECTION 1 SUBMITTED BY: FIRE DEPARTMENT To see if the town will vote to amend the Town of Rehoboth General Bylaws Chapter 7 Part 2-Article III § 7-10B.(4)-(5) and § 7-19 as shown below by deleting that language shown with a strikethrough and adding that language shown in bold, italics and underline: (4) Rehoboth Emergency Management Agency Director to be appointed by the Fire Chief Board of Selectmen...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-rehoboth-zoning-bylaw-amendment-to-section-270-6-7.md">Article 20: REHOBOTH ZONING BYLAW AMENDMENT TO SECTION 270-6.7</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>PLANNING BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ACCESSORY DWELLING UNITS SUBMITTED BY: PLANNING BOARD To see if the Town will vote to amend its zoning bylaws with respect to Accessory Dwelling Units, as follows: By adding a new Section 270-4.11, entitled Accessory Dwelling Units, as follows 270-4.11 ACCESSORY DWELLING UNITS A. Definition. An Accessory Dwelling Unit (“ADU”) is an attached or detached Dwelling Unit that is accessory to a principal single-family Dwelling Unit and is otherwise defined in accordance with the provisions of G.L....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-rehoboth-general-legislation-bylaw-amendment-to-adopt.md">Article 21: REHOBOTH GENERAL LEGISLATION BYLAW AMENDMENT TO ADOPT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>PETITION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> A VERNAL POOL PROTECTION ZONE SUBMITTED BY: PETITION To see if the Town will vote to adopt a Vernal Pool Protection Bylaw: I GENERAL PROVISIONS A. AUTHORITY Page 22 of 40 These Regulations are promulgated under the authority of the Home Rule Amendment Article LXXXIX (89), of the amendments of the Constitution of Massachusetts, 1966 as amended from time to time, and in accordance with the Vernal Pool Protection Zone Bylaw, (The Bylaw), and shall be effective upon fulfillment of all legal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-rehoboth-general-legislation-bylaw-amendment-to-ch.md">Article 22: REHOBOTH GENERAL LEGISLATION BYLAW AMENDMENT TO CH</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 210-STORMWATER MANAGEMENT-ARTICLE III LAND DISTURBANCE AND POST CONSTRUCTION RUNOFF CONTROL SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to include a new bylaw in its Stormwater Management bylaws with respect to Land Disturbance and Post Construction Runoff Control for property that is less than one acre, as follows: Land Disturbance and Post-Construction Runoff Control-Land Less Than One Acre § 210-20A Purpose and Legislative Intent. § 210-20B Applicability. § 210-20C...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-rehoboth-zoning-bylaw-amendment-to-chapter-270-article.md">Article 23: REHOBOTH ZONING BYLAW AMENDMENT TO CHAPTER 270-ARTICLE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> II-DEFINITIONS AND ARTICLE IV-USE REGULATIONS HELICOPTER PAD SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to amend Article II and Article IV of Chapter 270, the Town of Rehoboth’s Zoning By-Laws by updating the language as set forth below; or take any other action relative thereto. BYLAW LANGUAGE CHANGES BELOW ~ STRIKETHROUGH TO BE DELETED; UNDERLINE TO BE ADDED ~ Amend Article II, §270-2, to add a new definition for private non-commercial restricted landing area, as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-administrative-legislation-bylaw-amendment-chapter-60.md">Article 24: ADMINISTRATIVE LEGISLATION BYLAW AMENDMENT CHAPTER 60-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>BOARD OF SELECTMEN</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PERSONNEL BYLAW SUBMITTED BY: BOARD OF SELECTMEN To see if the Town will vote to amend Chapter 60, Personnel Bylaw, Section 60-3 A, without amendment to subsections 60-3A (1)-(3), by deleting that paragraph in its entirety and replacing it with the following: Personnel Board. The Board of Selectmen shall serve as the Personnel Board, whose service on the Personnel Board shall be coterminous with their terms as members of the Board of Selectmen, or take any other action relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-general-legislation-bylaw-amendment-chapter-200-scenic.md">Article 25: GENERAL LEGISLATION BYLAW AMENDMENT CHAPTER 200 SCENIC</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>HISTORICAL COMMISSION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ROADS – ADD SECTION 200-7 CURRENT DESIGNATED ROADS SUBMITTED BY: HISTORICAL COMMISSION To see if the town will vote to add Section 200-7 Scenic / Historical Road List to the existing Chapter 200 Scenic Roads bylaw. Proposed bylaw: §200-7 Designated Scenic Roads. The following roads have been designated by the Rehoboth Historical Commission and approved by the residents of Rehoboth at Town meetings. These roads are subject to all sections of the Scenic Roads bylaw: Ash Street Bay State Road...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-general-legislation-bylaw-chapter-200-scenic-roads.md">Article 26: GENERAL LEGISLATION BYLAW CHAPTER 200 SCENIC ROADS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>HISTORICAL COMMISSION</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SECTION 7-ADD ADDITIONAL ROADS SUBMITTED BY: HISTORICAL COMMISSION To see if the town will vote to amend section 200-7 Scenic / Historical Road List. Proposed amendment: To add the following roads to the Historical / Scenic Road List, established under the preceding article under a new Section 200-7, or take any other action relative thereto. Hornbine Rd Water St Lake St. Peckham St. Kelton St Barney Ave Page 31 of 40 River St Tremont St ___Approve ___Disapprove Board of Selectmen...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-general-legislation-veterans-clause-22i-hero-act.md">Article 27: GENERAL LEGISLATION VETERANS’ CLAUSE 22I HERO ACT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>VETERANS AGENT</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: VETERANS AGENT To see if the Town will accept General Laws Chapter 59, Section 5, Clause 22I, which authorizes an annual increase in the amount of the exemption granted under General Laws Chapter 59, Section 5, Clause 22, Clause 22A, Clause 22B, Clause 22C, Clause 22E and Clause 22F by the percentage increase in the U.S. Department of Labor, Bureau of Labor Statistics, Consumer Price Index (CPI) for the previous year as determined by the Commissioner of Revenue, to be effective...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-general-legislation-veterans-clause-22j-hero-act.md">Article 28: GENERAL LEGISLATION VETERANS’ CLAUSE 22J HERO ACT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>VETERANS AGENT</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUBMITTED BY: VETERANS AGENT To see if the Town will accept General Laws Chapter 59, Section 5, Clause 22J, which authorizes an annual increase in the amount of the exemption granted under General Laws Chapter 59, Section 5, Clause 22, Clause 22A, Clause 22B, Clause 22C, Clause 22E and Clause 22F by 100% of the personal exemption amount, subject to the conditions in Clause 22J, to be effective for applicable exemptions granted for any fiscal year beginning on or after July 1, 2025, or take...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-transact-other-business-as-may-legally-come-before.md">Article 29: TRANSACT OTHER BUSINESS AS MAY LEGALLY COME BEFORE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SAID MEETING Page 32 of 40 Page 33 of 40 Page 34 of 40 Page 35 of 40 Page 36 of 40 Page 37 of 40 Page 38 of 40 Page 39 of 40 Town of Rehoboth PRESORTED STANDARD Rehoboth, Massachusetts 02769 U.S. Postage Paid Attleboro, MA Permit No. PI210 Important Official Notice of: June 3, 2025 Annual Town Meeting BOX HOLDER Rehoboth, Massachusetts 02769 Please bring this Warrant with you to the Annual Town Meeting Francis Farm Museum Building 27 Francis Farm Road Rehoboth, MA 02769 Tuesday, June 3,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-eddca8eb4a">
+  <h3>WARRANT FOR ANNUAL TOWN MEETING – JUNE 3, 2025</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2025-06-03-annual/sources/warrant-eddca8eb4a.pdf">local</a> | <a href="../../meetings/2025-06-03-annual/working/extracted-text/warrant-eddca8eb4a.txt">text</a> | <a href="https://www.rehobothma.gov/sites/g/files/vyhlif4911/f/uploads/rehoboth_june_3_2025_warrant_da_final_copy_5-13-2025-_to_printer.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
