@@ -13,6 +13,7 @@ Start with [plugin setup and commands](plugins/moderator-toolkit/README.md), [wo
 ## Find a town and its meeting records
 
 - [Statewide source index](data/sources/massachusetts-town-meetings/README.md) lists all 292 Town Meeting municipalities, links to identified official publication pages and municipal sites, and records where committee reports were found.
+- [Public meeting availability](data/sources/massachusetts-town-meetings/meeting-availability.md) shows how many meetings could be identified in each town’s public listings and the earliest and latest dates found.
 - [Statewide meeting cache](data/towns/README.md) lists the dated meeting workspaces and reports available in this checkout. Each folder includes a manifest, original documents, extracted text, moderator briefs where article headings were recovered, and a report. The [cache method](docs/statewide-meeting-cache.md) explains how sources were selected and what remains unresolved.
 
 ## Plugin skills and examples

@@ -14,6 +14,8 @@ Municipal sites were searched for standing Town Meeting pages, clerk archives, i
 
 The table records locations observed during research, including historical examples. It does not inventory every meeting or verify that every file linked by a town is available and current. Some servers reject automated retrieval, and search indexes can retain old URLs. An unresolved field means the research did not establish a reliable publication link. Coverage counts describe links located during this research.
 
+The [public meeting availability inventory](meeting-availability.md) reports how many distinct meeting records could be identified for each town and how far back the dated listings go.
+
 For additional historical follow-up, the State Library preserves municipal annual reports. Some reports include clerk proceedings or committee recommendations. Inspect the report contents before citing an outcome or a recommendation from it. [State Library annual report holdings](https://www.mass.gov/info-details/massachusetts-state-and-local-resources-in-the-state-library)
 
 ## Structured fields

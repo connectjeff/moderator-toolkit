@@ -2,6 +2,8 @@
 
 The [town cache index](../data/towns/README.md) lists the workspaces that can be used immediately and shows towns with partial or unresolved coverage. The [statewide source index](../data/sources/massachusetts-town-meetings/README.md) remains the starting point for finding updates.
 
+The [public meeting availability inventory](../data/sources/massachusetts-town-meetings/meeting-availability.md) gives per-town counts and date ranges for records identified in public listings.
+
 ## Selection and source provenance
 
 The December 5, 2026 bootstrap searched the municipal publication pages, warrant archives, committee libraries, and official indexed documents for each of the 292 towns. It selected up to two of the most recent identifiable meeting instances with a downloadable warrant or Finance, Advisory, Appropriation, or Warrant Committee report. Annual and special meetings can count separately on the same date. A warrant by itself qualifies. A report is associated with a warrant only when meeting evidence supports the match. Some towns publish committee recommendations within the warrant packet.
