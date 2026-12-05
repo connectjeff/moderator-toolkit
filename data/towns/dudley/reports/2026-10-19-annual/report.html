@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-19 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-19 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Dudley, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.dudleyma.gov/AgendaCenter">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up an 8-article warrant at 2026-10-19 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 2, (Board of Selectmen) - FY 2027 Supplemental BUDGET To see if the Town will, Article 5, (Board of Selectmen) - DEPOSIT INTO STABILIZATION FUNDS - To see if the, and Article 6, (Water/Sewer Commissioners) - PFAS WATER TREATMENT PLANT.</p>
+<p>The warrant also includes zoning and land use, led by Article 7, (Planning BoardϽϙ– ACCESSORY DWELLING UNIT (ADU) BYLAW - To see if the and Article 8, (Planning BoardϽϙ– ACCESSORY DWELLING UNIT (ADU) BYLAW - To see if the. The warrant also includes governance, bylaws, and committees, led by Article 1, (Board of Selectmen) - HEAR COMMITTEE RECOMMENDATIONS To see if the.</p>
+<p>The report includes parsed final-action records for 4 articles, making it useful for reviewing how the meeting unfolded as well as for preparation.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>8</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>4</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-01-board-of-selectmen-hear-committee-recommendations-to-see-if-the.md">1</a></td><td>(Board of Selectmen) - HEAR COMMITTEE RECOMMENDATIONS To see if the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-board-of-selectmen-fy-2027-supplemental-budget-to-see-if-the-town-will.md">2</a></td><td>(Board of Selectmen) - FY 2027 Supplemental BUDGET To see if the Town will</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-03-board-of-assessors-cyclical-inspections-to-see-if-the-town-will.md">3</a></td><td>(Board of Assessors) - CYCLICAL INSPECTIONS - To see if the Town will</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-04-board-of-assessors-fund-revaluation-services-for-real-estate-and.md">4</a></td><td>(Board of Assessors) FUND REVALUATION SERVICES FOR REAL ESTATE AND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-05-board-of-selectmen-deposit-into-stabilization-funds-to-see-if-the.md">5</a></td><td>(Board of Selectmen) - DEPOSIT INTO STABILIZATION FUNDS - To see if the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-06-water-sewer-commissioners-pfas-water-treatment-plant.md">6</a></td><td>(Water/Sewer Commissioners) - PFAS WATER TREATMENT PLANT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-07-planning-board-accessory-dwelling-unit-adu-bylaw-to-see-if-the.md">7</a></td><td>(Planning BoardϽϙ– ACCESSORY DWELLING UNIT (ADU) BYLAW - To see if the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-planning-board-accessory-dwelling-unit-adu-bylaw-to-see-if-the.md">8</a></td><td>(Planning BoardϽϙ– ACCESSORY DWELLING UNIT (ADU) BYLAW - To see if the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-board-of-selectmen-hear-committee-recommendations-to-see-if-the.md">Article 1: (Board of Selectmen) - HEAR COMMITTEE RECOMMENDATIONS To see if the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> ĺſĲϙſĖīīϙŽĺťôϙťĺϙhear and act on the recommendations of the Board of Selectmen and the &gt;ĖĲÍĲèôϠϙŕŕŘĺŕŘĖÍťĖĺĲϙÍĲîϙîŽĖŜĺŘƅϙ ĺııĖťťôô, ĺŘϙťÍħôϙÍĲƅϙĺťēôŘϙÍèťĖĺĲϙŘôīÍťĖŽôϙťēôŘôťĺϟϙ FAA Recommended Action: Approve Article 1 as printed in the Warrant. Majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: Jon Ruda, Town Administrator, said that it will not save the town any money, but it will allow for town hall employees to focus on uninterrupted work, which is necessary due to positions being cut as the override was defeated.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-board-of-selectmen-fy-2027-supplemental-budget-to-see-if-the-town-will.md">Article 2: (Board of Selectmen) - FY 2027 Supplemental BUDGET To see if the Town will</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> ŽĺťôϙťĺϙîôťôŘıĖĲôϙťēôϙŜŪıŜϙĺċϙıĺĲôƅϙťēôϙĺſĲϙſĖīīϙŘÍĖŜôϙÍĲîϙÍŕŕŘĺŕŘĖÍťôϠϙæĺŘŘĺſϠϙĺŘϙ ťŘÍĲŜċôŘϙċŘĺıϙÍŽÍĖīÍæīôϙċŪĲîŜϙťĺϙîôċŘÍƅϙťēôϙèēÍŘČôŜϙÍĲîϙôƄŕôĲŜôŜϙĺċϙťēôϙĺſĲϙÍĲîϙŕŘĺŽĖîôϙ ċĺŘϙÍϙŘôŜôŘŽôϙċŪĲîϙϼŜϽϠϙîôťôŘıĖĲĖĲČϙťēôϙèĺıŕôĲŜÍťĖĺĲϙċĺŘϙôīôèťôîϙĺƯĖèôŜϙÍĲîϙĖĲèīŪîĖĲČϙîôæťϙ ÍĲîϙĖĲťôŘôŜťϙċĺŘϙťēôϙƱŜèÍīϙƅôÍŘϙæôČĖĲĲĖĲČϙĺĲϙVŪīƅϙ͐Ϡϙ͑͏͑6ϠϙĺŘϙťÍħôϙÍĲƅϙĺťēôŘϙÍèťĖĺĲϙŘôīÍťĖŽôϙ thereto. TOWN OF DUDLEY Contingent Supplemental BUDGET - FISCAL 2027 Supplemental Source 10/19/2026 . 5/18/2026 Budget of Adjusted...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-board-of-assessors-cyclical-inspections-to-see-if-the-town-will.md">Article 3: (Board of Assessors) - CYCLICAL INSPECTIONS - To see if the Town will</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ŽĺťôϙťĺϙŘÍĖŜôϙÍĲîϙÍŕŕŘĺŕŘĖÍťôϠϙæĺŘŘĺſϠϙĺŘϙťŘÍĲŜċôŘϙċŘĺıϙÍŽÍĖīÍæīôϙċŪĲîŜϙÍϙŜŪıϙĺċϙ Twenty-iĲôϙēĺŪŜÍĲîϙ&quot;ĺīīÍŘŜϙÍĲîϙ¾ôŘĺϙ ôĲťŜϙϼщϙ͑͐Ϡ͏͏͏ϟ͏͏Ͻ or other sum to fund the èĺŜťϙĺċϙťēôϙèƅèīĖèÍīϙĖĲŜŕôèťĖĺĲŜϙĺċϙÍīīϙŕŘĺŕôŘťĖôŜϙĖĲϙťĺſĲϙťēÍťϙēÍŽôϙĲĺťϙæôôĲϙĖĲŜŕôèťôîϙ ĖĲϙťēôϙŕÍŜťϙťôĲϙϼ͐͏ϽϙƅôÍŘŜϙċĺŘϙ&gt;´͑͏͑7 as required by the Commonwealth’s Department ĺċϙôŽôĲŪô, ĺŘϙťÍħôϙÍĲƅϙĺťēôŘϙÍèťĖĺĲϙŘôīÍťĖŽôϙťēôŘôťĺϟ FAA Recommended Action: Approve Article 3 as printed in the Warrant. Majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-board-of-assessors-fund-revaluation-services-for-real-estate-and.md">Article 4: (Board of Assessors) FUND REVALUATION SERVICES FOR REAL ESTATE AND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PERSONAL PROPERTY – ĺϙŜôôϙĖċϙťēôϙĺſĲϙſĖīīϙŽĺťôϙťĺϙŘÍĖŜôϙÍĲîϙÍŕŕŘĺŕŘĖÍťôϠϙæĺŘŘĺſϠϙĺŘϙ ťŘÍĲŜċôŘϙċŘĺıϙÍŽÍĖīÍæīôϙċŪĲîŜϙÍϙŜŪıϙĺċϙſôīŽôϙēĺŪŜÍĲîϙ&quot;ĺīīÍŘŜϙÍĲîϙ¾ôŘĺϙ ôĲťŜϙ ϼщ͐͑Ϡ͏͏͏ϟ͏͏ϽϙťĺϙċŪĲîϙťēôϙèĺŜťϙĺċϙťēôϙŘô-certification of real estate and personal property ŽÍīŪôŜϙċĺŘϙ&gt;´͑͏͑͗ϙÍŜϙŘôŗŪĖŘôîϙæƅϙťēôϙ ĺııĺĲſôÍīťēЍŜϙ&quot;ôŕÍŘťıôĲťϙĺċϙôŽôĲŪô, or take any ÍèťĖĺĲϙŘôīÍťĖŽôϙťēôŘôťĺϟ FAA Recommended Action: Approve Article 4 as printed in the Warrant. Majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-board-of-selectmen-deposit-into-stabilization-funds-to-see-if-the.md">Article 5: (Board of Selectmen) - DEPOSIT INTO STABILIZATION FUNDS - To see if the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ĺſĲϙſĖīīϙŽĺťôϙťĺϙťŘÍĲŜċôŘϙċŘĺıϙ&gt;Řôôϙ ÍŜēϙťēôϙÍıĺŪĲťϙĺċϙTwo Hundred (īôŽôĲ Thousand, One Hundred ôŽôĲťƅ-Three &quot;ĺīīÍŘŜϙÍĲîϙ¾ôŘĺϙ ôĲťŜϙϼщ211,173ϟ͏͏ϽϠϙÍĲîϙťĺϙîôŕĺŜĖťϙťēôϙ amount of Eighty ēĺŪŜÍĲîϙ&quot;ĺīīÍŘŜϙÍĲîϙ¾ôŘĺϙ ôĲťŜϙϼщ80,000ϟ͏͏ϽϙĖĲťĺϙťēôϙ ÍŕĖťÍīϙ IıŕŘĺŽôıôĲťϙťÍæĖīĖƏÍťĖĺĲϙ&gt;ŪĲîϙÍĲîϙťēôϙÍıĺŪĲťϙĺċϙOne Hundred Thirty-One Thousand, One Hundred ôŽôĲťƅ-Three &quot;ĺīīÍŘŜϙÍĲîϙ¾ôŘĺϙ ôĲťŜϙϼщ131,173ϟ͏͏ϽϙĖĲťĺϙťēôϙťÍæĖīĖƏÍťĖĺĲϙ &gt;ŪĲîϠϙĺŘϙťÍħôϙÍĲƅϙĺťēôŘϙÍèťĖĺĲϙŘôīÍťĖŽôϙťēôŘôťĺϟ FAA Recommended Action:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-water-sewer-commissioners-pfas-water-treatment-plant.md">Article 6: (Water/Sewer Commissioners) - PFAS WATER TREATMENT PLANT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> GRANULAR ACTIVATED CARBON MEDIA REPLACEMENT - ĺϙŜôôϙĖċϙťēôϙĺſĲϙſĖīīϙŽĺťôϙťĺϙ transfer &gt;ĖŽôϙFŪĲîŘôîϙThousand Dollars and Zero Cents ϼщ͔͏͏Ϡ͏͏͏.00Ͻ from Water Enterprise retained earnings Acct # 0061-000-͔͒͘͏-0000, to Water GAC budget line-item Acct# 0061-͓͔͏-͔͔͏͏-0000 for the purpose of funding design and construction of PFAS ®ÍťôŘϙŘôÍťıôĲťϙīÍĲťϙ@ŘÍĲŪīÍŘϙèťĖŽÍťôîϙ ÍŘæĺĲϙϼ@ ϽϙaôîĖÍϙôŕīÍèôıôĲťϠϙĖncluding...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Other articles in this meeting have parsed final actions, but this article does not.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-planning-board-accessory-dwelling-unit-adu-bylaw-to-see-if-the.md">Article 7: (Planning BoardϽϙ– ACCESSORY DWELLING UNIT (ADU) BYLAW - To see if the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> Town will ŽĺťôϙťĺϙÍèèôŕťϙťēôϙċĺīīĺſĖĲČϙƏĺĲĖĲČϙæƅīÍſϙťĺϙSection III SPECIAL USE REGULATIONS of the Town of Dudley Zoning Bylaws as follows: FAA Recommended Action: Defer Article 7 to Planning Board. 2/3 vote. Section 3.16.00 Accessory Dwelling Unit Bylaw 3.16.01. Purpose ēôϙŕŪŘŕĺŜôϙĺċϙťēĖŜϙôèťĖĺĲϙ͒ϟ͕͐ϟ͏͏ϙĖŜϙťĺϙÍīīĺſϙċĺŘϙèèôŜŜĺŘƅϙ&quot;ſôīīĖĲČϙĲĖťŜϙϼ&quot;ŜϽϠϙÍŜϙ îôƱĲôîϙŪĲîôŘϙaϟ@ϟ[ϟϙèϟϙ͓͏ϠϙЯ͐ϠϙťĺϙæôϙæŪĖīťϙÍŜ-of-right in Single-Family Residential Zoning...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: Motion to approved article 7 as printed, was defeated by Majority vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-planning-board-accessory-dwelling-unit-adu-bylaw-to-see-if-the.md">Article 8: (Planning BoardϽϙ– ACCESSORY DWELLING UNIT (ADU) BYLAW - To see if the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> ĺſĲϙſĖīīϙŽĺťôϙťĺϙamend Section II (ϙi&gt;ϙ&quot;(bI´ϙ(I Iib, Section IV GENERAL REGULATIONS, SECTION VI DEFINITIONS and SECTION «IIϙ&quot;I«(®´ϙ ϙ ϙ of the Town of Dudley Zoning Bylaws ĨŽƌƚŚĞƉƵƌƉŽƐĞŽĨĂĐŚŝĞǀŝŶŐĐŽŵƉůŝĂŶĐĞǁŝƚŚ^ĞĐƟŽŶϯŽĨƚŚĞ ŽŶŝŶŐĐƚ;D͘&#x27;͘&gt;͘Đ͘ϰϬͿ͕ĂƐĂŵĞŶĚĞĚďǇ^ĞĐƟŽŶϴŽĨŚĂƉƚĞƌϭϱϬŽĨƚŚĞĐƚƐŽĨϮϬϮϰ͕ĂŶĚƚŚĞ ƌĞŐƵůĂƟŽŶƐƵŶĚĞƌϳϲϬDZϳϭ͘ϬϬ͗WƌŽƚĞĐƚĞĚhƐĞĐĐĞƐƐŽƌǇǁĞůůŝŶŐhŶŝƚƐ as shown in red for additions and struck through for deletions and follows:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-8958c747d1">
+  <h3>October 19, 2026, Town Meeting Warrant/Agenda for October 19, 2026. Minutes</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-19-annual/sources/minutes-or-actions-8958c747d1.pdf">local</a> | <a href="../../meetings/2026-10-19-annual/working/extracted-text/minutes-or-actions-8958c747d1.txt">text</a> | <a href="https://www.dudleyma.gov/AgendaCenter/ViewFile/Minutes/_10192026-446">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-c55e12eea0">
+  <h3>Town Meeting Warrant/Agenda for October 19, 2026</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-19-annual/sources/warrant-c55e12eea0.pdf">local</a> | <a href="../../meetings/2026-10-19-annual/working/extracted-text/warrant-c55e12eea0.txt">text</a> | <a href="https://www.dudleyma.gov/AgendaCenter/ViewFile/Agenda/_10192026-446">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 7. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-06-02 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-06-02 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Concord, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://concordma.gov/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 42-article warrant at 2025-06-02 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3, Article 3, Article 5, Article 5, and Article 6, Article 6.</p>
+<p>The warrant also includes zoning and land use, led by Article 31, Article 31, Article 35, Article 35, and Article 36, Article 36. The warrant also includes community preservation and public facilities, led by Article 4, Article 4, Article 25, Article 25, and Article 27, Article 27.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>42</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-article-1.md">1</a></td><td>Article 1</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-article-2.md">2</a></td><td>Article 2</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-article-3.md">3</a></td><td>Article 3</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-article-4.md">4</a></td><td>Article 4</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-article-5.md">5</a></td><td>Article 5</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-article-6.md">6</a></td><td>Article 6</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-of-the-2024-annual-town-meeting-town-budget-or-take-any-other-action-relative-thereto.md">8</a></td><td>of the 2024 Annual Town Meeting, Town Budget; or take any other action relative thereto.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-cms-stabilization-fund-and.md">24</a></td><td>CMS Stabilization Fund, and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-article-25.md">25</a></td><td>Article 25</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-article-26.md">26</a></td><td>Article 26</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-article-27.md">27</a></td><td>Article 27</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-article-28.md">28</a></td><td>Article 28</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-article-29.md">29</a></td><td>Article 29</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-article-30.md">30</a></td><td>Article 30</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-article-31.md">31</a></td><td>Article 31</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-article-32.md">32</a></td><td>Article 32</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-article-33.md">33</a></td><td>Article 33</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-article-34.md">34</a></td><td>Article 34</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-article-35.md">35</a></td><td>Article 35</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-article-36.md">36</a></td><td>Article 36</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-article-37.md">37</a></td><td>Article 37</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-article-38.md">38</a></td><td>Article 38</td><td>a Non-profit entity in which at least seventy-five percent (75%) of the units will</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-39-article-39.md">39</a></td><td>Article 39</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-40-article-40.md">40</a></td><td>Article 40</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-41-article-41.md">41</a></td><td>Article 41</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-42-article-42.md">42</a></td><td>Article 42</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-43-article-43.md">43</a></td><td>Article 43</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-44-article-44.md">44</a></td><td>Article 44</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-45-article-45.md">45</a></td><td>Article 45</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-46-article-46.md">46</a></td><td>Article 46</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-47-article-47.md">47</a></td><td>Article 47</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-48-article-48.md">48</a></td><td>Article 48</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-49-article-49.md">49</a></td><td>Article 49</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-50-article-50.md">50</a></td><td>Article 50</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-51-article-51.md">51</a></td><td>Article 51</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-52-article-52.md">52</a></td><td>Article 52</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-53-article-53.md">53</a></td><td>Article 53</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-54-article-54.md">54</a></td><td>Article 54</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-55-article-55.md">55</a></td><td>Article 55</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-56-article-56.md">56</a></td><td>Article 56</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-57-article-57.md">57</a></td><td>Article 57</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-58-article-58.md">58</a></td><td>Article 58</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-article-1.md">Article 1: Article 1</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To choose all necessary Town Officers and Committees. HEAR REPORTS Consent Calendar</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-article-2.md">Article 2: Article 2</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear and receive the reports of Town Officers and Committees. MEETING PROCEDURE Consent Calendar</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-article-3.md">Article 3: Article 3</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will adopt a rule of the meeting governing requirements on Motions and amendments to Motions made at this meeting under Articles concerned with expenditures in order to assure compliance with the requirements of Mass. Gen. Laws c. 59, § 21C (generally referred to as &quot;Proposition 2½&quot;); or take any other action relative thereto. The motion under this article, which will be printed in the Town Meeting Briefing Book to be mailed to all households, will require that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-article-4.md">Article 4: Article 4</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will ratify the Personnel Board’s actions to amend the Classification and Compensation Plan as follows; or take any other action relative thereto: 1. Update the title: “Senior Services Director” to “Council on Aging Director” effective January 10, 2024. 2. Add the title of “Swim Aide” to Miscellaneous Compensation Schedule 7-2 effective February 21, 2024. 3. Merge the Recreation Miscellaneous Compensation Schedule (7-2) with the Human Services Miscellaneous...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-article-5.md">Article 5: Article 5</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend the existing Classification and Compensation Plan for regular-status Town positions by adopting the following schedules to become effective February 12, 2025, or take any other action relative thereto: CLASSIFICATION AND COMPENSATION PLAN Revision Date: February 12, 2025 Hourly rates control calculations; Annual rates illustrate base compensation at 40 hours per week for 52 weeks. Base Pay Rates Grade Classification Title Minimum Mid-Point Maximum 18...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-article-6.md">Article 6: Article 6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend appropriations made under</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-of-the-2024-annual-town-meeting-town-budget-or-take-any-other-action-relative-thereto.md">Article 8: of the 2024 Annual Town Meeting, Town Budget; or take any other action relative thereto.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> The Town’s FY24 budget was appropriated in fourteen (14) distinct line items. Adjustments to these line- item totals may only be made through subsequent Town Meeting action or at the end of the fiscal year with the approval of the Select Board and Finance Committee, under the authority granted in Mass. Gen. Laws Ch. 44, § 33B. This article seeks approval to make certain line-item adjustments to rebalance the budget to account for actual spending, while maintaining the total appropriation of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-cms-stabilization-fund-and.md">Article 24: CMS Stabilization Fund, and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> transfer the following amounts: • $285,443 from the Cemetery Fund; • $319,272 from the Sewer Fund; • $925,930 from the Water Fund; • $662,446 from the Light Fund; • $147,536 from the Solid Waste Fund; • $60,003 from the Swim &amp; Fitness Fund; • $37,214 from the Telecom Fund; • $1,606 from PEG Access Fund; • $1,650,000 from the Pension Reserve Fund; • $142,161 from the Recreation Fund; • $4,500 from the Transportation Network Fund; and for a total appropriation under Article 7 of $63,630,061,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-article-25.md">Article 25: Article 25</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine if the Town will authorize the transfer of care, custody, management, and control of three parcels of land known collectively as the “Peabody School Properties” and comprised of 1231 Old Marlboro Road (Parcel ID 3000), 78 Old Pickard Road (Parcel ID 2999), and 68B Powder Mill Road (Parcel ID 2991-7), to the Select Board, and to further authorize a transfer from Free Cash, in the amount of $100,000, or any other amount, to be expended under the direction of the Town Manager to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-article-26.md">Article 26: Article 26</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend the Leasing of Land Bylaw as follows; or take any other action relative thereto (changes shown in bold italics or strikeout for clarity purposes only): LEASING OF LAND BY SELECT BOARD AND TOWN MANAGER A. The Town Manager is authorized to solicit, award and enter into lease or license agreements for the use of land owned by the Town for a period of up to thirty (30) ten (10) years, inclusive of any renewal, extension or option provision, subject to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-article-27.md">Article 27: Article 27</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize the Select Board to petition the General Court for special legislation substantially in the form below and to authorize the Select Board to approve amendments to said legislation by the General Court before its enactment that are within the general objectives of this Article; or take any other action relative thereto: “An Act Authorizing Remote Participation at Town Meetings and Special Town Meetings in the Town of Concord” SECTION 1....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-article-28.md">Article 28: Article 28</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will reauthorize and request the Select Board to petition the General Court substantially in the form below for Home Rule Legislation to elect Town offices using Ranked Choice Voting or any other action relative thereto. AN ACT RELATIVE TO RANKED CHOICE VOTING IN THE TOWN OF CONCORD SECTION 1. RANKED CHOICE VOTING (a) The terms below shall have the following meanings in this section. “Batch elimination” is the simultaneous defeat of multiple candidates for whom...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-article-29.md">Article 29: Article 29</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will raise and appropriate or transfer from available funds a sum to be expended under the direction of the Town Manager, for the purpose of evaluating the feasibility of acquiring the property located at 2229 Main Street, Concord, MA; or take any other action relative thereto. This article seeks funding to evaluate the feasibility of the Town acquiring 2229 Main Street, the former NMI/Starmet site. The Town has been considering the feasibility of acquiring the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-article-30.md">Article 30: Article 30</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize the Select Board to grant or deed an easement, on terms and conditions acceptable to the Select Board, over a parcel of land owned by the Town at 835-923 Old Marlboro Road, for the purposes of providing and maintaining an easement for telecommunications services to Verizon New England Inc, and its successors and assigns; or take any other action relative thereto. This article would authorize the Select Board to formalize an easement for Verizon to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-article-31.md">Article 31: Article 31</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To authorize the Select Board, until July 1, 2026, to acquire on behalf of the Town easements for the following purposes: roads, sidewalks, vehicular, bicycle or pedestrian access or passage, water, drainage, sewer, fiber-optic cable, electricity and other utilities, where such easements are acquired at no cost to the Town and are required pursuant to a land use permit, site plan review, agreement for utility or drainage, agreement for construction, use, operation and maintenance of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-article-32.md">Article 32: Article 32</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will raise and appropriate, transfer from available funds, or authorize the Town Treasurer, with the approval of the Select Board, to borrow by the issuance of bonds or notes under the provisions of Mass. Gen. Laws c. 44, or any other authority, the sum of $350,000, or any other sum, for the purpose of making temporary repairs pursuant to the Town’s Private Ways in White Pond Watershed: Temporary Repairs Bylaw for the purpose of mitigating regular flooding...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-article-33.md">Article 33: Article 33</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will raise and appropriate or transfer from available funds a sum of money to be expended under the direction of the Town Manager, for the purpose of evaluating the feasibility of acquiring the existing MCI Concord Wastewater Treatment Plant or for general planning purposes associated with the MCI Concord; or take any other action relative thereto. In January of 2024, the Governor&#x27;s proposed FY25 Budget Plan indicated the Commonwealth was planning to close the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-article-34.md">Article 34: Article 34</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will appropriate the amount required for the total expenses of the Stormwater Enterprise Fund for the fiscal year ending June 30, 2026 for the operation of the Stormwater System, in accordance with Mass. Gen. Laws c. 44, § 53F½, to be expended under the direction of the Town Manager; or take any other action relative thereto. The FY26 Stormwater Enterprise Fund Budget will be submitted by the Town Manager and reviewed at a public hearing of the Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-article-35.md">Article 35: Article 35</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will vote to urge the Town Manager in consultation with the Public Works Commission and Historic Districts Commission, to take action to remedy the inundation of stormwater runoff impacting Louisa May Alcott’s Orchard House resulting from changes to the grading and slope of Alcott Road in 2018. Louisa May Alcott&#x27;s Orchard House had no stormwater runoff issues until the reconstruction of Alcott Road altered its slope. Instead of directing runoff to the stormwater...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-article-36.md">Article 36: Article 36</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize the Select Board to petition the General Court for special legislation substantially in the form below: That notwithstanding Chapter 132B of the General Laws or any other general or special law to the contrary, the Town of Concord may by ordinance prohibit the application of second- generation anticoagulant rodenticides within the Town of Concord, including application of such pesticides by licensed commercial applicators as defined in 333 C.M.R....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-article-37.md">Article 37: Article 37</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend Zoning Bylaw Section 7.7.2.4 Joint parking facilities to (1) replace Section 7.7.2.4 and with a new Section 7.7.2.4 and (2) to amend Section 7.7.2.7 as follows (For Section 7.7.2.7 only, deletions are shown in grey highlight strikeout and changes or additions are shown in grey highlight bold italics for emphasis only. Where only a portion of a section is quoted, other sections shall remain unchanged) or take any other action relative thereto: 7.7.2.4...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-article-38.md">Article 38: Article 38</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>a Non-profit entity in which at least seventy-five percent (75%) of the units will</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend multiple sections of the Zoning Bylaw with corrections of clerical errors, clarifications of language, and housekeeping corrections for items such as spelling, grammar, syntax, and punctuation, as detailed below; or take any other action relative thereto. For emphasis only, deletions are shown in grey highlight strikeout and changes or additions are shown in grey highlight bold italics: here a portion of a section is quoted, other sections shall...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-39">
+  <div class="article-title">
+    <h3><a href="articles/article-39-article-39.md">Article 39: Article 39</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend Section 4.2.2.2 of the Zoning Bylaw (Two-family or additional dwelling unit) so that the following Section read as follows (deletions are shown in grey highlighted strikeout or grey highlighted bold italics for emphasis only; here a portion of a section is quoted, other sections shall remain unchanged); or take any other action relative thereto: 4.2.2.2 For the purpose of providing small additional accessory dwelling units to rent in the Town that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-40">
+  <div class="article-title">
+    <h3><a href="articles/article-40-article-40.md">Article 40: Article 40</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend Section 2.2. Zoning Map – Floodplain Conservancy District (deletions are shown in grey highlight strikeout and changes or additions are shown in grey highlight bold italics for emphasis only. Where a portion of a section is quoted, other sections shall remain unchanged) and the Zoning Map as follows to reflect updates to the Floodplain Conservancy District in accordance with the map on file with the Town Clerk; or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-41">
+  <div class="article-title">
+    <h3><a href="articles/article-41-article-41.md">Article 41: Article 41</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will vote to amend Section 7.8.4.5 of the Zoning Bylaw by deleting the first sentence of said section in its entirety and replacing it with the following: 7.8.4.5 Relief from general requirements: The Board may grant relief from the general requirements contained in subsection 7.8.4.2 or from any location requirements imposed by the “Personal Wireless Communications Facility Overlay District Map, Town of Concord, April 2019 (Scale 1” = 1,000’ consisting of a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-42">
+  <div class="article-title">
+    <h3><a href="articles/article-42-article-42.md">Article 42: Article 42</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend Section 5 of the Sign Bylaw to change the word “additional” to “addition” so that the following Section reads as follows (deletions are shown in grey highlight strikeout or grey highlight bold italics for emphasis only; where a portion of a section is quoted, other sections shall remain unchanged); or take any other action relative thereto: 5. SIGNS ALLOWED IN ALL DISTRICTS The following categories of signs are allowed in all districts under this...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-43">
+  <div class="article-title">
+    <h3><a href="articles/article-43-article-43.md">Article 43: Article 43</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend the Zoning Bylaw, Section 5 and Table II to add a new subsection 5.3.19 Accessory Retail Store to be permitted in all Industrial Districts as follows; or take any other action relative thereto: 5.3.19 Accessory Retail Store: Sale and display of related goods and merchandise on the premises as an accessory use to the principal industrial operation. 5.3 Residential Districts Commercial Districts Accessory Uses CCB B TDB WCB WCV LB MP AA A B C NACB...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-44">
+  <div class="article-title">
+    <h3><a href="articles/article-44-article-44.md">Article 44: Article 44</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend Zoning Bylaw Section 4.2.3 (Combined business/residence) to add a new subsection 4.2.3.5, and Zoning Bylaw Section 7.7 Off-Street Parking, Loading, and Design Standards Table IV Minimum Parking to add the following Footnote 1 to Business Uses (amendment shown in bold italics for emphasis only. Where a portion of a section is quoted, other sections shall remain unchanged); or take any other action relative thereto: Subsection 4.2.3.5 In Commercial...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-45">
+  <div class="article-title">
+    <h3><a href="articles/article-45-article-45.md">Article 45: Article 45</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will amend Zoning Bylaw Section 10.2.3.6 (Density bonus) to delete a category of affordable units that would qualify for a density bonus, so that paragraph (a) of the Section reads as follows (deletions are shown in grey highlighted strikeout and changes in grey highlighted bold italics for emphasis only. Where a portion of a section is quoted, other sections shall remain unchanged); or take any other action relative thereto: 10.2.3.6 Density bonus: Increases...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-46">
+  <div class="article-title">
+    <h3><a href="articles/article-46-article-46.md">Article 46: Article 46</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will vote to amend the Zoning Bylaw and Zoning Map as follows: (1) add to Section 2.1 (Classification of Districts) the Continuing Care Retirement Community Overlay District; (2) add to Section 2.2 (Zoning Map) the Continuing Care Retirement Community Overlay District; and (3) add Section 7.12 Continuing Care Retirement Community Overlay District as follows (deletions are show in strikeout and additions in bold italics for emphasis only); or take any other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-47">
+  <div class="article-title">
+    <h3><a href="articles/article-47-article-47.md">Article 47: Article 47</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will appropriate or reserve from the Concord Community Preservation Fund annual revenues and prior year fund balance in the amounts recommended by the Community Preservation Committee for committee administrative expenses, community preservation projects and other expenses in Fiscal Year 2026, with each item to be considered a separate appropriation, in accordance with Mass. Gen. Laws c. 44B, to be expended under the direction of the Town Manager as follows; or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-48">
+  <div class="article-title">
+    <h3><a href="articles/article-48-article-48.md">Article 48: Article 48</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize the total expenditures for the following revolving funds pursuant to Mass. Gen. Laws c. 44, § 53E ½ for the fiscal year ending June 30, 2026, to be expended in accordance with the Town’s Revolving Fund Bylaw; or take any other action relative thereto. Revolving Fund Annual Spending Limit Ambulance $1,000,000 Regional Housing Services $ 400,000 Road Repair $ 120,000 Senior Services $ 50,000 Tree Preservation $ 50,000 Visitor’s Center &amp; Tourism $...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-49">
+  <div class="article-title">
+    <h3><a href="articles/article-49-article-49.md">Article 49: Article 49</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize that the income from sales of electricity and from servicing and jobbing during the ensuing fiscal year, together with the balance of operating cash in the Light Plant Fund, be expended without further appropriation under the direction and control of the Town Manager for the expenses of the Light Plant for that fiscal year, as defined in Mass. Gen. Laws c. 164, § 57, or for other plant extensions, enlargements, additions, renewals and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-50">
+  <div class="article-title">
+    <h3><a href="articles/article-50-article-50.md">Article 50: Article 50</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize that the income from user fees for solid waste disposal services, associated services, and jobbing services by Concord Public Works during the ensuing fiscal year, together with the balance of operating cash in the Solid Waste Disposal Fund, be expended without further appropriation under the direction and control of the Town manager in accordance with the Motion passed under Article 27 of the 1989 Annual Town Meeting; or take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-51">
+  <div class="article-title">
+    <h3><a href="articles/article-51-article-51.md">Article 51: Article 51</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize that the income from user fees, special service fees and jobbing services by the Water and Sewer Division of Concord Public Works during the ensuing fiscal year, together with the balance of operating cash in the Sewer Fund, be expended without further appropriation under the direction and control of the Town Manager in accordance with the Motion passed under Article 37 of the 1976 Annual Town Meeting; or take any other action relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-52">
+  <div class="article-title">
+    <h3><a href="articles/article-52-article-52.md">Article 52: Article 52</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize that the income from sewer improvement fees during the ensuing fiscal year, together with the balance of operating cash in the Sewer Improvement Fund, be expended without further appropriation under the direction and control of the Town Manager in accordance with the Motion passed under Article 25 of the 1989 Annual Town Meeting and applicable state enabling statutes; or take any other action relative thereto. Pursuant to Article 25 of the 1989...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-53">
+  <div class="article-title">
+    <h3><a href="articles/article-53-article-53.md">Article 53: Article 53</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize that the income from user fees, special service fees, and jobbing services by the Water and Sewer Division of Concord Public Works during the ensuing fiscal year, together with the balance of operating cash in the Water Fund, be expended without further appropriation under the direction and control of the Town Manager in accordance with the Motion passed under Article 38 of the 1974 Annual Town Meeting; or take any other action relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-54">
+  <div class="article-title">
+    <h3><a href="articles/article-54-article-54.md">Article 54: Article 54</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will appropriate the amount required for the total expenses of the PEG Access and Cable-Related Fund, to be expended during the fiscal year ending June 30, 2026 under the direction of the Town Manager for necessary and expedient cable-related purposes, consistent with the Town’s license agreement with Comcast; or take any other action relative thereto. The FY2026 PEG Access &amp; Cable-Related Fund Budget will be submitted by the Town Manager and reviewed at a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-55">
+  <div class="article-title">
+    <h3><a href="articles/article-55-article-55.md">Article 55: Article 55</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will appropriate the amount required for the total expenses of the Community Pool Enterprise Fund for the fiscal year ending June 30, 2026 for the operation of the Community Pool, in accordance with Mass. Gen. Laws c. 44, § 53F ½, to be expended under the direction of the Town Manager; or take any other action relative thereto. The FY26 Beede Swim and Fitness Center Enterprise Fund Budget will be submitted by the Town Manager and reviewed at a public hearing of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-56">
+  <div class="article-title">
+    <h3><a href="articles/article-56-article-56.md">Article 56: Article 56</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will vote to appropriate the sum of $60,000, or any other sum, from Parking Meter Receipts to fund expenses related to removal of the parking meters, and further, that the balance of the fund be released for transfer or re- appropriation; or take any other action relative thereto. This fund will be closed out and $60,000 will be used for the removal of parking meters in Town, with the balance to be used to offset Tier 1 Capital Improvement plan projects. Article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-57">
+  <div class="article-title">
+    <h3><a href="articles/article-57-article-57.md">Article 57: Article 57</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will raise and appropriate, or transfer from available funds, a sum of money to pay the unpaid bills of prior fiscal years or take any other action relative thereto. If there are unpaid bills of a prior fiscal year, State Law requires that such bills be presented to the Town Meeting. There are two known unpaid bills as of the date of publication. Article Sponsor Chief Financial Officer Article Motion Mr. Dahlberg moves that the Town vote transfer from available...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-58">
+  <div class="article-title">
+    <h3><a href="articles/article-58-article-58.md">Article 58: Article 58</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will rescind any unused borrowing authorizations or take any other action relative thereto. If needed, this article would authorize the rescission of debt authorizations made in prior years that are no longer needed. Any borrowing authorizations identified as no longer necessary will be presented to Town Meeting. Article Sponsor Chief Financial Officer Article Motion No motion anticipated Article Webpage https://concordma.gov/3965/Article-58---Debt-Rescission...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-3383e5018a">
+  <h3>BRING THIS BOOK TO TOWN MEETING!</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2025-06-02-annual/sources/warrant-3383e5018a.pdf">local</a> | <a href="../../meetings/2025-06-02-annual/working/extracted-text/warrant-3383e5018a.txt">text</a> | <a href="https://concordma.gov/DocumentCenter/View/55410/2025-Annual-Town-Meeting-Briefing-Book---Online-Version">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

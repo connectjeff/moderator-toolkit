@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-03-14 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-03-14 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Duxbury, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="http://www.town.duxbury.ma.us/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 33-article warrant at 2026-03-14 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, ELECTION OF OFFICERS, ETC., Article 4, FUNDING OF SALARIES, and Article 5A, OPERATING BUDGET.</p>
+<p>The warrant also includes zoning and land use, led by Article 12, ALDEN SCHOOL FEASIBILITY STUDY, Article 18, AMEND TOWN OF DUXBURY PROTECTIVE BYLAW (ZONING BYLAW) -, and Article 20, PROPOSED ADDITION TO THE POWDER POINT LOCAL HISTORIC. The warrant also includes community preservation and public facilities, led by Article 16, PROPOSED AMENDMENT TO THE GENERAL BYLAWS - SECTION 6.6 –, Article 24, CPC: ALLOCATIONS, and Article 25, CPC: ELLISON PLAYGROUND SURFACING.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>33</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-election-of-officers-etc.md">1</a></td><td>ELECTION OF OFFICERS, ETC.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-acceptance-of-reports-in-the-annual-town-report.md">2</a></td><td>ACCEPTANCE OF REPORTS IN THE ANNUAL TOWN REPORT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-compensation-of-elected-officials.md">3</a></td><td>COMPENSATION OF ELECTED OFFICIALS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-funding-of-salaries.md">4</a></td><td>FUNDING OF SALARIES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-5A-operating-budget.md">5A</a></td><td>OPERATING BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-5B-contingency-budget.md">5B</a></td><td>CONTINGENCY BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-capital-budget.md">6</a></td><td>CAPITAL BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-small-equipment-and-minor-services.md">7</a></td><td>SMALL EQUIPMENT AND MINOR SERVICES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-union-contracts.md">8</a></td><td>UNION CONTRACTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-electronic-balloting.md">9</a></td><td>ELECTRONIC BALLOTING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-duxbury-beach-lease.md">10</a></td><td>DUXBURY BEACH LEASE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fourth-of-july-celebration.md">11</a></td><td>FOURTH OF JULY CELEBRATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-alden-school-feasibility-study.md">12</a></td><td>ALDEN SCHOOL FEASIBILITY STUDY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-grant-utility-easements-on-town-property-for-the-purpose.md">13</a></td><td>GRANT UTILITY EASEMENTS ON TOWN PROPERTY FOR THE PURPOSE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-dog-license-fees.md">14</a></td><td>DOG LICENSE FEES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-proposed-amendment-to-the-general-by-laws-section-7-1.md">15</a></td><td>PROPOSED AMENDMENT TO THE GENERAL BY-LAWS - SECTION 7.1 –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-proposed-amendment-to-the-general-bylaws-section-6-6.md">16</a></td><td>PROPOSED AMENDMENT TO THE GENERAL BYLAWS - SECTION 6.6 –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-proposed-cemetery-development.md">17</a></td><td>PROPOSED CEMETERY DEVELOPMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-amend-town-of-duxbury-protective-bylaw-zoning-bylaw.md">18</a></td><td>AMEND TOWN OF DUXBURY PROTECTIVE BYLAW (ZONING BYLAW) -</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-funding-for-the-design-engineering-permitting-and-bid-for.md">19</a></td><td>FUNDING FOR THE DESIGN, ENGINEERING, PERMITTING AND BID FOR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-proposed-addition-to-the-powder-point-local-historic.md">20</a></td><td>PROPOSED ADDITION TO THE POWDER POINT LOCAL HISTORIC</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-citizen-s-petition-proposed-speed-limit-reduction-on.md">21</a></td><td>CITIZEN’S PETITION - PROPOSED SPEED LIMIT REDUCTION ON</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-proposed-moratorium-on-construction-of-new-nuclear.md">22</a></td><td>PROPOSED MORATORIUM ON CONSTRUCTION OF NEW NUCLEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-cpc-operating-fund.md">23</a></td><td>CPC: OPERATING FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-cpc-allocations.md">24</a></td><td>CPC: ALLOCATIONS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-cpc-ellison-playground-surfacing.md">25</a></td><td>CPC: ELLISON PLAYGROUND SURFACING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-cpc-king-caesar-house-hand-blocked-mural-restoration.md">26</a></td><td>CPC: KING CAESAR HOUSE - HAND-BLOCKED MURAL RESTORATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-cpc-affordable-housing-trust-administrative-funding.md">27</a></td><td>CPC: AFFORDABLE HOUSING TRUST ADMINISTRATIVE FUNDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-cpc-dcf-and-brooks-athletic-fields-investigation-testing.md">28</a></td><td>CPC: DCF AND BROOKS ATHLETIC FIELDS INVESTIGATION, TESTING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-cpc-delorenzo-farm-barn-construction.md">29</a></td><td>CPC: DELORENZO FARM BARN CONSTRUCTION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-cpc-bay-farm-accessibility-trail-benches-and-parking.md">30</a></td><td>CPC: BAY FARM ACCESSIBILITY TRAIL, BENCHES, AND PARKING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-cpc-polly-s-pond-restoration.md">31</a></td><td>CPC: POLLY’S POND RESTORATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-cpc-shipyard-lane-beach.md">32</a></td><td>CPC: SHIPYARD LANE BEACH</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-election-of-officers-etc.md">Article 1: ELECTION OF OFFICERS, ETC.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To bring in their votes for the following offices: Two SELECTBOARD MEMBERS for a term of three (3) years One BOARD OF ASSESSOR MEMBER for a term of three (3) years Two SCHOOL COMMITTEE MEMBERS for a term of three (3) years One PLANNING BOARD MEMBER for a term of five (5) years One PLANNING BOARD MEMBER for an unexpired term of two (2) years Two BOARD OF LIBRARY TRUSTEES MEMBERS for a term of three (3) years One DUXBURY HOUSING AUTHORITY MEMBER for a term of five (5) years ; and on the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-acceptance-of-reports-in-the-annual-town-report.md">Article 2: ACCEPTANCE OF REPORTS IN THE ANNUAL TOWN REPORT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will accept the reports of Town Officials, Boards, Committees, and Commissions, as printed in the Annual Town Report, or take any other action relative thereto. Proposed by the Selectboard Explanation: The purpose of this article is to vote on the reports published in the prior year’s Annual FINAL ATM Warrant – Page 6 of 62 Town Report. Recommendations: Selectboard Voted 5-0 to Recommend Finance Committee Voted 8-0 to Recommend</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-compensation-of-elected-officials.md">Article 3: COMPENSATION OF ELECTED OFFICIALS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town will take with regard to fixing the compensation of the elected Town Officers for the twelve-month period beginning July 1, 2026, in accordance with M.G.L. Chapter 41, Section 108, or take any action in relation thereto. Proposed by the Selectboard Finance Selectboard Committee Appropriated Requested Recommended Recommended FY26 FY27 FY27 FY27 Moderator $40 $40 $40 $40 Selectboard Chair $2,000 * $2,000 * $2,000 $2,000 Member $1,500 * $1,500 * $1,500 $1,500 Member...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-funding-of-salaries.md">Article 4: FUNDING OF SALARIES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will approve a compensation plan, pursuant to the provisions of M.G.L. Chapter 41, Section 108A and the Personnel By-law, for Fiscal Year 2027 for all employees of the Town other than those positions filled by election, under the direction and control of the School Committee, or subject to a collective bargaining agreement executed pursuant to M.G.L. Chapter 150E, and raise and appropriate, and/or transfer from available funds, such sums of money as are necessary to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5A">
+  <div class="article-title">
+    <h3><a href="articles/article-5A-operating-budget.md">Article 5A: OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, and/or transfer from available funds, such sums of money as it determines necessary for Town expenses and charges, including, without limitation of the foregoing, debt and interest, wages, salaries, Reserve Fund, and expenses for operation of the Town’s departments and offices, all for the Fiscal Year beginning July 1, 2026, and ending June 30, 2027, inclusive, in accordance with the following schedule, which is incorporated by reference herein...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5B">
+  <div class="article-title">
+    <h3><a href="articles/article-5B-contingency-budget.md">Article 5B: CONTINGENCY BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate $1,891,916 to supplement the Annual Town Budget adopted under Article 5A of this warrant, for Town expenses and charges, including, without limitation of the foregoing, debt and interest, wages, salaries, Reserve Fund, and expenses for operation of the Town’s departments and offices, all for the Fiscal Year beginning July 1, 2026, and ending June 30, 2027, inclusive, in accordance with the following schedule, which schedule is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-capital-budget.md">Article 6: CAPITAL BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, and/or transfer from available funds, or authorize borrowing or leasing, a sum or sums of money for capital projects and/or equipment, including, where appropriate, constructing, furnishing, and equipping and all other incidental and related costs, in accordance with the following capital budget schedule, which is incorporated by reference herein, and to authorize the Selectboard to enter into lease purchase agreements, or other contracts...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-small-equipment-and-minor-services.md">Article 7: SMALL EQUIPMENT AND MINOR SERVICES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, and/or transfer from available funds, or authorize borrowing or leasing, a sum of money to repair, purchase, lease, conduct studies, and/or replace departmental property and equipment for the various departments as listed herein; including, where appropriate, constructing, furnishing, and equipping, and all other incidental and related costs, and to authorize the Selectboard to enter into lease purchase agreements, or other contracts hereunder,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-union-contracts.md">Article 8: UNION CONTRACTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, and/or transfer from available funds, a sum of money to fund the first fiscal year of collective bargaining agreements with any one or more of the following employee organizations for the fiscal year commencing July 1, 2026: A. Duxbury Police Union, MCOP Local 376B; B. Duxbury Police Commanders Association, MCOP Local 376; C. Duxbury Police Dispatchers Union, MCOP Local 376A; D. Duxbury Free Library Employees, Service Employees International...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-electronic-balloting.md">Article 9: ELECTRONIC BALLOTING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, and/or transfer from available funds, a sum of money to fund the costs of operating electronic balloting, also known as electronic voting, at Town Meetings in FY 2027, or take any action in relation thereto. Proposed by the Selectboard Explanation: This annual article will fund the cost of electronic balloting at Annual and Special Town Meetings. Recommendations: Selectboard Voted 5-0 to Recommend Finance Committee Voted 8-0 to Recommend</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-duxbury-beach-lease.md">Article 10: DUXBURY BEACH LEASE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate and/or transfer from available funds a sum of money for the purpose of leasing Duxbury Beach, being that portion of land in the Towns of Duxbury and Plymouth owned by Duxbury Beach Reservation, Inc., south of a line running approximately east to west along the northerly edge of the northerly parking area at the east end of the Powder Point Bridge (subject to an area of land excluded at High Pines used by the Duxbury Beach Reservation), and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fourth-of-july-celebration.md">Article 11: FOURTH OF JULY CELEBRATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, and/or transfer from available funds, a sum of money to fund the Town of Duxbury’s Fourth of July parade, ceremony, and related activities; or take any action in relation thereto. Proposed by the Selectboard Explanation: This is an annual article that allocates funds to be used for Duxbury’s Fourth of July parade and celebration. Recommendations: Selectboard Voted 5-0 to Recommend Finance Committee Voted 8-0 to Recommend</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-alden-school-feasibility-study.md">Article 12: ALDEN SCHOOL FEASIBILITY STUDY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate, borrow or transfer from available funds, an amount of money to be expended under the direction of the Alden School Building Committee for a Feasibility Study and schematic design, including all costs incidental and related thereto, to understand the extent of facility and programming deficiencies at the Alden School, 75 Alden Street, Duxbury, MA and to explore the formulation of a solution to those deficiencies, for which feasibility study the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-grant-utility-easements-on-town-property-for-the-purpose.md">Article 13: GRANT UTILITY EASEMENTS ON TOWN PROPERTY FOR THE PURPOSE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> OF SERVING THE NEW DPW FACILITY To see if the Town will vote to authorize the Selectboard to grant utility easements on the Town property located at 878 Tremont Street, which property is identified as Assessor’s Parcel 092-500-016 and described in a deed recorded with the Plymouth Registry of Deeds in Book 1697, Page 296, on such terms and conditions as the Selectboard deems appropriate, or take any action in relation thereto. Proposed by the Selectboard, Town Manager and DPW Director...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-dog-license-fees.md">Article 14: DOG LICENSE FEES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to increase the annual dog license fee from $12.00 to $15.00 for spayed/neutered animals and $17.00 to $20.00 for unaltered animals, or take any action related thereto. FINAL ATM Warrant – Page 33 of 62 Proposed by the Town Clerk Explanation: The last increase in dog license fees occurred in 2010. The increase in dog license fees will help offset the increase in the cost of the tags, employee time to process license applications and efforts to enforce compliance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-proposed-amendment-to-the-general-by-laws-section-7-1.md">Article 15: PROPOSED AMENDMENT TO THE GENERAL BY-LAWS - SECTION 7.1 –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> “ANIMAL CONTROL” To see if the Town will vote to amend the Duxbury General Bylaws Section 7.1.10 by deleting the language shown in strikethrough text and inserting the underlined text (such markings for illustrative purposes only), all as set forth below: SECTION 7.1 ANIMAL CONTROL 7.1.10 Pursuant to G.L. c. 140, §141, any violation of the licensing or kennel inspection requirements of this By-Law shall result in the following fines for the first offense, second offense and subsequent...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-proposed-amendment-to-the-general-bylaws-section-6-6.md">Article 16: PROPOSED AMENDMENT TO THE GENERAL BYLAWS - SECTION 6.6 –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> DISSOLUTION OF THE BEACH COMMITTEE To see if the Town will amend the Table of Contents of the Town of Duxbury General By-laws, last revised on May 6, 2025, by deleting the words “Section 6.6 Beach Committee” in its entirety and substituting in place thereof “6.6 RESERVED”; amend Section 5.1 (“Appointments Made by the Moderator”) of the General Bylaws of the Town by deleting the words “Beach Committee” and by deleting Section 6.6 (“Beach Committee”) in its entirety and substituting in place...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-proposed-cemetery-development.md">Article 17: PROPOSED CEMETERY DEVELOPMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, and/or transfer from available funds a sum of money to design, permit, construct, and landscape improvements to the Mayflower Cemetery located at 774 Tremont St on a portion land identified in Assessors records as parcel 140-501-019 as shown on a site plan on file with the Town Clerk, said appropriation to be transferred from the Sale of Lots and Graves fund, said expenditure to be under the direction of the Cemetery Trustees, or take...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amend-town-of-duxbury-protective-bylaw-zoning-bylaw.md">Article 18: AMEND TOWN OF DUXBURY PROTECTIVE BYLAW (ZONING BYLAW) -</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> NEW SECTION 622 - BATTERY ENERGY STORAGE SYSTEMS To see if the Town will vote to amend the Protective Bylaw of the Town of Duxbury (Zoning Bylaw) to add a new Section 622 entitled “BATTERY ENERGY STORAGE SYSTEMS” as shown below and, to amend the Table of Uses to allow Battery Energy Storage Systems in the Planned Development 1, Planned Development 2, Planned Development 3, Neighborhood Business Light, Neighborhood Business 1, and Neighborhood Business 2 zoning districts by special permit....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-funding-for-the-design-engineering-permitting-and-bid-for.md">Article 19: FUNDING FOR THE DESIGN, ENGINEERING, PERMITTING AND BID FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WATER QUALITY IMPROVEMENT PROJECTS AT THE TREMONT AND DEPOT WELLS To see if the Town will vote to raise and appropriate, transfer from available funds, to be expended under the direction of the Town Manager, for the design, engineering, permitting and bidding of the required Water Quality Improvements for the Town’s public drinking water supply at the Depot &amp; Tremont well sites; and any and all costs incidental or related thereto, and to meet said appropriation, to authorize the Treasurer,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-proposed-addition-to-the-powder-point-local-historic.md">Article 20: PROPOSED ADDITION TO THE POWDER POINT LOCAL HISTORIC</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> DISTRICT To see if the Town will vote to expand the existing Powder Point Local Historic District to be administered through the Duxbury General Bylaw, Chapter 12, and to update the Official Local Historic District Map of the Town of Duxbury to include this new property: Existing Local Street Address Owner(s) of Record as Deed Parcel ID Historic District listed in the Deed or (Book/Page) or MBLU Name Land Court Certificate Land Court Certificate Reference 1 Powder Point 339 Powder Point...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-citizen-s-petition-proposed-speed-limit-reduction-on.md">Article 21: CITIZEN’S PETITION - PROPOSED SPEED LIMIT REDUCTION ON</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TREMONT STREET To see if the Town will vote to establish a twenty-five mile per hour (25 mph) speed limit on Tremont Street between Cox Corner and the Duxbury-Marshfield town line, whether by accepting the provisions of M.G.L. c. 90, § 17C or otherwise. Explanation: The subject roadway is that part of Tremont Street which, approaching from the south, diverges right from Route 3A at the intersection with Route 139 and continues for approximately 900 feet to the Duxbury-Marshfield town line....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-proposed-moratorium-on-construction-of-new-nuclear.md">Article 22: PROPOSED MORATORIUM ON CONSTRUCTION OF NEW NUCLEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> POWER PLANTS IN PLYMOUTH To see if the Town will vote to support that no new nuclear power plant(s) shall be constructed or operated within the Town of Plymouth unless: FINAL ATM Warrant – Page 50 of 62 (i) There exists an operating, federally licensed facility for the permanent disposal of high-level radioactive wastes generated by the proposed nuclear power plant(s); (ii) There will be no state subsidies, tax credits, or special fees passed on to ratepayers for the construction, operation,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-cpc-operating-fund.md">Article 23: CPC: OPERATING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon recommendation of the Community Preservation Committee, appropriate from the Community Preservation Fund, in accordance with M.G.L. Chapter 44B, such sums of money as it determines necessary for the administrative expenses and charges for operation of the Community Preservation Committee, all for the Fiscal Year beginning July 1, 2026, and ending June 30, 2027, inclusive; or take any other action in relation thereto. Proposed by the Community Preservation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-cpc-allocations.md">Article 24: CPC: ALLOCATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon recommendation of the Community Preservation Committee, appropriate from the Community Preservation Fund estimated annual revenues a sum of money for the purpose of meeting the requirements of the Community Preservation Act, M.G.L., Chapter 44B, Section 6, to either spend or set aside for later spending not less than 10% of the Community Preservation Fund estimated annual funds for each of the categories of Open Space, Community Housing (Affordable) and Historic...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-cpc-ellison-playground-surfacing.md">Article 25: CPC: ELLISON PLAYGROUND SURFACING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Undesignated Fund Balance for resurfacing of the Ellison Playground, including all incidental and related expenses; or take any action in relation thereto. Proposed by the Recreation Department and Community Preservation Committee Explanation: A portion of the Ellison Playground will be upgraded by replacing the existing wood chip surface with...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-cpc-king-caesar-house-hand-blocked-mural-restoration.md">Article 26: CPC: KING CAESAR HOUSE - HAND-BLOCKED MURAL RESTORATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon the recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Historic Fund to restore the hand-painted wallpaper in FINAL ATM Warrant – Page 52 of 62 the front two parlor rooms of the King Caesar House, including all incidental and related expenses; or take any action in relation thereto. Proposed by the Duxbury Rural and Historical Society and Community Preservation Committee Explanation: The approval of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-cpc-affordable-housing-trust-administrative-funding.md">Article 27: CPC: AFFORDABLE HOUSING TRUST ADMINISTRATIVE FUNDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon the recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Housing Fund to be used by the Duxbury Affordable Housing Trust for administrative and operating costs, and all incidental and related expenses; or take any action in relation thereto. Proposed by the Affordable Housing Trust and Community Preservation Committee Explanation: In 2024, the Town of Duxbury updated the Housing Production Plan (the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-cpc-dcf-and-brooks-athletic-fields-investigation-testing.md">Article 28: CPC: DCF AND BROOKS ATHLETIC FIELDS INVESTIGATION, TESTING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AND PLANNING To see if the Town will, upon recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Undesignated Fund Balance for investigating, testing, and planning of Duxbury Community Field (DCF) and Brooks athletic fields, including all incidental and related expenses; or take any action in relation thereto. Proposed by the Duxbury Recreation Collaborative, Duxbury Public Schools, and Community Preservation Committee Explanation:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-cpc-delorenzo-farm-barn-construction.md">Article 29: CPC: DELORENZO FARM BARN CONSTRUCTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon the recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Undesignated Fund Balance to construct a barn on the DeLorenzo property, including all incidental and related expenses; or take any action in relation thereto. Proposed by Fowl Play Farm and Miss Bee Haven, LLC and the Community Preservation Committee Explanation: The town purchased the 27-acre property in 2018 with the goal of restoring the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-cpc-bay-farm-accessibility-trail-benches-and-parking.md">Article 30: CPC: BAY FARM ACCESSIBILITY TRAIL, BENCHES, AND PARKING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon the recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Open Space Fund to improve accessibility of Bay Farm, including all incidental and related expenses; or take any action in relation thereto. Proposed by the Community Preservation Committee and the Conservation Department Explanation: The Conservation Department received American Rescue Plan Act (ARPA) funds to improve accessibility at Bay Farm...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-cpc-polly-s-pond-restoration.md">Article 31: CPC: POLLY’S POND RESTORATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon the recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Open Space Fund to conduct surveys and preliminary site work at and around Polly’s Frog Pond at 77 Alden Street. Proposed by the Conservation Department, Duxbury Public Schools, and Community Preservation Committee Explanation: The approval of this article will fund an archeological survey, surveyed site plan, and site work necessary to restore...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-cpc-shipyard-lane-beach.md">Article 32: CPC: SHIPYARD LANE BEACH</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will, upon the recommendation of the Community Preservation Committee, appropriate a sum of money from the Community Preservation Open Space Fund to delineate and improve Shipyard Beach Park so that all persons can enjoy, including all incidental and related expenses; or take any action in relation thereto. Proposed by the Conservation Department, Department of Public Works, Council on Aging, Livable Duxbury, and Community Preservation Committee Explanation: The approval...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-318157a55b">
+  <h3>Microsoft Word - FINAL ATM Warrant - 2-27-2026 - with signatures</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-318157a55b.pdf">local</a> | <a href="working/extracted-text/warrant-318157a55b.txt">text</a> | <a href="https://www.town.duxbury.ma.us/sites/g/files/vyhlif10506/f/uploads/final_atm_warrant_-_2-27-2026_-_with_signatures.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

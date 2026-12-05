@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-06-09 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-06-09 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Cheshire, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.cheshire-ma.gov/news-and-notices/annual-town-meeting-june-9-2025/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 31-article warrant at 2025-06-09 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Elected Officials Compensation, Article 8, GENERAL GOVERNMENT, and Article 9, HOOSAC VALLEY REGIONAL SCHOOL DISTRICT.</p>
+<p>The warrant also includes zoning and land use, led by Article 30, GENERAL BYLAW — KEEPING AND RAISING OF LIVESTOCK OR POULTRY, Article 31, Zoning Bylaw Amendment -, and Article 32, Zoning Bylaw Amendment -. The warrant also includes community preservation and public facilities, led by Article 12, PUBLIC SAFETY.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>31</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-reports-of-officers.md">1</a></td><td>Reports of Officers</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-elected-officials-compensation.md">2</a></td><td>Elected Officials Compensation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-disposal-of-surplus-property.md">3</a></td><td>Disposal of Surplus Property</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-authorization-for-compensating-balance-agreements.md">4</a></td><td>Authorization for Compensating Balance Agreements</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-state-aid-highway-programs.md">5</a></td><td>State Aid Highway Programs</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-authorization-to-accept-expend-grants-gifts-to-town.md">6</a></td><td>Authorization to Accept/Expend Grants/Gifts to Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-reserve-fund.md">7</a></td><td>RESERVE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-general-government.md">8</a></td><td>GENERAL GOVERNMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-hoosac-valley-regional-school-district.md">9</a></td><td>HOOSAC VALLEY REGIONAL SCHOOL DISTRICT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-northern-berkshire-vocational-regional-school-district.md">10</a></td><td>NORTHERN BERKSHIRE VOCATIONAL REGIONAL SCHOOL DISTRICT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-building-department.md">11</a></td><td>BUILDING DEPARTMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-public-safety.md">12</a></td><td>PUBLIC SAFETY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-health-and-human-services.md">15</a></td><td>HEALTH AND HUMAN SERVICES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-transfer-station-enterprise-fund.md">16</a></td><td>TRANSFER STATION ENTERPRISE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-debt-service-expenses.md">17</a></td><td>DEBT SERVICE EXPENSES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-revolving-funds.md">18</a></td><td>Revolving Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-stablization-fund-captial-stablization-fund.md">19</a></td><td>STABLIZATION FUND &amp; CAPTIAL STABLIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-assessors-stabilization-fund-establishment.md">20</a></td><td>ASSESSORS STABILIZATION FUND ESTABLISHMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-water-department-retained-earnings-water-asset-management-plan.md">22</a></td><td>Water Department Retained Earnings- Water Asset Management Plan</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-water-department-enterprise-fund-water-meter-upgrades.md">23</a></td><td>Water Department Enterprise Fund Water Meter Upgrades</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-water-enterprise-fund.md">24</a></td><td>Water Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-police-cruiser-debt-exclusion.md">25</a></td><td>POLICE CRUISER — DEBT EXCLUSION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-free-cash-to-reduce-the-tax-rate.md">26</a></td><td>Free Cash to reduce the tax rate</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-quarterly-tax-payment-system.md">27</a></td><td>;: QUARTERLY TAX PAYMENT SYSTEM</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-local-option-meals-tax.md">28</a></td><td>LOCAL OPTION — Meals Tax</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-gold-star-exemption.md">29</a></td><td>GOLD STAR EXEMPTION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-general-bylaw-keeping-and-raising-of-livestock-or-poultry.md">30</a></td><td>GENERAL BYLAW — KEEPING AND RAISING OF LIVESTOCK OR POULTRY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-zoning-bylaw-amendment.md">31</a></td><td>Zoning Bylaw Amendment -</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-zoning-bylaw-amendment.md">32</a></td><td>Zoning Bylaw Amendment -</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-uncombine-treasurer-collector-position.md">33</a></td><td>UNCOMBINE TREASURER/COLLECTOR POSITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-flood-plain-bylaw-amendment.md">34</a></td><td>FLOOD PLAIN BYLAW AMENDMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-reports-of-officers.md">Article 1: Reports of Officers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To act on the reports of the Town Officers. Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-elected-officials-compensation.md">Article 2: Elected Officials Compensation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the stipends and compensation for all elected officials of the Town as contained in the budget articles and pursuant to the M.G.L., c.41, §108, to be made effective as of July 1, 2025, as contained in the budget, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-disposal-of-surplus-property.md">Article 3: Disposal of Surplus Property</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to authorize the Board of Selectmen to dispose of any unused town- owned equipment and/or property in accordance with the law or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-authorization-for-compensating-balance-agreements.md">Article 4: Authorization for Compensating Balance Agreements</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town Treasurer to enter into compensating balance agreements for the Fiscal Year beginning July 1, 2025, in accordance with M.G.L. c.44, §53F, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-state-aid-highway-programs.md">Article 5: State Aid Highway Programs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to borrow and appropriate any additional sum or sums of money which will be reimbursed by the Commonwealth under any applicable State Aid Highway Programs for construction or improvements to Town roads and bridges as requested by the Board of Selectmen, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 2/3 Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-authorization-to-accept-expend-grants-gifts-to-town.md">Article 6: Authorization to Accept/Expend Grants/Gifts to Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to apply for, execute contracts and expend grants or monies, or any Federal or State grants or monies, received as set forth in the appropriate application, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-reserve-fund.md">Article 7: RESERVE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the sums of $20,000 to be used as a RESERVE FUND, pursuant to M.G.L. c 40, section 6 for the extraordinary or unforeseen expenditures for Fiscal Year 2026, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-general-government.md">Article 8: GENERAL GOVERNMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the following sum of $1,635,417 for the conduct of GENERAL GOVERNMENT, including all charges and expenses of the various town offices, for Fiscal Year 2026, or take any action in relation thereto: FY25 Voted FY26 % Change Teter | opt _| [LegalServices | 20,000] 25,000] 25.0 [Moderator salary —~—SCS~idSC“‘*‘*ésSOYYSCOC*“‘C‘SOCCO#*~*‘#UO” [Board ofSelectmen Expenses | 10,400| 10,400| 0.0 | [ms4—Stormwater Compliance | 7,500] 7,500] 0.0 |...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-hoosac-valley-regional-school-district.md">Article 9: HOOSAC VALLEY REGIONAL SCHOOL DISTRICT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the Hoosac Valley Regional School District Budget for Fiscal Year 2026 and RAISE AND APPROPRIATE $3,206,082 to pay its assessed share of the budget or take any action in relation thereto. FY26 % FY25 Vot P| sve | scent _| ee HVRSD Minimum Local Contribution 2,350,010 2,459,707 47 HVRSD Over Minimum Foundation 406,505 389,514 HVRSD Transportation 135,355 147,422| 8.9 | HVRSD Capital Expenditure 207,126 209,439 HOOSAC VALLEY REGIONAL SCHOOL DISTRICT |...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-northern-berkshire-vocational-regional-school-district.md">Article 10: NORTHERN BERKSHIRE VOCATIONAL REGIONAL SCHOOL DISTRICT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the Northern Berkshire Vocational Regional School District Budget for Fiscal Year 2026 and RAISE AND APPROPRIATE $586,213.00 to pay its assessed share of the budget or take any action in relation thereto. FY26 % FY25 Vi P| rs te | tet _| arg NBVRSD Budget 547,430 586,213 NORTHERN BERKSHIRE VOCATIONAL REGIONAL | _547,430.00| —_586,213,00| 7.1 | Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-building-department.md">Article 11: BUILDING DEPARTMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the following sum of $42,142 for the BUILDING DEPARTMENT for Fiscal Year 2026, or take any action in relation thereto: FY25 FY26 a7 ‘Alternate Building ommissionerSalayy | ~——=800/—~—=~=—«SO| «| ae eC io ac [Gas/Plumbing Inspector AssistantSalary |=, SCAB] [Gas/Plumbing Expenses —SSSS*~SCS*~«SOOCSC*«SRYSC 579 579/00) [TOTAL BUILDING DEPARTMENT | 4,008.00 2,242.00/ 7.7| Board of Selectmen Recommends Finance Committee Recommends 6-0...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-public-safety.md">Article 12: PUBLIC SAFETY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the following sum of $402,609 for PUBLIC SAFETY for Fiscal Year 2026, or take any action in relation thereto: FY26 % P| rs tet | pent | cme 87,582 [Police Department Expenses —=S*dCSC*~*«i SO) SC«S SOO [Police Department Equipment =| ~=~=«20A00|—«20400 00 [Police Department Auto Expenses ——=~S=d;~SCSCS*~«é OO) SC«B OD 0.0 ‘Animal ConteolExpenses——=S=S~dYCSC*C*~«iCOOOSSSC« OO [FireDepartment Expenses —=S~d~SCS*S*« COO |~CSC«SOOO CO [Fire...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-health-and-human-services.md">Article 15: HEALTH AND HUMAN SERVICES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the following sum of $98,159 for HEALTH AND HUMAN SERVICES for Fiscal Year 2026, or take any action in relation thereto. Proposed Change Board of Health Stipend Chair | 3,883; 3883] 0.0 | “63.0 Board of Health/ Health Inspector Services | «5,000 ~~ 8,000] ~—«60.0| &quot;Board ofHealth MAVEN Reportng =~ ~=SC*~=‘i | Ca |_| Senior Center/COA Expenses | 8470; ~~ 8,470) ~—0.0| [Senior Center/COA Van Operating Expenses | «3400 —«3400/ 00 Senior...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-transfer-station-enterprise-fund.md">Article 16: TRANSFER STATION ENTERPRISE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to APPROPRIATE from user fees or otherwise provide the following sums of money $106,090 to operate the TRANSFER STATION ENTERPRISE FUND AND TO RAISE AND APPROPRIATE FROM THE GENERAL FUND THE SUM OF $37,104.00 for the Fiscal Year 2026, or take any action in relation thereto. Revenues Department Receipts 106,090.00 General Fund Subsidy 37,104.00 TOTAL 143,194.00 Expenses Hauling and Disposal 110,000.00 Site Maintenance 2,600.00 Training and Education 500.00 Permits...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-debt-service-expenses.md">Article 17: DEBT SERVICE EXPENSES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the following sum of $217,540 to fund DEBT SERVICE EXPENSES for the Fiscal Year 2026, or take any action in relation thereto. FY25 Voted FY26 % | | Proposed Change “Fire Truck (2030) | 44,665 | 43,848 1.8 Highway Grader (2026) 36,200 0.0 | -100.0 ‘Highway Truck (Voted 2022) 51,198 -4.0 Highway Truck (Voted 2021) 29,607 28,457 3.9 Short-term Debt Interest 5,000, —-S,000 0.0 Fire Engine (Voted 2025) ; 0 89,037, 100.0 _ _ Total) 168,817.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-revolving-funds.md">Article 18: Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the following spending limits for the Revolving Funds noted below pursuant to the Cheshire Revolving Fund Bylaw and pursuant to M.G.L. c. 44, Section 53E 1/2 for the Fiscal Year beginning July 1, 2025, or take any action in relation thereto: Revolving | Entity Authorized Fee, Program or | Restrictions Fund to Spend from Charges, or Activity or Conditions Fund Receipts Expenses on Expenses Credited to Payable Payable from Fund from Fund Fund Senior...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-stablization-fund-captial-stablization-fund.md">Article 19: STABLIZATION FUND &amp; CAPTIAL STABLIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to RAISE AND APPROPRIATE the sum of $10,000 to fund the CAPITAL STABLIZATION FUND and the sum of $10,000 to fund the STABLIZATION FUND for Fiscal Year 2026, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-assessors-stabilization-fund-establishment.md">Article 20: ASSESSORS STABILIZATION FUND ESTABLISHMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to establish under the provisions of MGL Chapter 40, Section 5B, a Assessors Stabilization Account, or take any other action relative thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 2/3 Vote Required ARTICLE 21; FREE CASH and SPECIAL PROJECTS To see if the Town will vote to TRANSFER FROM FREE CASH the sum of $171,000 for the following special projects, or take any action in relation thereto. OPM Services — Public Safety Complex 60,000 Fire...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-water-department-retained-earnings-water-asset-management-plan.md">Article 22: Water Department Retained Earnings- Water Asset Management Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to TRANSFER the sum of $22,104 from available certified Water Operations Surplus for the purpose of completing the Cheshire Water Asset Management Plan, or take any action relative thereto. Current balance of Cheshire Water Department retained earnings is $252,316 Board of Selectmen Recommends Water Commission Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-water-department-enterprise-fund-water-meter-upgrades.md">Article 23: Water Department Enterprise Fund Water Meter Upgrades</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to TRANSFER the sum of $20,143 from available certified Water Operations Surplus for the purpose of completing the Water Department Water Meter Reading Upgrade, or take any action relative thereto. Current balance of Cheshire Water Department retained earnings is $252,316 Board of Selectmen Recommends Water Commission Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-water-enterprise-fund.md">Article 24: Water Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate, transfer from retained earnings, or otherwise provide the following sums of money $402,722 to operate the Water Enterprise Fund for the Fiscal Year 2026, or take an action in relation thereto. Revenues Water User Revenues 402,722.00 Retained Earnings 0.00 TOTAL 402,722.00 Expenses Water Commissioner Stipends 10,140.00 Water Operator Salary 63,037.00 Secondary Water Operator Salary 15,912.00 Water Main Replacements 90,000.00 Water Operating...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-police-cruiser-debt-exclusion.md">Article 25: POLICE CRUISER — DEBT EXCLUSION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to APPROPRIATE a sum not to exceed $67,150.00 and to authorize the Treasurer, per MGL Chapter 44, Section 2, to borrow $67,150 for the purpose of purchasing a new Police Cruiser on a three year note to be paid by June 30, 2026, contingent upon subsequent passage of Proposition 2 % debt exclusion vote, or take any action in relation thereto. (This article requires a two -thirds vote for borrowing approval and subsequent majority vote for a Proposition 2 % debt...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-free-cash-to-reduce-the-tax-rate.md">Article 26: Free Cash to reduce the tax rate</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to TRANSFER from FREE CASH a sum of $297,897 to reduce the FY26 Tax Rate, or take any action relative thereto. *If federal or state programs, or other alternative funding sources are available to supplant Town funding for the same purpose, the Board of Selectmen may reduce the Town’s portion of said funding in a manner commensurate with the additional federal or state revenue received for said purpose. Note: The use of Free Cash to balance the operating budget to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-quarterly-tax-payment-system.md">Article 27: ;: QUARTERLY TAX PAYMENT SYSTEM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt G.L. Chapter 59, Section 57c, for the purpose of adopting or establishing a quarterly tax payment system effective July 1, 2026 (Fiscal Year 2027), or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 6-0 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-local-option-meals-tax.md">Article 28: LOCAL OPTION — Meals Tax</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt G.L. Chapter 64L, Section 2(a) to impose a local sales tax upon the sale of restaurant meals within the town, or take any action in relation thereto. Board of Selectmen Recommends Finance Committee Recommends 5-1 Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-gold-star-exemption.md">Article 29: GOLD STAR EXEMPTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Chapter 59, Section 5, Clause 22H of the Massachusetts General Laws, to provide an exemption from taxes for the real property of the surviving parents or guardian of soldier and sailor who suffered a fatal injury or who are missing in action with a presumptive finding of death as a result of active duty service as members of the armed forces of the United States, or take any action in relation thereto. Board of Selectmen Recommends...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-general-bylaw-keeping-and-raising-of-livestock-or-poultry.md">Article 30: GENERAL BYLAW — KEEPING AND RAISING OF LIVESTOCK OR POULTRY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> In all zones other than the A-R (Agricultural/Residential), the keeping and raising of livestock or poultry shall require registration of said livestock or poultry with the Cheshire Board of Health and shall permit regular inspections by the Animal Inspector under applicable state and local law or regulations. All permits issued by the Board of Health under this section shall include conditions of approval and direct abutter notification, the submission of evidence of such notification and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-zoning-bylaw-amendment.md">Article 31: Zoning Bylaw Amendment -</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend the Town of Cheshire Protective and Planning Zoning Bylaw § 3.2-B.10 to remove the requirement of a Special Permit in the R-1 District and by allowing it by right in the R-1 District, or take any action relative thereto. Board of Selectmen Recommends Planning Board Recommends 5-0 Majority Vote Required (if Article 30 fails this warrant article will be tabled)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-zoning-bylaw-amendment.md">Article 32: Zoning Bylaw Amendment -</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend the Town of Cheshire Protective and Planning Zoning Bylaw § 3.3-C to remove this section which prohibits the keeping of livestock or poultry in the R-1 District....., or take any action relative thereto. Board of Selectmen Recommends Planning Board Recommends 5-0 Majority Vote Required (if Article 30 fails this warrant article will be tabled)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-uncombine-treasurer-collector-position.md">Article 33: UNCOMBINE TREASURER/COLLECTOR POSITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to MGL Chapter 4, Section 4 B and MGL Chapter 41, Section 1B to uncombine the appointed position of Treasurer/Tax Collector and have separate positions Treasurer and Collector, or take any other action in relation thereto. (A majority vote at subsequent Town Election ballot question is required to adopt the provisions of this warrant article as it was combined by town meeting vote on June 14, 2021) Board of Selectmen Recommends Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-flood-plain-bylaw-amendment.md">Article 34: FLOOD PLAIN BYLAW AMENDMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TOWN OF CHESHIRE PROTECTIVE AND PLANNING ZONING BYLAW §225-9.2. Floodplain District Regulations §225-9.2. Flood Hazard District regulations. A. Purpose. The purpose of the Floodplain Overlay District is to: 1) Ensure public safety through reducing the threats to life and personal injury. 2) Eliminate new hazards to emergency response officials. 3) Prevent the occurrence of public emergencies resulting from water quality, contamination, and pollution due to flooding. 4) Avoid the loss of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-60d3f3681d">
+  <h3>Fiscal Year 2026 Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-60d3f3681d.pdf">local</a> | <a href="working/extracted-text/warrant-60d3f3681d.txt">text</a> | <a href="https://storage.googleapis.com/juniper-media-library/56/2025/05/Annual Town Meeting Warrant 06.09.25.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

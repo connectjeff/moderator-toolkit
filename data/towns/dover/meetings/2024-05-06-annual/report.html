@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2024-05-06 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2024-05-06 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Dover, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.doverma.gov/273/Town-Meeting-Warrants">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 27-article warrant at 2024-05-06 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, Hear/Act on Committee Reports (Board of Selectmen), Article 3, Authorize Amounts for Revolving Funds (Board of Selectmen), and Article 4, Appropriate the FY2025 Operating Budget (Board of Selectmen).</p>
+<p>The warrant also includes zoning and land use, led by Article 17, Appropriate for One-Time Projects – Development and Housing Plan (Board of and Article 19, Amend Zoning Bylaws – Small and Medium-Scale Solar Bylaw (Planning Board). The warrant also includes community preservation and public facilities, led by Article 24, Install Sidewalk on Cross Street (Citizens’ Petition) and Article 27, Town Election.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>27</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-hear-act-on-committee-reports-board-of-selectmen.md">1</a></td><td>Hear/Act on Committee Reports (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-establish-salaries-for-elected-officials-for-fy2025-board-of-selectmen.md">2</a></td><td>Establish Salaries for Elected Officials for FY2025 (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-authorize-amounts-for-revolving-funds-board-of-selectmen.md">3</a></td><td>Authorize Amounts for Revolving Funds (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-appropriate-the-fy2025-operating-budget-board-of-selectmen.md">4</a></td><td>Appropriate the FY2025 Operating Budget (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-appropriate-the-fy2025-capital-budget-board-of-selectmen.md">5</a></td><td>Appropriate the FY2025 Capital Budget (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-appropriate-for-unemployment-compensation-fund-board-of-selectmen.md">6</a></td><td>Appropriate for Unemployment Compensation Fund (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-appropriate-for-sick-leave-for-retiring-police-officers-board-of-selectmen.md">7</a></td><td>Appropriate for Sick Leave for Retiring Police Officers (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-appropriate-for-road-construction-reconstruction-and-improvements.md">8</a></td><td>Appropriate for Road Construction, Reconstruction and Improvements</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-appropriate-to-conservation-fund-conservation-commission.md">9</a></td><td>Appropriate to Conservation Fund (Conservation Commission)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-appropriate-for-general-stabilization-fund-board-of-selectmen.md">10</a></td><td>Appropriate for General Stabilization Fund (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-appropriate-for-dover-sherborn-regional-schools-opeb-stabilization-fund.md">11</a></td><td>Appropriate for Dover-Sherborn Regional Schools OPEB Stabilization Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-appropriate-for-unpaid-bills-of-prior-years-warrant-committee.md">12</a></td><td>Appropriate for Unpaid Bills of Prior Years (Warrant Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-supplemental-appropriations-to-article-4-of-the-2023-annual-town-meeting.md">13</a></td><td>Supplemental Appropriations to Article 4 of the 2023 Annual Town Meeting</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-establish-and-authorize-amount-for-revolving-fund-for-department-of-public.md">14</a></td><td>Establish and Authorize Amount for Revolving Fund for Department of Public</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-establish-and-authorize-amount-for-revolving-fund-for-community-center.md">15</a></td><td>Establish and Authorize Amount for Revolving Fund for Community Center</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-rescind-borrowing-authorizations-board-of-selectmen.md">16</a></td><td>Rescind Borrowing Authorizations (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-appropriate-for-one-time-projects-development-and-housing-plan-board-of.md">17</a></td><td>Appropriate for One-Time Projects – Development and Housing Plan (Board of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-amend-general-bylaws-construction-hours-bylaw-planning-board.md">18</a></td><td>Amend General Bylaws – Construction Hours Bylaw (Planning Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-amend-zoning-bylaws-small-and-medium-scale-solar-bylaw-planning-board.md">19</a></td><td>Amend Zoning Bylaws – Small and Medium-Scale Solar Bylaw (Planning Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-amend-general-bylaws-stormwater-management-bylaw-board-of-selectmen.md">20</a></td><td>Amend General Bylaws – Stormwater Management Bylaw (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-authorization-of-the-board-of-assessors-regarding-contracts-exceeding-three.md">21</a></td><td>Authorization of the Board of Assessors Regarding Contracts Exceeding Three</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-transfer-of-town-owned-land-to-the-conservation-commission-conservation.md">22</a></td><td>Transfer of Town-Owned Land to the Conservation Commission (Conservation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-accept-mgl-chapter-164-section-134-load-aggregation-programs-board-of.md">23</a></td><td>Accept MGL Chapter 164, Section 134 (Load Aggregation Programs) (Board of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-install-sidewalk-on-cross-street-citizens-petition.md">24</a></td><td>Install Sidewalk on Cross Street (Citizens’ Petition)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-amend-general-bylaws-dog-leash-bylaw-citizens-petition.md">25</a></td><td>Amend General Bylaws - Dog Leash Bylaw (Citizens’ Petition)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-transfer-from-free-cash-to-stabilize-the-tax-rate-board-of-selectmen.md">26</a></td><td>Transfer from Free Cash to Stabilize the Tax Rate (Board of Selectmen)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-town-election.md">27</a></td><td>Town Election</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-hear-act-on-committee-reports-board-of-selectmen.md">Article 1: Hear/Act on Committee Reports (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear and act on the various reports of the various committees: (a) As contained in the printed 2023 Annual Report; and (b) Any other reports submitted to the voters by the Town Committees. FINANCE/BUDGET ARTICLES</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-establish-salaries-for-elected-officials-for-fy2025-board-of-selectmen.md">Article 2: Establish Salaries for Elected Officials for FY2025 (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will set the salaries for its elected officials for the ensuing fiscal year; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-authorize-amounts-for-revolving-funds-board-of-selectmen.md">Article 3: Authorize Amounts for Revolving Funds (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to Section 5-16 (Finances) of the General Bylaws of the Town of Dover to authorize the use of revolving fund accounts for the following boards or departments, and that unless otherwise amended by the Board of Selectmen and Warrant Committee, such accounts shall not exceed the following amounts for Fiscal Year 2025: 1. Building Department (a) Gas Inspector $12,350 (b) Plumbing Inspector $22,050 (c) Wiring Inspector $34,500 2. Board of Health (a) Perk and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-appropriate-the-fy2025-operating-budget-board-of-selectmen.md">Article 4: Appropriate the FY2025 Operating Budget (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money for salaries and expenditures by departments, officers, boards, and committees of the Town for the ensuing fiscal year; to determine whether the money shall be included in the tax levy, transferred from available funds, or provided by any combination of these methods; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-appropriate-the-fy2025-capital-budget-board-of-selectmen.md">Article 5: Appropriate the FY2025 Capital Budget (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, borrow or any combination of these methods, a sum of money for the various capital purposes listed below; to determine whether the money shall be included in the tax levy, transferred from available funds, borrowed, or provided by any combination of these methods; or take any other action relative thereto: 1. DPW / Highway (a) 6-Wheel Dump with Plow and Spreader (b) Culvert Replacement (c) Front End...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-appropriate-for-unemployment-compensation-fund-board-of-selectmen.md">Article 6: Appropriate for Unemployment Compensation Fund (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money for the purpose of funding an unemployment compensation fund as authorized by Chapter 40, Section 5E, of the Massachusetts General Laws; to determine whether the money shall be included in the tax levy, transferred from available funds, or provided by any combination of these methods; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-appropriate-for-sick-leave-for-retiring-police-officers-board-of-selectmen.md">Article 7: Appropriate for Sick Leave for Retiring Police Officers (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money to provide for the payment of accumulated sick leave to retired police officers as authorized by Chapter 375 of the Acts of 1984; to determine whether the money shall be included in the tax levy, transferred from available funds, or provided by any combination of these methods; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-appropriate-for-road-construction-reconstruction-and-improvements.md">Article 8: Appropriate for Road Construction, Reconstruction and Improvements</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Board of Selectmen) To see if the Town will vote to raise and appropriate, appropriate from available funds, borrow or any combination of these methods, a sum of money for the purpose of highway construction, reconstruction and other improvements under the authority of the Massachusetts General Laws as funded by various State budgets; to determine whether the money shall be included in the tax levy, transferred from available funds, borrowed, or provided by any combination of these methods;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-appropriate-to-conservation-fund-conservation-commission.md">Article 9: Appropriate to Conservation Fund (Conservation Commission)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money for the Conservation Fund to be used by the Conservation Commission for any purpose authorized by Chapter 40, Section 8C of the Massachusetts General Laws; to determine whether the money shall be included in the tax levy, transferred from available funds, or provided by any combination of these methods; or take any other action relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-appropriate-for-general-stabilization-fund-board-of-selectmen.md">Article 10: Appropriate for General Stabilization Fund (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money to the General Stabilization Fund in accordance with Chapter 40 Section 5B of the Massachusetts General Laws; to determine whether the money shall be included in the tax levy, by transfer from available funds; or any combination of these methods; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-appropriate-for-dover-sherborn-regional-schools-opeb-stabilization-fund.md">Article 11: Appropriate for Dover-Sherborn Regional Schools OPEB Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Board of Selectmen) To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money to the Dover-Sherborn Regional Schools Stabilization Fund in accordance with Chapter 40 Section 5B of the Massachusetts General Laws; to determine whether the money shall be included in the tax levy, by transfer from available funds; or any combination of these methods; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-appropriate-for-unpaid-bills-of-prior-years-warrant-committee.md">Article 12: Appropriate for Unpaid Bills of Prior Years (Warrant Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money to pay any unpaid bills rendered to the Town for prior years; and to determine whether the money shall be included in the tax levy, by transfer from available funds, or any combination of these methods; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-supplemental-appropriations-to-article-4-of-the-2023-annual-town-meeting.md">Article 13: Supplemental Appropriations to Article 4 of the 2023 Annual Town Meeting</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Warrant Committee) To see if the Town will make supplemental appropriations to be used in conjunction with money appropriated under Article 4 of the Warrant for the 2023 Annual Town Meeting, to be expended during the current fiscal year, or make any other adjustments to the Fiscal Year 2024 budget that may be necessary; and to determine whether the money shall be provided by transfer from available funds; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-establish-and-authorize-amount-for-revolving-fund-for-department-of-public.md">Article 14: Establish and Authorize Amount for Revolving Fund for Department of Public</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Works (Board of Selectmen) To see if the Town will vote to amend Section 5-16 (Finances) of the General Bylaws of the Town of Dover, entitled “Departmental revolving funds”, for the purpose of establishing a new revolving fund in Section 5-16 E, as shown in the document on file in the Office of the Town Clerk, and as follows: Insert the following row in the table: ARTICLES OF THE WARRANT ANNUAL TOWN MEETING 2024 Revolving Fund Department, Fees, Charges or Program or Restrictions or Board,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-establish-and-authorize-amount-for-revolving-fund-for-community-center.md">Article 15: Establish and Authorize Amount for Revolving Fund for Community Center</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Board of Selectmen) To see if the Town will vote to amend Section 5-16 (Finances) of the General Bylaws of the Town of Dover, entitled “Departmental revolving funds”, for the purpose of establishing a new revolving fund in Section 5-16 E, as shown in the document on file in the Office of the Town Clerk, and as follows: Insert the following row in the table: Revolving Fund Department, Fees, Charges or Program or Activity Restrictions or Board, Other Receipts Expenses Payable from Conditions...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-rescind-borrowing-authorizations-board-of-selectmen.md">Article 16: Rescind Borrowing Authorizations (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to rescind the borrowing authorized under Article 12 of the 1997 Annual Town Meeting, appropriated for a grant to the Dover Community Development Corporation, Inc. for the development of elderly affordable housing, which borrowing is no longer needed as the project was not completed; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-appropriate-for-one-time-projects-development-and-housing-plan-board-of.md">Article 17: Appropriate for One-Time Projects – Development and Housing Plan (Board of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Selectmen) To see if the Town will vote to raise and appropriate, appropriate from available funds, or any combination of these methods, a sum of money for the purpose of developing a comprehensive Dover Development and Housing Plan, and to fund any incidental costs related thereto; and to determine whether the money shall be included in the tax levy, transferred from available funds, or provided by any combination of these methods; or take any other action relative thereto. ZONING, PLANNING...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amend-general-bylaws-construction-hours-bylaw-planning-board.md">Article 18: Amend General Bylaws – Construction Hours Bylaw (Planning Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the General Bylaws by adding Chapter 93 entitled “Construction Hours”, the complete text of which is on file in the Offices of the Town Clerk and the Planning Board, and further, that non-substantive changes in the numbering and heading of this bylaw be permitted in order that it be in compliance with the format of the Dover Town Code; or take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-amend-zoning-bylaws-small-and-medium-scale-solar-bylaw-planning-board.md">Article 19: Amend Zoning Bylaws – Small and Medium-Scale Solar Bylaw (Planning Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw Chapter 185, by adding § 185-46.4 (Small and medium-scale ground-mounted solar photovoltaic facilities) as set forth in the complete text on file in the Offices of the Town Clerk and the Planning Board, and further, that non-substantive changes in the numbering and heading of this bylaw be permitted in order that it be in compliance with the format of the Dover Town Code; or take any other action relative thereto. GENERAL BYLAWS AND...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-general-bylaws-stormwater-management-bylaw-board-of-selectmen.md">Article 20: Amend General Bylaws – Stormwater Management Bylaw (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the General Bylaw Chapter 159 entitled “Stormwater Management and Erosion Control”, by deleting it in its entirety, and replacing with the complete text on file in the Office of the Town Clerk, and further, that non-substantive changes in the numbering and heading of this bylaw be permitted in order that it be in compliance with the format of the Dover Town Code; or take any other action relative thereto. ARTICLES OF THE WARRANT ANNUAL TOWN MEETING 2024</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-authorization-of-the-board-of-assessors-regarding-contracts-exceeding-three.md">Article 21: Authorization of the Board of Assessors Regarding Contracts Exceeding Three</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Years (Board of Assessors) To see if the Town will, pursuant to Massachusetts General Laws Chapter 30B, § 12(b), vote to authorize the Board of Assessors to solicit and award contracts for terms exceeding three years, but not to exceed six years, including any renewal, extension or option, provided in each instance the longer term is determined to be in the best interest of the Town by a majority vote of the Board of Assessors, or to take any other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-transfer-of-town-owned-land-to-the-conservation-commission-conservation.md">Article 22: Transfer of Town-Owned Land to the Conservation Commission (Conservation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Commission) To see if the Town will vote to authorize the Board of Selectmen to transfer the real property listed below, which land is currently held by the Board of Selectmen for general municipal purposes, to the Board of Selectmen for the purpose of conveyance, and to authorize the Board of Selectmen to convey such land to the Conservation Commission on such terms and conditions and for such consideration, which may be non-monetary consideration, as the Board of Selectmen may determine,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-accept-mgl-chapter-164-section-134-load-aggregation-programs-board-of.md">Article 23: Accept MGL Chapter 164, Section 134 (Load Aggregation Programs) (Board of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Selectmen) To see if the Town will accept the provisions of Chapter 164, Section 134 of Massachusetts General Laws and to initiate the process to aggregate electrical load, pursuant to Massachusetts General Law Chapter 164, Section 134, and grant the Board of Selectmen authority to research, develop and participate in a contract, or contracts, to aggregate the electricity load of the residents and businesses in the Town and for other related services, independently, or in joint action with...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-install-sidewalk-on-cross-street-citizens-petition.md">Article 24: Install Sidewalk on Cross Street (Citizens’ Petition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds, a sum of money to construct a sidewalk on Cross Street from the intersections of Cross Street and Centre Street to Chickering Elementary School.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-amend-general-bylaws-dog-leash-bylaw-citizens-petition.md">Article 25: Amend General Bylaws - Dog Leash Bylaw (Citizens’ Petition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 83 of the General Bylaws of the Town of Dover by adding new section as set forth below, and further, that nonsubstantive changes in the numbering of this bylaw be permitted in order that it be in compliance with the numbering format of the Dover Town Code, or take any other action relative thereto: Article II Dogs § 83-3 Restraint required. No dog shall be allowed in any public place or street within the boundaries of Dover unless it is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-transfer-from-free-cash-to-stabilize-the-tax-rate-board-of-selectmen.md">Article 26: Transfer from Free Cash to Stabilize the Tax Rate (Board of Selectmen)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash in the Treasury an amount to stabilize the tax rate for the ensuing fiscal year and authorize the Board of Assessors to use the same to stabilize the tax rate; or take any other action relative thereto. And in the name of the Commonwealth of Massachusetts you are hereby further required to notify and warn the inhabitants of the Town of Dover, qualified as aforesaid, to assemble at the Great Hall of the Dover Town House on said Monday,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-town-election.md">Article 27: Town Election</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To choose by ballot the following Town Offices: Moderator………………………………………………………………………… ......one year One member of the Board of Selectmen……………………………………………. ..three years One member of the Board of Assessors…………………………………………….. ..three years One member of the Dover School Committee……………………………………… ..three years One member of the Dover-Sherborn Regional School Committee…………………. .three years Two members of the Board of Library Trustees……………………………………. ..three years One member of the Board of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-5ae9faa41f">
+  <h3>2024 Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-5ae9faa41f.pdf">local</a> | <a href="working/extracted-text/warrant-5ae9faa41f.txt">text</a> | <a href="https://www.doverma.gov/DocumentCenter/View/3486/2024-Town-Meeting-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

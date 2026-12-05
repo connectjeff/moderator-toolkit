@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-13 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-13 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Erving, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.erving-ma.gov/AgendaCenter/Town-Meeting-Warrants-24">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up an 18-article warrant at 2026-05-13 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 4, APPROPRIATION FOR SPECIAL, Article 5, APPROPRIATE FOR FY2026 CAPITAL, and Article 7, AUTHORIZATION TO DISPOSE OF Line Divisions Amount.</p>
+<p>The warrant also includes zoning and land use, led by Article 32, ADOPTION OF MGL C. 59 § 5C1/2. The warrant also includes governance, bylaws, and committees, led by Article 1, ACCEPTANCE OF THE CALENDAR Article 3: CLOSE THE LIBRARY CONSTRUCTION.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>18</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-acceptance-of-the-calendar-article-3-close-the-library-construction.md">1</a></td><td>ACCEPTANCE OF THE CALENDAR Article 3: CLOSE THE LIBRARY CONSTRUCTION</td><td>Select Board General Fund, or to take any other action relative</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-appropriate-for-fy2025-transferred-to-the-general-fund-and-would-be.md">2</a></td><td>APPROPRIATE FOR FY2025 transferred to the General Fund and would be</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-appropriation-for-special.md">4</a></td><td>APPROPRIATION FOR SPECIAL</td><td>Town Administrator Article Information: While preparing for the</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-appropriate-for-fy2026-capital.md">5</a></td><td>APPROPRIATE FOR FY2026 CAPITAL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-authorization-to-dispose-of-line-divisions-amount.md">7</a></td><td>AUTHORIZATION TO DISPOSE OF Line Divisions Amount</td><td>Select Board Grand Total 8,105,149</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-authorization-to-enter-into-available-on-the-municipal-website-www-erving.md">8</a></td><td>AUTHORIZATION TO ENTER INTO available on the municipal website (www.erving-</td><td>Select Board Hundred Sixty-two Thousand Three Hundred Sixty</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fy2027-general-operating-detail-total.md">9</a></td><td>FY2027 GENERAL OPERATING Detail Total</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-fy2027-franklin-county-total-estimated-revenues-118-024.md">13</a></td><td>FY2027 FRANKLIN COUNTY Total Estimated Revenues $118,024</td><td>Select Board enterprise fund, unspent revenue at the close of</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-fy2027-water-department-thousand-four-hundred-forty-one-dollars-and-no.md">14</a></td><td>FY2027 WATER DEPARTMENT Thousand Four Hundred Forty-one Dollars and No</td><td>Select Board Dollars No Cents ($153,000.00) for the continuing</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-appropriation-for-fy2027-around-town.md">16</a></td><td>APPROPRIATION FOR FY2027 Around Town</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-appropriate-for-fy2027-annually-to-maintain-a-consistent-investment-while.md">18</a></td><td>APPROPRIATE FOR FY2027 annually to maintain a consistent investment while</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-appropriate-for-fy2027.md">19</a></td><td>APPROPRIATE FOR FY2027</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-appropriate-for-the-capital.md">22</a></td><td>APPROPRIATE FOR THE CAPITAL</td><td>Select Board To see if the Town will vote to appropriate the sum</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-appropriate-for-the-article-information-approval-of-this-article-would.md">24</a></td><td>APPROPRIATE FOR THE Article Information: Approval of this article would</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-appropriation-for-the.md">26</a></td><td>APPROPRIATION FOR THE</td><td>Select Board ARTICLE 28: AUTHORIZATION TO ENTER INTO A</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-authorization-to-enter-into-a.md">27</a></td><td>AUTHORIZATION TO ENTER INTO A</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-borrowing-authorization-for-thereto.md">30</a></td><td>BORROWING AUTHORIZATION FOR thereto:</td><td>Select Board one or two members expire each year.</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-adoption-of-mgl-c-59-5c1-2.md">32</a></td><td>ADOPTION OF MGL C. 59 § 5C1/2</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-acceptance-of-the-calendar-article-3-close-the-library-construction.md">Article 1: ACCEPTANCE OF THE CALENDAR Article 3: CLOSE THE LIBRARY CONSTRUCTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board General Fund, or to take any other action relative</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> YEAR 2025 TOWN REPORT PROJECT FUND To see if the Town will vote to accept the reports of To see if the Town will vote to close the Library the Town Officers for the calendar year 2025, or Building Construction Project Fund and to transfer take any other action relative thereto. the unspent available balance of One Hundred Thirty-eight Dollars and No Cents ($138.00) to the Submitted by: Select Board General Fund, or to take any other action relative Finance Committee Recommends: Approval...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-appropriate-for-fy2025-transferred-to-the-general-fund-and-would-be.md">Article 2: APPROPRIATE FOR FY2025 transferred to the General Fund and would be</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> EXPENSES included in next year’s Free Cash certification. Approval of this article requires a majority vote. To see if the Town will vote to authorize the expenditure of One Hundred Forty-seven Dollars</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-appropriation-for-special.md">Article 4: APPROPRIATION FOR SPECIAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator Article Information: While preparing for the</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and Ninety Cents ($147.90) from the FY2026 REVENUE FUNDS Wastewater Enterprise Fund appropriation, for the To see if the Town will vote to appropriate the sum purpose of paying Fiscal Year 2025 invoices from of Sixty-eight Thousand Four Hundred Ninety the identified line items, as listed below, or take any Dollars and Six Cents ($68,490.06) from Free Cash other action relative thereto. and transfer the same amount into Special Revenue Fund 270-29121 COVID-19 CARES Act, Dept Vendor Amount and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-appropriate-for-fy2026-capital.md">Article 5: APPROPRIATE FOR FY2026 CAPITAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> IMPROVEMENTS Submitted by: Select Board Finance Committee Recommends: Approval To see if the Town will vote to appropriate the sum of Thirty Thousand Dollars and No Cents Article Information: Approval of this article will ($30,000.00) for the FY2026 capital improvement allow the Select Board to apply for, receive, and projects itemized below and related expenses, by take actions to comply with the requirements of transferring Thirty Thousand Dollars and No Cents grants throughout the year....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-authorization-to-dispose-of-line-divisions-amount.md">Article 7: AUTHORIZATION TO DISPOSE OF Line Divisions Amount</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board Grand Total 8,105,149</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SURPLUS PROPERTY 1 General Government $1,937,262 2 Public Safety $1,480,624 To see if the Town will vote to authorize the Town to 3 Public Works $904,777 dispose of any Town property that is declared 4 Health &amp; Human Serv. $ 329,472 surplus by the Select Board, or take any other 5 Culture &amp; Recreation $490,549 action relative thereto. 6 Assessments $63,011 7 Benefits $2,899,454 Submitted by: Select Board Grand Total 8,105,149 Finance Committee Recommends: Approval Submitted by: Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-authorization-to-enter-into-available-on-the-municipal-website-www-erving.md">Article 8: AUTHORIZATION TO ENTER INTO available on the municipal website (www.erving-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board Hundred Sixty-two Thousand Three Hundred Sixty</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> COMPENSATING BALANCE AGREEMENTS ma.gov) and can be picked up at Town Hall. Approval of this article will establish the FY2027 To see if the Town will vote to authorize the operating budget in the categories identified above. Treasurer and Collector to enter into compensating Approval of this article requires a majority vote. balance agreements for Fiscal Year 2026 as permitted by Massachusetts General Laws Chapter 44 Section 53F, or take any other action ARTICLE 10: FY2027 ELECTED OFFICIAL...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fy2027-general-operating-detail-total.md">Article 9: FY2027 GENERAL OPERATING Detail Total</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Total Stipend BUDGET Board of Assessors (3) *$11,718 $3,881ea $75 To see if the Town will vote to raise and appropriate Board of Health (3) the sum of Eight Million One Hundred Five *$3,075 $1,000ea $75 Thousand, One Hundred Forty-nine Dollars and No Board of Library Trustees (3) Cents ($8,105,149.00) in the following itemized *$3,075 $1,000ea $75 amounts, all for municipal purposes, or take any Planning Board (5) other action relative thereto: *$5,075 $1,000ea $75 Erving Annual Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fy2027-franklin-county-total-estimated-revenues-118-024.md">Article 13: FY2027 FRANKLIN COUNTY Total Estimated Revenues $118,024</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board enterprise fund, unspent revenue at the close of</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TECHNICAL SCHOOL FUNDING Proposed Expenditures To see if the Town will vote to raise and appropriate Salary &amp; Wages $30,269 the sum of Four Hundred Nineteen Thousand Four Ordinary Expenses $67,755 Hundred Ninety-two Dollars and No Cents Transfer to Water System Capital $20,000 ($419,492.00) for secondary education and Stabilization Fund expenses at the Franklin County Technical School Total Expenditures $118,024 for Fiscal Year 2027 as itemized below or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-fy2027-water-department-thousand-four-hundred-forty-one-dollars-and-no.md">Article 14: FY2027 WATER DEPARTMENT Thousand Four Hundred Forty-one Dollars and No</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board Dollars No Cents ($153,000.00) for the continuing</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ENTERPRISE FUND Cents ($1,160,441.00) to the Wastewater Enterprise Fund for Fiscal Year 2027 Wastewater To see if the Town will vote to appropriate the sum operations or take any other action relative thereto. of One Hundred Eighteen Thousand Twenty-four Dollars and No Cents ($118,024.00) to the Water Estimated Revenue Enterprise Fund for Fiscal Year 2027 Water Town of Montague and other $254,396 Department operations. Said money to be raised receipts from receipts, revenues, and funds from...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-appropriation-for-fy2027-around-town.md">Article 16: APPROPRIATION FOR FY2027 Around Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> OTHER POST-EMPLOYMENT BENEFITS 5 Highway Bridge $5,000 Maintenance To see if the Town will vote to appropriate the sum 6 Highway Highway $50,000 of Four Hundred Thousand Dollars and No Cents Maintenance ($400,000.00) from the OPEB Trust Fund for the purpose of funding retiree health insurance and Grand Total $153,000 other post-employment benefits (OPEB) costs for FY2027; or take any other action relative thereto. Submitted by: Select Board Finance Committee Recommends: Approval Submitted...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-appropriate-for-fy2027-annually-to-maintain-a-consistent-investment-while.md">Article 18: APPROPRIATE FOR FY2027 annually to maintain a consistent investment while</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CAPITAL IMPROVEMENTS other capital requests are one-time requests. Details about all proposed capital improvement To see if the Town will vote to appropriate the sum projects, funding sources, and explanations are of Two Million Fifty-nine Thousand Eight Hundred available for review in the FY2027 proposed Sixty Dollars and No Cents ($2,059,860.00) for the Operating &amp; Capital Improvement Budget book. FY2027 capital improvement projects itemized Approval of this article requires a majority...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-appropriate-for-fy2027.md">Article 19: APPROPRIATE FOR FY2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Dollars and No Cents ($2,059,860.00) from the WASTEWATER CAPITAL PROJECTS Capital Stabilization Fund, with the condition that all unspent funds are returned to the Capital To see if the Town will vote to appropriate from the Stabilization Fund upon completion of the project, Wastewater System Capital Stabilization Fund the subject to Select Board approval, or take any other sum of One Hundred Forty-seven Thousand Two action relative thereto: Hundred Dollars and No Cents ($147,200.00), for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-appropriate-for-the-capital.md">Article 22: APPROPRIATE FOR THE CAPITAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board To see if the Town will vote to appropriate the sum</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Article Information: Approval of this article will STABILIZATION FUND appropriate the stated funding amounts for the listed capital improvement projects from the Water To see if the Town will vote to appropriate the sum System Capital Stabilization Fund. of One Million Seven Hundred Eighty Thousand Approval of this article requires a majority vote. Dollars and No Cents ($1,780,000.00) into the Capital Stabilization Fund by transferring the sum of One Million Thirty Thousand Dollars and No...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-appropriate-for-the-article-information-approval-of-this-article-would.md">Article 24: APPROPRIATE FOR THE Article Information: Approval of this article would</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WASTEWATER SYSTEM CAPITAL STABILIZATION appropriate $20,000 from the Stabilization Fund FUND that receives the National Opioid Settlement funds to be used towards preventative and mitigating To see if the Town will vote to appropriate the sum efforts of the effects of opioids. The Select Board of One Hundred Fifty-three Thousand Three will work with the Board of Health and other Hundred Forty-eight Dollars and No Cents municipal stakeholders regarding the ($153,348.00) into the Wastewater...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-appropriation-for-the.md">Article 26: APPROPRIATION FOR THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board ARTICLE 28: AUTHORIZATION TO ENTER INTO A</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Finance Committee Recommends: Approval Capital Planning Committee Recommends: Approval COMMUNITY ACCESS TELEVISION SERVICE To see if the Town will vote to appropriate the sum Article Information: Approval of this article would of Twenty-five Thousand Dollars and No Cents appropriate the sum of $153,348.00 from available ($25,000.00) from the PEG Access Cable Revenue Retained Earnings and transfer the sum into the account for the purpose of operating the Town’s Wastewater System Capital...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-authorization-to-enter-into-a.md">Article 27: AUTHORIZATION TO ENTER INTO A</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> LEASE-TO-OWN AGREEMENT FOR HIGHWAY Article Information: Approval of this article would authorize the Board of Assessors to sign a five (5) DEPARTMENT HEAVY EQUIPMENT year agreement with a vendor for professional To see if the Town will vote to authorize the Select appraisal services. The anticipated services Board, in accordance with Massachusetts General include an initial full market appraisal with up to 4 Laws Chapter 44, Section 21C, to enter into a five- annual interim adjustments. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-borrowing-authorization-for-thereto.md">Article 30: BORROWING AUTHORIZATION FOR thereto:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board one or two members expire each year.</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ERVING CENTER WASTEWATER PLANT §___- 1.0 Museum Committee IMPROVEMENT PROJECT Section 1: Purpose To see if the Town will appropriate the sum of One The purpose of the Museum Committee (the Million Dollars and No Cents ($1,000,000.00) for &quot;Committee&quot;) shall be to oversee the operation, the purpose of upgrading and improving the management, and strategic direction of the Pearl B. secondary clarifiers at the Erving Center Care municipal museum (the &quot;Museum&quot;). The Wastewater Treatment Plant...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-adoption-of-mgl-c-59-5c1-2.md">Article 32: ADOPTION OF MGL C. 59 § 5C1/2</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 5. Annual Report: To submit an annual To see if the Town will vote to accept report to the Select Board outlining the Massachusetts General Laws Chapter 59, Section Museum’s activities, financial status, 5C½, which provides for an additional real estate and strategic initiatives, to be exemption for taxpayers who are granted personal incorporated into the Town’s annual exemptions on their domiciles under M.G.L. report. Chapter 59, Section 5, including certain blind 6. Recommendations: To...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-ac0f7c4477">
+  <h3>Annual Town Meeting Warrant May 13, 2026 (PDF)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-ac0f7c4477.pdf">local</a> | <a href="working/extracted-text/warrant-ac0f7c4477.txt">text</a> | <a href="https://www.erving-ma.gov/AgendaCenter/ViewFile/Agenda/_05132026-439">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

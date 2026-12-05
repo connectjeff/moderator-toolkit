@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-04 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-04 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Eastham, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://eastham-ma.gov/709/Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 30-article warrant at 2026-05-04 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, Authorization and Spending Limits for Revolving Funds, Article 2A, Approve and Fund General Fund Operating Budget, and Article 2B, Approve and Fund Collective Bargaining Agreements.</p>
+<p>The warrant also includes zoning and land use, led by Article 8A, Amend Zoning Bylaw for Administration, Article 8B, Amend Zoning Bylaw for Residential Lot Intensity, and Article 8C, Amend Zoning Bylaw for Prohibited Uses - Fences. The warrant also includes community preservation and public facilities, led by Article 4C, Reduce Community Preservation Act (CPA) Surcharge Rate and Article 6B, Authorize Special Legislation to Prohibit the Application of Fertilizer in Eastham.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>30</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-authorization-and-spending-limits-for-revolving-funds.md">1</a></td><td>Authorization and Spending Limits for Revolving Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-2A-approve-and-fund-general-fund-operating-budget.md">2A</a></td><td>Approve and Fund General Fund Operating Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-2B-approve-and-fund-collective-bargaining-agreements.md">2B</a></td><td>Approve and Fund Collective Bargaining Agreements</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-2C-approve-and-fund-water-enterprise-fund-operating-budget.md">2C</a></td><td>Approve and Fund Water Enterprise Fund Operating Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-2D-consider-funding-for-operating-budget-service-enhancements-not-included-in.md">2D</a></td><td>Consider Funding for Operating Budget Service Enhancements Not Included in</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3A-accept-5-year-capital-improvement-plan.md">3A</a></td><td>Accept 5-Year Capital Improvement Plan</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3B-approve-and-fund-the-capital-budget.md">3B</a></td><td>Approve and Fund the Capital Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-4A-approve-and-fund-other-budget-appropriations.md">4A</a></td><td>Approve and Fund Other Budget Appropriations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-4B-adopt-municipal-water-infrastructure-investment-fund.md">4B</a></td><td>Adopt Municipal Water Infrastructure Investment Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-4C-reduce-community-preservation-act-cpa-surcharge-rate.md">4C</a></td><td>Reduce Community Preservation Act (CPA) Surcharge Rate</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-4D-adopt-water-resources-enterprise-fund.md">4D</a></td><td>Adopt Water Resources Enterprise Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-4E-supplemental-funding-for-implementation-and-construction-of-phase-1-of.md">4E</a></td><td>Supplemental Funding for Implementation and Construction of Phase 1 of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-5A-adopt-the-hero-act-veterans-exemptions-enhancement.md">5A</a></td><td>Adopt the Hero Act – Veterans’ Exemptions Enhancement</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-5B-amend-bylaw-for-business-licenses.md">5B</a></td><td>Amend Bylaw for Business Licenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-5C-amend-bylaw-for-kennels.md">5C</a></td><td>Amend Bylaw for Kennels</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-5D-acquisition-of-utility-easement-at-thoreau-drive.md">5D</a></td><td>Acquisition of Utility Easement at Thoreau Drive</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-6A-authorize-special-legislation-to-expand-the-residential-tax-exemption-to-cover.md">6A</a></td><td>Authorize Special Legislation to Expand the Residential Tax Exemption to Cover</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-6B-authorize-special-legislation-to-prohibit-the-application-of-fertilizer-in-eastham.md">6B</a></td><td>Authorize Special Legislation to Prohibit the Application of Fertilizer in Eastham</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-7A-appropriation-and-reservations-of-community-preservation-act-fiscal-year-2027.md">7A</a></td><td>Appropriation and Reservations of Community Preservation Act Fiscal Year 2027</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-7B-community-preservation-act-recommended-projects.md">7B</a></td><td>Community Preservation Act Recommended Projects</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8A-amend-zoning-bylaw-for-administration.md">8A</a></td><td>Amend Zoning Bylaw for Administration</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8B-amend-zoning-bylaw-for-residential-lot-intensity.md">8B</a></td><td>Amend Zoning Bylaw for Residential Lot Intensity</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8C-amend-zoning-bylaw-for-prohibited-uses-fences.md">8C</a></td><td>Amend Zoning Bylaw for Prohibited Uses - Fences</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8D-amend-zoning-bylaw-for-prohibited-uses-formula-businesses.md">8D</a></td><td>Amend Zoning Bylaw for Prohibited Uses – Formula Businesses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8E-amend-zoning-bylaw-for-sign-code.md">8E</a></td><td>Amend Zoning Bylaw for Sign Code</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8F-amend-zoning-bylaw-for-inclusionary-zoning.md">8F</a></td><td>Amend Zoning Bylaw for Inclusionary Zoning</td><td>the applicant The marketing plan shall comply with DHCD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8G-amend-zoning-bylaw-for-setbacks.md">8G</a></td><td>Amend Zoning Bylaw for Setbacks</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8H-amend-zoning-bylaw-for-definitions.md">8H</a></td><td>Amend Zoning Bylaw for Definitions</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-8I-amend-zoning-bylaw-for-storage-of-campers-recreational-vehicles-vehicle.md">8I</a></td><td>Amend Zoning Bylaw for Storage of Campers/Recreational Vehicles/Vehicle</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-9A-non-binding-resolution-medicare-for-all-in-massachusetts.md">9A</a></td><td>Non-Binding Resolution – Medicare for All in Massachusetts:</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-authorization-and-spending-limits-for-revolving-funds.md">Article 1: Authorization and Spending Limits for Revolving Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the Fiscal Year 2027 spending limits for revolving funds as follows, or take any action relative thereto: Revolving Fund Spending Limit Recreation Bottles &amp; Cans $25,000 Home Composting Bin/Recycling $5,000 COA/Programs $12,500 By the Select Board Select Board Recommendation: 5-0 Finance Committee Recommendation: 9-0 (Majority Vote Required) Summary &amp; Explanation: This article is required annually to set spending limits on each revolving account. Revolving...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2A">
+  <div class="article-title">
+    <h3><a href="articles/article-2A-approve-and-fund-general-fund-operating-budget.md">Article 2A: Approve and Fund General Fund Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to act on the operating budget of the Town for fiscal year 2027, including recommendation and reports of the Select Board, Finance Committee and other Town Officials, and to see if the Town will vote to raise and appropriate or transfer from receipts reserved and other available funds and accounts, the sum of $47,100,961 such appropriation being contingent upon the passage of a Proposition 2½ override in accordance with MGL Chapter 59, Section 21C; or take any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2B">
+  <div class="article-title">
+    <h3><a href="articles/article-2B-approve-and-fund-collective-bargaining-agreements.md">Article 2B: Approve and Fund Collective Bargaining Agreements</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate $1,100,000 to fund and implement the cost of salaries and items of the first year of pending collective bargaining agreements between the Town and its employee unions and employees covered by the Personnel Bylaw, for the period of July 1, 2026, through June 30, 2027; such appropriation being contingent upon the passage of a Proposition 2½ override in accordance with MGL Chapter 59, Section 21C; or take any action relative thereto. By the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2C">
+  <div class="article-title">
+    <h3><a href="articles/article-2C-approve-and-fund-water-enterprise-fund-operating-budget.md">Article 2C: Approve and Fund Water Enterprise Fund Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sums of money the Town will vote to appropriate, raise, or transfer from available funds, to operate the Water Enterprise Fund for Fiscal Year 2027, or take any other action relative thereto: FY 2026 Budget FY 2027 Budget Amounts Appropriated: Salaries and Wages 112,624 127,350 Expenses 887,808 908,328 Total Amounts Appropriated $ 1,000,432 $ 1,035,678 Funding Sources: Water Revenue 800,000 Water Enterprise Fund Retained Earnings 200,432 1,035,678 Total Funding Sources $...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2D">
+  <div class="article-title">
+    <h3><a href="articles/article-2D-consider-funding-for-operating-budget-service-enhancements-not-included-in.md">Article 2D: Consider Funding for Operating Budget Service Enhancements Not Included in</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the Operating Budget To see if the Town will vote to raise and appropriate a sum of money to increase the Operating Budget for some, or all, of the items listed below; such appropriation being contingent upon the passage of a Proposition 2½ override in accordance with MGL Chapter 59, Section 21C; or take any action relative thereto. Item Description Amount A Add Council on Aging Program staff $37,500 B Add Recreation Department Program staff $87,500 C Expand online permitting town-wide...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3A">
+  <div class="article-title">
+    <h3><a href="articles/article-3A-accept-5-year-capital-improvement-plan.md">Article 3A: Accept 5-Year Capital Improvement Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, in accordance with Chapter 7-4 of the Eastham Home Rule Charter, to accept the Capital Improvement Plan for FY 2027 to FY 2032 as printed below; or take any other action relative thereto. By the Select Board Select Board Recommendation: 5-0 Finance Committee Recommendation: 9-0 (Majority Vote Required) Summary &amp; Explanation: Article 3A presents the 5-year capital improvement plan and capital budget of the Town as compiled from Department Head requests and other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3B">
+  <div class="article-title">
+    <h3><a href="articles/article-3B-approve-and-fund-the-capital-budget.md">Article 3B: Approve and Fund the Capital Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $2,617,500 for the purposes, and from the sources, as listed below, or take any other action relative thereto. Line Department Amount Source 1 ADMINISTRATION, OPERATIONS &amp; FINANCE DEPARTMENTS a Town Hall Repair &amp; Maintenance Program 120,000 Free Cash b Town Hall Annex Repair &amp; Maintenance Program 15,000 Free Cash c General Government Fleet Replacement Program 12,500 Free Cash d PC and Component...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4A">
+  <div class="article-title">
+    <h3><a href="articles/article-4A-approve-and-fund-other-budget-appropriations.md">Article 4A: Approve and Fund Other Budget Appropriations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate from Free Cash, and/or transfer from available funds, a sum of monies for the following purposes or take any other action relative thereto. Line Fund Amount Source A Transfer to Stabilization Fund 500,000 Free Cash B Transfer to Wastewater Stabilization Fund 500,000 Free Cash C Transfer to Other Post-Employment Benefit Trust Fund 100,000 Free Cash D Transfer to Injured on Duty Fund 50,000 Free Cash E Transfer to Compensated Absence Fund...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4B">
+  <div class="article-title">
+    <h3><a href="articles/article-4B-adopt-municipal-water-infrastructure-investment-fund.md">Article 4B: Adopt Municipal Water Infrastructure Investment Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept Massachusetts General Law Chapter 40, Section 39M, which establishes a special “Municipal Water Infrastructure Investment Fund” that may be appropriated and spent for maintenance, improvements and investments to municipal drinking, wastewater and storm water infrastructure assets, and further to approve a property tax surcharge in the amount of 1.25% of the taxes assessed annually on real property, which will be dedicated to the fund, the surcharge to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4C">
+  <div class="article-title">
+    <h3><a href="articles/article-4C-reduce-community-preservation-act-cpa-surcharge-rate.md">Article 4C: Reduce Community Preservation Act (CPA) Surcharge Rate</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the amount of the surcharge on real property established under the Community Preservation Act, G.L. c. 44B, by reducing the surcharge rate from 3% to 1.75%, pursuant to G.L. c. 44B, § 16, with said change to take effect for the fiscal year 2028, beginning July 1, 2027, or to take any other action relative thereto. By the Select Board Select Board Recommendation: 5-0 Finance Committee Recommendation: 7-0 Community Preservation Committee Recommendation:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4D">
+  <div class="article-title">
+    <h3><a href="articles/article-4D-adopt-water-resources-enterprise-fund.md">Article 4D: Adopt Water Resources Enterprise Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Chapter 44, Section 53F ½ of the Massachusetts General Laws to establish a Water Resources Enterprise Fund to account for the Towns water, wastewater, stormwater activities, to be effective July 1, 2026, or to take any other action relative thereto. By the Select Board Select Board Recommendation: 5-0 Finance Committee Recommendation: 7-0 (Majority Vote Required) Summary &amp; Explanation: Previously, the Town adopted a Water Enterprise...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4E">
+  <div class="article-title">
+    <h3><a href="articles/article-4E-supplemental-funding-for-implementation-and-construction-of-phase-1-of.md">Article 4E: Supplemental Funding for Implementation and Construction of Phase 1 of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Eastham Targeted Watershed Management Plan To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow any sum of money, to implement and construct Phase 1 of the Town of Eastham Targeted Watershed Management Plan consisting of a wastewater treatment facility, collection, conveyance, and effluent disposal systems, associated pumping stations, and related equipment, design and engineering costs, and including any land acquisition costs and all other costs...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5A">
+  <div class="article-title">
+    <h3><a href="articles/article-5A-adopt-the-hero-act-veterans-exemptions-enhancement.md">Article 5A: Adopt the Hero Act – Veterans’ Exemptions Enhancement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 59, Section 5, Clause 22I, as inserted by Section 23 of Chapter 178 of the Acts of 2024 (the “HERO Act”), which authorizes an automatic annual increase in the amount of the statutory real estate tax exemptions granted to qualified veterans under Clauses 22, 22A, 22B, 22C, 22E, and 22F by a cost-of-living adjustment (COLA) determined by the Department of Revenue (DOR) based on the consumer price index...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5B">
+  <div class="article-title">
+    <h3><a href="articles/article-5B-amend-bylaw-for-business-licenses.md">Article 5B: Amend Bylaw for Business Licenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend General Bylaw Chapter 39 Section 5, Term of certificate by deleting language shown as strikethrough and inserting text shown as underlined as follows, and re-number the entire Chapter 39 as appropriate for clarity and consistency; or take any other action relative thereto: Chapter 39 Section 5, Term of certificate A certificate issued in accordance with this bylaw shall be in force and effect for two four years from the date of issue and shall be renewed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5C">
+  <div class="article-title">
+    <h3><a href="articles/article-5C-amend-bylaw-for-kennels.md">Article 5C: Amend Bylaw for Kennels</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend General Bylaw Chapter 17 Section 4, Definitions and Section 13, Violations and penalties by deleting language shown as strikethrough and inserting text shown as underlined as follows, and re-number the entire Chapter 17 as appropriate for clarity and consistency; or take any action relative thereto: Chapter 17 Section 4, Definitions Page 34 of 77 TOWN OF EASTHAM ANNUAL TOWN MEETING MONDAY, MAY 4, 2026 KENNEL, RESIDENTIAL/PERSONAL Any premises where four...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5D">
+  <div class="article-title">
+    <h3><a href="articles/article-5D-acquisition-of-utility-easement-at-thoreau-drive.md">Article 5D: Acquisition of Utility Easement at Thoreau Drive</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire, by gift, purchase or eminent domain, a permanent utility easement(s) at, on, above, below and within Thoreau Drive, including, but not limited to, for overhead lines for the distribution of electricity; and further to authorize the Select Board to convey, transfer and assign said easement(s) to a public utility company, for such consideration, and on such terms and conditions as the Select Board deems to be in the best...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6A">
+  <div class="article-title">
+    <h3><a href="articles/article-6A-authorize-special-legislation-to-expand-the-residential-tax-exemption-to-cover.md">Article 6A: Authorize Special Legislation to Expand the Residential Tax Exemption to Cover</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Properties Used as Year-round Housing To see if the Town will vote to authorize the Select Board to petition the General Court for special legislation, in the form set forth below, to authorize the expansion of the residential tax exemption provisions to be applicable to properties being used for year-round rental housing; provided, however, that the General Court may make clerical or editorial changes of form only to the bill before enactment by the General Court which are within the scope...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6B">
+  <div class="article-title">
+    <h3><a href="articles/article-6B-authorize-special-legislation-to-prohibit-the-application-of-fertilizer-in-eastham.md">Article 6B: Authorize Special Legislation to Prohibit the Application of Fertilizer in Eastham</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to pe on the General Court of the Commonwealth of Massachuse s for special legisla on, the text of which is set forth below, prohibi ng the applica on of fer lizer in the Town of Eastham except for the purposes of commercial agriculture and the residen al use of organic fer lizer with low nitrogen and phosphorus for the use in growing fruits and vegetables that is allowable under the USDA Na onal Organic Program organic standards...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7A">
+  <div class="article-title">
+    <h3><a href="articles/article-7A-appropriation-and-reservations-of-community-preservation-act-fiscal-year-2027.md">Article 7A: Appropriation and Reservations of Community Preservation Act Fiscal Year 2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Estimated Revenues To see if the Town will vote to appropriate or reserve from fiscal year 2027 Community Preservation Act estimated revenues of $1,440,072 the following amounts and for the following purposes; or take any other action relative thereto. Reserve for Open Space $ 144,007 Reserve for Historic Preservation 144,007 Reserve for Community Housing 432,022 Reserve for Recreation 144,007 CPA Administration 72,004 Reserve for Appropriation 504,025 Total Appropriations &amp; Reservations...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7B">
+  <div class="article-title">
+    <h3><a href="articles/article-7B-community-preservation-act-recommended-projects.md">Article 7B: Community Preservation Act Recommended Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer and appropriate the following sums of money, from the Community Preservation Act Reserve Fund Balances indicated, for each of the projects indicated below, or take any other action relative thereto. CPA Reserve Fund Item Project Balances Amount A Two Trailhead Kiosks Open Space Reserve $11,500 Open Space Reserve 145,000 B Herring Pond Alum Treatment Recreation Reserve 48,000 Total Appropriation 193,000 C Elementary School Playground Renovation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8A">
+  <div class="article-title">
+    <h3><a href="articles/article-8A-amend-zoning-bylaw-for-administration.md">Article 8A: Amend Zoning Bylaw for Administration</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw Section 19 Administration by deleting language shown as strikethrough and inserting text shown as underlined as follows, and re- number the entire Section 19 as appropriate for clarity and consistency or take any action relative thereto: 19.1 ADMINISTRATION 19.1.1 Zoning Board of Appeals There shall be a Zoning Board of Appeals consisting of five (5) members and two (2) alternates, all to be appointed by the Select Board Board of Selectmen,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8B">
+  <div class="article-title">
+    <h3><a href="articles/article-8B-amend-zoning-bylaw-for-residential-lot-intensity.md">Article 8B: Amend Zoning Bylaw for Residential Lot Intensity</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw Section 7.4 Residential Lot Intensity by deleting language shown as strikethrough and inserting text shown as underlined as follows, and re-numbering the entire Section 7.4 as appropriate for clarity and consistency or take any action relative thereto: The following amendments shall not take effect until May 5, 2026. 7.4.3 Site Coverage Standards Floor Area Regulations Amendments to Section 7.4 adopted at the May 4, 2026, Annual Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8C">
+  <div class="article-title">
+    <h3><a href="articles/article-8C-amend-zoning-bylaw-for-prohibited-uses-fences.md">Article 8C: Amend Zoning Bylaw for Prohibited Uses - Fences</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Underline = Language to be added Strikethrough = Language to be deleted To see if the Town will vote to amend Zoning Bylaw Section 6 Prohibited Uses by inserting a new sub-sections 6.2.1.1 as follows: 6.8 Fences: The use of non-natural materials for solid panel fences is prohibited along street facing property lines. This prohibition shall not apply to fences in existence as of March 18, 2026. And further, to re-number the existing sub-sections as needed for consistency Or to take any other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8D">
+  <div class="article-title">
+    <h3><a href="articles/article-8D-amend-zoning-bylaw-for-prohibited-uses-formula-businesses.md">Article 8D: Amend Zoning Bylaw for Prohibited Uses – Formula Businesses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Underline = Language to be added Strikethrough = Language to be deleted To see if the Town will vote to amend Zoning Bylaw Section 6 Prohibited Uses by inserting a new language as follows: 6.7, Formula Businesses, Drive-Thru Facili es And further, to re-number the exis ng sub-sec ons as needed for consistency Or to take any other action relative thereto. By the Planning Board Planning Board Recommendation: 6-0 Select Board Recommendation: 5-0 Finance Committee Recommendation: 9-0 (Two-Thirds...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8E">
+  <div class="article-title">
+    <h3><a href="articles/article-8E-amend-zoning-bylaw-for-sign-code.md">Article 8E: Amend Zoning Bylaw for Sign Code</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw Section 12 Sign Code by deleting language shown as strikethrough and inserting text shown as underlined as follows, or take any action relative thereto: To insert new language cross referencing to additional sign regulations in section 3.8.5.6.11: See also Section 3.8.5.6.11 Eastham Corridor Special District Signage And further to insert new language under sub-section 12.3.9 as follows: 8. Signs advertising short-term rentals as defined in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8F">
+  <div class="article-title">
+    <h3><a href="articles/article-8F-amend-zoning-bylaw-for-inclusionary-zoning.md">Article 8F: Amend Zoning Bylaw for Inclusionary Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the applicant The marketing plan shall comply with DHCD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw Section 7.7 Inclusionary Zoning by deleting text shown as struck through and inserting text shown as underlined as follows, or take any other action relative thereto: 7.7 INCLUSIONARY ZONING SPECIAL PERMIT 7.7.1 Purpose and Intent The purpose of this bylaw is to encourage development of new housing that is affordable to persons of various age and income levels in accordance with Massachusetts General Law, Chapter 40A, Section 9, which allows...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8G">
+  <div class="article-title">
+    <h3><a href="articles/article-8G-amend-zoning-bylaw-for-setbacks.md">Article 8G: Amend Zoning Bylaw for Setbacks</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Zoning Bylaw Section 7.2 (Setbacks) by deleting language shown as strikethrough and inserting text shown as underlined as follows, or take any action relative thereto: 7.2.5 Detached Accessory Buildings and Structures Setback requirements for detached accessory buildings used for any purpose, in-ground and above ground pools including surrounding deck/patio areas and paved courts used for recreational purposes and in Districts A, B, E, G &amp; H, regardless...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8H">
+  <div class="article-title">
+    <h3><a href="articles/article-8H-amend-zoning-bylaw-for-definitions.md">Article 8H: Amend Zoning Bylaw for Definitions</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Strikethrough = Language to be deleted Underline = Language to be added To see if the Town will vote to amend Zoning Bylaw Section 21 Definitions as follows: FARMER’S PORCH: Covered deck which on the front and side elevations is no greater than 10 feet in depth and one-story high. NET FLOOR AREA (NFA): The sum of the Gross Floor Area of all structures on a lot, less: (1) basement areas; (2) attic areas; (3) farmer&#x27;s porches; (4) open porches and decks; and (5) detached accessory structures...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8I">
+  <div class="article-title">
+    <h3><a href="articles/article-8I-amend-zoning-bylaw-for-storage-of-campers-recreational-vehicles-vehicle.md">Article 8I: Amend Zoning Bylaw for Storage of Campers/Recreational Vehicles/Vehicle</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Trailers/Containers To see if the Town will vote to amend Zoning Bylaw Section 2.1.1 Uses - Residential District A, Section 2.3.1 Uses - Residential and Limited Commercial District E, Section 2.4.1 Uses -Seashore District and Section 2.5.1 Uses – Water Resource Protection District G, by deleting language shown as strikethrough and inserting text shown as underlined as follows and further, to re-number each bylaw section listed above as needed for clarity and consistency or take any action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9A">
+  <div class="article-title">
+    <h3><a href="articles/article-9A-non-binding-resolution-medicare-for-all-in-massachusetts.md">Article 9A: Non-Binding Resolution – Medicare for All in Massachusetts:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Whereas, the U.S. remains one of the few developed countries in the world that does not provide universal publicly funded health care; and Whereas, Single Payer Healthcare (also known as Medicare for All) provides expanded coverage, without co-pays and deductibles, and includes medical, dental vision, hearing, mental health care, preventative, and long-term care. This comprehensive system provides more equitable access to health care than does private health insurance and at great savings;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-4b4e80f1c7">
+  <h3>2026 Town Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-4b4e80f1c7.pdf">local</a> | <a href="working/extracted-text/warrant-4b4e80f1c7.txt">text</a> | <a href="https://eastham-ma.gov/DocumentCenter/View/5077/2026-Town-Warrant-">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

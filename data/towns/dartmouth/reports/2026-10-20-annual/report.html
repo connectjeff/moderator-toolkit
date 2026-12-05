@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-20 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-20 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Dartmouth, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://dartmouthma.gov/638/Town-Meeting-Information">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 17-article warrant at 2026-10-20 Annual, with business spanning budgets and town finances, community preservation and public facilities, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, COMMUNITY PRESERVATION COMMITTEE –, Article 2, APPROPRIATION TO THE STABILIZATION FUND, and Article 3, APPROPRIATION TO THE STABILIZATION FUND FOR.</p>
+<p>The warrant also includes community preservation and public facilities, led by Article 14, PERSONNEL BYLAW AMENDMENT – NEW POSITION and Article 15, GENERAL BYLAW AMENDMENT – CHAPTER 315, SECTION 6. The warrant also includes governance, bylaws, and committees, led by Article 11, TOW SERVICE PROVIDER LICENSE, Article 13, UPDATES TO NON-CRIMINAL FINES FOR REGULATIONS OF, and Article 16, AMENDMENT TO FINES FOR DOMESTIC ANIMAL.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>17</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-community-preservation-committee.md">1</a></td><td>COMMUNITY PRESERVATION COMMITTEE –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-appropriation-to-the-stabilization-fund.md">2</a></td><td>APPROPRIATION TO THE STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-appropriation-to-the-stabilization-fund-for.md">3</a></td><td>APPROPRIATION TO THE STABILIZATION FUND FOR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fund-for-long-term-capital.md">4</a></td><td>FUND FOR LONG TERM CAPITAL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-acceptance-of-capital-planning-committee-report.md">5</a></td><td>ACCEPTANCE OF CAPITAL PLANNING COMMITTEE REPORT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-general-by-law-amendment-of-chapter-37-section-6.md">6</a></td><td>GENERAL BY-LAW - AMENDMENT OF CHAPTER 37, SECTION 6</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-appropriation-authorization-to-borrow-for.md">7</a></td><td>APPROPRIATION &amp; AUTHORIZATION TO BORROW FOR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-appropriation-for-collective-bargaining.md">8</a></td><td>APPROPRIATION FOR COLLECTIVE BARGAINING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-appropriation-for-collective-bargaining.md">9</a></td><td>APPROPRIATION FOR COLLECTIVE BARGAINING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-appropriation-for-collective-bargaining.md">10</a></td><td>APPROPRIATION FOR COLLECTIVE BARGAINING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-tow-service-provider-license.md">11</a></td><td>TOW SERVICE PROVIDER LICENSE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-water-department-rules-regulations.md">12</a></td><td>WATER DEPARTMENT RULES &amp; REGULATIONS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-updates-to-non-criminal-fines-for-regulations-of.md">13</a></td><td>UPDATES TO NON-CRIMINAL FINES FOR REGULATIONS OF</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-personnel-bylaw-amendment-new-position.md">14</a></td><td>PERSONNEL BYLAW AMENDMENT – NEW POSITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-general-bylaw-amendment-chapter-315-section-6.md">15</a></td><td>GENERAL BYLAW AMENDMENT – CHAPTER 315, SECTION 6</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-amendment-to-fines-for-domestic-animal.md">16</a></td><td>AMENDMENT TO FINES FOR DOMESTIC ANIMAL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-amendment-to-general-bylaws-chapter-87-soil.md">17</a></td><td>AMENDMENT TO GENERAL BYLAWS, CHAPTER 87 – SOIL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-community-preservation-committee.md">Article 1: COMMUNITY PRESERVATION COMMITTEE –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PASKAMANSETT VALLEY CONSERVATION PROJECT To see if the Town will vote to appropriate $1,000,000 from the Community Preservation Unrestricted Reserve to the Town of Dartmouth Conservation Commission for the purchase of a conservation restriction on an approximate 29-acre portion of the real property that is shown as Lot 2 on Dartmouth Assessor’s Map 46 and commonly known as 970 Tucker Road, and which portion is shown and delineated in more detail on the attachment included with the Warrant,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-appropriation-to-the-stabilization-fund.md">Article 2: APPROPRIATION TO THE STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer the sum of $250,000.00 from the Surplus Revenue for the purpose of supplementing the Stabilization Fund pursuant to Massachusetts General Laws, Chapter 40, Section 5B; Or take any other action relative thereto. Sponsor: Select Board</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-appropriation-to-the-stabilization-fund-for.md">Article 3: APPROPRIATION TO THE STABILIZATION FUND FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> COLLECTIVE BARGAINING AND NON-UNION AGREEMENTS To see if the Town will vote to appropriate the sum of $150,000.00 from the Surplus Revenue for the purpose of supplementing the Stabilization Fund for Collective Bargaining and Non-Union Personnel Agreements, as provided in Massachusetts General Laws Chapter 40, Section 5B; Or take any other action relative thereto. Sponsor: Select Board</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fund-for-long-term-capital.md">Article 4: FUND FOR LONG TERM CAPITAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $300,000.00 from the Surplus Revenue for the purpose of supplementing the Stabilization Fund for Long Term Capital, as provided in Massachusetts General Law Chapter 40, Section 5B; Or take any other action relative thereto. Sponsor: Select Board</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-acceptance-of-capital-planning-committee-report.md">Article 5: ACCEPTANCE OF CAPITAL PLANNING COMMITTEE REPORT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AND FUNDING OF FY 2027 CAPITAL PLAN To see if the Town will vote to accept the Capital Planning Committee Report of Capital Needs for FY 2027 (Fall Annual Town Meeting) and fund from the following: • $1,865,076 from Surplus Revenue; • $1,645,000 from Water Retained Earnings; • $491,160 from Sewer Retained Earnings; Item(s) Cost Funding Source Dartmouth Police Department (4) Marked Police Cruisers $292,314 Surplus Revenue Axon Tasers (20) $39,062 Surplus Revenue Server One Replacement $21,500...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-general-by-law-amendment-of-chapter-37-section-6.md">Article 6: GENERAL BY-LAW - AMENDMENT OF CHAPTER 37, SECTION 6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> - REVOLVING FUNDS To see if the Town will vote, pursuant to M.G.L. Chapter 44, Section 53E1/2, to amend the § 37-6A of the General Bylaws in order to create a new Police Cruiser Revolving Fund, by adding a new paragraph (4) as follows: (4) Police Cruiser Revolving Fund - To which will be credited all revenues that are collected from the third-party detail cruiser use fees, said revenues to be used solely for maintenance, operational costs and purchases of police vehicles, as authorized by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-appropriation-authorization-to-borrow-for.md">Article 7: APPROPRIATION &amp; AUTHORIZATION TO BORROW FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WASTEWATER TREATMENT PLANT AERATION PROJECT To see if the Town will vote to appropriate and borrow up to $5,500,000.00 in order to pay costs of aeration upgrades at the wastewater treatment plant, including the payment of all costs incidental and related thereto, and that to meet this appropriation, the Treasurer, with the approval of the Select Board, is authorized to borrow said amount under and pursuant to G.L. c. 44, §8(5), or pursuant to any other enabling authority, and to issue bonds...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-appropriation-for-collective-bargaining.md">Article 8: APPROPRIATION FOR COLLECTIVE BARGAINING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AGREEMENT – DARTMOUTH TOWN EMPLOYEES ASSOCIATION (DTEA) To see if the Town will vote to implement the FY 2027-FY 2029 collective bargaining agreement, if any, entered into between the Town and the Dartmouth Town Employees Association (DTEA) by appropriating the following for FY 2027, including retro payments, totaling $114,377.99 as follows: 1) $114,377.99 in FY 2027 with $114,377.99 to personnel services in the General Fund from the Stabilization Fund for Collective Bargaining And to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-appropriation-for-collective-bargaining.md">Article 9: APPROPRIATION FOR COLLECTIVE BARGAINING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AGREEMENT – UNITED STEELWORKERS (USW) To see if the Town will vote to implement the FY 2027-FY 2029 collective bargaining agreement, if any, entered into between the Town and the United Steelworkers AFL-CIO- CLC, by appropriating the following for FY 2027, including retro payments, totaling $31,784.74 as follows: 1) $31,784.74 in FY 2027 with $31,784.74 to personnel services in the General Fund from the Stabilization Fund for Collective Bargaining And to concurrently authorize the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-appropriation-for-collective-bargaining.md">Article 10: APPROPRIATION FOR COLLECTIVE BARGAINING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AGREEMENT – MA LABORERS’ DISTRICT COUNCIL- LOCAL To see if the Town will vote to implement the FY 2027-FY 2029 collective bargaining agreement, if any, entered into between the Town and the MA Laborers’ District Council – Local 1249, by appropriating the following for FY 2027, including retro payments, totaling $126,040.39 as follows: 1) $126,040.39 in FY 2027 with $62,480 to personnel services in the General Fund from the Stabilization Fund for Collective Bargaining; $28,568 to Water...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-tow-service-provider-license.md">Article 11: TOW SERVICE PROVIDER LICENSE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 340 of the General Bylaws by adding a new Article IV as follows: Article IV Tow Service Provider Licenses § 340-11 Licensing requirements. No towing company shall be utilized by, or operate on behalf of, the Police Department in response to public safety situations unless it has first received a towing license from the Chief of Police. A. Scope of Applicability. For the purposes of this licensing requirement, and except as otherwise provided in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-water-department-rules-regulations.md">Article 12: WATER DEPARTMENT RULES &amp; REGULATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, pursuant to Massachusetts General Laws, Chapter 41, Section 69B, to instruct the Board of Public Works to promulgate rules, regulations and policies, and any future amendments to the same, for the operation of the Town’s public water system, without requiring subsequent approval or adoption of the same by Town Meeting; and that, upon such promulgation, any prior iteration of such rules, regulations or policies that previously had been approved or adopted by Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-updates-to-non-criminal-fines-for-regulations-of.md">Article 13: UPDATES TO NON-CRIMINAL FINES FOR REGULATIONS OF</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> THE BOARD OF HEALTH AND BOARD OF PUBLIC WORKS To see if the Town will vote to add the following provisions to Article III of Chapter 60 of the General Bylaws: § 60-17.7 Violations for Tobacco and Restricted Products Regulations. Every violation of the Dartmouth Board of Health Tobacco and Restricted Products Regulations shall result in a fine of $300 per violation; provided, that each day of a continuing violation shall constitute a separate fineable offense. § 60-17.8 Violations of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-personnel-bylaw-amendment-new-position.md">Article 14: PERSONNEL BYLAW AMENDMENT – NEW POSITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend, pursuant to the provisions of Massachusetts General Laws, Chapter 40, Section 21, and Chapter 41, Sections 108A and 108C, the Dartmouth Personnel By-Law, Section 9: By amending Schedule E, Seasonal and Part-time Positions, to add the following position: Title: Beach Manager Compensation Grade or Schedule: $24.00/hour to $28.00/hour Or take any other action relative thereto. Sponsor: Board of Parks &amp; Recreation</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-general-bylaw-amendment-chapter-315-section-6.md">Article 15: GENERAL BYLAW AMENDMENT – CHAPTER 315, SECTION 6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (SNOW TO BE REMOVED FROM SIDEWALKS) To see if the Town will vote to delete Section 315-6 of the Town’s General Bylaws, excepting only the title thereof, and replace it with the following: A. Every owner or occupant of a building or lot of land abutting upon a hard- surfaced sidewalk in any street or public place in the Town shall cause the snow to be removed from such sidewalk within twenty-four hours from the latest of either: 1) when snow has ceased falling at an accumulating rate; or 2)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-amendment-to-fines-for-domestic-animal.md">Article 16: AMENDMENT TO FINES FOR DOMESTIC ANIMAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> VIOLATIONS To see if the Town will vote to amend § 134-25 of the General Bylaws by deleting the language after the first sentence of said Section, and replacing it with the following: Each violation of this article shall be subject to a fine of $300, which shall be enforced through the non-criminal disposition procedures as provided in Chapter 60, Article I of the General Bylaws and Chapter 40, Section 21D of the Massachusetts General Laws. Nothing shall preclude multiple persons who each...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-amendment-to-general-bylaws-chapter-87-soil.md">Article 17: AMENDMENT TO GENERAL BYLAWS, CHAPTER 87 – SOIL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CONSERVATION BOARD To see if the Town will vote to amend, Chapter 87 – Soil Conservation Board, of the General Bylaws by deleting Sections 87-2, excepting only the title thereof, and replacing it with the following: The members of the Soil Conservation Board shall consist of the members of the Board of Health. Election to the Board of Health shall automatically constitute appointment to the Soil Conservation Board. Whenever a member of the Soil Conservation Board ceases, for whatever reason,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-712808b50e">
+  <h3>2026 Fall Annual Town Meeting Packet</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-10-20-annual/sources/warrant-712808b50e.pdf">local</a> | <a href="../../meetings/2026-10-20-annual/working/extracted-text/warrant-712808b50e.txt">text</a> | <a href="https://dartmouthma.gov/DocumentCenter/View/7572/2026-Fall-Annual-Town-Meeting-Packet">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
