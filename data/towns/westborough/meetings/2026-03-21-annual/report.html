@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-03-21 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-03-21 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Westborough, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.westboroughma.gov/1313/Town-Meeting-Zoning-Articles">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 31-article warrant at 2026-03-21 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 5, FY2026 Legal Expenses Budget (Select Board), Article 6, Patrol Union Contract (Select Board), and Article 7, Fiscal Year 2027 Operating Budgets (Advisory Finance Committee).</p>
+<p>The warrant also includes zoning and land use, led by Article 23, Transfer of Property — 115 East Main Street (Select Board) and Article 63, The Stretch Energy Code is enforceable by the inspector of buildings or building commissioner. The warrant also includes community preservation and public facilities, led by Article 1, Annual Town Election (Select Board), Article 11, Community Preservation Plan (Community Preservation Committee), and Article 21, School/Town Operational Efficiency Study (Select Board/School Committee).</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>31</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-annual-town-election-select-board.md">1</a></td><td>Annual Town Election (Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-town-reports-advisory-finance-committee.md">2</a></td><td>Town Reports (Advisory Finance Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-prior-years-bills.md">3</a></td><td>Prior Years Bills</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fy2026-reserve-fund-advisory-finance-committee.md">4</a></td><td>FY2026 Reserve Fund (Advisory Finance Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fy2026-legal-expenses-budget-select-board.md">5</a></td><td>FY2026 Legal Expenses Budget (Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-patrol-union-contract-select-board.md">6</a></td><td>Patrol Union Contract (Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fiscal-year-2027-operating-budgets-advisory-finance-committee.md">7</a></td><td>Fiscal Year 2027 Operating Budgets (Advisory Finance Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-community-preservation-program-budget-community-preservation.md">8</a></td><td>Community Preservation Program Budget (Community Preservation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-revolving-fund-article-town-manager-select-board.md">9</a></td><td>Revolving Fund Article (Town Manager/Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-regularly-recurring-articles-town-manager.md">10</a></td><td>Regularly Recurring Articles (Town Manager)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-community-preservation-plan-community-preservation-committee.md">11</a></td><td>Community Preservation Plan (Community Preservation Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-capital-improvement-plan-vehicles-capital-expenditure-planning.md">12</a></td><td>Capital Improvement Plan - VEHICLES (Capital Expenditure Planning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-capital-improvement-plan-technology-and-equipment-capital.md">13</a></td><td>Capital Improvement Plan — TECHNOLOGY AND EQUIPMENT (Capital</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-capital-improvement-plan-facilities-capital-expenditure-planning.md">14</a></td><td>Capital Improvement Plan — FACILITIES (Capital Expenditure Planning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-capital-improvement-plan-borrowing-articles-capital-expenditure.md">15</a></td><td>Capital Improvement Plan — Borrowing Articles (Capital Expenditure</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-capital-stabilization-fund-select-board.md">16</a></td><td>Capital Stabilization Fund (Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-improvement-to-the-westborough-treatment-plant-treatment-plant-board.md">17</a></td><td>Improvement to the Westborough Treatment Plant (Treatment Plant Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-hazardous-tree-removal-conservation-commission-westborough.md">18</a></td><td>Hazardous Tree Removal (Conservation Commission/Westborough</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-police-department-organizational-assessment-and-strategic-plan-police.md">19</a></td><td>Police Department Organizational Assessment and Strategic Plan (Police</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-fire-services-regionalization-study-fire-chief.md">20</a></td><td>Fire Services Regionalization Study (Fire Chief)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-school-town-operational-efficiency-study-select-board-school-committee.md">21</a></td><td>School/Town Operational Efficiency Study (Select Board/School Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-revolving-fund-for-electric-vehicle-program-public-works.md">22</a></td><td>Revolving Fund for Electric Vehicle Program (Public Works)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-transfer-of-property-115-east-main-street-select-board.md">23</a></td><td>Transfer of Property — 115 East Main Street (Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-easement-for-west-park-drive-flanders-signal-public-works.md">24</a></td><td>Easement for West Park Drive &amp; Flanders Signal (Public Works)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-utility-easements-public-works.md">25</a></td><td>Utility Easements (Public Works)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-sidewalk-easements-for-the-otis-street-lmprovement-project-select-board.md">26</a></td><td>Sidewalk Easements for the Otis Street Lmprovement Project (Select Board)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-golf-cart-lease-term-recreation-department.md">27</a></td><td>Golf Cart Lease Term (Recreation Department)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-lease-purchase-agreement-for-police-equipment-police-department.md">28</a></td><td>Lease Purchase Agreement for Police Equipment (Police Department)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-amend-general-bylaws-article-2-town-meeting-and-the-procedure-thereat.md">29</a></td><td>Amend General Bylaws Article 2 — Town Meeting and the Procedure Thereat</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-amend-general-bylaw-specialized-energy-code-sustainable-westborough.md">30</a></td><td>Amend General Bylaw — Specialized Energy Code (Sustainable Westborough)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-63-the-stretch-energy-code-is-enforceable-by-the-inspector-of-buildings-or-building-commissioner.md">63</a></td><td>The Stretch Energy Code is enforceable by the inspector of buildings or building commissioner</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-annual-town-election-select-board.md">Article 1: Annual Town Election (Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To bring in their votes for: One (1) Moderator (3 years) e One (1) Planning Board member (5 years) i = One (1) Planning Board member (3 years) : 23 One (1) — Select Board member (3 years) ies Two (2) School Committee members (3 years) - One (1) Town Clerk (3 years) , = Three (3) — Trustees of Public Library (3 years) = One (1) Trustees of Soldiers’ Memorials — Veteran (3 years) &#x27; One (1) Westborough Housing Authority member (5 years) Polls will be open from 8 A.M. to 8 P.M. in the following...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-town-reports-advisory-finance-committee.md">Article 2: Town Reports (Advisory Finance Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear the reports of the several Town officers and committees and to dissolve any committees established by Town Meeting that have fulfilled their mission, or take any other action thereon. The motion for this article requires a simple majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-prior-years-bills.md">Article 3: Prior Years Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To sec if the Town will vote to transfer from available funds, a sum of money for the purpose of paying prior year bills for costs incurred in previous fiscal years, or take any other action thereon. Article Information: This article would appropriate the funds necessary to pay outstanding bills i] incurred in previous fiscal years. Payment of prior years’ bills requires a Town Meeting vote. The motion for this article requires a four-fifths vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fy2026-reserve-fund-advisory-finance-committee.md">Article 4: FY2026 Reserve Fund (Advisory Finance Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to the FY2026 Advisory Finance Committee Reserve Fund, or take any other action thereon. Article Information: The Advisory Finance Committee has approved requests for reserve funds for extraordinary and unforeseen expenses. The motion for this article requires a simple majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fy2026-legal-expenses-budget-select-board.md">Article 5: FY2026 Legal Expenses Budget (Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash a sum of money to supplement the Legal Budget, or take any other action thereon. Article Information: Legal expenses for FY2026 have exceeded the budgeted amount largely due to ongoing litigation. The motion for this article requires a simple majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-patrol-union-contract-select-board.md">Article 6: Patrol Union Contract (Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds a sum of money for the purpose of funding the cost items of the first year of the collective bargaining agreement between the Town and the Patrol Union, for the period of July 1, 2025 and June 30, 2028; or take any other action thereon. Article Information — The Town is in negotiations with the Patrol Union on a successor collective bargaining agreement with a term beginning July 1, 2025, to June 30, 2028. If a settlement is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fiscal-year-2027-operating-budgets-advisory-finance-committee.md">Article 7: Fiscal Year 2027 Operating Budgets (Advisory Finance Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of money for the support of the several offices, departments, boards and commissions of the Town of Westborough for Fiscal Year 2027, beginning July 1, 2026, and ending June 30, 2027, or take any other action thereon. Article Information: The Town budgets, including all expenses, are estimated to increase/decrease. The motion for this article requires a simple majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-community-preservation-program-budget-community-preservation.md">Article 8: Community Preservation Program Budget (Community Preservation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Committee) To see if the Town will vote to hear and act on the report of the Community Preservation Committee on Fiscal Year 2027 Community Preservation budget and to appropriate, or reserve for later appropriations, monies from the Community Preservation Fund for the administrative expenses and all other necessary and proper expenses of the Community Preservation Committee, the payment of debt service, the undertaking of community preservation projects, and all other necessary and proper...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-revolving-fund-article-town-manager-select-board.md">Article 9: Revolving Fund Article (Town Manager/Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to Chapter 44, §53E 1/2 of the General Laws to establish the Fiscal Year 2027 spending limits for the following revolving funds established in the General By- Laws Article 15, Revolving Funds, as follows: or take any other action thereon. Article Information — This article is a housekeeping item to reauthorize all revolving funds for the Purposes as stated above as have previously been established by Town Meeting. The motion for this article requires a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-regularly-recurring-articles-town-manager.md">Article 10: Regularly Recurring Articles (Town Manager)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town may take on the following items, A through E, which may be voted as a block, or singly, or in any combination, but however voted, will be treated for accounting purposes as if each item was voted as a separate article: A. Reserve Funds (Advisory Finance Committee) To see if the Town will vote to transfer the sum of Two Hundred Fifty Thousand Dollars ($250,000) or such other amount as the Town Meeting may approve, from Free Cash for the Finance Committee General...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-community-preservation-plan-community-preservation-committee.md">Article 11: Community Preservation Plan (Community Preservation Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town may take on the following items, A through D, which may be voted as a block, or singly, or in any combination, but however voted, will be treated for accounting purposes as if each item was voted as a separate article: A. Bowman Conservation Area Infrastructure Improvements (Conservation Department) To see if the Town will vote to transfer from the Community Preservation Open Space Reserve account the sum of Twenty Five Thousand Five Hundred Dollars ($25,500), or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-capital-improvement-plan-vehicles-capital-expenditure-planning.md">Article 12: Capital Improvement Plan - VEHICLES (Capital Expenditure Planning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Committee/Various Sponsors) To see what action the Town may take on the following items, A through J, which may be voted as a block, or singly, or in any combination, but however voted, will be treated for accounting purposes as if each item was voted as a separate article: A. Ambulance Replacement (Fire Department) To see if the Town will vote to appropriate the total sum of Four Hundred Seventy-Five Thousand Dollars ($475,000), and as funding therefor, to transfer from Free Cash the sum of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-capital-improvement-plan-technology-and-equipment-capital.md">Article 13: Capital Improvement Plan — TECHNOLOGY AND EQUIPMENT (Capital</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Expenditure Planning Committee/Various Sponsors) To see what action the Town may take on the following items, A through D, which may be voted as a block, or singly, or in any combination, but however voted, will be treated for accounting purposes as if each item was voted as a separate article: A. Chart of Accounts (Finance Department) To see if the Town will vote to transfer from Free Cash the sum of One Hundred Twenty Five Thousand Dollars ($125,000), or such other amount as Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-capital-improvement-plan-facilities-capital-expenditure-planning.md">Article 14: Capital Improvement Plan — FACILITIES (Capital Expenditure Planning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Committee/Various Sponsors) To see what action the Town may take on the following items, A through I, which may be voted as a block, or singly, or in any combination, but however voted, will be treated for accounting purposes as if each item was voted as a separate article: A. Land Management Plans (Conservation) To see if the Town will vote to transfer from Free Cash the sum of Ninety Thousand Dollars ($90,000), or such other amount as Town Meeting may approve, for the purpose of hiring...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-capital-improvement-plan-borrowing-articles-capital-expenditure.md">Article 15: Capital Improvement Plan — Borrowing Articles (Capital Expenditure</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Planning Committee/Various Sponsors) To see what action the Town may take on the following items, A through B, which may be voted as a block, or singly, or in any combination, but however voted, will be treated for accounting purposes as if each item was voted as a separate article: A. Sewer Pump Station Improvements (Public Works) To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds the sum of Two Million Three Hundred Thousand Dollars...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-capital-stabilization-fund-select-board.md">Article 16: Capital Stabilization Fund (Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of Two Hundred Fifty-Six Thousand Five Hundred Ninety-Four Dollars ($256,594), or such other amount as the Town Meeting may approve, for the purpose of funding the Capital Stabilization Fund, or take any other action thereon. Article Information: Approval of this article would transfer funds from Free Cash to the Capital Stabilization Fund. The amount was determined in alignment with the Comprehensive Fiscal Management policies...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-improvement-to-the-westborough-treatment-plant-treatment-plant-board.md">Article 17: Improvement to the Westborough Treatment Plant (Treatment Plant Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds and/or borrow the sum of Ten Million Five Hundred Thousand Dollars ($10,500,000), or such other amount as the Town Meeting may approve, for undertaking capital repairs and improvements to the Westborough Wastewater Treatment Plant and engineering services associated therewith, and costs incidental or related thereto, and to authorize the Town Treasurer, with the approval of the Select Board, to borrow said...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-hazardous-tree-removal-conservation-commission-westborough.md">Article 18: Hazardous Tree Removal (Conservation Commission/Westborough</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Community Land Trust) To see if the Town will vote to transfer from Free Cash the sum of Seventy-Five Thousand Dollars ($75,000), or such other amount as Town Meeting may approve, for the purpose of removing hazardous trees on conservation land, including all costs incidental and related thereto, or take any other action thereon. Article Information: The Conservation Department has worked with the GIS Analyst to create a GIS layer to evaluate and track hazardous trees in our Conservation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-police-department-organizational-assessment-and-strategic-plan-police.md">Article 19: Police Department Organizational Assessment and Strategic Plan (Police</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Chief) To see if the Town will vote to transfer from Free Cash and appropriate One Hundred Thousand Dollars ($100,000) for the purpose of engaging a consultant to undertake organizational assessment and planning for the Police Department, including all costs incidental and related thereto, or take any other action thereon. Article Information: Approval of this article would allow the Police to engage a consultant for the purpose of developing a comprehensive organizational assessment for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-fire-services-regionalization-study-fire-chief.md">Article 20: Fire Services Regionalization Study (Fire Chief)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash and appropriate Fifty Thousand Dollars ($50,000) for the purpose of engaging a consultant to undertake a study of the feasibility of regionalizing fire services, including all costs incidental and related thereto, or take any other action thereon. Article Information: Approval of this article would allow the Town to engage a consultant to examine the feasibility of regionalizing fire services including any identifying benefits and risks...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-school-town-operational-efficiency-study-select-board-school-committee.md">Article 21: School/Town Operational Efficiency Study (Select Board/School Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash and appropriate Seventy-Five Thousand Dollars ($75,000) for the purpose of engaging a consultant to undertake a review of School and Town operations and recommend operational efficiencies, including all costs incidental and related thereto, or take any other action thereon. Article Information: Approval of this article would allow the Town and School to engage a consultant to review operations and make certain recommendations for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-revolving-fund-for-electric-vehicle-program-public-works.md">Article 22: Revolving Fund for Electric Vehicle Program (Public Works)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize a Revolving Fund under G.L. Chapter 44, Section 53E %, to provide for any amounts collected from Town owned Electric Vehicle Charging Stations to be credited to a separate account to be expended without further appropriation, and to establish an annual expenditure limit for the Electric Vehicle Charging Station Fund of $10,000, with such expenditure limit to apply from fiscal year to fiscal year until Town Meeting revises the same prior to June 30 in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-transfer-of-property-115-east-main-street-select-board.md">Article 23: Transfer of Property — 115 East Main Street (Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the care, custody, and control of the Town-owned property located at 115 East Main Street, and described in a deed recorded with the Worcester South District Registry ot Deeds in Book 56560, Page 150, from the Select Board for general municipal purposes to the School Committee for school purposes; or take any other action thereon. Article Information — Under article 17 of the 2016 Special Town Meeting, the Town authorized the Select Board to acquire...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-easement-for-west-park-drive-flanders-signal-public-works.md">Article 24: Easement for West Park Drive &amp; Flanders Signal (Public Works)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire, by purchase, gift, and/or eminent domain, a traffic signal easement in, on, under and over a portion of the property located at 134 Flanders Road, which portion is approximately shown as “Traffic Signal Easement” on a plan entitled “West Park Drive Extension,” dated January 12, 2026, a copy of which is on file with the Town Clerk, and/or on other properties abutting or near West Park Drive Extension, on such terms and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-utility-easements-public-works.md">Article 25: Utility Easements (Public Works)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire by purchase, gift and/or eminent domain, permanent and temporary utility easements in, on, and under, and over the following parcels of land: 245 Turnpike Road on such terms and conditions as the Select Board deem appropriate, or take any other action thereon, Article Information: Approval of this article facilitates a water main project for an existing 8-inch diameter water main within and around Route 9 from Otis Street...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-sidewalk-easements-for-the-otis-street-lmprovement-project-select-board.md">Article 26: Sidewalk Easements for the Otis Street Lmprovement Project (Select Board)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire by eminent domain, land and/or permanent and temporary public way, sidewalk, utility, construction, drainage and any and all other easements related to the Otis Street Improvement Project, in, on, under and over parcels of land located at 55 Otis Street and 74 Otis Street, as shown on a plan entitled “Layout Plan of Easements for the Town of Westborough Over Otis Street and the Boston-Worcester Turnpike,” dated September...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-golf-cart-lease-term-recreation-department.md">Article 27: Golf Cart Lease Term (Recreation Department)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to enter into a lease agreement for a term of up to 5 years, or such other duration as Town Meeting may approve, for the purpose of leasing golf carts for the municipal golf course, or take any other action thereon, Article Information: The golf carts are currently in their last year of a five-year lease agreement. This extended lease was authorized by Town Meeting in November 2020. The Recreation Department continues to identify...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-lease-purchase-agreement-for-police-equipment-police-department.md">Article 28: Lease Purchase Agreement for Police Equipment (Police Department)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to enter into a lease-purchase financing agreement pursuant to G.L. c. 44, § 21C for the acquisition and equipping of body-worn cameras, conducted energy devices (Tasers), and related equipment, software, warranties, maintenance, storage, and services for the Police Department, for a term not to exceed five (5) years, the useful life of said equipment as determined by the Select Board, subject to approval of an appropriation for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-amend-general-bylaws-article-2-town-meeting-and-the-procedure-thereat.md">Article 29: Amend General Bylaws Article 2 — Town Meeting and the Procedure Thereat</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Select Board) To see if the Town will vote to amend Article 2 of the General Bylaws by adding a new Section 21 as follows: SECTION 21 CITIZEN’S PETITION SUBMISSION DEADLINE All citizens’ petitioned warrant articles submitted pursuant to MGL c. 39, § 10 and the Town Charter for inclusion on any Annual Town Meeting warrant must be delivered to the Town Clerk’s office no later than 60 calendar days prior to the date of such Town Meeting, and on any Special Town Meeting warrant, no later than...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-amend-general-bylaw-specialized-energy-code-sustainable-westborough.md">Article 30: Amend General Bylaw — Specialized Energy Code (Sustainable Westborough)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 63, Section 1 of the General Bylaws, as follows (deletions are shown in beld- strikeout and additions in bold italics for emphasis only):. SECTION 1 SFREFEH SPECIALIZED ENERGY CODE (A) DEFINITIONS International Energy Conservation Code (IECC) - The International Energy Conservation Code (ECC) is a building energy code created by the International Code Council. It is a model code adopted by many state and municipal governments in the United States...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-63">
+  <div class="article-title">
+    <h3><a href="articles/article-63-the-stretch-energy-code-is-enforceable-by-the-inspector-of-buildings-or-building-commissioner.md">Article 63: The Stretch Energy Code is enforceable by the inspector of buildings or building commissioner</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and effective as of January 1, 2019. The Specialized Energy Code is enforceable by the inspector of buildings or building commissioner and effective as of January 1, 2027. or take any other action thereon. Article Information: The adoption of the Specialized Energy Code is required for the Town to be eligible and apply for the designation as a Climate Leader Community by the Massachusetts Department of Energy Resources (DOER) and to obtain grants through that program. It would place...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-e9bb5dad2d">
+  <h3>here Annual Town Meeting (March 21, 2026) Annual Town Meeting (March 21, 2026) Annual Town Meeting (March 21, 2026) Annual Town Meeting (March 21, 2026) Annual Town Meeting (March 21, 2026)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-e9bb5dad2d.pdf">local</a> | <a href="working/extracted-text/warrant-e9bb5dad2d.txt">text</a> | <a href="https://www.westboroughma.gov/DocumentCenter/View/6403/Official-Annual-Town-Meeting-Warrant-2026-3-21?bidId=">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
