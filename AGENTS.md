@@ -1,4 +1,10 @@
-# Private working materials
+# Repository instructions
+
+## Commit and push project changes
+
+Commit and push each coherent, verified set of in-scope project changes to the current branch's upstream as work progresses. The repository owner has authorized these pushes. Stage the files for the task explicitly and follow the private-material restrictions below.
+
+## Private working materials
 
 The user has supplied an external, strictly private working-paper source for Town Meeting preparation. Its location and use restrictions are recorded in `.private/source-registry.md`; read that local registry before working with private materials.
 
