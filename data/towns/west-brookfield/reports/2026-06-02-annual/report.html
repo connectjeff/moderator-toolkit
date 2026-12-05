@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-06-02 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-06-02 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>West Brookfield, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://wbrookfield.com/administrator/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 12-article warrant at 2026-06-02 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 4, FISCAL YEAR 2027 OPERATING BUDGETS, Article 5, SPENDING LIMITED ON REVOLVING FUNDS, and Article 9, VARIOUS CAPITAL IMPROVEMENT PROJECTS.</p>
+<p>The warrant also includes zoning and land use, led by Article 1, LOCAL ELECTION and Article 12, AMEND WEST BROOKFIELD ZONING BYLAWS -_ SECTION 5, SPECIAL. The warrant also includes governance, bylaws, and committees, led by Article 2, ANNUAL TOWN REPORTS ., Article 3, FY2026 ELECTED TOWN OFFICERS COMPENSATION, and Article 6, REPAIRS TO PRIVATE WAYS ACCOUNT.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>12</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-local-election.md">1</a></td><td>LOCAL ELECTION</td><td>Town Clerk</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-annual-town-reports.md">2</a></td><td>ANNUAL TOWN REPORTS .</td><td>Town Clerk</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy2026-elected-town-officers-compensation.md">3</a></td><td>FY2026 ELECTED TOWN OFFICERS COMPENSATION</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fiscal-year-2027-operating-budgets.md">4</a></td><td>FISCAL YEAR 2027 OPERATING BUDGETS</td><td>the Advisory Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-spending-limited-on-revolving-funds.md">5</a></td><td>SPENDING LIMITED ON REVOLVING FUNDS</td><td>the Burial Grounds Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-repairs-to-private-ways-account.md">6</a></td><td>REPAIRS TO PRIVATE WAYS ACCOUNT</td><td>the Board of Selectmen and Highway Department</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-townwide-building-maintenance-account.md">7</a></td><td>TOWNWIDE BUILDING MAINTENANCE ACCOUNT</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-town-road-maintenance-account.md">8</a></td><td>TOWN ROAD MAINTENANCE ACCOUNT</td><td>the Highway Department</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-various-capital-improvement-projects.md">9</a></td><td>VARIOUS CAPITAL IMPROVEMENT PROJECTS</td><td>the Capital Improvement Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-general-bylaw-amendment-renaming-board-of-selectmen-as-the.md">10</a></td><td>GENERAL BYLAW AMENDMENT — RENAMING BOARD OF SELECTMEN AS THE</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-authorization-to-acquire-by-gift-grant-eminent-domain-or.md">11</a></td><td>AUTHORIZATION TO ACQUIRE BY GIFT, GRANT, EMINENT DOMAIN OR</td><td>the Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-amend-west-brookfield-zoning-bylaws-section-5-special.md">12</a></td><td>AMEND WEST BROOKFIELD ZONING BYLAWS -_ SECTION 5, SPECIAL</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-local-election.md">Article 1: LOCAL ELECTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Clerk</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To bring in their votes for one (1) Selectman for 3 years, one (1) Assessor for 3 years, one (1) Board of Health for 3 years, two (2) Library Trustees for 3 years, one (1) Common Committee Member for 3 years, one (1) Planning Board Member for 5 years, one (1) Housing Authority Member for 5 years, one (1) Water Commissioner for 3 years, three (3) Quaboag Regional School District School Committee Members as follows: two (2) members from West Brookfield for 3 years and one (1) member from...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-annual-town-reports.md">Article 2: ANNUAL TOWN REPORTS .</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Clerk</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear and act upon the Annual Reports of the Town Officers and Committees; or take any other action relative thereto. (Sponsored by Town Clerk)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy2026-elected-town-officers-compensation.md">Article 3: FY2026 ELECTED TOWN OFFICERS COMPENSATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what action the Town will take with regard to fixing the compensation of the elected Town Officers for the twelve-month period beginning July 1, 2026, in accordance with M.G.L. Chapter 41, Section 108; or take any other action relative thereto: FY 2026 FY 2027 FY 2027 BOARD OF | ADVISORY SELECTMEN COMMITTEE fo Approved [Recommended [Moderator «8450.00 s*d8450.00 Cd | Selectmen, (each)2 Members [$1,500.00 [80.00 Cd | Selectmen, Chairman [$1,500.00 [80000 | Assessors, (each) 2 Members...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fiscal-year-2027-operating-budgets.md">Article 4: FISCAL YEAR 2027 OPERATING BUDGETS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Advisory Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, or transfer from available funds, including the Water Enterprise Fund in accordance with M.G.L. Chapter 44, Section 53F&#x27;4, and the PEG Access and Cable Related Fund in accordance with M.G.L. Chapter 44, Section 53F3/4, such sums of money as listed in the Advisory Committee Fiscal Year 2027 Budget Request and as amended as may be necessary to defray the expenses of the Town for the Fiscal year beginning July 1, 2026 and ending on June 30, 2027...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-spending-limited-on-revolving-funds.md">Article 5: SPENDING LIMITED ON REVOLVING FUNDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Burial Grounds Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to M.G.L. c. 44, 53E % to establish annual expenditure limits for the following revolving funds as established in the Town&#x27;s General Bylaws; or take any action relative thereto. (Sponsored by the Burial Grounds Commission) (Sponsored by the Stormwater Authority) (Sponsored by the Tree Warden) (Sponsored by the Recreation Committee) Revolving Fund FY 2027 Spending Limit</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-repairs-to-private-ways-account.md">Article 6: REPAIRS TO PRIVATE WAYS ACCOUNT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen and Highway Department</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of money to be placed in the “Repairs To Private Ways Account” to pay for repairs to private ways within West Brookfield pursuant to M.G.L. c. 40, 6N and Chapter XII, Section 8 of the General Bylaws, and further, that all repairs made to private ways will be completed in strict adherence to all applicable state laws and West Brookfield bylaws; or take any other action relative thereto. (Sponsored by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-townwide-building-maintenance-account.md">Article 7: TOWNWIDE BUILDING MAINTENANCE ACCOUNT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of money to be placed in the *Townwide Building Maintenance Account” or take any other action relative thereto. (Sponsored by the Board of Selectmen)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-town-road-maintenance-account.md">Article 8: TOWN ROAD MAINTENANCE ACCOUNT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Highway Department</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of money to be placed in the “Town Road Maintenance Account”; or take any other action relative thereto. (Sponsored by the Highway Department)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-various-capital-improvement-projects.md">Article 9: VARIOUS CAPITAL IMPROVEMENT PROJECTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Capital Improvement Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer a sum of money from available funds for the purpose of funding various capital improvement projects or for purchasing capital improvement items as recommended by the Capital Improvement Committee; or take any other action relative thereto. (Sponsored by the Capital Improvement Committee)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-general-bylaw-amendment-renaming-board-of-selectmen-as-the.md">Article 10: GENERAL BYLAW AMENDMENT — RENAMING BOARD OF SELECTMEN AS THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SELECT BOARD To see if the Town will vote to amend the General Bylaws of the Town of West Brookfield, copies of which are on file with the Town Clerk and available on the municipal website, to rename the Board of Selectmen as the Select Board, by striking out in every instance in which they appear, the words “Board of Selectmen” and inserting in place thereof the words “Select Board”; and by striking out in every instance in which they appear, the words “Selectman” and “Selectmen” and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-authorization-to-acquire-by-gift-grant-eminent-domain-or.md">Article 11: AUTHORIZATION TO ACQUIRE BY GIFT, GRANT, EMINENT DOMAIN OR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> OTHERWISE RIGHTS IN PARCELS RELATED TO LONG HILL ROAD BRIDGE REPLACEMENT To see if the town will vote to authorize the Board of Selectmen to acquire by gift, purchase, grant or eminent domain, or otherwise such easements and other rights in those parcels of land in the Town of West Brookfield upon such terms and conditions as the Board of Selectmen shall determine to be appropriate, for the purpose of obtaining a secure and public right of way for the Bridge Replacement W-19-002 (187), Long...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-amend-west-brookfield-zoning-bylaws-section-5-special.md">Article 12: AMEND WEST BROOKFIELD ZONING BYLAWS -_ SECTION 5, SPECIAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> REQUIREMENTS To see if the Town will vote to amend the West Brookfield Zoning Bylaws by deleting Section 5.12 titled Site Plan Classifications; amending the title of Section 5.13 General Requirements for Major Site Plan Review by renumbering the subsection to 5.12, deleting the term “Major” from the title, deleting the words “full or . major” and the words “the items required for a minor site plan review (Section 5.12.2.A) as well as” from this section; relocating language in Section...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-94bbc3af2c">
+  <h3>ATM Warrant - 6-2-2026.pdf</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-06-02-annual/sources/warrant-94bbc3af2c.pdf">local</a> | <a href="../../meetings/2026-06-02-annual/working/extracted-text/warrant-94bbc3af2c.txt">text</a> | <a href="https://storage.googleapis.com/juniper-media-library/43/2026/05/ATM Warrant - 6-2-2026.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

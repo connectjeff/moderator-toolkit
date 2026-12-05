@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-04 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-04 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Sharon, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.sharonma.gov/2011/Sharon-2026-Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 22-article warrant at 2026-05-04 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3, Approve Changes to Compensation Plan in Personnel Bylaw, Article 6, Revolving Fund Authorizations, and Article 12, Elect Finance Committee Members and Affirm Moderator’s Appointment of.</p>
+<p>The warrant also includes zoning and land use, led by Article 18, Amend the Zoning Bylaw Section 8.1 Accessory Dwelling Units (ADU) as per State and Article 19, Amend General Bylaw to Prohibit Virtual Currency Kiosks. The warrant also includes community preservation and public facilities, led by Article 2, Sharon Friends School Fund Records and Appointments, Article 8, Transfer the Care and Custody of Eight Parcels on Mansfield Street from Select, and Article 21, Ban Second Generation Anticoagulant Rodenticides on Town Property.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>22</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-act-on-reports.md">1</a></td><td>Act on Reports</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-sharon-friends-school-fund-records-and-appointments.md">2</a></td><td>Sharon Friends School Fund Records and Appointments</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-approve-changes-to-compensation-plan-in-personnel-bylaw.md">3</a></td><td>Approve Changes to Compensation Plan in Personnel Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-property-tax-exemptions.md">4</a></td><td>Property Tax Exemptions</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-compensation-of-elected-officials.md">5</a></td><td>Compensation of Elected Officials</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-revolving-fund-authorizations.md">6</a></td><td>Revolving Fund Authorizations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-amend-general-bylaw-to-establish-police-user-detail-fees.md">7</a></td><td>Amend General Bylaw to Establish Police User Detail Fees</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-transfer-the-care-and-custody-of-eight-parcels-on-mansfield-street-from-select.md">8</a></td><td>Transfer the Care and Custody of Eight Parcels on Mansfield Street from Select</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-amend-wetlands-protection-bylaw-to-update-language-related-to-alternative.md">9</a></td><td>Amend Wetlands Protection Bylaw to Update Language Related to Alternative</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-amend-general-bylaw-relative-to-kennel-license-fees-and-penalties.md">10</a></td><td>Amend General Bylaw Relative to Kennel License Fees and Penalties</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-amend-general-bylaws-to-create-seasonal-overnight-parking-ban.md">11</a></td><td>Amend General Bylaws to Create Seasonal Overnight Parking Ban</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-elect-finance-committee-members-and-affirm-moderator-s-appointment-of.md">12</a></td><td>Elect Finance Committee Members and Affirm Moderator’s Appointment of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-capital-outlay.md">13</a></td><td>Capital Outlay</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-fiscal-year-2027-budget.md">14</a></td><td>Fiscal Year 2027 Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-community-preservation-act-annual-funding-and-projects.md">15</a></td><td>Community Preservation Act Annual Funding and Projects</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-acceptance-of-m-g-l-chapter-33-section-59-effect-of-military-service-on-salary.md">16</a></td><td>Acceptance of M.G.L. Chapter 33, Section 59: Effect of military service on salary,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-acquisition-of-101-old-post-road.md">17</a></td><td>Acquisition of 101 Old Post Road</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-amend-the-zoning-bylaw-section-8-1-accessory-dwelling-units-adu-as-per-state.md">18</a></td><td>Amend the Zoning Bylaw Section 8.1 Accessory Dwelling Units (ADU) as per State</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-amend-general-bylaw-to-prohibit-virtual-currency-kiosks.md">19</a></td><td>Amend General Bylaw to Prohibit Virtual Currency Kiosks</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-amend-section-12-19-of-article-v-of-the-town-of-sharon-bylaws-related-to.md">20</a></td><td>Amend Section 12-19 of Article V of the Town of Sharon Bylaws (related to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-ban-second-generation-anticoagulant-rodenticides-on-town-property.md">21</a></td><td>Ban Second Generation Anticoagulant Rodenticides on Town Property</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-ban-second-generation-anticoagulant-rodenticides-town-wide-private-and.md">22</a></td><td>Ban Second Generation Anticoagulant Rodenticides – Town Wide (Private and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-act-on-reports.md">Article 1: Act on Reports</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To act upon the reports as printed and to hear any other reports and to act thereon. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: An affirmative vote under this Article would authorize actions to be taken on reports. For Against Abstentions Select Board 5 0 0 Finance Committee 11 0 0 QUANTUM OF VOTE: Majority vote</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-sharon-friends-school-fund-records-and-appointments.md">Article 2: Sharon Friends School Fund Records and Appointments</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To hear the records of the donors of the Dorchester and Surplus Revenue School Fund and Trustees of the Edmund H. Talbot Fund and to choose trustees of the Funds and other officers not on the official ballot; or take any other action relative thereto. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: An affirmative vote under this Article would authorize acceptance of the records and appointments of the Sharon Friends Schools Fund. For Against Abstentions Select Board 5 0...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-approve-changes-to-compensation-plan-in-personnel-bylaw.md">Article 3: Approve Changes to Compensation Plan in Personnel Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Human Resources Board To see if the Town will vote to amend the Personnel Bylaw of the Town of Sharon as follows, or act in any way relative thereto: A. By adopting as amendments to said Bylaw, the following interim and/or emergency changes, additions or deletions made by the Human Resources Board in its authority under Section 2.6 of the Bylaw: 1. That the Adult and Technology Services Position be now known as Head of Adult and Technology Services with a classification change to an...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-property-tax-exemptions.md">Article 4: Property Tax Exemptions</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Department of Veterans’ Services; Board of Assessors To see if the Town will vote to accept Section 4, Chapter 73 of the Acts of 1986, as amended by Chapter 126 of the Acts of 1988, and Chapter 380 of the Acts of 2000, which authorizes additional real estate exemptions to be granted to persons who qualify for property tax exemptions under Clauses 17, 17C, 17C 1/2, 17D, 17E, 22, 22A, 22B, 22C, 22D, 22E, 22F, 37, 37A, 41, 41B, 41C and 41D of M.G.L. Chapter 59, § 5 in an amount equal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-compensation-of-elected-officials.md">Article 5: Compensation of Elected Officials</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Finance Committee To see if the Town will vote to fix the compensation of elected officers for the fiscal year beginning July 1, 2026, as follows: Moderator $50 Select Board chair $500 Select Board members $400 Board of Assessors chair $2,400 Board of Assessors members $2,200 Town Clerk $95,500, plus a $5,000 stipend for CMMC designation Or take any other action relative thereto. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: An affirmative vote under this Article would set the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-revolving-fund-authorizations.md">Article 6: Revolving Fund Authorizations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to authorize FY 2027 expenditure limits for the revolving funds listed below for use by town departments, boards, committees, agencies or officers under Massachusetts General Laws Chapter 44, § 53E½, to be expended in accordance with Article III of the Town&#x27;s General Bylaws: Revolving Fund Expenditure Limit Cable TV Licensing and Re-licensing Fund $ 20,000 Library Public-Use Supplies Replacement Fund $ 7,000 Library Materials Replacement...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-amend-general-bylaw-to-establish-police-user-detail-fees.md">Article 7: Amend General Bylaw to Establish Police User Detail Fees</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to amend the General Bylaws of the Town of Sharon, by creating a new Chapter 149 “Police User Detail Fees”, which states as follows: § 149-1 Issuance of bills; due date; interest on unpaid portions. Bills for police detail user fees, as determined by the Police Chief or the Chief’s duly authorized designee, shall be issued immediately after the detail service is rendered. The due date for payment of any such fee 2026 Annual Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-transfer-the-care-and-custody-of-eight-parcels-on-mansfield-street-from-select.md">Article 8: Transfer the Care and Custody of Eight Parcels on Mansfield Street from Select</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Board to Conservation Commission Sponsor: Conservation Commission To see if the Town will vote, pursuant to GL c. 40 §§ 3 and 15A, to transfer care, custody, management, and control from the Select Board to the Conservation Commission for conservation purposes, for the protection and management of natural resources, allowing thereon passive recreation only, under GL c. 40 § 8C and Amended Article 97 of the Massachusetts Constitution, eight parcels of land shown on the map entitled “Proposed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-amend-wetlands-protection-bylaw-to-update-language-related-to-alternative.md">Article 9: Amend Wetlands Protection Bylaw to Update Language Related to Alternative</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Notices of Public Hearings Sponsor: Conservation Commission To see if the Town will vote to amend the General Bylaws of the Town of Sharon, Section 262-5 Applications and Fees, subsection C. (2) by striking from the first sentence, “… by publication in a newspaper of general circulation in Sharon and by mailing a notice by certified mail (return receipt requested), to the applicant, or owner, if a person other than the applicant.” and inserting in place thereof the following: “…by posting on...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-general-bylaw-relative-to-kennel-license-fees-and-penalties.md">Article 10: Amend General Bylaw Relative to Kennel License Fees and Penalties</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to amend the General Bylaws of the Town of Sharon, Section 116-5 subsection I through subsection K, by striking subsections I through K in their entirety and inserting in place thereof the following: I. As of January 1, 2027, the fee for every kennel license shall, except as otherwise provided be $25 for personal kennels, in addition to the cost of each individual dog’s license over the age of three months. The fee for commercial kennel...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-general-bylaws-to-create-seasonal-overnight-parking-ban.md">Article 11: Amend General Bylaws to Create Seasonal Overnight Parking Ban</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to amend the General Bylaws of the Town of Sharon, Chapter 235, to create a new Article and Section which establishes a seasonal overnight parking ban; or take any other action relative thereto. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: An affirmative vote under this Article would create a new Bylaw banning overnight vehicle parking that interferes with snow plowing and snow removal from public streets and ways. Parked vehicles and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-elect-finance-committee-members-and-affirm-moderator-s-appointment-of.md">Article 12: Elect Finance Committee Members and Affirm Moderator’s Appointment of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Members of the Nominating Committee of the Finance Committee Sponsor: Nominating Committee of the Finance Committee To see if the Town will elect members of the Finance Committee for three-year terms, and to fill any vacancies on said Committee; and to affirm the Moderator’s appointments of five members of the Nominating Committee of the Finance Committee for one-year terms; or take any other action relative thereto. 2026 Annual Town Meeting Warrant Sharon, Massachusetts FINANCE COMMITTEE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-capital-outlay.md">Article 13: Capital Outlay</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to consider the following items A through L, which will be voted as a block or singly, or in any combination, but however voted will be treated as a separate article and to raise and appropriate a sum of money for each of the capital outlay purposes herein mentioned, and to determine whether the money shall be raised by borrowing, transferred from available sums of money, raised in the tax levy, or otherwise; or take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-fiscal-year-2027-budget.md">Article 14: Fiscal Year 2027 Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Finance Committee To determine what sums of money the Town will raise and appropriate, including appropriation from other available funds, to defray charges and expenses of the Town, including debt and interest, for the Fiscal Year beginning July 1, 2026; or take any other action relative thereto. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: This Article authorizes a $116.3 million budget for FY2027. Consistent with past practice, the budget has two main components:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-community-preservation-act-annual-funding-and-projects.md">Article 15: Community Preservation Act Annual Funding and Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Community Preservation Committee To see if the Town will vote to hear and act upon the recommendation of the Community Preservation Committee and to spend or set aside sums of money for administrative costs, open space, historic resources, and community housing, or take any other action relative thereto. That the Town raise and appropriate the funds as shown in the breakdown below: APPROPRIATIONS: Purpose Recommended Amount Funding Source Budget – Salaries $5,000 FY 2027 Annual...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-acceptance-of-m-g-l-chapter-33-section-59-effect-of-military-service-on-salary.md">Article 16: Acceptance of M.G.L. Chapter 33, Section 59: Effect of military service on salary,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> seniority, and leave allowances of public employees Sponsor: Erin McIsaac, 19 East Street, and 12 others To see if the Town will accept and adhere to the provisions of Massachusetts General Law Part I, Title V, Chapter 33, Section 59: Effect of military service on salary, seniority, and leave allowances of public employees, or take any other action relative thereto. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: This article is a citizen’s petition that asks Town Meeting to adopt a state law...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-acquisition-of-101-old-post-road.md">Article 17: Acquisition of 101 Old Post Road</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to appropriate and transfer from available funds a sum of money to be expended by the Select Board for the acquisition by purchase, gift, deed, or eminent domain, for general municipal purposes, including without limitation, a fee simple interest in the following parcel of land: A certain parcel of land, containing 20,354 square feet of land, known and numbered as 101 Old Post Road shown as Map 47, Parcel 7 on the Sharon Assessors Map and as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amend-the-zoning-bylaw-section-8-1-accessory-dwelling-units-adu-as-per-state.md">Article 18: Amend the Zoning Bylaw Section 8.1 Accessory Dwelling Units (ADU) as per State</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Guidelines and Direction of the Attorney General Sponsor: Planning Board To see if the Town will vote to amend Section 8.1.1 Definitions, Section 8.1.3 Conditions and Section 8.1.4 Decision so that it reads as follows; or take any action relative thereto:(Bold, Italicized and underlined denotes new language for insertion; bracketed, strikethrough and italicized denotes deleted language): 8.1 ACCESSORY DWELLING UNITS (ADU) 8.1.1 DEFINITION(S of ADU): Accessory Dwelling Unit (ADU). A...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-amend-general-bylaw-to-prohibit-virtual-currency-kiosks.md">Article 19: Amend General Bylaw to Prohibit Virtual Currency Kiosks</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Select Board To see if the Town will vote to amend the General Bylaws of the Town of Sharon, by adding a new chapter, Chapter 150 “Virtual Currency Kiosks”, which states as follows: § 150-1. Purpose and Intent The Town of Sharon and Norfolk County District Attorney’s Office reports that unregulated virtual currency kiosks are able to convert fiat currency into virtual currency instantaneously and irreversibly, which exposes the most vulnerable of our citizens to unnecessary risk....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-section-12-19-of-article-v-of-the-town-of-sharon-bylaws-related-to.md">Article 20: Amend Section 12-19 of Article V of the Town of Sharon Bylaws (related to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Priorities Committee Duties) Sponsor: Judith Crosby, 6 Condor Road, and 14 others To see if the Town will vote to amend subsection (G) of Article V, Section 12-19 of the Town Bylaws to read as follows (new language is underlined and starts with &quot;provided, however&quot;): “(G) Present to the Select Board, School Committee and Finance Committee a coordinated financial forecast and projected budget allocations and/or adjustments related thereto for the ensuing fiscal year, provided, however, that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-ban-second-generation-anticoagulant-rodenticides-on-town-property.md">Article 21: Ban Second Generation Anticoagulant Rodenticides on Town Property</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sponsor: Judith Crosby, 6 Condor Road, and 15 others To see if the Town will vote to ban the use of Second Generation Anticoagulant Rodenticides at properties under the care and control of the Town of Sharon; or take any other action relative thereto. FINANCE COMMITTEE DISCUSSION &amp; RECOMMENDATION: This is one of two citizen’s petitions (Article 22 is the other) that seeks to ban certain rat poisons in Sharon because they have the unintended consequence of killing predators – particularly...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-ban-second-generation-anticoagulant-rodenticides-town-wide-private-and.md">Article 22: Ban Second Generation Anticoagulant Rodenticides – Town Wide (Private and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Public Property) Sponsor: Judith Crosby, 6 Condor Road, and 15 others To see if the Town will vote to authorize the Select Board to petition the General Court for special legislation substantially in the form below: That notwithstanding Chapter 132B of the General Laws or any other general or special law to the contrary, the Town of Sharon may by ordinance prohibit the application of second-generation anticoagulant rodenticides within the Town of Sharon, including application of such...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-4a5cd56348">
+  <h3>Click Here for the Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-04-annual/sources/warrant-4a5cd56348.pdf">local</a> | <a href="../../meetings/2026-05-04-annual/working/extracted-text/warrant-4a5cd56348.txt">text</a> | <a href="https://www.sharonma.gov/DocumentCenter/View/21708/2026-ATM-WARRANT">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

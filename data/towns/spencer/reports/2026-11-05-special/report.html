@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-11-05 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-11-05 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Spencer, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.spencerma.gov/m/NewsFlash/Home/Detail/66">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 21-article warrant at 2026-11-05 Special, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, DECREASE APPROPRIATIONS FOR FY 2027 VOCATIONAL SCHOOL EXPENSES, Article 2, DECREASE APPROPRIATIONS FOR FY 2027 VOCATIONAL SCHOOL EXPENSES, and Article 3, DECREASE APPROPRATIONS FOR THE FISCAL YEAR 2027 SPENCER EAST.</p>
+<p>The warrant also includes zoning and land use, led by Article 20, ADOPTION OF MORATORIUM ON THE DEVELOPMENT OF DATA CENTERS IN THE. The warrant also includes governance, bylaws, and committees, led by Article 17, NOTICE OF INTENT TO SEE TO CHANGE THE ELECTED POSITION OF TREASURER, Article 18, AUTHORIZATION TO ACCEPT GENERAL LAWS CHAPTER 59, SECTION 5 CLAUSE, and Article 19, AUTHORIZATION TO ACCEPT GENERAL LAWS CHAPTER 59, SECTION 5 CLAUSE.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>21</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-decrease-appropriations-for-fy-2027-vocational-school-expenses.md">1</a></td><td>DECREASE APPROPRIATIONS FOR FY 2027 VOCATIONAL SCHOOL EXPENSES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-decrease-appropriations-for-fy-2027-vocational-school-expenses.md">2</a></td><td>DECREASE APPROPRIATIONS FOR FY 2027 VOCATIONAL SCHOOL EXPENSES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-decrease-approprations-for-the-fiscal-year-2027-spencer-east.md">3</a></td><td>DECREASE APPROPRATIONS FOR THE FISCAL YEAR 2027 SPENCER EAST</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-increase-appropriations-for-fy-2027-general-government-operating.md">4</a></td><td>INCREASE APPROPRIATIONS FOR FY 2027 GENERAL GOVERNMENT OPERATING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-authorization-to-pay-bill-of-a-prior-fiscal-year.md">5</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-authorization-to-pay-bill-of-a-prior-fiscal-year.md">6</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-authorization-to-pay-bill-of-a-prior-fiscal-year.md">7</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-authorization-to-pay-bill-of-a-prior-fiscal-year.md">8</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-authorization-to-pay-bill-of-a-prior-fiscal-year.md">9</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-authorization-to-pay-bill-of-a-prior-fiscal-year.md">10</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-authorization-to-pay-bill-of-a-prior-fiscal-year.md">11</a></td><td>AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-authorization-to-appropriate-funds-to-the-sick-leave-buy-back-fund.md">12</a></td><td>AUTHORIZATION TO APPROPRIATE FUNDS TO THE SICK LEAVE BUY BACK FUND</td><td>the Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-authorization-to-transfer-funds-to-the-library-renovations.md">13</a></td><td>AUTHORIZATION TO TRANSFER FUNDS TO THE LIBRARY RENOVATIONS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-authorization-to-transfer-certain-capital-funds-for-town-clerk.md">14</a></td><td>AUTHORIZATION TO TRANSFER CERTAIN CAPITAL FUNDS FOR TOWN CLERK</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-authorization-to-transfer-certain-capital-funds-to-use-as-grant.md">15</a></td><td>AUTHORIZATION TO TRANSFER CERTAIN CAPITAL FUNDS TO USE AS GRANT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-authorization-to-transfer-certain-capital-funds-to-be-used-for.md">16</a></td><td>AUTHORIZATION TO TRANSFER CERTAIN CAPITAL FUNDS TO BE USED FOR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-notice-of-intent-to-see-to-change-the-elected-position-of-treasurer.md">17</a></td><td>NOTICE OF INTENT TO SEE TO CHANGE THE ELECTED POSITION OF TREASURER</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-authorization-to-accept-general-laws-chapter-59-section-5-clause.md">18</a></td><td>AUTHORIZATION TO ACCEPT GENERAL LAWS CHAPTER 59, SECTION 5 CLAUSE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-authorization-to-accept-general-laws-chapter-59-section-5-clause.md">19</a></td><td>AUTHORIZATION TO ACCEPT GENERAL LAWS CHAPTER 59, SECTION 5 CLAUSE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-adoption-of-moratorium-on-the-development-of-data-centers-in-the.md">20</a></td><td>ADOPTION OF MORATORIUM ON THE DEVELOPMENT OF DATA CENTERS IN THE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-authorization-to-exempt-town-owned-administrative-buildings.md">21</a></td><td>AUTHORIZATION TO EXEMPT TOWN OWNED ADMINISTRATIVE BUILDINGS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-decrease-appropriations-for-fy-2027-vocational-school-expenses.md">Article 1: DECREASE APPROPRIATIONS FOR FY 2027 VOCATIONAL SCHOOL EXPENSES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the vote taken under Article 13 of the May 7, 2026, Annual Town Meeting warrant for Smith Vocational &amp; Agricultural High School tuition and transportation expenses by decreasing the amount to be raised and appropriated in the amount of Eighty Six Thousand One Hundred Sixty Dollars and No Cents ($86,160.00) for the Fiscal Year 2027, for a total Fiscal Year 2027 appropriation of No Dollars and No Cents ($00.00); or take any action in relation thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-decrease-appropriations-for-fy-2027-vocational-school-expenses.md">Article 2: DECREASE APPROPRIATIONS FOR FY 2027 VOCATIONAL SCHOOL EXPENSES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the vote taken under Article 12 of the May 7, 2026 Annual Town Meeting warrant for Bay Path Regional Vocational High School transportation expenses by decreasing the amount to be raised and appropriated in the amount of Twelve Thousand Five Hundred Twenty Three Dollars and No Cents ($12,523.00) for the Fiscal Year 2027, for a total Fiscal Year 2027 appropriation of One Million Five Hundred Forty Eight Thousand Three Hundred Five Dollars and No Cents...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-decrease-approprations-for-the-fiscal-year-2027-spencer-east.md">Article 3: DECREASE APPROPRATIONS FOR THE FISCAL YEAR 2027 SPENCER EAST</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BROOKFIELD REGIONAL SCHOOL DISTRICT DEBT EXPENSE To see if the Town will vote to amend the vote taken under Article 11 of the May 7, 2026 Annual Town Meeting warrant approving the Fiscal Year 2027 budget for the Spencer East Brookfield Regional School District by decreasing the amount for debt service assessment by Three Thousand Nine Hundred Twenty Nine Dollars and No Cents ($3,929.00) for a total appropriation to the Spencer East Brookfield Regional School District for Fiscal Year 2027 in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-increase-appropriations-for-fy-2027-general-government-operating.md">Article 4: INCREASE APPROPRIATIONS FOR FY 2027 GENERAL GOVERNMENT OPERATING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BUDGET To see if the Town will vote to amend the vote taken under Article 14 of the May 7, 2026 Annual Town Meeting warrant approving the FY 2027 Town operating budget by increasing the amount to be raised and appropriated in the amount of Forty Three Thousand Six Hundred Fifty Three Dollars and No Cents ($43,653.00) as a result of the adjustments to appropriations for certain line items, all as set forth below, for Fiscal Year 2027, for a total Fiscal Year 2027 General Fund appropriation of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 5: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Five Thousand Two Hundred Forty-Eight Dollars and Thirty-Five Cents ($5,248.35) to pay a prior fiscal year’s expense related to electricity expense and to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee Recommendation: Approve the article as written, voted six in favor and none opposed. A...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 6: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Five Hundred Twenty-Two Dollars and Ninety- Five Cents ($522.95) to the Information Technology General Expenses Account (1000155-57000) to pay a prior fiscal year’s expense related to managed information technology services and to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 7: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of One Hundred Ninety-Five Dollars and Twenty- Nine Cents ($195.29) to the Information Technology General Expenses Account (1000155-57000) to pay a prior fiscal year’s expense related to copier expenses and to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee Recommendation: Approve the article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 8: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Three Hundred Thirty-Eight Dollars and No Cents ($338.00) to the Sugden Library General Expenses Account (1000610-57000) to pay a prior fiscal year’s expense related to repairing the elevator at the library and to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee Recommendation: Approve the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 9: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Five Hundred One Dollars and No Cents ($501.00) to the Sugden Library General Expenses Account (1000610-57000) to pay a prior fiscal Town of Spencer Special Town Meeting, November 5, 2026 year’s expense related to elevator repairs and to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 10: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Three Hundred Dollars and No Cents ($300.00) to the Sugden Library General Expenses Account (1000610-57000) to pay a prior fiscal year’s expense related to load testing of the elevator at the library and to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee Recommendation: Approve the article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-authorization-to-pay-bill-of-a-prior-fiscal-year.md">Article 11: AUTHORIZATION TO PAY BILL OF A PRIOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Three Hundred Twenty Dollars and No Cents ($320.00) to the Sugden Library General Expenses Account (1000610-57000) to pay a prior fiscal year’s expense related to elevator maintenance to meet said appropriation by transferring said sum from previously certified and available free cash, or to take any action in relation thereto. (Sponsored by the Town Administrator) Finance Committee Recommendation: Approve the article as written, voted...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-authorization-to-appropriate-funds-to-the-sick-leave-buy-back-fund.md">Article 12: AUTHORIZATION TO APPROPRIATE FUNDS TO THE SICK LEAVE BUY BACK FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will appropriate the sum of Twenty Thousand Dollars and No Cents ($20,000.00) to the Sick Leave Buy Fund (8517-8517000) and to meet said appropriation by transferring said sum from previously certified and available Free Cash; or take any other action in relation thereto. (Sponsored by the Town Administrator) Finance Committee Recommendation: Approve the article as written, voted six in favor and none opposed. The Sick Leave Buy Back Fund is used to pay out accumulated...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-authorization-to-transfer-funds-to-the-library-renovations.md">Article 13: AUTHORIZATION TO TRANSFER FUNDS TO THE LIBRARY RENOVATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ACCOUNT To see if the Town will vote to transfer Seventy-Eight Thousand Seven Hundred Forty-Four Dollars and Fifty-Three Cents ($78,744.53) from the Lake Street School Demolition Account (3050000- 58080) to the Library Renovations Account 3050000-58058; or take any other action in relation thereto. (Sponsored by the Town Administrator) Capital Improvement Planning Committee Recommendation: to approve as written, voted four in favor and none opposed. Finance Committee Recommendation: Approve...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-authorization-to-transfer-certain-capital-funds-for-town-clerk.md">Article 14: AUTHORIZATION TO TRANSFER CERTAIN CAPITAL FUNDS FOR TOWN CLERK</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BYLAW CODIFICATION SERVICES To see if the Town will vote to transfer Four Thousand Nine Hundred Ninety-Seven Dollars and Fifty Cents ($4,997.50) from Highway Department Salt Storage Shed Capital Account (3050000-59281) to a new account entitled “Town Clerk Codification Services”; or take any other action in relation thereto. (Sponsored by the Town Administrator). Finance Committee Recommendation: Approve the article as written, voted six in favor and none opposed. These funds will be used to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-authorization-to-transfer-certain-capital-funds-to-use-as-grant.md">Article 15: AUTHORIZATION TO TRANSFER CERTAIN CAPITAL FUNDS TO USE AS GRANT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MATCHING FUNDS To see if the Town will vote to transfer the funds from completed capital projects as identified in the chart below to a new account entitled “Emergency Medical Services Power Stretchers Grant Matching Funds Account”; or take any action in relation thereto. (Sponsored by the Town Administrator). Town of Spencer Special Town Meeting, November 5, 2026 Amount From Account To Account $6,400.00 3050220-59364 Radio Replacement (FD) EMS Power Cots Grant Matching Funds Account...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-authorization-to-transfer-certain-capital-funds-to-be-used-for.md">Article 16: AUTHORIZATION TO TRANSFER CERTAIN CAPITAL FUNDS TO BE USED FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> REPAIRS TO THE TOWN’S FIBER OPTIC NETWORK. To see if the Town will vote to transfer Twenty Thousand Dollars and No Cents ($20,000.00) from the Highway Department’s Salt Shed Capital Account (3050000-59281) to a new account entitled “Fiber Optic Network Repair Account”; to take any other action in relation thereto. (Sponsored by the Town Administrator). Capital Improvement Planning Committee Recommendation: to approve as written, voted four in favor and none opposed. Finance Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-notice-of-intent-to-see-to-change-the-elected-position-of-treasurer.md">Article 17: NOTICE OF INTENT TO SEE TO CHANGE THE ELECTED POSITION OF TREASURER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> / COLLECTOR TO AN APPOINTED POSITION To see if the Town will vote pursuant to the provisions of G.L. c. 41, §1B to change the position of elected Treasurer/Collector to an appointed position to be appointed by the Town Administrator for a three year term; provided, however, that such change shall not take effect unless it is also approved by the voters at the 2027 Annual Town Election; or, take any other action in relation thereto. (Sponsored by the Board of Selectmen). This article seeks to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-authorization-to-accept-general-laws-chapter-59-section-5-clause.md">Article 18: AUTHORIZATION TO ACCEPT GENERAL LAWS CHAPTER 59, SECTION 5 CLAUSE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 22I, IMPLEMENTING PORTIONS OF THE ACT HONORING, EMPOWERING, AND RECOGNIZING OUR SERVICEMEBERS AND VETERANS (“HERO Act”) To see if the Town will accept General Laws Chapter 59, Section 5, Clause 22I, which authorizes an annual increase in the amount of the exemption granted under General Laws Chapter 59, Section 5, Clause 22, Clause 22A, Clause 22B, Clause 22C, Clause 22E and Clause 22F by the percentage increase in the U.S. Department of Labor, Bureau of Labor Statistics, Consumer Price...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-authorization-to-accept-general-laws-chapter-59-section-5-clause.md">Article 19: AUTHORIZATION TO ACCEPT GENERAL LAWS CHAPTER 59, SECTION 5 CLAUSE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 22J, IMPLEMENTING PORTIONS OF THE ACT HONORING, EMPOWERING, AND RECOGNIZING OUR SERVICEMEBERS AND VETERANS (“HERO Act”) To see if the Town will accept General Laws Chapter 59, Section 5, Clause 22J, which authorizes an annual increase in the amount of the exemption granted under General Laws Chapter 59, Section 5, Town of Spencer Special Town Meeting, November 5, 2026 Clause 22, Clause 22A, Clause 22B, Clause 22C, Clause 22E, and Clause 22F by 33.33 percent of the personal exemption amount,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-adoption-of-moratorium-on-the-development-of-data-centers-in-the.md">Article 20: ADOPTION OF MORATORIUM ON THE DEVELOPMENT OF DATA CENTERS IN THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> TOWN OF SPENCER To see if the Town will vote to establish a temporary moratorium on the application for and on the use, building or installation of data centers by amending Article 4 – Use Regulations, of the Town of Spencer Zoning Bylaw, to add a new Section 4.8.12 entitled “Temporary Moratorium on Data Centers”, as follows; or take any other action relative thereto. 4.8.12 TEMPORARY MORATORIUM ON DATA CENTERS A. PURPOSE In recent years, the introduction of Data Centers in many areas of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-authorization-to-exempt-town-owned-administrative-buildings.md">Article 21: AUTHORIZATION TO EXEMPT TOWN OWNED ADMINISTRATIVE BUILDINGS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FROM FIREARMS PROHIBITED AREAS To see if the Town will vote to exempt its Town administrative buildings from being classified as a “prohibited area” for the possession of firearms under the provisions of Section 124 of Chapter 135 of the Acts of 2024, as outlined in G.L. c. 269, § 10, or take any other action related thereto. Finance Committee Recommendation: To recommend disapproval of the article as written, voted four in favor and two opposed. The prohibited areas are defined as a “place...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-032ad6667a">
+  <h3>Town Meeting Warrant November 5, 2026</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-11-05-special/sources/warrant-032ad6667a.pdf">local</a> | <a href="../../meetings/2026-11-05-special/working/extracted-text/warrant-032ad6667a.txt">text</a> | <a href="https://www.spencerma.gov/DocumentCenter/View/4404">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

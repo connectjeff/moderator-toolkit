@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2023-04-25 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2023-04-25 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Truro, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.truro-ma.gov/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 42-article warrant at 2023-04-25 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 4, Pay Prior Year Invoices, Article 5, FY2024 Omnibus Budget Appropriation, and Article 6, Transfer of Funds from Free Cash.</p>
+<p>The warrant also includes zoning and land use, led by Article 21, Community Preservation Act: Historic Cemetery Field Guide, Article 33, Add New Charter Section 6-2-13, and Article 34, Amend Zoning Bylaw §10.4 Definitions – Street Definition and Add New. The warrant also includes community preservation and public facilities, led by Article 15, Acquisition of 71 North Pamet Road, Article 16, Community Preservation Act: Contribution to the Affordable Housing Trust, and Article 17, Community Preservation Act: Housing Consultant.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>42</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-authorization-to-hear-the-report-of-multi-member-bodies.md">1</a></td><td>Authorization to Hear the Report of Multi-member Bodies</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-authorization-to-set-the-salary-of-the-select-board.md">2</a></td><td>Authorization to Set the Salary of the Select Board</td><td>the Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-authorization-to-set-the-salary-of-the-moderator.md">3</a></td><td>Authorization to Set the Salary of the Moderator</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-pay-prior-year-invoices.md">4</a></td><td>Pay Prior Year Invoices</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fy2024-omnibus-budget-appropriation.md">5</a></td><td>FY2024 Omnibus Budget Appropriation</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-transfer-of-funds-from-free-cash.md">6</a></td><td>Transfer of Funds from Free Cash</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-revolving-fund-expenditure-limits.md">7</a></td><td>Revolving Fund Expenditure Limits</td><td>the Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-authorization-to-expend-funds-in-anticipation-of-reimbursement-for-state.md">8</a></td><td>Authorization to Expend Funds in Anticipation of Reimbursement for State</td><td>the Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-transfer-of-funds-from-capital-stabilization-fund-for-the-public-safety-facility.md">9</a></td><td>Transfer of Funds from Capital Stabilization Fund for the Public Safety Facility</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-transfer-of-funds-from-affordable-housing-stabilization-fund-to-affordable.md">10</a></td><td>Transfer of Funds from Affordable Housing Stabilization Fund to Affordable</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-general-override-for-emergency-medical-services-provision.md">11</a></td><td>General Override for Emergency Medical Services Provision</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-general-override-for-community-sustainability-programs.md">12</a></td><td>General Override for Community Sustainability Programs</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-general-override-for-housing-coordinator.md">13</a></td><td>General Override for Housing Coordinator</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-general-override-for-school-resource-officer.md">14</a></td><td>General Override for School Resource Officer</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-acquisition-of-71-north-pamet-road.md">15</a></td><td>Acquisition of 71 North Pamet Road</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-community-preservation-act-contribution-to-the-affordable-housing-trust.md">16</a></td><td>Community Preservation Act: Contribution to the Affordable Housing Trust</td><td>Truro Housing Authority on behalf of the Affordable Housing Trust</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-community-preservation-act-housing-consultant.md">17</a></td><td>Community Preservation Act: Housing Consultant</td><td>Truro Housing Authority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-community-preservation-act-regional-contribution-for-3-jerome-smith.md">18</a></td><td>Community Preservation Act: Regional Contribution for 3 Jerome Smith</td><td>the Community Builders, Inc</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-community-preservation-act-congregational-cemetery-restoration.md">19</a></td><td>Community Preservation Act: Congregational Cemetery Restoration</td><td>the Friends of the Truro Meetinghouse</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-community-preservation-act-historic-self-guided-tour.md">20</a></td><td>Community Preservation Act: Historic Self-Guided Tour</td><td>the Truro Historical Commission and Truro Historical Society</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-community-preservation-act-historic-cemetery-field-guide.md">21</a></td><td>Community Preservation Act: Historic Cemetery Field Guide</td><td>the Truro Cemetery Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-community-preservation-act-cobb-archive-library-gutters.md">22</a></td><td>Community Preservation Act: Cobb Archive Library Gutters</td><td>the Truro Historical Commission &amp; the Department of Public Works</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-community-preservation-act-edgewood-farm-barn-chimneys-and-cupola.md">23</a></td><td>Community Preservation Act: Edgewood Farm Barn Chimneys and Cupola</td><td>the Truro Center for the Arts at Castle Hill</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-community-preservation-act-bunker-cottage-corn-hill-boathouse-historic.md">24</a></td><td>Community Preservation Act: Bunker Cottage/Corn Hill Boathouse Historic</td><td>the Truro Conservation Trust &amp; Truro Center for the Arts at Castle Hill</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-community-preservation-act-displays-at-highland-house-museum.md">25</a></td><td>Community Preservation Act: Displays at Highland House Museum</td><td>the Truro Historical Society</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-community-preservation-act-open-space-reserve.md">26</a></td><td>Community Preservation Act: Open Space Reserve</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-community-preservation-act-administrative-support.md">27</a></td><td>Community Preservation Act: Administrative Support</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-amend-personnel-bylaw-8-1-holidays.md">28</a></td><td>Amend Personnel Bylaw 8.1 Holidays</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-amend-general-bylaws-7-2-community-preservation-committee.md">29</a></td><td>Amend General Bylaws 7-2: Community Preservation Committee:</td><td>the Truro Housing Authority</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-amend-general-bylaws-chapter-ix-stretch-energy-code.md">30</a></td><td>Amend General Bylaws, Chapter IX Stretch Energy Code</td><td>the Energy Committee and Climate Action Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-amend-planning-board-term-lengths-as-provided-by-mgl-c-41-s-81a.md">31</a></td><td>Amend Planning Board Term Lengths As Provided by MGL c.41, s.81a</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-accept-provisions-of-mgl-chapter-40-section-5f-creation-of-a-receipts.md">32</a></td><td>Accept Provisions of MGL Chapter 40 Section 5F – Creation of a Receipts</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-add-new-charter-section-6-2-13.md">33</a></td><td>Add New Charter Section 6-2-13</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-amend-zoning-bylaw-10-4-definitions-street-definition-and-add-new.md">34</a></td><td>Amend Zoning Bylaw §10.4 Definitions – Street Definition and Add New</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-amend-zoning-bylaw-40-1-duplex-houses-and-apartments-and-30-2-use.md">35</a></td><td>Amend Zoning Bylaw §40.1 Duplex Houses and Apartments; and §30.2 Use</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-home-rule-petition-to-amend-the-terms-of-the-truro-housing-authority.md">36</a></td><td>Home Rule Petition to Amend the Terms of the Truro Housing Authority</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-amend-zoning-bylaw-50-2-b-2-building-gross-floor-area-for-the-residential.md">37</a></td><td>Amend Zoning Bylaw 50.2.B.2 Building Gross Floor Area for the Residential</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-comprehensive-out-of-school-program-petitioned-article.md">38</a></td><td>Comprehensive Out-Of-School Program- Petitioned Article</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-39-community-livability-sustainability-article-petitioned-article.md">39</a></td><td>Community Livability &amp; Sustainability Article- Petitioned Article</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-40-dog-restraint-regulations-petitioned-article.md">40</a></td><td>Dog Restraint Regulations- Petitioned Article</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-41-mill-pond-tidal-restoration-project-petitioned-article.md">41</a></td><td>Mill Pond Tidal Restoration Project- Petitioned Article</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-42-m-g-l-chapter-43-section-10-section-5-4-2-town-charter-petitioned.md">42</a></td><td>M.G.L. Chapter 43, Section 10; Section 5-4-2 Town Charter- Petitioned</td><td>Citizen Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-authorization-to-hear-the-report-of-multi-member-bodies.md">Article 1: Authorization to Hear the Report of Multi-member Bodies</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear reports of any multi-member body, whose annual report was not published in the 2022 Annual Town Report, or take any other action relative thereto. Requested by the Select Board Select Board Recommendation 5 0 0</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-authorization-to-set-the-salary-of-the-select-board.md">Article 2: Authorization to Set the Salary of the Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to determine and set the salary for the Select Board for Fiscal Year 2024 at $6,000.00 per member for a total of $30,000.00, or take any other action relative thereto. Requested by the Finance Committee Explanation: This is a customary article included in each Annual Town Meeting Warrant. This year’s salary amount is level-funded from last year. Last year, the salary amount was increased to reflect the recommendations in the Classification and Compensation Study,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-authorization-to-set-the-salary-of-the-moderator.md">Article 3: Authorization to Set the Salary of the Moderator</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to determine and set the salary for the Town Moderator for Fiscal Year 2024 at $500.00 per Town Meeting, or take any other action relative thereto. Requested by the Select Board Explanation: This is a customary article included in each Annual Town Meeting Warrant. This year’s salary amount is level-funded from last year. Last year, the salary amount was increased to reflect the recommendations in the Classification and Compensation Study, to better address the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-pay-prior-year-invoices.md">Article 4: Pay Prior Year Invoices</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from certified Free Cash such sums of money necessary to pay prior year unpaid bills listed below: DATE TO AMOUNT June 30, 2022 KP Law $1,580.00 June 30, 2022 KP Law $260.00 TOTAL $1,840.00 or take any other action relative thereto. Requested by the Select Board Explanation: Massachusetts General Law requires that unpaid bills from a previous fiscal year be authorized by a four-fifths vote at Town Meeting. This article will authorize the payment of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fy2024-omnibus-budget-appropriation.md">Article 5: FY2024 Omnibus Budget Appropriation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate and transfer from available funds the sum of Twenty-three Million, Five Hundred Eighty-three Thousand, Five Hundred Six Dollars and Ninety-nine Cents ($23,583,506.99) to defray the expenses and charges of the Town of Truro in Fiscal Year 2024 (the period from July 1, 2023 through June 30, 2024), including the costs of public education, debt service and interest payments, and to meet said appropriation by the following means: Source Amount...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-transfer-of-funds-from-free-cash.md">Article 6: Transfer of Funds from Free Cash</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SECTION 1: TO REDUCE OR STABILIZE THE FY2024 TAX RATE To see if the Town will vote to transfer Eight Hundred Thousand Dollars and no cents ($800,000.00) from Free Cash to reduce or stabilize the FY2024 Tax Rate, or to take any other action relative thereto. Requested by the Select Board Explanation: This is a customary article that transfers funds to offset the tax rate for the upcoming fiscal year. Annually, the Select Board uses certified Free Cash (unexpended funds) as a revenue source to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-revolving-fund-expenditure-limits.md">Article 7: Revolving Fund Expenditure Limits</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to Section 1.1.8 of the General Bylaws to set the following spending limits Revolving Funds for Fiscal Year 2024 Revolving Fund Spending Limit Council on Aging $40,000.00 Shellfish Program $2,000.00 or to take any other action relative thereto. Requested by the Finance Director Explanation: This is a customary article required by Massachusetts General Law that sets expenditure limits annually for the Revolving Accounts established under MGL Chapter 44...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-authorization-to-expend-funds-in-anticipation-of-reimbursement-for-state.md">Article 8: Authorization to Expend Funds in Anticipation of Reimbursement for State</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Highway Assistance Aid To see if the Town will vote to appropriate all sums provided to the Town pursuant to the Chapter 90 Highway Assistance Program of the Massachusetts Department of Transportation for purposes consistent with said program; or to take any other action relative thereto. Requested by the Finance Director Explanation: The amount of the Chapter 90 funds to be awarded to Truro by the State for FY2024 is $170,544.47. Finance Committee Recommendation 5 0 0 Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-transfer-of-funds-from-capital-stabilization-fund-for-the-public-safety-facility.md">Article 9: Transfer of Funds from Capital Stabilization Fund for the Public Safety Facility</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Repair Project To see if the Town will vote to transfer the sum of Six Hundred Thousand Dollars and no cents ($600,000.00) from the Capital Stabilization Fund for the Public Safety Facility Repair Project; or to take any other action relative thereto. Requested by the Select Board Explanation: The Public Safety Facility requires replacement of siding and trim, insulation and triple pane windows. These repairs are necessary due to the deterioration of the building, and will make the building...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-transfer-of-funds-from-affordable-housing-stabilization-fund-to-affordable.md">Article 10: Transfer of Funds from Affordable Housing Stabilization Fund to Affordable</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Housing Trust Fund To see if the Town will vote to transfer a sum of money from the Affordable Housing Stabilization Fund to the Affordable Housing Trust Fund; or to take any other action relative thereto. Requested by the Select Board Explanation: At the 2021 Annual Town Meeting, voters approved Article 20: To Establish an Affordable Housing Stabilization Fund and to Dedicate a Percentage of the Local Room Occupancy Tax to Said Fund. Thirty-three percent of the Local Room Occupancy Excise...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-general-override-for-emergency-medical-services-provision.md">Article 11: General Override for Emergency Medical Services Provision</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of Six Hundred One Thousand, One Hundred Twenty-two Dollars and no cents ($601,122.00) to be appropriated to the Fire &amp; Rescue Department Budget (010220) for the provision of Emergency Medical Services, and further to make this appropriation contingent upon the passage of an override ballot question under Chapter 59, Section 21C(g) of the General Laws (Proposition 2 ½), or to take any other relative thereto. Requested by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-general-override-for-community-sustainability-programs.md">Article 12: General Override for Community Sustainability Programs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to add three (3) Community Sustainability Programs, and to raise and appropriate the sum of Seven Hundred Three Thousand, Fifty Dollars and no cents ($703,050.00), of which $116,000 be appropriated to School Department Salaries &amp; Wages (01030051), and $250,000 be appropriated to Select Board Services Budget (01012252), and $337,050 be appropriated to Community Services Budget (010630) to pay the costs of funding the following: Childcare Voucher Program: A voucher...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-general-override-for-housing-coordinator.md">Article 13: General Override for Housing Coordinator</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to add (1) full-time housing coordinator position to the Planning Department’s staffing, to raise and appropriate the sum of One Hundred Twenty Thousand, One Hundred Fifty Dollars and no cents ($120,150.00) to be appropriated to the Planning Department Budget (010175), and further to make this appropriation contingent upon the passage of an override ballot question under Chapter 59, Section 21C(g) of the General Laws (Proposition 2 ½), or to take any other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-general-override-for-school-resource-officer.md">Article 14: General Override for School Resource Officer</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to add (1) full-time school resource officer to the Police Department’s staffing, to raise and appropriate the sum of One Hundred Seven Thousand, Seventeen Dollars and no cents ($107,017.00) to be appropriated to the Police Department Budget (010210), and further to make this appropriation contingent upon the passage of an override ballot question under Chapter 59, Section 21C(g) of the General Laws (Proposition 2 ½), or to take any other relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-acquisition-of-71-north-pamet-road.md">Article 15: Acquisition of 71 North Pamet Road</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board: (a) to acquire, by purchase, gift or otherwise, title to certain improvements, including, but not limited to a single-family residence, located at 71 North Pamet Road, Truro, being Tax Map 47-134-0, and, further, to lease all or a portion of the land, utilities and other amenities associated with said improvements; (b) to transfer from free cash the sum of $260,000.00 for the purpose of funding said acquisition and costs incidental...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-community-preservation-act-contribution-to-the-affordable-housing-trust.md">Article 16: Community Preservation Act: Contribution to the Affordable Housing Trust</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Truro Housing Authority on behalf of the Affordable Housing Trust</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Fund (Community Housing) To see if the Town will vote to appropriate $545,174.85 from projected Community Preservation Act Projected FY24 Surcharge Charge Revenue and $204,825.15 from the Community Preservation Undesignated Fund Balance for a total of Seven Hundred Fifty Thousand Dollars and no cents ($750,000.00) to contribute to the Truro Affordable Housing Trust Fund, and to enter into a grant agreement to set forth the terms and conditions thereof, or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-community-preservation-act-housing-consultant.md">Article 17: Community Preservation Act: Housing Consultant</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Truro Housing Authority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Community Housing) To see if the Town will vote to appropriate the sum of Twenty-five Thousand Dollars and no cents ($25,000.00) from the Community Preservation Act Undesignated Fund Balance to provide technical assistance to the Truro Housing Authority, and to enter into a grant agreement to set forth the terms and conditions thereof, or take any other action relative thereto. Requested by Truro Housing Authority Explanation: The Truro Housing Authority needs to have professional expertise...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-community-preservation-act-regional-contribution-for-3-jerome-smith.md">Article 18: Community Preservation Act: Regional Contribution for 3 Jerome Smith</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Builders, Inc</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Way, Provincetown (Community Housing) To see if the Town will vote to appropriate the sum of One Hundred Thousand Dollars and no cents ($100,000.00) from the Community Preservation Act Undesignated Fund Balance to provide a regional contribution for community housing at 3 Jerome Smith Way, Provincetown by Community Builders, Inc., and to enter into a grant agreement to set forth the terms and conditions thereof, and to authorize the Select Board to acquire an affordable housing restriction...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-community-preservation-act-congregational-cemetery-restoration.md">Article 19: Community Preservation Act: Congregational Cemetery Restoration</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Friends of the Truro Meetinghouse</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Historical Preservation) To see if the Town will vote to appropriate the sum of $71.00 from Projected Fiscal Year 2024 Community Preservation Act Surcharge Revenue, and a sum of $25,202.00 from the Community Preservation Act Undesignated Fund Balance for a total amount of Twenty-five Thousand, Two Hundred Seventy-two Dollars and no cents ($25,273.00) for the restoration of the Congregational Cemetery at 3 First Parish Lane, by the Friends of the Truro Meeting House, and to enter into a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-community-preservation-act-historic-self-guided-tour.md">Article 20: Community Preservation Act: Historic Self-Guided Tour</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Historical Commission and Truro Historical Society</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Historical Preservation) To see if the Town will vote to appropriate the sum of Five Thousand, Six Hundred Thirty Dollars and no cents ($5,630.00) from the Community Preservation Act Undesignated Fund Balance for preparation of an updated guide to the historic landmarks of Truro by the Truro Historical Commission and the Truro Historical Society, and to enter into a grant agreement to set forth the terms and conditions thereof, or take any other action relative thereto. Requested by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-community-preservation-act-historic-cemetery-field-guide.md">Article 21: Community Preservation Act: Historic Cemetery Field Guide</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Cemetery Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Historical Preservation) To see if the Town will vote to appropriate the sum of Nineteen Thousand, Six Hundred Seventy-five Dollars and no cents ($19,675.00) from the Community Preservation Act Undesignated Fund Balance, to prepare a field guide and signage for the Town’s historic cemeteries by the Truro Cemetery Commission, and to enter into a grant agreement to set forth the terms and conditions thereof, or take any other action relative thereto. Requested by the Truro Cemetery Commission...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-community-preservation-act-cobb-archive-library-gutters.md">Article 22: Community Preservation Act: Cobb Archive Library Gutters</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Historical Commission &amp; the Department of Public Works</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Historical Preservation) To see if the Town will vote to appropriate the sum of Eleven Thousand, and Twenty- three Dollars and no cents ($11,023.00) from Projected Fiscal Year 2024 Community Preservation Act Surcharge Revenue, to replace the gutters of the Cobb Archive Library, located at 13 Town Center Rd., and to enter into a grant agreement to set forth the terms and conditions thereof, or take any other action relative thereto. Requested by the Truro Historical Commission &amp; the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-community-preservation-act-edgewood-farm-barn-chimneys-and-cupola.md">Article 23: Community Preservation Act: Edgewood Farm Barn Chimneys and Cupola</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Center for the Arts at Castle Hill</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Preservation (Historical Preservation) To see if the Town will vote to appropriate the sum of Thirty-six Thousand, Seven Hundred Dollars and no cents ($36,700.00) from Projected Fiscal Year 2024 Community Preservation Act Surcharge Revenue, to restore the chimneys and cupola on the barn at Edgewood Farm, 3 Edgewood Way, for the Truro Center for the Arts at Castle Hill, and to enter into a grant agreement to set forth the terms and conditions thereof, and to authorize the Select Board to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-community-preservation-act-bunker-cottage-corn-hill-boathouse-historic.md">Article 24: Community Preservation Act: Bunker Cottage/Corn Hill Boathouse Historic</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Conservation Trust &amp; Truro Center for the Arts at Castle Hill</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Preservation (Historical Preservation) To see if the Town will vote to appropriate the sum of Thirteen Thousand, Seventy-five Dollars and no cents ($13,075.00) from Projected Fiscal Year 2024 Community Preservation Act Surcharge Revenue, to remove the chimney and restore the roof of the historic Bunker Cottage/Corn Hill Boathouse, located at 42 Corn Hill Rd., for the Truro Conservation Trust and Truro Center for the Arts at Castle Hill, and to enter into a grant agreement to set forth the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-community-preservation-act-displays-at-highland-house-museum.md">Article 25: Community Preservation Act: Displays at Highland House Museum</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Historical Society</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Historical Preservation) To see if the Town will vote to appropriate the sum of Eleven Thousand, Eight Hundred, Twenty dollars and no cents ($11,820.00) from Projected Fiscal Year 2024 Community Preservation Act Surcharge Revenue, to provide protective display shields and display cases and for 3D generated model ships for the Pamet Harbor display at the Highland House Museum for the Truro Historical Society, and to enter into a grant agreement to set forth the terms and conditions thereof,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-community-preservation-act-open-space-reserve.md">Article 26: Community Preservation Act: Open Space Reserve</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Open Space) To see if the Town will vote to appropriate the sum of Seventy-two thousand, Six Hundred Eighty-nine Dollars and no cents ($72,689.00) from Projected Community Preservation Act Surcharge Revenue to reserve for the purpose of Open Space, or take any other action relative thereto. Requested by Community Preservation Committee Explanation: The Community Preservation Act and the Truro Community Preservation Bylaws require 10% of the projected Community Preservation Act surcharge...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-community-preservation-act-administrative-support.md">Article 27: Community Preservation Act: Administrative Support</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Thirty-six Thousand, Three Hundred Forty-four Dollars and Fifteen cents ($36,344.15) from Projected Fiscal Year 2024 Community Preservation Act Surcharge Revenue, for the administrative expenses of the Community Preservation Committee, or take any other action relative thereto. Requested by Community Preservation Committee Explanation: The Community Preservation Act and the Truro Community Preservation Bylaws permit 5% of the projected...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-amend-personnel-bylaw-8-1-holidays.md">Article 28: Amend Personnel Bylaw 8.1 Holidays</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Section 8.1 of the Town of Truro Personnel Bylaw as set forth below, with strikethrough text to be deleted and bold underlined text to be inserted and the holidays to be listed in order of when they occur throughout the calendar year: Section 8.1 Employees Entitled to Holidays With Pay - On the holidays listed in the Article, all hourly permanent full-time employees shall receive one day at straight time pay. Permanent part-time employees will be paid...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-amend-general-bylaws-7-2-community-preservation-committee.md">Article 29: Amend General Bylaws 7-2: Community Preservation Committee:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Truro Housing Authority</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Administration To see if the Town will vote to amend the Chapter 7, Section 2 (b) of the General Bylaws of the Town of Truro by adding new language as follows (new language shown bold underline) and deleting the language in strike through: (b) In every fiscal year, the CPC must recommend that the Annual or special Town Meeting either spend, or set aside for later spending, not less than 10% of the annual revenues in the Community Preservation Fund for open space (not including land for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-amend-general-bylaws-chapter-ix-stretch-energy-code.md">Article 30: Amend General Bylaws, Chapter IX Stretch Energy Code</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Energy Committee and Climate Action Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to replace Chapter IX of the Town of Truro General Bylaws, entitled “Stretch Energy Code” with “Specialized Energy Code” (language below) for the purpose of regulating the design and construction of buildings for the effective use of energy and reduction of greenhouse gas emissions, pursuant to 225 CMR 22 and 23 including Appendices RC and CC, including future editions, amendments or modifications thereto, with an effective date of January 1, 2024, a copy of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-amend-planning-board-term-lengths-as-provided-by-mgl-c-41-s-81a.md">Article 31: Amend Planning Board Term Lengths As Provided by MGL c.41, s.81a</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the term lengths for the Planning Board from five- year terms to three-year terms, with such new term lengths to take effect beginning at the 2024 Annual Town Election ballot upon the expiration of the existing Planning Board member’s terms, as allowable by MGL c.41, s.81a; or to take any other action relative thereto. Requested by the Select Board Explanation: The Planning Board and the current five-year term limits were established under MGL c41 s81 at...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-accept-provisions-of-mgl-chapter-40-section-5f-creation-of-a-receipts.md">Article 32: Accept Provisions of MGL Chapter 40 Section 5F – Creation of a Receipts</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Reserve for Ambulance Fund To see if the Town will vote pursuant to the provisions of MGL Chapter 40, Section 5F to create a Receipts Reserved for Ambulance Fund, to defray the cost, including maturing debt and interest, of acquiring, establishing, maintaining, purchasing, hiring and operating ambulance services; or to take any other action relative thereto. Requested by the Select Board Explanation: Upon completion of the contract with Lower Cape Ambulance, the town will assume billing and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-add-new-charter-section-6-2-13.md">Article 33: Add New Charter Section 6-2-13</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Section 6-2-13 of the Town Charter by adding new language as follows (new language shown bold underline): 6-2-13 All multi-member bodies shall annually, during the month of June, hold a meeting for the purpose of stating the body&#x27;s priorities for the coming fiscal year. The body will revisit its priorities for the year concluding and review its accomplishments relative to those priorities. This presentation is to be followed by a question and answer...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-amend-zoning-bylaw-10-4-definitions-street-definition-and-add-new.md">Article 34: Amend Zoning Bylaw §10.4 Definitions – Street Definition and Add New</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw §30.11 Regulating Streets and Frontage To see if the Town will vote to modify the Zoning Bylaw by amending Section 10.4 Definitions and adding new Section 30.11 Streets and Frontage by deleting the language in strike-through, adding the bold underlined wording and enumerate the street definition and frontage bylaws accordingly. §10.4 Definitions Street: A public or private way which affords access to abutting property. For the purposes of this bylaw, the terms “street”, “road”, “way”...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-amend-zoning-bylaw-40-1-duplex-houses-and-apartments-and-30-2-use.md">Article 35: Amend Zoning Bylaw §40.1 Duplex Houses and Apartments; and §30.2 Use</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Table To see if the Town will vote to amend Section 40.1, Duplex Houses and Apartments, of the Zoning Bylaw by deleting the language in strike through, adding the bold underlined wording and enumerate the bylaw correctly accordingly. § 40.1 Duplex Houses and Apartments A. Purpose. For the purpose of promoting the more efficient use of land, in keeping with the protection of the quality of life and ecology, and at the same time giving relief to those with problems of obtaining adequate...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-home-rule-petition-to-amend-the-terms-of-the-truro-housing-authority.md">Article 36: Home Rule Petition to Amend the Terms of the Truro Housing Authority</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the General Court for special legislation authorizing the Town to establish three-year terms for the Truro Housing Authority as set forth below; provided, however, that the General Court may make clerical or editorial changes of form only to said bill, unless the Select Board approves amendments thereto prior to enactment by the General Court, and provided further that the Select Board is hereby authorized to approve...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-amend-zoning-bylaw-50-2-b-2-building-gross-floor-area-for-the-residential.md">Article 37: Amend Zoning Bylaw 50.2.B.2 Building Gross Floor Area for the Residential</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> District- Petitioned Article To see if the Town will vote to amend Section 50.2.B.2 Building Gross Floor Area for the Residential District of the Zoning Bylaw by deleting the language in strikethrough, revising the bold underlined wording and enumerating the Bylaw correctly accordingly. Section 50.2.B.2 Building Gross Floor Area for the Residential District 2. Special Permit to exceed the Total Gross Floor Area limit: The Total Gross Floor Area limit for a dwelling and accessory buildings on...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-comprehensive-out-of-school-program-petitioned-article.md">Article 38: Comprehensive Out-Of-School Program- Petitioned Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, and/or transfer from available funds the sum of $400,000 to pay the costs of funding and establishing a comprehensive Out-of-School Program, provided the appropriate of said funds shall be contingent on a proposition 2.5 override. The Program shall provide services before school, after school, on vacation days, and during summer vacation for students enrolled at Truro Central School starting with the 2023-2024 school year; The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-39">
+  <div class="article-title">
+    <h3><a href="articles/article-39-community-livability-sustainability-article-petitioned-article.md">Article 39: Community Livability &amp; Sustainability Article- Petitioned Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, and/or transfer from available funds the sum of up to $782,500 to pay for the costs of funding and establishing the following three Items to increase community sustainability, provided the appropriation of said funds may be contingent on a proposition 2.5 override: Item #1— Comprehensive Out of School Program (“COSP”) The COSP shall provide up to $400,000 for Out-of-School services before school, after school, on vacation days,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-40">
+  <div class="article-title">
+    <h3><a href="articles/article-40-dog-restraint-regulations-petitioned-article.md">Article 40: Dog Restraint Regulations- Petitioned Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> In the spirit of protecting pedestrians, bicyclists, and any other persons within the boundaries of the Town of Truro, Massachusetts, from unrestrained dogs, it is deemed necessary to articulate and define new regulations; existing regulations are vague and unclear, and offer no mention of the rights of individuals to be protected from dogs. Better and more articulate expression of regulations pertaining to the restraint of dogs may offer more protection to individuals being approached by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-41">
+  <div class="article-title">
+    <h3><a href="articles/article-41-mill-pond-tidal-restoration-project-petitioned-article.md">Article 41: Mill Pond Tidal Restoration Project- Petitioned Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to send a non-binding resolution to the Select Board that any repair or replacement of the Mill Pond Road culvert will not permanently close/abandon Mill Pond Road to vehicular traffic. Requested by Citizen Petition Petitioner’s Explanation: The engineering consultant Fuss &amp; O’Neill, Inc. in collaboration with Woods Hole Group provided a report entitled “Mill Pond Salt Marsh Restoration Alternatives Assessment Technical Memorandum” dated June 2022 to the Town of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-42">
+  <div class="article-title">
+    <h3><a href="articles/article-42-m-g-l-chapter-43-section-10-section-5-4-2-town-charter-petitioned.md">Article 42: M.G.L. Chapter 43, Section 10; Section 5-4-2 Town Charter- Petitioned</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Article To see if the Town will vote pursuant to G.L. c.43, §10 to amend Section 5-4-2 of the Town Charter as set forth below with bold underline text to be inserted: 5-4-2 After consultation with the Select Board, the Town Manager shall appoint all Department Heads, which are those positions reporting directly to the Town Manager. The Town Manager shall appoint the Library Director after consultation with the Board of Library Trustees. All such appointments shall be subject to disapproval...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-0fd61c3bbc">
+  <h3>Annual Town Meeting – Tuesday, April 25, 2023</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-0fd61c3bbc.pdf">local</a> | <a href="working/extracted-text/warrant-0fd61c3bbc.txt">text</a> | <a href="https://www.truro-ma.gov/DocumentCenter/View/1174/2023-Annual-Town-Meeting-Warrant-PDF">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-13 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-13 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Templeton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.templetonma.gov/m/newsflash/Home/Detail/66">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 40-article warrant at 2026-05-13 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, LATE BILLS, Article 2, FISCAL YEAR 2026 OPERATING BUDGET AMENDMENT(S), and Article 3, TCTV SUPPLEMENTAL APPROPRIATION.</p>
+<p>The warrant also includes zoning and land use, led by Article 28, NARRAGANSETT REGIONAL SCHOOL DISTRICT, Article 30, CITIZEN’S PETITION, and Article 35, CITIZEN’S PETITION. The warrant also includes community preservation and public facilities, led by Article 9, CPA FUNDING FOR HEROES PARK PROJECT, Article 10, CPA FUNDING FOR OPEN SPACE &amp; RECREATION PLAN, and Article 25, NORFOLK COUNTY ARGRICULTURAL SCHOOL TUITION.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>40</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-late-bills.md">1</a></td><td>LATE BILLS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-fiscal-year-2026-operating-budget-amendment-s.md">2</a></td><td>FISCAL YEAR 2026 OPERATING BUDGET AMENDMENT(S)</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-tctv-supplemental-appropriation.md">3</a></td><td>TCTV SUPPLEMENTAL APPROPRIATION</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-deposit-to-capital-stabilization-fund.md">4</a></td><td>DEPOSIT TO CAPITAL STABILIZATION FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-capital-items.md">5</a></td><td>CAPITAL ITEMS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fiscal-year-2026-sewer-department-operating-budget.md">6</a></td><td>FISCAL YEAR 2026 SEWER DEPARTMENT OPERATING BUDGET</td><td>the Select Board on behalf of the Sewer Commissioners</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-consent-agenda.md">7</a></td><td>CONSENT AGENDA</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-funding-of-community-preservation-account-s.md">8</a></td><td>FUNDING OF COMMUNITY PRESERVATION ACCOUNT(S)</td><td>the Select Board on behalf of the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-cpa-funding-for-heroes-park-project.md">9</a></td><td>CPA FUNDING FOR HEROES PARK PROJECT</td><td>the Select Board on behalf of the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-cpa-funding-for-open-space-recreation-plan.md">10</a></td><td>CPA FUNDING FOR OPEN SPACE &amp; RECREATION PLAN</td><td>the Select Board on behalf of the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-acceptance-of-clause-37a-exemption-for-blind-persons.md">11</a></td><td>ACCEPTANCE OF CLAUSE 37A EXEMPTION FOR BLIND PERSONS</td><td>the Select Board on behalf of Board of Assessors</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-exemption-amount-cost-of-living-adjustment-clause-17d-for.md">12</a></td><td>EXEMPTION AMOUNT COST OF LIVING ADJUSTMENT CLAUSE 17D FOR</td><td>the Select Board on behalf of the Board of Assessors</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-exemption-amount-adjustment-to-clause-41c-for-certain.md">13</a></td><td>EXEMPTION AMOUNT ADJUSTMENT TO CLAUSE 41C FOR CERTAIN</td><td>the Select Board on behalf of Board of Assessors</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-senior-tax-work-off-abatement.md">14</a></td><td>SENIOR TAX WORK-OFF ABATEMENT</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-prudent-investment-rule.md">15</a></td><td>PRUDENT INVESTMENT RULE</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-tax-title-collection-revolving-fund.md">16</a></td><td>TAX TITLE COLLECTION REVOLVING FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-amendment-to-town-bylaw-chapter-59-officers-employees.md">17</a></td><td>AMENDMENT TO TOWN BYLAW CHAPTER 59 OFFICERS &amp; EMPLOYEES</td><td>the Select Board.</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-amendment-to-town-bylaw-chapter-9-article-2-capital.md">18</a></td><td>AMENDMENT TO TOWN BYLAW CHAPTER 9 ARTICLE 2 CAPITAL</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-stormwater-management-bylaw.md">19</a></td><td>STORMWATER MANAGEMENT BYLAW</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-set-the-salaries-of-elected-town-officials.md">20</a></td><td>SET THE SALARIES OF ELECTED TOWN OFFICIALS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-fy-2027-sewer-department-operating-budget.md">21</a></td><td>FY 2027 SEWER DEPARTMENT OPERATING BUDGET</td><td>the Select Board on behalf of the Sewer Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-fy-2027-cable-department-operating-budget.md">22</a></td><td>FY 2027 CABLE DEPARTMENT OPERATING BUDGET</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-funding-for-ambulance-department-operations.md">23</a></td><td>FUNDING FOR AMBULANCE DEPARTMENT OPERATIONS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-montachusett-regional-vocational-technical-school.md">24</a></td><td>MONTACHUSETT REGIONAL VOCATIONAL TECHNICAL SCHOOL</td><td>the Select Board on behalf of the Montachusett Regional Vocational Technical School</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-norfolk-county-argricultural-school-tuition.md">25</a></td><td>NORFOLK COUNTY ARGRICULTURAL SCHOOL TUITION</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-norfolk-county-agricultural-school-transportation.md">26</a></td><td>NORFOLK COUNTY AGRICULTURAL SCHOOL TRANSPORTATION</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-fy-2027-general-fund-operating-opex-budget.md">27</a></td><td>FY 2027 GENERAL FUND OPERATING (OPEX) BUDGET</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-narragansett-regional-school-district.md">28</a></td><td>NARRAGANSETT REGIONAL SCHOOL DISTRICT</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-citizen-s-petition.md">29</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-citizen-s-petition.md">30</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-citizen-s-petition.md">31</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-cifizen-s-petition.md">32</a></td><td>CIFIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-citizen-s-petition.md">33</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-citizen-s-petition.md">34</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-citizen-s-petition.md">35</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-citizen-s-petition.md">36</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-citizen-s-petition.md">37</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-citizen-s-petition.md">38</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-39-citizen-s-petition.md">39</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-40-citizen-s-petition.md">40</a></td><td>CITIZEN’S PETITION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-late-bills.md">Article 1: LATE BILLS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the payment of late bills from the prior fiscal year from the FY °26 budget of the following departments in the following amounts: Department Amount Reason Select Board — Van Pool $2,955.50 Late/Prior Year Bill Dept. of Public Services — Impact Fire $ 157.00 Late/Prior Year Bill Dept. of Public Services - WB Mason $48.87 Late/Prior Year Bill Or take any other action related thereto. Submitted by the Select Board 4/5ths Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-fiscal-year-2026-operating-budget-amendment-s.md">Article 2: FISCAL YEAR 2026 OPERATING BUDGET AMENDMENT(S)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Three Hundred Eighty-Five Thousand Six Hundred Seventy-Eight Dollars and No Cents ($385,678.00) for supplemental appropriations to the Fiscal Year 2026 Operating Budget as follows: Department Amount Reason Public Services $18,572 Settlement of union contract Snow &amp; Ice $275,110 FY26 Deficit Health Insurance $91,996 Mid-Year Deficit Payment And to meet said appropriation by a transfer of said sum from certified free cash. ; Or take any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-tctv-supplemental-appropriation.md">Article 3: TCTV SUPPLEMENTAL APPROPRIATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Twenty-Two Thousand Dollars and No Cents ($22,000.00) to the Cable Department for a supplemental appropriation to its Fiscal Year 2026 Operating Budget to total, in aggregate, the sum of Two Hundred Thousand, Six Hundred Fifty Dollars and No Cents ($200,650.00). And to meet said appropriation by a transfer of said sum from retained earnings of the Cable Fund. Or take any other action related thereto. Submitted by the Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-deposit-to-capital-stabilization-fund.md">Article 4: DEPOSIT TO CAPITAL STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Fifty-Five Thousand Sixty-One dollars and No Cents ($55,061.00) to make a deposit into the Capital (CAPEX) stabilization account. Submitted by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-capital-items.md">Article 5: CAPITAL ITEMS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of Thirty-Two Thousand Dollars and No Cents ($32,000.00) toward the capital purchases as generally illustrated below: Department Description Amount Public Services Town Hall Window Replacement $25,000 Narragansett Regional School District Bullet Resistant Glass TES $7,000 And to meet said appropriation by a transfer of Thirty-[wo Thousand Dollars and No Cents ($32,000.00) from certified free cash. Or take.any other action related...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fiscal-year-2026-sewer-department-operating-budget.md">Article 6: FISCAL YEAR 2026 SEWER DEPARTMENT OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Sewer Commissioners</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUPPLEMENT . ; To see if the Town will vote to appropriate the sum of Twenty Thousand Three Hundred and Ninety-Nine dollars and no cents ($20,399.00), to increase the FY 2026 Sewer Department Operating Budget by said sum to total, in the aggregate, the sum of One Million Six Hundred Seventy-Six Thousand Six Hundred . Fifty-Six and No Cents ($1,676,656) to meet health insurance and union settlement obligations and to - meet said appropriation by a transfer of said sum from certified retained...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-consent-agenda.md">Article 7: CONSENT AGENDA</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve a consent agenda consisting of the following non-controversial actions or take any other action related thereto. Such items may be voted as a block, or singly, or in any combination but, however voted, will be treated for accounting and legislative purposes as if each item were voied as a separate article. A. REPORTS OF TOWN OFFICERS Accept the reports of the Town Officers as printed in the 2025 Town Report. B. REPORTS OF TOWN COMMITTEES . Allow any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-funding-of-community-preservation-account-s.md">Article 8: FUNDING OF COMMUNITY PRESERVATION ACCOUNT(S)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum. of Four Hundred Ten Thousand Dollars and No Cents ($410,000.00) to the several accounts of the Community Preservation Committee, as recommended by the Community Preservation Committee, as follows: Amount % of Total Administrative Account $20,500 5% Historic Resources Reserve $41,000 10% Community Housing Reserve $41,000 10% Open Space &amp; Recreation Reserve $41,000 10% General Reserve $266,500 65% Total $410,000 100% And to meet said...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-cpa-funding-for-heroes-park-project.md">Article 9: CPA FUNDING FOR HEROES PARK PROJECT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To sce if the Town will vote to appropriate the sum of Three Hundred Thirty Thousand Dollars and No Cents ($330,000.00) for the below mentioned project as follows: Item Agent to Expend Amount Purpose CPA Fund/Source Parks &amp; Rec Commission $330,000 Heroes Park! $330,000 Undesignated 1 Provide funding for the Templeton Parks &amp; Recreation Commission to create a Heroes Park at Houghton Park on 9 Main Street in Otter River. The park will honor the Templeton residents who served during WWIL Korea,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-cpa-funding-for-open-space-recreation-plan.md">Article 10: CPA FUNDING FOR OPEN SPACE &amp; RECREATION PLAN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of Thirty-Two Thousand Dollars and No Cents ($32,000.00) from the CPA Open Space Reserve Account for the below mentioned project as follows: Item Agent to Expend Amount Purpose CPA Fund/Source Open Space Committee $32,000 OSRP&#x27; $32,000 Open Space ! Provide funding for the Templeton Open Space Committee to create an Open Space and Recreation Plan (OSRP) for Templeton. Any funds made available through grants and other activities shall reduce...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-acceptance-of-clause-37a-exemption-for-blind-persons.md">Article 11: ACCEPTANCE OF CLAUSE 37A EXEMPTION FOR BLIND PERSONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of Board of Assessors</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 59, Section 5, Clause 37A, as amended, relative to the increased real estate tax exemption for legally blind persons who meet the established ownership and residency requirements. Or take any other action related thereto. Submitted by the Select Board on behalf of Board of Assessors Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-exemption-amount-cost-of-living-adjustment-clause-17d-for.md">Article 12: EXEMPTION AMOUNT COST OF LIVING ADJUSTMENT CLAUSE 17D FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Board of Assessors</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CERTAIN SENIORS, SURVIVING SPOUSES, AND MINORS To see if the Town will vote to increase the cost of living adjustment, as provided by the Department of Revenue, to the fiscal year 2027 amount, of 2.7% that may be used to increase the exemption granted to certain senior citizens, surviving spouses and minors under M.G.L., Chapter 59, Section 5, Clause 17D, which statute was accepted by the town as voted on May 3, 1999 at the Annual Town Meeting, Article 17. Or take any other action related...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-exemption-amount-adjustment-to-clause-41c-for-certain.md">Article 13: EXEMPTION AMOUNT ADJUSTMENT TO CLAUSE 41C FOR CERTAIN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of Board of Assessors</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SENIORS To see if the Town will vote to adjust the exemption amount by 25% to Six-Hundred Twenty- Five Dollars ($625.00) for the property tax exemption for senior citizens under Massachusetts Genoral Laws Chapter 59, Section 5, Clause 41C, to be effective for exemptions granted for any fiscal year beginning on or after July 1, 2026. Or take any other action related thereto. Submitted by the Select Board on behalf of Board of Assessors Majority Vote Required :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-senior-tax-work-off-abatement.md">Article 14: SENIOR TAX WORK-OFF ABATEMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ‘To see if the Town will vote to amend its vote under Article 27 of the May 16, 2012, Annual Town, Meeting, as amended by Article 4 of the May 13, 2017, Annual Town Mecting, by making certain deletions (strikethrough) and additions (bold) as shown below: The Senior Tax Work-Off Program, for taxpayers over 60 years of age, shall provide a meximuman abatement of Five-Hundred DeHars-($500-00mnot to exceed the maximum abatement allowable under G.L. c. 59, § 5K, as that statute may be amended,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-prudent-investment-rule.md">Article 15: PRUDENT INVESTMENT RULE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of G.L c.44, §54(b) to allow Town trust funds to be invested-in accordance with GL, c.203C, the so-called &quot;Prudent Investment Rule.&quot; Or take any other action related thereto. Submitted by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-tax-title-collection-revolving-fund.md">Article 16: TAX TITLE COLLECTION REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 60, Section 15B, which authorizes the establishment of a Tax Title Collection Revolving Fund for the purpose of paying expenses incurred by the Treasurer/Collector in connection with tax takings and tax title foreclosure activities, including but not limited to: + Recording and filing fees * Title examinations + Mailing, publishing, and advertising costs + Land Court petition and service fees + Legal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-amendment-to-town-bylaw-chapter-59-officers-employees.md">Article 17: AMENDMENT TO TOWN BYLAW CHAPTER 59 OFFICERS &amp; EMPLOYEES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board.</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> $59-1(8) To see if the Town will vote to amend Town Bylaw chapter 59 Officers &amp; Employees §59-1(B) by making certain additions (in bold) as follows: Members of the Select Board shall not serve in any other elective capacity on any other Town or governmental regional boards, commissions, or committees of which the Town of Templeton is amember. Members of the Select Board shall not serve in any other appointed capacity on any other Town of Templeton board, commission, or committee. Or take any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amendment-to-town-bylaw-chapter-9-article-2-capital.md">Article 18: AMENDMENT TO TOWN BYLAW CHAPTER 9 ARTICLE 2 CAPITAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> IMPROVEMENTS COMMITTEE §9-74 ESTABLISHMENT; OFFICERS; APPOINTMENT AND TERM; VACANCIES To see if the Town will vote to amend Town Bylaw Chapter 9 Article 2 Capital Improvements Committee §9-7A Establishment; officers; appointment and term; vacancies by making certain additions (in bold) and deletions (in strikethrough) as follows: There is hereby authorized a Capital Improvements Committee, to be composed of five members, as follows: @ €@) (1) One from the Advisory Committee. @)} @) Fwo Three...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-stormwater-management-bylaw.md">Article 19: STORMWATER MANAGEMENT BYLAW</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CHAPTER 235 STORMWATER MANAGEMENT § 235-1 Purpose and Intent . 8 A Regulation of discharges to the municipal separate storm sewer system (MS4) is necessary for the protection of the Town of Templeton&#x27;s water bodies and groundwater, and to safeguard the public health, safety, welfare and the environment. Increased and contaminated stormwater runoff associated with developed land uses and the accompanying increase in impervious surface are major causes of impairment of water quality and flow...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-set-the-salaries-of-elected-town-officials.md">Article 20: SET THE SALARIES OF ELECTED TOWN OFFICIALS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see fi the Town will vote, in accord with M.G.L. c. 41 § 108, fix or maintain the salaries of certain elected officials for Fiscal Year 2026 as follows: Town Clerk $ 87,516 Yearly Moderator $ 500 Yearly Select Board (each) $ 2,550 Yearly Water Commissioner (each) $ 2,550 Yearly! Sewer Commissioner (each) $ 3,000 Yearly! Light Commissioner (each) $ 2,550 Yearly? Paid for by an enterprise fund ? Paid for by the Light Department Or take any other action related thereto. Submitted by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-fy-2027-sewer-department-operating-budget.md">Article 21: FY 2027 SEWER DEPARTMENT OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Sewer Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to operate the Sewer Department for Fiscal Year 2027 and the balance from the receipts and revenues to be collected on behalf of the Sewer Department for said fiscal year. Or take any other action related thereto. . Submitted by the Select Board on behalf of the Sewer Commission Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-fy-2027-cable-department-operating-budget.md">Article 22: FY 2027 CABLE DEPARTMENT OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to operate the Cable Department for Fiscal ‘Year 2027 and to meet said appropriation from the certified retained earnings of the Cable Fund, and the balance from the receipts and revenues to be collected on behalf of the Cable Department for said fiscal year. Or take any other action related thereto. Submitted by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-funding-for-ambulance-department-operations.md">Article 23: FUNDING FOR AMBULANCE DEPARTMENT OPERATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer 2 sum of money from the Fire Department/Ambulance — Receipts Reserved for Appropriation, to be spent by the Fire Chief to pay for the operation of the ambulance service within the Fire Department during FY 2027, with any unexpended monies in the ambulance budget being returned to the Receipts Reserved for Appropriation Account and with any unexpended balances in the Receipts Reserved for Appropriation account being carried forward to the subsequent...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-montachusett-regional-vocational-technical-school.md">Article 24: MONTACHUSETT REGIONAL VOCATIONAL TECHNICAL SCHOOL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board on behalf of the Montachusett Regional Vocational Technical School</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of Six Hundred Sixty-Two Thousand Seven Hundred Sixteen Dollars and No Cents ($662,716) as the amount assessed upon the Town for the Fiscal ‘Year 2026 assessment by the Montachusett Regional Vocational Technical School District for the purposes of educating and transporting the Town’s enrolled students and capital and debt expenses provided, however, that any stated amount shall be reduced to any lesser amount which shall...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-norfolk-county-argricultural-school-tuition.md">Article 25: NORFOLK COUNTY ARGRICULTURAL SCHOOL TUITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money to pay for the tuition of a Templeton resident admitted to Norfolk County Agricultural School as required by Chapter 74 of the Massachusetts General Laws. Or take any other action related thereto. Submitted by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-norfolk-county-agricultural-school-transportation.md">Article 26: NORFOLK COUNTY AGRICULTURAL SCHOOL TRANSPORTATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see ifthe Town will vote to raise and appropriate a sum of money to pay for the transportation of a Templeton resident admitted to Norfolk County Agricultural School as required by Chapter 74 of the Massachusetts General Laws. Or take any other action related thereto. Submitted by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-fy-2027-general-fund-operating-opex-budget.md">Article 27: FY 2027 GENERAL FUND OPERATING (OPEX) BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money for the operations of General Government for Fiscal Year 2027. Or take any other action related thereto. Submitted by the Select Board Majority Vote Required :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-narragansett-regional-school-district.md">Article 28: NARRAGANSETT REGIONAL SCHOOL DISTRICT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the a sum of money for the purposes of educating and transporting the Town’s enrolled students provided, however, that any stated amount shall be reduced to any lesser amount which shall subsequently be certified by the School Committee and certified to the Town, for Fiscal Year 2027. Or take any other action related thereto. Submitted by the Select Board Majority Vote Required</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-citizen-s-petition.md">Article 29: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Citizen&#x27;s Petition Proposed Proposition 2 % Override To see if the voters of the Town of Templeton will approve a bylaw enacting a permanent override to Proposition 2 % of an increase in the amount of six and one half percent (6.5%) every fifth fiscal year beginning in FY2032 which starts on July 1, 2032 or take action in relation thereto. A citizen’s petition submitted by Nowell Francis and 13 others. Majority Vote Required.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-citizen-s-petition.md">Article 30: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Citizens Petition for a Proposition 2 4 Override To see if the voters of the Town of Templeton approve an override to Proposition 2 % as follows: . Two million dollars ($2,000,000) for the contribution of the Town of Templeton to the Narragansett Regional School District Five Hundred Thousand Dollars ($500,000) for an additional four firefighters to enhance public safety Five Hundred Thousand Dollars ($500,000} for an additional four police officers to enhance public safety Two Hundred...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-citizen-s-petition.md">Article 31: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Citizens Petition Unrestricted General Government Aid WHEREAS The Town of Templeton like all the cities and towns of the Commonwealth has received and has been dependent upon Unrestricted General Government Aid and like all the cities and towns of the Commonwealth has benefitted greatly from the receipt of Unrestricted General Government Aid AND WHEREAS for at least the past twenty-five fiscal years the Unrestricted General Government Aid to the Town of Templeton and the cities and towns of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-cifizen-s-petition.md">Article 32: CIFIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Citizens Petition Regarding Affordable Housing WHEREAS There is an urgent need for the construction of additional affordable housing throughout the Commonwealth of Massachusetts AND the Town of Templeton has for many years has had policies in place in support of affordable housing AND WHEREAS The Commonwealth of Massachusetts enacted the 2024 Affordable Homes Act and will invest $5,200,000,000 ($5.2 Billion} in affordable housing throughout the Commonwealth over five years with the goal of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-citizen-s-petition.md">Article 33: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Demand that the Commonwealth comply with the Massachusetts Open Meeting Law WHEREAS the Massachusetts General Laws Chapter 30A Sections 18 through 25 require most local, county, and state governmental bodies to hold meetings in public and that deliberations on public business must occur in public view AND WHEREAS the Massachusetts Legislature also called the General Court and the executive and judicial branches of the Commonwealth are exempt from the provisions of the Massachusetts Open...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-citizen-s-petition.md">Article 34: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Citizens Petition Concerning Payment In Lieu of Taxes by the Commonwealth To see if the Town will adopt the following article concerning the payment in lieu of taxes (henceforth PILOT) by the Commonwealth for state owned lands within the Town of Templeton. WHEREAS the Commonwealth of Massachusetts office of the State Auditor Division of Local Mandates on April 10, 2025 published a report entitled &quot;Pursuing Equitable State-Owned Land Reimbursements for Municipalities.&quot; AND FURTHERMORE, this...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-citizen-s-petition.md">Article 35: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend zoning bylaw Chapter §300-, C-I-A by adding to section A the following: (9) Activities prohibited shall include Regulated Technologies. Further prohibited is stockpiling, handling, or storage of waste, post-use materials, raw materials, feedstock, commodities, or any substance related to Regulated Technologies. Or take any other action relative thereto. Definitions: Regulated technologies: The use of plastic as a fuel or fuel substitute or the general use of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-citizen-s-petition.md">Article 36: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend zoning bylaw Chapter §300-9, C-LB by adding to section A the following: (9) Activities prohibited shalt include Regulated Technologies. Further prohibited is stockpiling, handling, or storage of waste, post-use materials, raw materials, feedstock, commodities, or any substance related to Regulated Technologies. Or take any other action relative thereto. Definitions: Regulated technologies: The use of plastic as a fuel or fuel substitute or the general use of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-citizen-s-petition.md">Article 37: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will hold a public hearing on resident concerns that 24 Holman Street is the planned site of a waste plastic incineration plant, per press releases from Clean Seas. Where town will address resident concerns that the Land Court in 22 TL 001280 Town of Templeton v. MacVallee, LLC. bas ordered payment to town of over $520,000.00,-which with interest may now be close to $600,000.00, and yet the town has not proceeded to foreclose, depriving town of assets and due process....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-citizen-s-petition.md">Article 38: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> We, the undersigned, are qualified voters of the Town of Templeton and request the subject below be acted upon at the next Annual Town Meeting. To see if the town will vote to amend zoning bylaws to add the following 360-DAY MORATORIUM ON DATA CENTERS: WHEREAS, with the proliferation of Data Center expansion in Massachusetis, cities and towns have taken moratoriums under advisement, in order to review their zoning and land. use, and to formulate regulations governing the impacts of these...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-39">
+  <div class="article-title">
+    <h3><a href="articles/article-39-citizen-s-petition.md">Article 39: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> We, the undersigned, are qualified voters of the Town of Templeton and request the subject below be acted upon at the next Annual Town Meeting. To see if the town will vote to adopt the following Interim Restriction (Moratorium) to its zoning bylaws: While the Town recognizes An Act Promoting a Clean Energy Grid, Advancing Equity and Protecting Ratepayers (the “2024 Climate Act”), the Massachusetts Department of Energy Resources has yet to promulgate final regulations governing Battery...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-40">
+  <div class="article-title">
+    <h3><a href="articles/article-40-citizen-s-petition.md">Article 40: CITIZEN’S PETITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> We, the undersigned, are qualified voters of the Town of Templeton and request the subject below be acted upon at the next Annual Town Meeting. ‘To see if the town will vote to adopt the following to Article Il Definitions §300-7 Interpretation and word usage; terms defined: MANUFACTURING, HEAVY. Uses that include significant impact on the environment and community during assembly, fabrication, processing, or treatment of raw materials or other industriat products with large scale machinery...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-5978b46442">
+  <h3>WARRANT</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-5978b46442.pdf">local</a> | <a href="working/extracted-text/warrant-5978b46442.txt">text</a> | <a href="https://www.templetonma.gov/DocumentCenter/View/2885/atm-warrant-2026">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

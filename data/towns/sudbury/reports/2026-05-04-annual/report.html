@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-04 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-04 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Sudbury, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://sudbury.ma.us/townmeeting/2026/05/07/atm2026/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 39-article warrant at 2026-05-04 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, FY26 Budget Adjustments, Article 3, FY27 Operating Budget, and Article 4, FY27 Capital Budget.</p>
+<p>The warrant also includes zoning and land use, led by Article 22, Modification of Zoning Bylaw Section 4300 Wireless Services, Article 24, Amend Regional Agreement Lincoln-Sudbury Regional, and Article 31, School Classroom Instructional Equipment Replacement. The warrant also includes community preservation and public facilities, led by Article 33, Authorization to Proceed with the Ephraim Curtis Middle and Article 34, Authorization to Proceed with the Haskell Field Solar Canopy.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>39</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-hear-reports.md">1</a></td><td>Hear Reports</td><td>the Select Board (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-fy26-budget-adjustments.md">2</a></td><td>FY26 Budget Adjustments</td><td>the Town Manager (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy27-operating-budget.md">3</a></td><td>FY27 Operating Budget</td><td>the Town Manager (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-fy27-capital-budget.md">4</a></td><td>FY27 Capital Budget</td><td>the Town Manager (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fy27-transfer-station-enterprise-fund-budget.md">5</a></td><td>FY27 Transfer Station Enterprise Fund Budget</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fy27-atkinson-pool-enterprise-fund-budget.md">6</a></td><td>FY27 Atkinson Pool Enterprise Fund Budget</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy27-recreation-field-maintenance-enterprise-fund-budget.md">7</a></td><td>FY27 Recreation Field Maintenance Enterprise Fund Budget</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-snow-and-ice-transfer.md">8</a></td><td>Snow and Ice Transfer</td><td>the Assistant Town Manager/Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-unpaid-bills.md">9</a></td><td>Unpaid Bills</td><td>the Town Accountant (Four-fifths vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-chapter-90-highway-funding.md">10</a></td><td>Chapter 90 Highway Funding</td><td>the Public Works Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-fy27-stabilization-fund.md">11</a></td><td>FY27 Stabilization Fund</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-capital-stabilization-fund.md">12</a></td><td>Capital Stabilization Fund</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-vocational-education-stabilization-fund.md">13</a></td><td>Vocational Education Stabilization Fund</td><td>the Select Board (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-fy27-revolving-fund-spending-limits.md">14</a></td><td>FY27 Revolving Fund Spending Limits</td><td>the Assistant Town Manager/Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-terminate-revolving-funds-and-amend-general-bylaws.md">15</a></td><td>Terminate Revolving Funds and Amend General Bylaws</td><td>the Assistant Town Manager/Finance Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-resolution-sudbury-250th.md">16</a></td><td>Resolution: Sudbury 250th</td><td>the Select Board (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-resolution-full-inclusion-and-accessibility.md">17</a></td><td>Resolution: Full Inclusion and Accessibility</td><td>the Commission on Disability (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-funding-for-transportation-programs.md">18</a></td><td>Funding for Transportation Programs</td><td>the Select Board (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-qualified-consultant-services-for-liberty-ledge-sewataro.md">19</a></td><td>Qualified Consultant Services for Liberty Ledge/Sewataro</td><td>the Select Board (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-amend-general-bylaw-chapter-11-capital-planning.md">20</a></td><td>Amend General Bylaw Chapter 11, Capital Planning</td><td>the Town Manager (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-amend-general-bylaw-chapter-5-council-on-aging.md">21</a></td><td>Amend General Bylaw Chapter 5, Council on Aging</td><td>the Council on Aging (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-modification-of-zoning-bylaw-section-4300-wireless-services.md">22</a></td><td>Modification of Zoning Bylaw Section 4300 Wireless Services</td><td>the Planning Board (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-amend-general-bylaw-chapter-117-animals.md">23</a></td><td>Amend General Bylaw Chapter 117, Animals</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-amend-regional-agreement-lincoln-sudbury-regional.md">24</a></td><td>Amend Regional Agreement Lincoln-Sudbury Regional</td><td>the Lincoln-Sudbury Regional District School Committee (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-digital-publication-of-legal-notices-home-rule-petition.md">25</a></td><td>Digital Publication of Legal Notices Home Rule Petition</td><td>the Town Manager</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-acceptance-of-easements-for-rail-trail-parking-and-drainage.md">26</a></td><td>Acceptance of Easements for Rail Trail Parking and Drainage</td><td>Planning &amp; Community Development Department (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-public-works-consolidated-capital-articles.md">27</a></td><td>Public Works Consolidated Capital Articles</td><td>the Public Works Director (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-combined-facilities-town-school-consolidated-capital.md">28</a></td><td>Combined Facilities Town &amp; School Consolidated Capital</td><td>the Combined Facilities Director (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-self-contained-breathing-apparatus-replacement.md">29</a></td><td>Self-Contained Breathing Apparatus Replacement</td><td>the Fire Chief</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-lincoln-sudbury-regional-high-school-wastewater.md">30</a></td><td>Lincoln-Sudbury Regional High School Wastewater</td><td>the Lincoln-Sudbury School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-school-classroom-instructional-equipment-replacement.md">31</a></td><td>School Classroom Instructional Equipment Replacement</td><td>the Sudbury Public School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-dpw-garage-concrete-floor-replacement.md">32</a></td><td>DPW Garage Concrete Floor Replacement</td><td>the Combined Facilities Director (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-authorization-to-proceed-with-the-ephraim-curtis-middle.md">33</a></td><td>Authorization to Proceed with the Ephraim Curtis Middle</td><td>the Combined Facilities Director (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-authorization-to-proceed-with-the-haskell-field-solar-canopy.md">34</a></td><td>Authorization to Proceed with the Haskell Field Solar Canopy</td><td>the Combined Facilities Director (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-authorization-to-proceed-with-the-police-station-solar.md">35</a></td><td>Authorization to Proceed with the Police Station Solar</td><td>the Combined Facilities Director (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-community-preservation-act-fund-consolidated-budget.md">36</a></td><td>Community Preservation Act Fund Consolidated Budget</td><td>the Community Preservation Committee (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-community-preservation-act-fund-reversion-of-unspent.md">37</a></td><td>Community Preservation Act Fund: Reversion of Unspent</td><td>the Community Preservation Committee (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-citizen-s-petition-10-year-plan-to-fund-construct.md">38</a></td><td>Citizen’s Petition: 10 Year Plan to Fund &amp; Construct</td><td>Citizens Petition (Two-thirds vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-39-citizen-s-petition-appropriation-of-funds-for-the-repairing.md">39</a></td><td>Citizen’s Petition: Appropriation of Funds for the Repairing</td><td>Citizen’s Petition (Majority vote required</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-hear-reports.md">Article 1: Hear Reports</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear, consider and accept the reports of the Town Boards, Commissions, Officers, and Committees as printed in the 2025 Town Report or as otherwise presented; or act on anything relative thereto. Submitted by the Select Board (Majority vote required) SELECT BOARD POSITION: The Select Board supports this article.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-fy26-budget-adjustments.md">Article 2: FY26 Budget Adjustments</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the votes taken under Article 3, FY26 Budget, of the 2025 Annual Town Meeting, by adding to or deleting from line items thereunder, by transfer between or among accounts or by transfer from available funds; or act on anything relative thereto. Submitted by the Town Manager (Majority vote required) TOWN MANAGER’S REPORT: This article will allow flexibility to review all accounts within the FY26 Operating Budget to make adjustments at the Annual Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy27-operating-budget.md">Article 3: FY27 Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or appropriate from available funds, the following sums, or any other sum or sums, for any or all Town expenses and purposes, including debt and interest, and to provide for a Reserve Fund, all for the Fiscal Year July 1, 2026 through June 30, 2027, inclusive, in accordance with the following schedule, which is incorporated herein by reference: FY27 EXPENDITURES Recommended 300 Education - Sudbury Public Schools (SPS) $ 49,252,426 300...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-fy27-capital-budget.md">Article 4: FY27 Capital Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or appropriate from available funds, the following sums, or any other sum or sums, or authorize lease purchase agreements of up to five years, for the purchase or acquisition of capital items including but not limited to capital equipment, construction, engineering, design, renovation to buildings, equipping of vehicles, and all incidental and related expenses for projects: FY27 OPERATING CAPITAL BUDGET Recommended Sudbury Public Schools...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fy27-transfer-station-enterprise-fund-budget.md">Article 5: FY27 Transfer Station Enterprise Fund Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or appropriate from available funds, the following sums set forth in the FY27 budget of the Transfer Station Enterprise Fund, any other sum or sums, to be included in the tax levy and offset by the funds of the enterprise: FY25 FY26 FY27 TRANSFER STATION ENTERPRISE Actual Appropriated Recommended Direct Cost $ 287,107 $ 327,915 $ 338,825 Indirect Cost 17,551 18,955 20,000 Total Expenditures $ 304,658 $ 346,870 $ 358,825 FY25 FY26 FY27...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fy27-atkinson-pool-enterprise-fund-budget.md">Article 6: FY27 Atkinson Pool Enterprise Fund Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or appropriate from available funds, the following sums set forth in the FY27 budget of the Atkinson Pool Enterprise Fund, any other sum or sums, to be included in the tax levy and offset by the funds of the enterprise: FY25 FY26 FY27 ATKINSON POOL ENTERPRISE Actual Appropriated Recommended Direct Cost $ 429,185 $ 498,434 $ 534,697 Indirect Cost 1 45,000 48,600 45,000 Total Expenditures $ 474,185 $ 547,034 $ 579,697 FY25 FY26 FY27...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy27-recreation-field-maintenance-enterprise-fund-budget.md">Article 7: FY27 Recreation Field Maintenance Enterprise Fund Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or appropriate from available funds, the following sums set forth in the FY27 budget of the Recreation Field Maintenance Enterprise Fund, any other sum or sums, to be included in the tax levy and offset by the funds of the enterprise: FY25 FY26 FY27 FIELD MAINTENANCE ENTERPRISE Actual Appropriated Recommended Direct Cost $ 196,798 $ 211,837 $ 220,395 Indirect Cost 1 38,500 40,740 34,500 Total Expenditures $ 235,298 $ 252,577 $ 254,895...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-snow-and-ice-transfer.md">Article 8: Snow and Ice Transfer</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Assistant Town Manager/Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum or sums, to be expended under the direction of the Town Manager, for the purpose of funding the Fiscal Year 2026 Snow and Ice deficit; or act on anything relative thereto. Consent Calendar (Majority vote required) Submitted by the Assistant Town Manager/Finance Director ASSISTANT TOWN MANAGER/FINANCE DIRECTOR’S REPORT: This article will fund any deficit in the snow and ice account required due to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-unpaid-bills.md">Article 9: Unpaid Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Accountant (Four-fifths vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum or sums, for the payment of certain unpaid bills incurred in previous fiscal years which may be legally unenforceable due to the insufficiency of the appropriation in the years in which such bills were incurred; or act on anything relative thereto. Submitted by the Town Accountant (Four-fifths vote required) TOWN ACCOUNTANT’S REPORT: Invoices that are submitted for payment after the accounts are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-chapter-90-highway-funding.md">Article 10: Chapter 90 Highway Funding</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Public Works Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town Manager to accept and to enter into a contract for the expenditure of any funds allotted or to be allotted by the Commonwealth for the construction, reconstruction, and maintenance projects of Town ways pursuant to Chapter 90 funding; and to authorize the Treasurer to borrow such amounts in anticipation of reimbursement by the Commonwealth; or act on anything relative thereto. Consent Calendar (Majority vote required) Submitted by the Public...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-fy27-stabilization-fund.md">Article 11: FY27 Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds, the sum of $300,000, or any other sum or sums, to be added to the Stabilization Fund established under Article 12 of the October 7, 1982 Special Town Meeting, pursuant to General Laws Chapter 40, Section 5B; or act on anything relative thereto. Consent Calendar (Majority vote required) Submitted by the Select Board SELECT BOARD’S REPORT: Based on the Select Board’s Budget and Financial Policies, the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-capital-stabilization-fund.md">Article 12: Capital Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds, the sum of $275,000, or any other sum or sums, to be added to the Capital Stabilization Fund established under Article 13 of the 2018 Annual Town Meeting; or act on anything relative thereto. Consent Calendar (Majority vote required) Submitted by the Town Manager TOWN MANAGER’S REPORT: This transfer is for the purpose of saving funds for future capital needs. Based on the Select Board’s Budget and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-vocational-education-stabilization-fund.md">Article 13: Vocational Education Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to create, in accordance with the provisions of Chapter 40, Section 5B of the Massachusetts General Laws, a Vocational Education Stabilization Fund; and to raise and appropriate, borrow or transfer from available funds the sum of $200,000, or any other sum or sums to be placed in said fund; or act on anything relative thereto. Submitted by the Select Board (Two-thirds vote required) SELECT BOARD’S REPORT: The Vocational Education Stabilization Fund will be...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-fy27-revolving-fund-spending-limits.md">Article 14: FY27 Revolving Fund Spending Limits</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Assistant Town Manager/Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to establish the FY27 spending limits or any other sum or sums, for the use of revolving funds under M.G.L.c.44, s.53E ½, by the following departments of the Town, in accordance with each fund as set forth in General Bylaw Chapter 25 Article II, Section 25-5 Limitation on expenditures: Spending Fund Name Department Limits Cable Television Town Manager $30,000 Cemetery Revolving Fund Public Works $30,000 Conservation Conservation (Trail Maintenance) $15,000...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-terminate-revolving-funds-and-amend-general-bylaws.md">Article 15: Terminate Revolving Funds and Amend General Bylaws</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Assistant Town Manager/Finance Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to terminate the following Revolving Funds: Youth Programs, Teen Center and Forestry, as of June 30, 2026, with any monies in the Revolving Fund at that time to be allocated to the General Fund; and further, in connection therewith, to amend Chapter 25 Article II, Section 25-4 of the General Bylaws, to be effective on June 30, 2026, by deleting the relevant row in the chart appearing therein; or act on anything relative thereto. Consent Calendar (Majority vote...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-resolution-sudbury-250th.md">Article 16: Resolution: Sudbury 250th</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Whereas: Our nation is celebrating and commemorating the 250th anniversary of the commencement of the American Revolution with the Battles of Lexington and Concord on 19th of April 1775 and the Declaration of Independence on 4th of July 1776 Whereas: The Town Meeting on 10th of January 1774, in response to the Boston Tea Party, the Town of Sudbury wrote a strong letter of condemnation including the sentiment of no taxation without representation and the promise of all in our power to aid and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-resolution-full-inclusion-and-accessibility.md">Article 17: Resolution: Full Inclusion and Accessibility</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Commission on Disability (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt a non-binding resolution affirming its commitment to fully consider the rights, needs, and lived experiences of residents with disabilities in all municipal decision-making and planning processes; to strive for universal access, inclusion, and equity across Town programs, services, facilities, and communications; and to encourage coordinated action across boards, committees, departments, and community partners to address barriers, exclusion, and ableism;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-funding-for-transportation-programs.md">Article 18: Funding for Transportation Programs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or to transfer from available funds, the sum of $100,000, or any other sum or sums, for the purposes of the operation of local Transportation Programs, being but not limited to Go Sudbury! Taxi program, Go Sudbury! Uber, and Catch Connect, including all incidental and related expenses; or act on anything relative thereto. Submitted by the Select Board (Majority vote required) SELECT BOARD’S REPORT: The Town of Sudbury has operated a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-qualified-consultant-services-for-liberty-ledge-sewataro.md">Article 19: Qualified Consultant Services for Liberty Ledge/Sewataro</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Visioning To see if the Town will vote to raise and appropriate, or to transfer from available funds, the sum of $20,000, or any other sum or sums, for the purposes of conducting studies of the Town-owned property known as Liberty Ledge/Camp Sewataro, including all incidental and related expenses; or act on anything relative thereto. Submitted by the Select Board (Majority vote required) SELECT BOARD’S REPORT: The purpose of this article is to authorize limited funding for professional...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-general-bylaw-chapter-11-capital-planning.md">Article 20: Amend General Bylaw Chapter 11, Capital Planning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend General Bylaw Chapter 11, Capital Planning by deleting the text shown in strikethrough and inserting the bolded text in Section 11.2 where indicated: § 11-2 Duties. The CIAC shall study all capital proposals which involve major tangible items with a total project cost of more than $500,000 $100,000 in a single year or over $200,000 in multiple years $500,000 and which would likely require an article at Town Meeting for the project&#x27;s authorization. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-amend-general-bylaw-chapter-5-council-on-aging.md">Article 21: Amend General Bylaw Chapter 5, Council on Aging</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Council on Aging (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend General Bylaw Chapter 5, Article III, Council on Aging § 5-9 Establishment; composition; term of office by deleting the text shown in strikethrough and inserting the bolded text, as set forth below: The Select Board shall appoint a Council on Aging to consist of 9 residents of the Town. and 2 additional residents who shall act as alternates. Appointments shall be for terms of three years. The Select Board shall annually appoint three members., one alternate in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-modification-of-zoning-bylaw-section-4300-wireless-services.md">Article 22: Modification of Zoning Bylaw Section 4300 Wireless Services</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Overlay District To see if the Town will vote to amend Zoning Bylaw Section 4300 Wireless Services Overlay District as available on the town website (https://sudbury.ma.us/pcd/?p=3726) or from the Planning Department. Submitted by the Planning Board (Two-thirds vote required) PLANNING BOARD’S REPORT: Currently, Sudbury permits wireless carriers to construct new towers in a limited number of locations. Many of these locations are in a relatively small geographic area or require permission...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-amend-general-bylaw-chapter-117-animals.md">Article 23: Amend General Bylaw Chapter 117, Animals</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend General Bylaw Chapter 117, Article II to comply with Chapter 213 of the Acts of 2024 (Ollie’s Law) by deleting the strikethrough text and inserting the bolded text, as set forth below: § 117-4. Statement of purpose. This bylaw is intended to guide those persons owning or keeping dogs in their role as responsible pet owners so as not to adversely affect the residents of the Town of Sudbury. § 117-5. Reference to Massachusetts General Laws. A. Any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-amend-regional-agreement-lincoln-sudbury-regional.md">Article 24: Amend Regional Agreement Lincoln-Sudbury Regional</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Lincoln-Sudbury Regional District School Committee (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> School District (LSRSD) To see whether the Town will vote to amend the Agreement between the Towns of Lincoln and Sudbury, Massachusetts, with respect to the formation of a Regional School District, as amended, to eliminate outdated provisions, to make technical and administerial language updates, and to bring said agreement into alignment with law and existing practices, the full text of which will be available on the District’s website and on file with the Town Clerks of the respective...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-digital-publication-of-legal-notices-home-rule-petition.md">Article 25: Digital Publication of Legal Notices Home Rule Petition</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Manager</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the General Court to enact legislation in substantially the following form, provided that the General Court may reasonably vary the form and content of the requested legislation within the scope of the general objectives of this petition. AN ACT AUTHORIZING THE TOWN OF SUDBURY TO ADOPT ALTERNATIVE METHODS FOR NOTICE OF PUBLIC HEARINGS. SECTION 1. Notwithstanding section 11 of chapter 40A of the General Laws, or any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-acceptance-of-easements-for-rail-trail-parking-and-drainage.md">Article 26: Acceptance of Easements for Rail Trail Parking and Drainage</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning &amp; Community Development Department (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire by purchase, gift, or otherwise, permanent easements on certain parcels of land off of Union Avenue being more particularly described and shown as Lot 4 and Lot 5 on a plan entitled “Plan of Land in Sudbury, Mass. Prepared for: Coatings Engineering Corporation, Scale 1” = 60’ Dated: January 25, 1988 Schofield Brothers Inc. Professional Engineers &amp; Land Surveyors,” which plan is recorded as Plan No. 244 of 1988 in Book...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-public-works-consolidated-capital-articles.md">Article 27: Public Works Consolidated Capital Articles</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Public Works Director (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or to transfer from available funds, the sum of $2,170,000 or any other sum or sums, for the Public Works Capital Projects, and purchase of vehicles and equipment, set forth below, including equipping vehicles and equipment, where applicable, with each project to be considered as a separate and individual appropriation; or act on anything relative thereto. Item Project Description Amount 27-DPW-1 Roads, Culvert, Drainage, Consultant &amp;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-combined-facilities-town-school-consolidated-capital.md">Article 28: Combined Facilities Town &amp; School Consolidated Capital</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Combined Facilities Director (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Projects To see if the Town will vote to raise and appropriate, or to transfer from available funds, the sum of $1,821,700 or any other sum or sums, for the Combined Facilities Town &amp; School Capital Projects set forth below, with each project to be considered as a separate and individual appropriation; or act on anything relative thereto. Item Project Description Amount 27-FAC-1 Haynes &amp; Nixon Elementary School Communications and Security Fire Alarm $ 660,500 27-FAC-2 School Safety All...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-self-contained-breathing-apparatus-replacement.md">Article 29: Self-Contained Breathing Apparatus Replacement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Fire Chief</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or to transfer from available funds, the sum of $550,000 or any other sum or sums, for the purchase or acquisition of self-contained breathing apparatus (SCBA) and associated equipment; or act on anything relative thereto. Consent Calendar (Majority vote required) Submitted by the Fire Chief FIRE CHIEF’S REPORT: The requested SCBA is respiratory protection used by firefighters in contaminated atmospheres where heat, toxic gases and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-lincoln-sudbury-regional-high-school-wastewater.md">Article 30: Lincoln-Sudbury Regional High School Wastewater</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Lincoln-Sudbury School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Treatment Facility Control Panel To see if the Town will vote to raise and appropriate, or transfer from available funds, the sum of $147,679, or any other sum or sums, being the Town’s 86.87% share of the total estimated project of $170,000, to be used together with the amount requested from the Town of Lincoln for its 13.13% share, being the sum of $22,321, for the purpose of replacing of a manual analytical method to evaluate biological health of the activated sludge with and automated,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-school-classroom-instructional-equipment-replacement.md">Article 31: School Classroom Instructional Equipment Replacement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Sudbury Public School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, $100,000, or any other sum or sums, to be expended under the direction of the Sudbury Public School Department for the replacement of School Classroom Instructional Equipment in the Curtis Middle School, Haynes Elementary School, Loring Elementary School, Nixon Elementary School and Noyes Elementary School, including any expenses and incidental costs related thereto; or act on anything relative thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-dpw-garage-concrete-floor-replacement.md">Article 32: DPW Garage Concrete Floor Replacement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Combined Facilities Director (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, the sum of $2,200,000, or any other sum or sums, to be expended under the direction of the Combined Facility Director, for the purposes of the full concrete deck replacement, improved safety/modification of the current truck washing bay catwalk, replacement of non-operational/obsolete truck washing equipment, and equipping thereof, including any expenses and incidental costs related thereto,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-authorization-to-proceed-with-the-ephraim-curtis-middle.md">Article 33: Authorization to Proceed with the Ephraim Curtis Middle</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Combined Facilities Director (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> School Solar Canopy To see if the Town will vote to transfer the care, custody, management and control of a portion or portions of the Ephraim Curtis Middle School property located at 22 Pratts Mill Road, Sudbury, from the School Committee for the purposes for which it is presently held to the School Committee for general municipal purposes and also for the purpose of leasing the same to one or more solar energy electricity production entities for the installation of a solar energy facility...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-authorization-to-proceed-with-the-haskell-field-solar-canopy.md">Article 34: Authorization to Proceed with the Haskell Field Solar Canopy</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Combined Facilities Director (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the care, custody, management and control of a portion or portions of the Haskell Field property located at Fairbank Road from the board or officer having said custody thereof for the purposes for which it is presently held to the Select Board for general municipal purposes and for recreational purposes and also for the purpose of leasing the same to one or more solar energy electricity production entities for the installation of a solar energy...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-authorization-to-proceed-with-the-police-station-solar.md">Article 35: Authorization to Proceed with the Police Station Solar</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Combined Facilities Director (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Canopy To see if the Town will vote to transfer the care, custody, management and control of a portion or portions of the Police Station property located at 75 Hudson Road, Sudbury, from the Select Board for the purposes for which it is presently held to the Select Board for general municipal purposes and also for the purpose of leasing the same to one or more solar energy electricity production entities for the installation of a solar energy facility or facilities, and to authorize the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-community-preservation-act-fund-consolidated-budget.md">Article 36: Community Preservation Act Fund Consolidated Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see whether the Town will vote to appropriate the sum of $2,854,773 or any other sum or sums, to act upon the recommendations of the Community Preservation Committee by appropriating or reserving the following amounts for Fiscal Year 2027 Community Preservation purposes with each item considered a separate appropriation; and to determine whether such sums shall be appropriated from Fiscal Year 2027 Community Preservation Fund Revenues or the current Community Preservation Fund Balance or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-community-preservation-act-fund-reversion-of-unspent.md">Article 37: Community Preservation Act Fund: Reversion of Unspent</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Funds To see if the Town will vote to revert the unused funds from appropriations voted at prior Town Meetings, for projects that will not proceed or have been completed and for which no liabilities remain outstanding or unpaid, into the Community Preservation Act general account as follows: 2019 ATM, Article 34 – Smoke and Fire Detection for Loring Parsonage - $55,640 to be reverted to the category of Historic Resources. 2020 ATM, Article 44 – Design of Wayside Inn Bridge over Hop Brook -...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-citizen-s-petition-10-year-plan-to-fund-construct.md">Article 38: Citizen’s Petition: 10 Year Plan to Fund &amp; Construct</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizens Petition (Two-thirds vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Walkways To see if the town will vote to raise and appropriate the sum of $12.5 million (less than 1% of property taxes) to be expended on the construction of new town walkways along: Sudbury&#x27;s major thru roads adjacent to residentially zoned land, by providing connections from neighborhoods to Sudbury&#x27;s rail trails, public schools, parks, conservation land, and to other neighborhoods, either on the road&#x27;s public right of way, or on other town land as outlined in the Sudbury Walkway...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-39">
+  <div class="article-title">
+    <h3><a href="articles/article-39-citizen-s-petition-appropriation-of-funds-for-the-repairing.md">Article 39: Citizen’s Petition: Appropriation of Funds for the Repairing</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizen’s Petition (Majority vote required</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> of Single-Family Homes To see if the Town will vote to appropriate a sum of money not to exceed $500,000, from available funds as determined by the Town (including but not limited to Free Cash, available reserves, or other lawfully available funding sources), for the purpose of repairing four (4) existing single-family, SHA owned, residential properties, located at: • 8 Oakwood Ave • 2 Beechwood Ave • 21 Lakewood Ave • 9 Richard Drive or any subset thereof, in order to bring such properties...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-a527040e95">
+  <h3>WARRANT</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-04-annual/sources/warrant-a527040e95.pdf">local</a> | <a href="../../meetings/2026-05-04-annual/working/extracted-text/warrant-a527040e95.txt">text</a> | <a href="https://sudbury.ma.us/townmeeting/wp-content/uploads/sites/358/2026/04/Sudbury-2026-ATM-Warrant.pdf?version=b230f88fdc83dc975ee20e5532e3f9da">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

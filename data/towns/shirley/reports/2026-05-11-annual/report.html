@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-11 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-11 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Shirley, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.shirley-ma.gov/AgendaCenter/Select-Board-21">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 26-article warrant at 2026-05-11 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 4, Omnibus Operating Budget for FY 2027, Article 5, Sewer Enterprise Fund Budget for FY2027, and Article 6, Ambulance Department Enterprise Fund Budget for FY2027.</p>
+<p>The warrant also includes zoning and land use, led by Article 23, Amendment to the Protective Zoning By-Laws to allow for the Lease or Rental of and Article 24, Amendment to Town Signs By-Law (See Appendix D). The warrant also includes community preservation and public facilities, led by Article 1, Accept Annual Town Report, Article 19, Temporary Rental Assistance Program, and Article 20, Restoration of School House #8.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>26</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>1</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag warn">1</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-accept-annual-town-report.md">1</a></td><td>Accept Annual Town Report</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-prior-year-s-bills.md">2</a></td><td>Prior Year&#x27;s Bills</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-salary-classification-plan-and-wage-scale-see-appendices-a-and-b.md">3</a></td><td>Salary Classification Plan and Wage Scale (See Appendices A and B)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-omnibus-operating-budget-for-fy-2027.md">4</a></td><td>Omnibus Operating Budget for FY 2027</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-sewer-enterprise-fund-budget-for-fy2027.md">5</a></td><td>Sewer Enterprise Fund Budget for FY2027</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-ambulance-department-enterprise-fund-budget-for-fy2027.md">6</a></td><td>Ambulance Department Enterprise Fund Budget for FY2027</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-curbside-solid-waste-recycling-enterprise-budget.md">7</a></td><td>Curbside Solid Waste/Recycling Enterprise Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-five-year-capital-improvement-plan-see-appendix-c.md">8</a></td><td>Five-Year Capital Improvement Plan (See Appendix C)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-capital-items-for-fy2027.md">9</a></td><td>Capital Items for FY2027</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-other-post-employment-benefits-trust-opeb.md">10</a></td><td>Other Post-Employment Benefits Trust (OPEB)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-financial-consultant.md">11</a></td><td>Financial Consultant</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-energy-efficiency-upgrade.md">12</a></td><td>Energy Efficiency Upgrade</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-fire-union-contract.md">13</a></td><td>Fire Union Contract</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-dpw-union-contract.md">14</a></td><td>DPW Union Contract</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-clerical-union-contract.md">15</a></td><td>Clerical Union Contract</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-accept-chapter-90-funds.md">16</a></td><td>Accept Chapter 90 Funds</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-peg-access-receipt-reserved-for-appropriation.md">17</a></td><td>PEG Access Receipt Reserved for Appropriation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-community-preservation-fund.md">18</a></td><td>Community Preservation Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-temporary-rental-assistance-program.md">19</a></td><td>Temporary Rental Assistance Program</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-restoration-of-school-house-8.md">20</a></td><td>Restoration of School House #8</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-shirley-meeting-house-ladies-parlor-restoration.md">21</a></td><td>Shirley Meeting House Ladies Parlor Restoration</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-amendment-to-the-revolving-fund-general-town-by-law.md">22</a></td><td>Amendment to the Revolving Fund General Town By-Law</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-amendment-to-the-protective-zoning-by-laws-to-allow-for-the-lease-or-rental-of.md">23</a></td><td>Amendment to the Protective Zoning By-Laws to allow for the Lease or Rental of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-amendment-to-town-signs-by-law-see-appendix-d.md">24</a></td><td>Amendment to Town Signs By-Law (See Appendix D)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-adoption-of-public-street-trees-by-law-see-appendix-e.md">25</a></td><td>Adoption of Public Street Trees By-Law (See Appendix E)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-adoption-of-stone-wall-preservation-by-law-see-appendix-f.md">26</a></td><td>Adoption of Stone Wall Preservation By-Law (See Appendix F)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-accept-annual-town-report.md">Article 1: Accept Annual Town Report</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the Reports of the Select Board and other Town Officers for the Fiscal Year July 1, 2024 through June 30, 2025; or take any other action relative thereto. Summary: Massachusetts General Lavvs Chapter 40, Section 49, requires the Select Board to publish the Annual Tmvn Report of all town offices, including schools. Reports have been made available prior to the Annual Town Meeting. A majority vote is required for the passage of this article. Sponsored by:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-prior-year-s-bills.md">Article 2: Prior Year&#x27;s Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $828.44 to pay the following invoices incurred in prior Fiscal Years: 1. Devens Electric - $816.28 (Police Station Electric Invoice) 2. MIIA Unemployment - $12.16 (Unemployment Charges) or take any other action relative thereto. Summary: In general, invoices must be paid in the same fiscal year the service/commodity is provided. The Fiscal Year runs fi·om July 1 through June 30. Invoices received after the close of the fiscal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-salary-classification-plan-and-wage-scale-see-appendices-a-and-b.md">Article 3: Salary Classification Plan and Wage Scale (See Appendices A and B)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the Salary Classification Plan for non-union employees, as set forth in Appendix A, and amend the Wage Scale to include a 2.75% cost-of-living adjustment for non-union employees in FY2027, effective July 1, 2026, as set forth in Appendix B; or take other action relative thereto. Summary: The Salmy Classification Plan and Wage Scale is revised from time to time by the Personnel Board and presented to Town Meeting for approval. The pwpose of the article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-omnibus-operating-budget-for-fy-2027.md">Article 4: Omnibus Operating Budget for FY 2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the total sum of$19,154,450 to fund the Omnibus Operating Budget of the Town for the period beginning July 1, 2026 through June 30, 2027, as printed in the warrant under Article 4, excluding of $175,000, which shall be transferred from General Stabilization, and excluding of $74,272, which shall be transferred from the Receipts Reserved for Appropriation Fund (Premiums) to offset the related debt expense, all in order to defray the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-sewer-enterprise-fund-budget-for-fy2027.md">Article 5: Sewer Enterprise Fund Budget for FY2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the total sum of $912,257 to defray Sewer Enterprise direct and indirect costs, and to meet this appropriation, transfer the sum of $270,000 from Retained Earnings, and to raise the sum of $642,257 from FY2027 Wastewater Receipts to fund the total costs of the Sewer Enterprise Fund for FY2027 as follows, or take any action relative thereto. FY 2026 FY 2027 FY 2027 FinCom Line Recommended Number Department Description Approved Budget Request Balance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-ambulance-department-enterprise-fund-budget-for-fy2027.md">Article 6: Ambulance Department Enterprise Fund Budget for FY2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $403,789 to defray Ambulance Enterprise direct costs and indirect costs, and to meet this appropriation, to raise the sum of $403,789 from FY 2027 Ambulance Enterprise Receipts to fund the total costs of the Ambulance Enterprise Fund for FY2027 as follows; or take any other action relative thereto. FY 2026 FY 2027 FY2027 FinCom Line Recommended Budget Balance Number Department Description Approved Request Budget 2027-74 Ambulance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-curbside-solid-waste-recycling-enterprise-budget.md">Article 7: Curbside Solid Waste/Recycling Enterprise Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $652,624 to defray Curbside Solid Waste/Recycling Enterprise direct and indirect costs, and to meet this appropriation, transfer the sum of $20,000 from Retained Earnings, and raise the sum of $632,624 from FY2027 Curbside Solid Waste/Recycling Enterprise receipts for the total costs of the Solid Waste Enterprise Fund for FY 2027, as follows; or take any other action relative thereto. FY 2026 FY 2027 FY 2027 FinCom Recommended Line...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-five-year-capital-improvement-plan-see-appendix-c.md">Article 8: Five-Year Capital Improvement Plan (See Appendix C)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve and accept the FY2027 Capital Budget, together with the capital budget for the ensuing four years, said five-year plan known as the Capital Improvement Plan, as set forth in the Appendix C; or take any other action relative thereto. Summary: This article presents the proposed 5-year Capital Plan. A majority vote is required for the passage of this article. Sponsored by: SELECT BOARD Recommendations Select Board: Favorable Action Finance Committee:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-capital-items-for-fy2027.md">Article 9: Capital Items for FY2027</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of $125,000 for the purpose of purchasing and equipping items or undertaking projects, including all related and incidental expenses, as set forth below in the FY27 Capital Improvement Plan, or take any other action relative thereto. Funding Department Request Project/Equipment FY 2027 Source DPW Culvert Repair/Replace $70,000 Free Cash Town Administrator IT/Equipment Replace $ 40,000 Free Cash Town Administrator Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-other-post-employment-benefits-trust-opeb.md">Article 10: Other Post-Employment Benefits Trust (OPEB)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $10,000 to the Town&#x27;s Other Post-Employment Benefits Trust Fund; or take any other action relative thereto. Summary: Municipal employees earn benefits during their years of service that are not received until after their employment ends. The most common type ofpost-employment benefits is a pension. Post-employment benefits other than pensions generally take the form of health insurance benefits to eligible retirees. These...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-financial-consultant.md">Article 11: Financial Consultant</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash or other available funds the sum of $50,000 to hire a financial consulting company to provide financial services to the Town; or take any other action relative thereto. Summary: The pwpose of this article is to fimd the cost of a financial consultant for the Treasurer/Collector Department. The financial consulting company provides a scope offinancial services to assist the Treasurer/Collector in pe1forming ongoing duties, as well as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-energy-efficiency-upgrade.md">Article 12: Energy Efficiency Upgrade</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash or other available funds the sum of $36,000 to fund energy efficiency upgrades to the Town; or take any other action relative thereto. Summary: The Town was awarded a grant fi&#x27;om the Department of Energy Resources&#x27; (DOER) Green Communities Division in the amount of $144, 702 to fimd multiple energy efficiency projects within Town. Part of the grant requires the Town to contribute $36,000 in matchingfimds. The purpose of this article is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fire-union-contract.md">Article 13: Fire Union Contract</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the cost items in the first year of the collective bargaining agreement between the Town and Shirley Professional Firefighters IAFF, Local 4358, for the period of July 1, 2026 through June 30, 2027; or take any other action relative thereto. Summary: The article seeks approval of the cost items in the first year of the successor contract ben,veen the Town and the Shirley Professional Firefighters, IAFF Local 4358, the union that represents certain...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-dpw-union-contract.md">Article 14: DPW Union Contract</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the cost items in the first year of the collective bargaining agreement between the Town and AFSCME Council 93, Local 1703 (DPW), for the period of July 1, 2026 through June 30, 2029; or take any other action relative thereto. Summary: The article seeks approval of the cost items in the first year of the successor contract between the Tovvn and AFSCME, Council 93, Local 1703, the union that represents certain employees within the Town&#x27;s Department of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-clerical-union-contract.md">Article 15: Clerical Union Contract</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the cost items in the first year of the collective bargaining agreement between the Town and AFSCME Council 93 , Local 93 (Clerical),for the period of July 1, 2026 through June 30, 2029; or take any other action relative thereto. Summary: The article seeks approval of the cost items in the first year of the successor contract between the Town and AFSCME, Council 93, Local 1703, the union that represents certain clerical employees employed by the Town....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-accept-chapter-90-funds.md">Article 16: Accept Chapter 90 Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town to accept and expend any funds allotted or to be allotted to the Town by the Commonwealth of Massachusetts under the so-called Chapter 90 program for the construction, reconstruction, and improvement of Town roads; or take any other action relative thereto. Summary: This article allows the Tavvn to accept the so-called Chapter 90 funds provided by the state and to expend those funds in accordance ·with the requirements of the Mass Department...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-peg-access-receipt-reserved-for-appropriation.md">Article 17: PEG Access Receipt Reserved for Appropriation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from the PEG Access and Cable Related Fund for FY2027 cable-related expenses; or take any other action relative thereto. Summary: A vote taken at the 2019 Annual Tavvn Meeting established a Receipt Reserved.for Appropriationfimdfor the cable access agreement pertaining to the Shirley Media contract. This account was created in accordance with DOR guidelines. Monies have to be appropriated to fimd Shirley Media operations. The Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-community-preservation-fund.md">Article 18: Community Preservation Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate or reserve from the Community Preservation Fund annual revenues in the amounts recommended below by the Town of Shirley Community Preservation Committee for committee administrative expenses, community preservation projects and other expenses in fiscal year 2027, with each item to be considered a separate appropriation; or take any other action relative thereto: Reserves: From FY 2027 estimated revenues for Historic Resources Reserve $12,134.43...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-temporary-rental-assistance-program.md">Article 19: Temporary Rental Assistance Program</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer funds from the Community Preservation Undesignated Fund Balance in the amount of $30,000 to the Affordable Housing Trust&#x27;s Temporary Rental Assistance Program to fund grants starting in FY27, with said funds to be used by June 30, 2029 and any remaining funds to be returned to the CPA fund from which it originated without further action required; or take any other action relative thereto. Recommended by the Community Preservation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-restoration-of-school-house-8.md">Article 20: Restoration of School House #8</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate funds from the Community Preservation Fund&#x27;s Historic Resources Reserve in the amount of $22,415 to the Shirley Historical Society for the purpose of completing ceiling repairs and exterior brickwork repair and replacement of damaged bricks at School House #8, with said funds to be used by June 30, 2029 and any remaining funds to be returned to the CPA fund from which it originated without further action required; or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-shirley-meeting-house-ladies-parlor-restoration.md">Article 21: Shirley Meeting House Ladies Parlor Restoration</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $10,000 from the Community Preservation Fund&#x27;s Historic Resources Reserve and $8,400 from the CPA Undesignated Fund Balance to the First Parish Meeting House Preservation Society of Shirley, Inc. for repairs to parlor ceiling and walls of the Shirley Meeting House Ladies&#x27; Parlor, with said funds to be used by June 30, 2029 and any remaining funds to be returned to the CPA fund from which it originated without further action required; or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-amendment-to-the-revolving-fund-general-town-by-law.md">Article 22: Amendment to the Revolving Fund General Town By-Law</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article XXXIII (Revolving Fund) of the General Town By-Laws, by adding the following, for the purpose of establishing the following revolving funds and the annual expenditure limit for said funds; and further to authorize the Town Clerk to make any non-substantive, ministerial changes to numbering and formatting, to ensure consistency with the remainder of the General By-Laws; or take any other action relative thereto. Entity Fiscal Year Revolving Fund...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-amendment-to-the-protective-zoning-by-laws-to-allow-for-the-lease-or-rental-of.md">Article 23: Amendment to the Protective Zoning By-Laws to allow for the Lease or Rental of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Designated Vehicles in Specific Districts To see if the Town will vote to amend the Town&#x27;s Protective Zoning Bylaws to allow for the lease or rental of designated vehicles and equipment by Planning Board Special Permit in the North Shirley Village Business District, the Great Road-West Mixed-Use District, and the Lancaster Road Commercial District by adding the words &#x27;lease or rental&#x27; after the word &#x27;Sale&#x27; in Sections 3.6.1.c.10, 3.7.1.c.9, and 3.9.1.b.2; and further to authorize the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-amendment-to-town-signs-by-law-see-appendix-d.md">Article 24: Amendment to Town Signs By-Law (See Appendix D)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town Protective Zoning By-Laws by deleting current Section 6.2.1 (J) and replacing it, in its entirety, with a new Section 6.2.1 (J), as printed in Appendix D; and further to authorize the Town Clerk to make any non-substantive, ministerial changes to numbering and formatting, to ensure consistency with the remainder of the Protective Zoning By- Laws or take any other action relative thereto. Summary: The purpose of this warrant article is to amend...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-adoption-of-public-street-trees-by-law-see-appendix-e.md">Article 25: Adoption of Public Street Trees By-Law (See Appendix E)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Shirley General By-Laws by inserting a new article after Article XXXV, to be entitled Article XXXVI (Public Street Trees), as set forth in Appendix E; and further to authorize the Town Clerk to make any non-substantive, ministerial changes to numbering and formatting, to ensure consistency with the remainder of the General By-Laws; or take any other action relative thereto. Summary: The purpose of this warrant article is to amend the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-adoption-of-stone-wall-preservation-by-law-see-appendix-f.md">Article 26: Adoption of Stone Wall Preservation By-Law (See Appendix F)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Shirley General By-Laws by inserting a new article after Article XXXVI, to be entitled Article XXXVII (Stone Wall Preservation), as set forth in Appendix F; and further to authorize the Town Clerk to make any non- substantive, ministerial changes to numbering and formatting, to ensure consistency with the remainder of the General By-Laws; or take any other action relative thereto. Summary: The purpose of this tvarrant article is to amend the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-1d853d63c1">
+  <h3>2026-05-11 Annual Town Meeting Minutes (PDF)</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag warn">official</span> <span class="tag warn">no_extractable_text</span></p>
+  <p><a href="../../meetings/2026-05-11-annual/sources/minutes-or-actions-1d853d63c1.pdf">local</a> | <a href="../../meetings/2026-05-11-annual/working/extracted-text/minutes-or-actions-1d853d63c1.txt">text</a> | <a href="https://www.shirley-ma.gov/DocumentCenter/View/2413/2026-05-11-Annual-Town-Meeting-Minutes-PDF">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-d4f494b431">
+  <h3>2026 Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-11-annual/sources/warrant-d4f494b431.pdf">local</a> | <a href="../../meetings/2026-05-11-annual/working/extracted-text/warrant-d4f494b431.txt">text</a> | <a href="https://www.shirley-ma.gov/AgendaCenter/ViewFile/Agenda/_05112026-1159">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>At least one document needs OCR or visual inspection.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

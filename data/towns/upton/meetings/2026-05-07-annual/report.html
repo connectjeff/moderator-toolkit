@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-07 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-07 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Upton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://uptonma.gov/343/Town-Meeting-Warrants">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 37-article warrant at 2026-05-07 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, PRIOR YEAR BILLS, Article 3, FY 2027 ANNUAL OPERATING BUDGET, and Article 4, PROPOSITION 2 4 OVERRIDE FOR MENDON UPTON REGIONAL.</p>
+<p>The warrant also includes zoning and land use, led by Article 33, )§ STORMWATER BYLAW AMENDMENT, Article 34, ZONING BYLAW AMENDMENT - SECTION 300-10.1, and Article 35, ZONING BYLAW AMENDMENT - SECTION 300-7.6. The warrant also includes community preservation and public facilities, led by Article 23, FOREST HEIGHTS CARE CUSTODY AND CONTROL and Article 25, LAKES, PONDS &amp; STREAMS — PRATT POND HABs TESTING.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>37</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-reports-of-town-officers-and-appointed-committees.md">1</a></td><td>REPORTS OF TOWN OFFICERS AND APPOINTED COMMITTEES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-prior-year-bills.md">2</a></td><td>PRIOR YEAR BILLS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy-2027-annual-operating-budget.md">3</a></td><td>FY 2027 ANNUAL OPERATING BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-proposition-2-4-override-for-mendon-upton-regional.md">4</a></td><td>PROPOSITION 2 4 OVERRIDE FOR MENDON UPTON REGIONAL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-debt-exclusion-department-of-public-works-building.md">5</a></td><td>DEBT EXCLUSION —- DEPARTMENT OF PUBLIC WORKS BUILDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-reallocation-of-prior-year-article-to-fund-dpw.md">6</a></td><td>| REALLOCATION OF PRIOR YEAR ARTICLE TO FUND DPW</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy-2027-water-enterprise-fund.md">7</a></td><td>— FY 2027 WATER ENTERPRISE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-fy-2027-wastewater-enterprise-fund.md">8</a></td><td>FY 2027 WASTEWATER ENTERPRISE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fy-2027-revolving-funds-spending-limits.md">9</a></td><td>— FY 2027 REVOLVING FUNDS SPENDING LIMITS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fy-2027-upton-cable-fund.md">10</a></td><td>FY 2027 UPTON CABLE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-transfer-to-stabilization-fund.md">11</a></td><td>TRANSFER TO STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-transfer-to-capital-stabilization-fund.md">12</a></td><td>TRANSFER TO CAPITAL STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-transfer-to-other-post-employment-benefits-opeb.md">13</a></td><td>© TRANSFER TO OTHER POST-EMPLOYMENT BENEFITS (OPEB)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-transfer-to-upton-community-center-playground.md">14</a></td><td>TRANSFER TO UPTON COMMUNITY CENTER/PLAYGROUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-road-construction-appropriation.md">15</a></td><td>| ROAD CONSTRUCTION APPROPRIATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-fy-2026-snow-and-ice-deficit-appropriation.md">16</a></td><td>FY 2026 SNOW AND ICE DEFICIT APPROPRIATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-water-risk-resiliency-assessment-emergency.md">17</a></td><td>WATER RISK &amp; RESILIENCY ASSESSMENT &amp; EMERGENCY</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-sewer-system-rehabilitation-project-phase-it.md">18</a></td><td>SEWER SYSTEM REHABILITATION PROJECT PHASE IT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19A-community-preservation-fund-reserve-accounts.md">19A</a></td><td>COMMUNITY PRESERVATION FUND RESERVE ACCOUNTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19B-community-preservation-administrative-budget.md">19B</a></td><td>COMMUNITY PRESERVATION ADMINISTRATIVE BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19C-community-preservation-town-hall-renovation-bonds.md">19C</a></td><td>COMMUNITY PRESERVATION TOWN HALL RENOVATION BONDS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-cpa-open-space-funds-for-trail-bridge.md">20</a></td><td>CPA OPEN SPACE FUNDS FOR TRAIL BRIDGE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-conservation-fund-additional-funding.md">21</a></td><td>CONSERVATION FUND ADDITIONAL FUNDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-whitney-conservation-area-tree-removal.md">22</a></td><td>WHITNEY CONSERVATION AREA TREE REMOVAL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-forest-heights-care-custody-and-control.md">23</a></td><td>FOREST HEIGHTS CARE CUSTODY AND CONTROL</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-lakes-ponds-streams-pratt-pond-underwater.md">24</a></td><td>LAKES, PONDS &amp; STREAMS — PRATT POND UNDERWATER</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-lakes-ponds-streams-pratt-pond-habs-testing.md">25</a></td><td>LAKES, PONDS &amp; STREAMS — PRATT POND HABs TESTING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-lakes-ponds-streams-water-quality-sampling.md">26</a></td><td>LAKES, PONDS &amp; STREAMS — WATER QUALITY SAMPLING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-board-of-assessor-recertification.md">27</a></td><td>| BOARD OF ASSESSOR RECERTIFICATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-fire-station-vehicle-bay-drainage-repair.md">28</a></td><td>FIRE STATION VEHICLE BAY DRAINAGE REPAIR</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-replace-lucas-devices-2.md">29</a></td><td>REPLACE LUCAS DEVICES (2)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-police-portable-radios.md">30</a></td><td>POLICE PORTABLE RADIOS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-police-department-vehicle-replacement.md">31</a></td><td>POLICE DEPARTMENT VEHICLE REPLACEMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-police-fire-ems-telephone-system-upgrade.md">32</a></td><td>= POLICE/FIRE/EMS TELEPHONE SYSTEM UPGRADE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-stormwater-bylaw-amendment.md">33</a></td><td>)§ STORMWATER BYLAW AMENDMENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-zoning-bylaw-amendment-section-300-10-1.md">34</a></td><td>ZONING BYLAW AMENDMENT - SECTION 300-10.1</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-zoning-bylaw-amendment-section-300-7-6.md">35</a></td><td>ZONING BYLAW AMENDMENT - SECTION 300-7.6</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-reports-of-town-officers-and-appointed-committees.md">Article 1: REPORTS OF TOWN OFFICERS AND APPOINTED COMMITTEES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear reports of all Town Officers and Appointed Committees, or take any other action relative thereto. Explanation/ Submitted by: Town Reports/Select Board</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-prior-year-bills.md">Article 2: PRIOR YEAR BILLS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow a sum of money to pay unpaid bills from prior fiscal years, or take any other action relative thereto. e Legal Services — KP Law - $9,088.90 ¢ Select Board Expenses — Alphagraphics - $56.81 e Select Board Expense — Alphagraphics - $41.07 Explanation/ Submitted by: Prior Year Bills/Select Board (4/5&quot; vote required)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy-2027-annual-operating-budget.md">Article 3: FY 2027 ANNUAL OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to fix the salaries and compensation of all officers of the Town as provided by M.G.L. Chapter 41, §108, and to raise and appropriate, transfer from available funds, or borrow such sums as may be necessary to defray expenses of the Town for FY 2027, or take any other action relative thereto. Explanation/ Submitted by. Annual Operating Budget/Select Board</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-proposition-2-4-override-for-mendon-upton-regional.md">Article 4: PROPOSITION 2 4 OVERRIDE FOR MENDON UPTON REGIONAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SCHOOL DISTRICT ASSESSMENT To see if the Town will vote to raise and appropriate, appropriate from available unappropriated funds in the Treasury, or transfer the sum of $2,457,651, or any other sum, for the purpose of funding a portion of the Town’s assessment for the Mendon Upton Regional School District for the fiscal year beginning on July 1, 2026; provided that such appropriation shall be expressly contingent upon the passage of a Proposition 2 % override ballot question permitting the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-debt-exclusion-department-of-public-works-building.md">Article 5: DEBT EXCLUSION —- DEPARTMENT OF PUBLIC WORKS BUILDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> RENOVATION/EXPANSION To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow, the sum of $17,000,000, or, any other sum, to be used for the expansion and renovation of the Department of Public Works Facility, including all expenses incidental and related thereto, provided that any borrowing approved hereunder shall be contingent upon the Town’s passage of a debt exclusion ballot question under Proposition 2 1%, so called; or, to take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-reallocation-of-prior-year-article-to-fund-dpw.md">Article 6: | REALLOCATION OF PRIOR YEAR ARTICLE TO FUND DPW</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> EXPANSION/RENOVATION PROJECT To see if the Town will vote to appropriate and reallocate the sum of $451,387, these funds being the unexpended balance of proceeds from the sale of bonds issued pursuant to a vote of the Town duly adopted at Annual Town Meeting on May 8, 2021 (Article 11A) to finance the project management, site preparation, construction, equipping and furnishing of the new Community Center building located at 0 Milford Street, as such project is now complete and no further...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy-2027-water-enterprise-fund.md">Article 7: — FY 2027 WATER ENTERPRISE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow a sum of money to operate the Water Enterprise Fund as set forth below for FY 2027, or take any other action relative thereto. That the following sums be appropriated for the Water Enterprise Fund: Wages &amp; Salaries $440,027 Expenses $429,317 Capital Outlay $0 Debt $224,808 Extra/Unforeseen $ 50,000 “Total —s—i‘(‘éO!! CS«i*d«SdS And that $1,144,152 be raised for such purposes as follows: Department...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-fy-2027-wastewater-enterprise-fund.md">Article 8: FY 2027 WASTEWATER ENTERPRISE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow a sum of money to operate the Wastewater Enterprise Fund as set forth below for FY 2027, or take any other action relative thereto. That the following sums be appropriated for the Wastewater Enterprise Fund: Wage &amp; Salaries $429,252 Expenses $402,780 Capital Outlay $0 Debt S$ 16,616 Extra/Unforeseen $ 30,000 Total $878,648 And that $878,648 be raised for such purposes as follows: Department...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fy-2027-revolving-funds-spending-limits.md">Article 9: — FY 2027 REVOLVING FUNDS SPENDING LIMITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve annual spending limits for FY 2027 for the Town’s revolving funds, established in Chapter 36, Section 36-14, of the General Bylaws, in accordance with G.L. Chapter 44, §53E&#x27;%, and for the Treasurer/Collector Tax Title Revolving Fund, in accordance with M.G.L. Chapter 60, §15B, with such expenditure limits to be applicable for each fiscal year until such time as Town Meeting votes, prior to July 1 in any year, to increase the same for the ensuing fiscal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fy-2027-upton-cable-fund.md">Article 10: FY 2027 UPTON CABLE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow a sum of money for the PEG Access and Cable Related Fund as set forth below for FY 2027, or take any other action relative thereto. That the following sums to be appropriated for the PEG Access and Cable Related Fund: Wage &amp; Salaries $44,000 Expenses $ 3,200 Capital Outlay $20,000 Extra/Unforeseen $10,000 Total $77,200 And that $77,200 to be raised for such purposes as follows: Department receipts...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-transfer-to-stabilization-fund.md">Article 11: TRANSFER TO STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $160,000, or any other sum, to the Stabilization Fund, or take any other action relative thereto. Explanation/ Submitted by: The Government Finance Officers Association recommends that municipalities maintain a stabilization account equal to or greater than two to three months of its operating expenses, or a minimum of 10%; bond ratings agencies review these ratios as a measure of financial...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-transfer-to-capital-stabilization-fund.md">Article 12: TRANSFER TO CAPITAL STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $300,000 to be deposited in the Town’s Capital Acquisition/Capital Improvement Stabilization Fund established by Article 41 of the May 5, 2005 Annual Town Meeting for the purpose of funding any capital-related project, pieces of capital equipment, or debt service payments related thereto, said fund as authorized by M.G.L. c.40, §5B, or take any other action relative thereto. Explanation/...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-transfer-to-other-post-employment-benefits-opeb.md">Article 13: © TRANSFER TO OTHER POST-EMPLOYMENT BENEFITS (OPEB)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow the sum of $150,000, or any other sum, to the Other Post-Employment Benefits (OPEB) Liability Trust Fund established under Article 42 of the 2011 Annual Town Meeting, to meet the Town’s obligations under the Government Accounting Standards Board (GASB) Statement 74 &amp; 75 to fund the Town’s future obligations for the cost of other post-employment benefits identified by the GASB 74 &amp; 75 Report, or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-transfer-to-upton-community-center-playground.md">Article 14: TRANSFER TO UPTON COMMUNITY CENTER/PLAYGROUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CAPITAL IMPROVEMENT STABILIZATION FUND To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $15,000, or any other sum, to the Upton Community Center/Playground Capital Improvement Stabilization Fund, or take any other action relative thereto. Explanation/ Submitted by: This article adds funding to the special purpose stabilization fund for upgrading, repairing, and replacing playground equipment and the playground surface. The manufacturer of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-road-construction-appropriation.md">Article 15: | ROAD CONSTRUCTION APPROPRIATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow, the sum of $600,000, or, any other sum, to be used for the construction and/or improvement of Town Roads to supplement those provided under the Commonwealth of Massachusetts M.G.L. Chapter 90 Program, including all expenses incidental and related, or take any other action relative thereto. Explanation/ Submitted by: To provide supplemental funding to address road repairs as called for in the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-fy-2026-snow-and-ice-deficit-appropriation.md">Article 16: FY 2026 SNOW AND ICE DEFICIT APPROPRIATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow the sum of $350,000, or any other sum, to fund the snow and ice deficit for FY 2026, or take any other action relative thereto. Explanation/ Submitted by: This article requests funding to pay for additional costs associated with snow and ice removal in Upton./Select Board</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-water-risk-resiliency-assessment-emergency.md">Article 17: WATER RISK &amp; RESILIENCY ASSESSMENT &amp; EMERGENCY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> RESPONSE PLAN To see if the Town will vote to transfer $52,800 from Water Retained Earnings, or any other sum, for the purpose of funding the Department of Environmental Protection (DEP) required Water Risk and Resiliency Assessment and Emergency Response Plan, including all costs incidental and related, or to take any other action relative thereto. Explanation/Submitted by: The Department of Public Works is respectfully requesting $52,800 from the Water Division’s Retained Earnings for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-sewer-system-rehabilitation-project-phase-it.md">Article 18: SEWER SYSTEM REHABILITATION PROJECT PHASE IT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $33,800 from Wastewater Retained Earnings, or any other sum, for the purpose of funding the Sewer Rehabilitation Project, including all costs incidental and related, or to take any other action relative thereto. Explanation/Submitted by: The Department of Public Works is respectfully requesting $33,800 from the Wastewater Division’s Retained Earnings for the purpose of funding the next phase of the Sewer System Rehabilitation Project. The FY27 Sewer...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19A">
+  <div class="article-title">
+    <h3><a href="articles/article-19A-community-preservation-fund-reserve-accounts.md">Article 19A: COMMUNITY PRESERVATION FUND RESERVE ACCOUNTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from the undesignated fund balance of the Community Preservation Act (CPA) fund the following sums to the specified Community Preservation Fund reserve accounts to meet the requirements of M.G.L. Chapter 44B, §6, for FY26: + Historic Resources Account $102,080 * Open Space Account $102,080 * Community Housing Account $102,080 and to place any remaining FY2026 CPA Trust Fund matching revenues in a so-called “FY2026 Undesignated Budgeted Reserve”, or to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19B">
+  <div class="article-title">
+    <h3><a href="articles/article-19B-community-preservation-administrative-budget.md">Article 19B: COMMUNITY PRESERVATION ADMINISTRATIVE BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to act on the report of the Community Preservation Committee on the FY 2026 community preservation budget, and to appropriate the sum of $25,000, or any other sum, from the Community Preservation Fund FY 2026 estimated annual revenues to the Community Preservation Committee Administrative Expense Account for all necessary and proper administrative expenses of the Committee for FY 2027, or to take any other action relative thereto. Explanation/ Submitted by: This...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19C">
+  <div class="article-title">
+    <h3><a href="articles/article-19C-community-preservation-town-hall-renovation-bonds.md">Article 19C: COMMUNITY PRESERVATION TOWN HALL RENOVATION BONDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the sum of $270,816 from the Community Preservation Fund to meet the 13th year payment of debt service owed on the General Obligation Town Hall Renovation Bonds, or to take any other action relative thereto. Explanation/ Submitted by: This article respectfully requests funding to make the 13th-year principal and interest payments (with 7 years remaining) on the Town Hall renovation bonds, to be paid from CPA monies consistent with the Town’s vote to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-cpa-open-space-funds-for-trail-bridge.md">Article 20: CPA OPEN SPACE FUNDS FOR TRAIL BRIDGE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from Community Preservation Act revenues the sum of $35,000, more or less, to the Land Stewardship Committee to construct a trail bridge for public use across Warren Brook on the Robinson Family Conservation Restriction Area trail easement, or take any action relative thereto. Explanation/ Submitted by: This article seeks $35,000 in available Community Preservation Act funds to construct a trail bridge for public use on the Robertson Family...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-conservation-fund-additional-funding.md">Article 21: CONSERVATION FUND ADDITIONAL FUNDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow the sum of $5,000, or any other sum, to supplement the Town’s “Conservation Fund”, or take any other action relative thereto. Explanation/ Submitted by: To provide additional funding for the Town’s Conservation Fund /Conservation Commission.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-whitney-conservation-area-tree-removal.md">Article 22: WHITNEY CONSERVATION AREA TREE REMOVAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $15,000, or any other amount, to the Conservation Commission to remove hazard trees at the Whitney Conservation Area; or take any action relative thereto. Explanation/ Submitted by: The Upton Conservation Commission is seeking $15,000 to remove 11 dead trees on or near Whitney Conservation Area trails near North Street. The trees (nine white ash killed by the emerald ash borer and two oaks) are a hazard to hikers and a town-owned fence...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-forest-heights-care-custody-and-control.md">Article 23: FOREST HEIGHTS CARE CUSTODY AND CONTROL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will authorize the Select Board to acquire, by donation, purchase, or eminent domain, certain rights and restrictions in 0 North Street so as to allow the sale of a conservation restriction therein, as previously approved by Town Meeting; and further, to vote to authorize the Select Board to transfer the care, custody, management and control of Forest Heights, Parcels A, B, and C, in the plan entitled Plan of Land”, prepared for the Metacomet Land Trust by Guerriere and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-lakes-ponds-streams-pratt-pond-underwater.md">Article 24: LAKES, PONDS &amp; STREAMS — PRATT POND UNDERWATER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SURVEY To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow, the sum of $2,500 to be used for the collection of underwater imagery of the potential benthic algal mat on the bottom of Pratt Pond, or to take any action relative thereto. Explanation/ Submitted by: The Lakes, Ponds and Streams Committee is requesting funding to conduct an underwater survey of Pratt Pond to determine the extent of a suspected benthic algal mat. The suspected mat is a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-lakes-ponds-streams-pratt-pond-habs-testing.md">Article 25: LAKES, PONDS &amp; STREAMS — PRATT POND HABs TESTING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow, the sum of $7,000 for the collection and testing of cyanotoxin concentrations and cyanobacteria cell counts at Pratt Pond as part of a program intended to improve the Town’s response to potentially hazardous algal blooms, or to take any action relative thereto. Explanation/ Submitted by: The Lakes, Ponds and Streams Committee is seeking funding to operate a HABs (Hazardous Algae Blooms)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-lakes-ponds-streams-water-quality-sampling.md">Article 26: LAKES, PONDS &amp; STREAMS — WATER QUALITY SAMPLING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow, the sum of $10,000, or any other sum, to be used by the Lakes, Ponds and Streams Committee for the collection and testing of water quality samples from the various bodies of water within the Town of Upton, or to take any other action relative thereto. Explanation/ Submitted by: The Upton Lakes, Ponds and Streams Committee is asking the Town for continued funding for water quality sampling of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-board-of-assessor-recertification.md">Article 27: | BOARD OF ASSESSOR RECERTIFICATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow the sum of $10,000, or any other sum, for use by the Board of Assessors for recertification work required to comply with state law, including all costs incidental and related, or take any other action relative thereto. Explanation/ Submitted by: The requested appropriation would allow the Board of Assessors to continue its ongoing statutory responsibilities to re-evaluate Town properties. /Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-fire-station-vehicle-bay-drainage-repair.md">Article 28: FIRE STATION VEHICLE BAY DRAINAGE REPAIR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate, transfer from available funds, or borrow, the sum of $289,000, or any other sum, to repair the interior drain at the fire station, including all costs incidental and related to, or take any action relative thereto. Explanation/ Submitted by: This article allows the original floor drain inside the station, which collects liquid from the emergency equipment stored on the apparatus floor and directs the liquid through underground piping to an...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-replace-lucas-devices-2.md">Article 29: REPLACE LUCAS DEVICES (2)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, the sum of $65,000, or any other sum, to purchase two LUCAS 3 devices, including all costs incidental and related, or take any other action relative thereto. Explanation/ Submitted by: This request provides funding to replace two aging LUCAS mechanical CPR devices with two LUCAS 3 systems, including the ProCare service agreement. The existing units are older models that have reached the end of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-police-portable-radios.md">Article 30: POLICE PORTABLE RADIOS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow, or transfer from available funds, the sum of $19,271, or any other sum, to purchase ten Kenwood/Viking VP5000 portable radios, including all costs incidental and related, or take any other action relative thereto. Explanation/ Submitted by: This article will allow the Police Department to purchase ten (10) new portable radios, including accessories, programming and engraving, in order to outfit the entire department with new...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-police-department-vehicle-replacement.md">Article 31: POLICE DEPARTMENT VEHICLE REPLACEMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow the sum of $105,768, or any other sum, for the purpose of purchasing a replacement police vehicle, including all costs related and incidental, or take any other action relative thereto. Explanation/ Submitted by: This article would fund the purchase of a second cruiser to add an additional vehicle to the Police Department’s fleet. The department continues to experience cruisers being out of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-police-fire-ems-telephone-system-upgrade.md">Article 32: = POLICE/FIRE/EMS TELEPHONE SYSTEM UPGRADE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow the sum of $30,435.54, or any other sum, for the purpose of upgrading the Police/Fire/EMS telephone system upgrade, including all costs related and incidental, or take any other action relative thereto Explanation/Submitted by: The original Nortel Norstar phone systems at the Upton Police and Fire Stations are end-of-life and no longer supported, making repairs difficult and unreliable. Parts are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-stormwater-bylaw-amendment.md">Article 33: )§ STORMWATER BYLAW AMENDMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Upton Stormwater Bylaw Chapter 242 Article Il: Section 1.A and Chapter 242 Article II: Section 3.A as follows, with additions indicated by bold/underline and deletions indicated by strikethrough, and to authorize the Town Clerk to make any necessary non-substantive corrections including renumbering to incorporate these changes into the Zoning By-laws, or take any other action relative thereto: ARTICLE HI SECTION 1. Applicability A. Article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-zoning-bylaw-amendment-section-300-10-1.md">Article 34: ZONING BYLAW AMENDMENT - SECTION 300-10.1</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> DEFINITIONS AND SECTION 300-3.2 ACCESSORY USES AND STRUCTURES To see if the Town will vote to amend the Town of Upton Zoning-Bylaws, Section 300-10.1 Definitions and Section 300-3.2 Accessory Uses and Structures as follows, with additions indicated by underline and deletions indicated by strikethrough, and to authorize the Town Clerk to make any necessary non-substantive corrections including renumbering to incorporate these changes into the Zoning By-laws, or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-zoning-bylaw-amendment-section-300-7-6.md">Article 35: ZONING BYLAW AMENDMENT - SECTION 300-7.6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ACCESSORY DWELLING UNITS, SUBSECTION G. GRANDFATHERING To see if the Town will vote to amend the Town of Upton Zoning-Bylaws, Section 300-7.6 Accessory Dwelling Units as follows, with additions indicated by underline and deletions indicated by strikethrough, and to authorize the Town Clerk to make any necessary non-substantive corrections including renumbering to incorporate these changes into the Zoning By-laws, or take any other action relative thereto: §300-7.6 Accessory Dwelling Units G....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-200e8b49f4">
+  <h3>May 7, 2026 Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-200e8b49f4.pdf">local</a> | <a href="working/extracted-text/warrant-200e8b49f4.txt">text</a> | <a href="https://uptonma.gov/DocumentCenter/View/7931">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-04-07 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-04-07 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Wayland, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.wayland.ma.us/1545/Annual-Town-Meeting-2025">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2025-04-07 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Pay Previous Fiscal Years Unpaid Bills, Article 3, OPEB Funding, and Article 4, Enterprise Fund Budgets.</p>
+<p>The warrant also includes zoning and land use, led by Article 19, Accessory Dwelling Units Zoning and Article 20, Amend Zoning Bylaw to Add Pre-Order Pick-up Window Zoning. The warrant also includes community preservation and public facilities, led by Article 1, Recognize Citizens and Employees for Particular Service to the Town, Article 29, Amend Town Code Chapter 36-18, and Article 32, Amend Town Code Chapter 36-3.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-recognize-citizens-and-employees-for-particular-service-to-the-town.md">1</a></td><td>Recognize Citizens and Employees for Particular Service to the Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-pay-previous-fiscal-years-unpaid-bills.md">2</a></td><td>Pay Previous Fiscal Years Unpaid Bills</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-opeb-funding.md">3</a></td><td>OPEB Funding</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-enterprise-fund-budgets.md">4</a></td><td>Enterprise Fund Budgets</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fiscal-year-2026-revolving-fund-expenditure-limits.md">5</a></td><td>Fiscal Year 2026 Revolving Fund Expenditure Limits</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-update-personnel-bylaws-and-wage-classification-plan.md">6</a></td><td>Update Personnel Bylaws and Wage &amp; Classification Plan</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-surface-water-quality-committee-budget.md">7</a></td><td>Surface Water Quality Committee Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-capital-stabilization-fund-appropriation.md">8</a></td><td>Capital Stabilization Fund Appropriation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-special-education-reserve-fund.md">9</a></td><td>Special Education Reserve Fund</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fiscal-year-2026-omnibus-budget-and-enterprise-fund-capital.md">10</a></td><td>Fiscal Year 2026 Omnibus Budget and Enterprise Fund Capital</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-an-act-authorizing-the-town-to-establish-a-millennium-fund-of-the.md">11</a></td><td>An Act Authorizing the Town to Establish a Millennium Fund of the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-acceptance-of-mgl-43c-11-establishment-of-chapter-21.md">12</a></td><td>Acceptance of MGL 43C § 11; Establishment of Chapter 21 –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-community-preservation-act-set-asides-and-transfers.md">13</a></td><td>Community Preservation Act: Set Asides and Transfers</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-community-preservation-act-rescind-appropriation-from-2021.md">14</a></td><td>Community Preservation Act: Rescind Appropriation from 2021</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-community-preservation-act-historic-preservation-projects-boston.md">15</a></td><td>Community Preservation Act Historic Preservation Projects: Boston</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-community-preservation-act-open-space-and-recreation-projects.md">16</a></td><td>Community Preservation Act Open Space and Recreation Projects:</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-establishment-of-a-capital-improvement-planning-committee.md">17</a></td><td>Establishment of a Capital Improvement Planning Committee –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-high-school-turf-field-remediation.md">18</a></td><td>High School Turf Field Remediation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-accessory-dwelling-units-zoning.md">19</a></td><td>Accessory Dwelling Units Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-amend-zoning-bylaw-to-add-pre-order-pick-up-window-zoning.md">20</a></td><td>Amend Zoning Bylaw to Add Pre-Order Pick-up Window Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-restaurant-pre-order-pick-up-window-overlay-district.md">28</a></td><td>Restaurant Pre-Order Pick-Up Window Overlay District</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-amend-town-code-chapter-36-18.md">29</a></td><td>Amend Town Code Chapter 36-18</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-transfer-of-212-cochituate-road.md">30</a></td><td>Transfer of 212 Cochituate Road</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-recognize-citizens-and-employees-for-service-to-the-town.md">31</a></td><td>Recognize Citizens and Employees for Service to the Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-amend-town-code-chapter-36-3.md">32</a></td><td>Amend Town Code Chapter 36-3</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-amend-town-code-chapters-19-2-19-4-and-19-10.md">33</a></td><td>Amend Town Code Chapters 19-2; 19-4; and 19-10</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-195-main-street-environmental-clean-up.md">34</a></td><td>195 Main Street – Environmental Clean Up</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-completion-of-feasibility-study-for-a-grass-field-at-195-main-street.md">35</a></td><td>Completion of Feasibility Study for a Grass Field at 195 Main Street</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-resolution-for-determining-use-of-193-207-main-street.md">36</a></td><td>Resolution for Determining Use of 193-207 Main Street</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-recognize-citizens-and-employees-for-particular-service-to-the-town.md">Article 1: Recognize Citizens and Employees for Particular Service to the Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To determine whether the Town will recognize the achievements and contributions to Town government of citizens and employees: 1. To recognize citizens who have served in a volunteer capacity on elected and/or appointed boards, committees, and commissions for a minimum of 25 years (service need not be consecutive); 2. To recognize employees who have retired since the previous Annual Town Meeting or intend to retire prior to June 30, 2025, subject to a minimum of 20...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-pay-previous-fiscal-years-unpaid-bills.md">Article 2: Pay Previous Fiscal Years Unpaid Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $6,933.75 To determine whether the Town will vote to: a. pay the bills of the prior fiscal years, b. appropriate a sum of money for the payment of the foregoing bills of prior fiscal years; and c. provide for such appropriation by taxation, by transfer from unappropriated funds, by transfer of funds already appropriated for another purpose, by borrowing, or otherwise. Fiscal Year 2022 liabilities to be paid using Fiscal Year 2025 appropriations CMG...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-opeb-funding.md">Article 3: OPEB Funding</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $519,611 To determine whether the Town will vote to: a) appropriate an aggregate amount of $19,611 to be deposited in the Town’s Other Post-Employment Benefits Trust Fund which amount shall be provided by transferring the following sums of money from the enterprise and revolving funds: 1) Food Service $ 4,375 2) BASE $ 4,309 3) Children’s Way $ 2,352 4) Water $ 5,863 5) Wastewater $ 1,246 6) Recreation $ 1,466 ; and b) appropriate $500,000 to be...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-enterprise-fund-budgets.md">Article 4: Enterprise Fund Budgets</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $6,377,721 To determine whether the Town will vote to raise, appropriate, transfer from available funds or borrow a sum of money in the aggregate amount of $6,377,721 for the operation and expenses of the Water Enterprise Fund, the Wastewater Enterprise Fund and Transfer Station Enterprise Fund as set forth in Article 10 as printed in the 2025 Annual Town Meeting warrant, which sum shall be expended only for the purposes shown under the respective...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fiscal-year-2026-revolving-fund-expenditure-limits.md">Article 5: Fiscal Year 2026 Revolving Fund Expenditure Limits</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $1,172,900 To determine if the Town will vote to set the following enumerated dollar figures as the total amount to be expended from the respective authorized revolving funds for Fiscal Year 2026, or take any action relative thereto: 1. Council on Aging: $ 34,000 2. School Department / Professional Development: $ 900 3. School Department / Curriculum: $0 4. Recreation: $ 960,000 5. Recreation Athletic Fields: $ 175,000 6. Conservation Community...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-update-personnel-bylaws-and-wage-classification-plan.md">Article 6: Update Personnel Bylaws and Wage &amp; Classification Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To determine whether the Town will vote to amend the Code of the Town of Wayland, Chapter 43 Personnel and the Personnel Wage and Salary Classification Plan previously adopted by the Town to amend the tables as set forth in Appendix B. FINANCE COMMITTEE COMMENTS: This article requests Town Meeting’s approval of various changes to the Wage &amp; Classification Plan (see Appendix B for the proposed changes). Non-Union Positions: Historically, adjustments to the Wage &amp;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-surface-water-quality-committee-budget.md">Article 7: Surface Water Quality Committee Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $30,000 To determine whether the Town will vote to appropriate funds for the expenses of the Surface Water Quality Committee to be spent under the direction of the Select Board. FINANCE COMMITTEE COMMENTS: Passage of this article will fund the work of the Surface Water Quality Committee (SWQC) which is episodic in nature as water treatment requirements and related costs 2025 Annual Town Meeting Warrant Wayland, Massachusetts can vary widely from year...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-capital-stabilization-fund-appropriation.md">Article 8: Capital Stabilization Fund Appropriation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $250,000 To determine if the Town will vote to appropriate the sum of $250,000 from the General Fund Unreserved Fund Balance to the Town’s Capital Stabilization Fund. FINANCE COMMITTEE COMMENTS: Passage of this article will contribute $250,000 from Free Cash to the Capital Stabilization Fund (CSF) to support future expenses related to the Town’s Capital Improvement Plan (CIP). This fund-to-fund transfer does not require an increase in taxation. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-special-education-reserve-fund.md">Article 9: Special Education Reserve Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $500,000 To determine whether the Town will vote to appropriate the sum of $500,000 to be provided by Free Cash to the Special Education Reserve Fund established pursuant to M.G.L. Chapter 40, Section 13E. FINANCE COMMITTEE COMMENTS: This article requests an appropriation of $500,000 to be deposited in the Special Education Reserve Fund, which was established at the 2023 Annual Town Meeting under the provisions of M.G.L. c.40 Section 13E. The purpose...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fiscal-year-2026-omnibus-budget-and-enterprise-fund-capital.md">Article 10: Fiscal Year 2026 Omnibus Budget and Enterprise Fund Capital</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Budgets Proposed by: Finance Committee Estimated Cost: $120,892,284 To determine: A. what sum of money the Town will appropriate for (i) the operation and expenses of the Town, including capital expenses for equipment, improvements, or other purposes and (ii) the Water, Wastewater and Transfer Station Enterprise Funds’ capital expenses for equipment, improvements, or other purposes; and determine whether such appropriations shall be provided by taxation, by transfer from unappropriated...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-an-act-authorizing-the-town-to-establish-a-millennium-fund-of-the.md">Article 11: An Act Authorizing the Town to Establish a Millennium Fund of the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Wayland Free Public Library Proposed by: Board of Library Trustees, Select Board Be it enacted by the Senate and House of Representatives in General Court assembled, and by the authority of the same, as follows: SECTION 1. Notwithstanding section 53 of chapter 44 of the General Laws or any other general or special law to the contrary, the Town of Wayland may establish and maintain a separate purpose fund to be known as the Millennium Fund of the Wayland Free Public Library, hereinafter...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-acceptance-of-mgl-43c-11-establishment-of-chapter-21.md">Article 12: Acceptance of MGL 43C § 11; Establishment of Chapter 21 –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Department of Municipal Finance Proposed by: Select Board To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 43C, Section 11 to create a consolidated Department of Municipal Finance, and further, that the Town vote to amend the Town Code by adding a new Chapter 21 - Department of Municipal Finance as follows, or take any other action relative thereto: Chapter 21: Department of Municipal Finance §21-1. Department of Municipal Finance. There shall be a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-community-preservation-act-set-asides-and-transfers.md">Article 13: Community Preservation Act: Set Asides and Transfers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Community Preservation Committee Estimated Cost: $790,685 To determine if the Town will vote, pursuant to Massachusetts General Laws Chapter 44B, Section 6, to: 1. Set aside for later spending from the Community Preservation Fund (CPF) Uncommitted Fund, in accordance with the requirements of the Community Preservation Act: 2025 Annual Town Meeting Warrant Wayland, Massachusetts a. Not less than $138,651 for community housing; and b. Not less than $138,651 for historic resources;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-community-preservation-act-rescind-appropriation-from-2021.md">Article 14: Community Preservation Act: Rescind Appropriation from 2021</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Annual Town Meeting For Project Not Proceeding Proposed by: Community Preservation Committee To determine whether the Town will vote to rescind the $125,000 appropriation to rehabilitate the exterior of 70-74 Main Street, as previously approved pursuant to Article 28 of the 2021 Annual Town Meeting, which sum has not been expended for said purpose, and credit the full amount back to the Community Preservation Historic Preservation Fund. FINANCE COMMITTEE COMMENTS: This article asks that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-community-preservation-act-historic-preservation-projects-boston.md">Article 15: Community Preservation Act Historic Preservation Projects: Boston</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Post Cane, Valuation Records, Rail Rest Posts, And Stone’s Bridge Proposed by: Community Preservation Committee Estimated Cost: $218,903 To determine whether the Town will vote to: 1. Appropriate the following sums of money from the Community Preservation Historic Preservation Fund for the specified historic resource preservation projects with each subject to having the advance approval of the Wayland Historical Commission regarding scope and manner of work: (a) Not more than $5,800 to be...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-community-preservation-act-open-space-and-recreation-projects.md">Article 16: Community Preservation Act Open Space and Recreation Projects:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Heard Farm Habitat, York Road Trail, Town Building Playground, and Archaeological Monitoring Proposed by: Community Preservation Committee Estimated Cost: $486,213 To determine if the Town will vote to: 1. Appropriate the following sums of money for the projects specified: (a) from the Community Preservation Open Space Fund not more than $38,013 to be expended for open space purposes by the Conservation Commission t for habitat creation at Heard Farm, subject to archaeological monitoring;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-establishment-of-a-capital-improvement-planning-committee.md">Article 17: Establishment of a Capital Improvement Planning Committee –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Chapter 20 Proposed by: Select Board To see if the Town will vote to amend the Town Code by inserting a new chapter, to be called Chapter 20 – Capital Improvement Planning Committee as follows, or take any other action relative thereto: Chapter 20 - CAPITAL IMPROVEMENT PROGRAM BYLAW §20-1. The Select Board shall establish and appoint a committee to be known as the Capital Improvement Planning committee, consisting of five (5) registered voters, each of whom shall be appointed for a term of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-high-school-turf-field-remediation.md">Article 18: High School Turf Field Remediation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $40,000 To determine whether the Town will vote to: a. Appropriate a sum of money, not to exceed $40,000, to be expended under the direction of the Select Board to complete the environmental clean-up at the Wayland High School’s Turf Field (located at 264 Old Connecticut Path, Wayland, Massachusetts) (“site”);.and b. determine whether such appropriation shall be provided by taxation, by transfer from unappropriated funds, by transfer of funds already...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-accessory-dwelling-units-zoning.md">Article 19: Accessory Dwelling Units Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Planning Board To determine whether the Town will vote to amend the Town’s Zoning Bylaw, Chapter 198 of the Town Code to conform to newly enacted provisions of MGL c. 40A, Sections 1A and 3 (the Massachusetts zoning law and Massachusetts Affordable Homes Act): 1ST Motion – Simple Majority Vote 1) Allow Accessory Dwelling Units by-right by amending §198-104.2. Definitions, revising §198- 805.1.1.10. the list of residential accessory uses, replacing existing Section 198-901.1.3....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-zoning-bylaw-to-add-pre-order-pick-up-window-zoning.md">Article 20: Amend Zoning Bylaw to Add Pre-Order Pick-up Window Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Overlay District Proposed by: Select Board, Zoning Board of Appeals To determine whether the Town will vote to amend Chapter 198 of the Code of the Town of Wayland, the Zoning Bylaw, by amending §198-104 – Definitions; §198-302 – Overlay Districts; amending Attachment 1 - Table of Dimensional Requirements; Attachment 3 – Table of Permitted Principal Uses by Districts; Attachment 5 – Table of Permitted Accessory Uses by Districts; the Zoning Map to add a new Overlay District – Restaurant...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-restaurant-pre-order-pick-up-window-overlay-district.md">Article 28: Restaurant Pre-Order Pick-Up Window Overlay District</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> § 198-2801. Purposes and Intent. 2801.1 The purpose of this article is to encourage and support the vitality of local, well-designed fast casual restaurants and coffee shops along Route 20 in Wayland Center by allowing pre-order pick-up windows as an accessory use for restaurants that satisfy the special permit criteria of this Article 28 and are located in the Restaurant Pre-Order Pick-Up Window Overlay District. § 198-2802. Definitions. 2802.1. In addition to the definitions in § 198-104,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-amend-town-code-chapter-36-18.md">Article 29: Amend Town Code Chapter 36-18</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Town Clerk To determine whether the Town will vote to amend its General Bylaws, Section 36-3 of the Town Code, entitled “Attendance and Participation of Non-Resident Town Officials” by adding the text underlined below, or take any other action related thereto: § 36-18: Attendance and participation of nonresident Town officials. Notwithstanding their place of residence or voter registration status, the Town Manager, Assistant Town Manager, Town Counsel, Police Chief, Fire Chief,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-transfer-of-212-cochituate-road.md">Article 30: Transfer of 212 Cochituate Road</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To see if the Town will vote to transfer the care, custody, management and control of a Town-owned parcel located at 212 Cochituate Road, Wayland, MA, as shown on Assessors Map 38, Lot 004 and in Appendix E, and shown on a plan entitled &quot;Plan of Land Wayland Mass.&quot;, dated June 23, 1958, recorded with the Middlesex South District Registry of Deeds as Plan 1015 of 1958, said plan on file with the Town Clerk, from the Tax Title Custodian or other board or commission...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-recognize-citizens-and-employees-for-service-to-the-town.md">Article 31: Recognize Citizens and Employees for Service to the Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To determine whether the Town will vote to amend the Town Code by inserting a new Section 36-19, entitled &quot;Recognize Citizens and Employees,&quot; as follows: &quot;At every Annual Town Meeting, the Town shall: 1. Recite and print the names in the Annual Town Meeting warrant of citizens who have served in a volunteer capacity on elected and/or appointed boards, committees, and commissions for a minimum of 25 years (service need not be consecutive) since the adjournment of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-amend-town-code-chapter-36-3.md">Article 32: Amend Town Code Chapter 36-3</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To determine whether the Town will vote to amend its General Bylaws, Section 36-3 of the Town Code – Submission of Warrant Articles, by deleting Subsection A in its entirety and replacing it with the following new text, shown as underlined, or take any other action related thereto: 2025 Annual Town Meeting Warrant Wayland, Massachusetts Section 36-3 (A): However, after an article for insertion in the warrant has been duly presented to the Select Board by registered...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-amend-town-code-chapters-19-2-19-4-and-19-10.md">Article 33: Amend Town Code Chapters 19-2; 19-4; and 19-10</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To determine whether the Town will vote to amend Town Code, Chapter 19: Finances by inserting text shown as underlined and deleting text shown as struck through as follows, or take any other action relative thereto: The Finance Committee shall prepare the omnibus operating budget of the Town and submit it at the annual Town meeting. It shall also prepare and present to the annual Town meeting a five-year capital improvement program for the Town, which shall include...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-195-main-street-environmental-clean-up.md">Article 34: 195 Main Street – Environmental Clean Up</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $250,000 To determine whether the Town will vote to: a. Appropriate a sum of money, not to exceed $250,000, to be expended under the direction of the Select Board to remediate soil contamination at 193 and 195 Main Street, Wayland, Massachusetts (“site”) and to fund further environmental investigation to determine the extent and possible remediation options for identified groundwater contamination, including any and all other costs incidental or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-completion-of-feasibility-study-for-a-grass-field-at-195-main-street.md">Article 35: Completion of Feasibility Study for a Grass Field at 195 Main Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board Estimated Cost: $75,000 To determine if the Town will vote to a. Appropriate a sum of money, not to exceed $75,000, to be expended under the direction of the Select Board to complete a feasibility study for a multi-purpose, natural grass athletic play field at 195 Main Street, Wayland, Massachusetts, including, but not limited to, lighting, drainage, landscaping, recreational amenities, irrigation, access and parking areas, and any and all costs incidental or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-resolution-for-determining-use-of-193-207-main-street.md">Article 36: Resolution for Determining Use of 193-207 Main Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Proposed by: Select Board To determine if the Town will vote to adopt the following non-binding resolution: WHEREAS, the Town owns the property located 193-207 Main Street, which was formerly used for public works functions; WHEREAS, the 193-207 Main Street site is adjacent to the Wayland Middle School, within the Cochituate neighborhood, and has no formal designated Town use; WHEREAS, the 193-207 Main Street site and Town would benefit from substantial improvement at the site, including...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-a043deb0ac">
+  <h3>2025 Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2025-04-07-annual/sources/warrant-a043deb0ac.pdf">local</a> | <a href="../../meetings/2025-04-07-annual/working/extracted-text/warrant-a043deb0ac.txt">text</a> | <a href="https://www.wayland.ma.us/DocumentCenter/View/15909/ATM-Warrant-2025-FINAL">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

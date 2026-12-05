@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-03-28 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-03-28 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Wellfleet, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.wellfleet-ma.gov/298/2025-Annual-Town-Meeting-Warrant">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 35-article warrant at 2025-03-28 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, OPERATING BUDGET, Article 2, PRIOR YEAR INVOICES, and Article 3, CAPITAL BUDGET.</p>
+<p>The warrant also includes zoning and land use, led by Article 14, NRPS SPECIAL EDUCATION RESERVE FUND: and Article 35, NAUSET SCHOOLS ASSESSMENT FORMULA:. The warrant also includes community preservation and public facilities, led by Article 16, PERSONAL PROPERTY TAX EXEMPTION:, Article 18, COMMUNITY PRESERVATION — WELLFLEET, and Article 19, COMMUNITY PRESERVATION — COMMUNITY.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>35</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-operating-budget.md">1</a></td><td>OPERATING BUDGET</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-prior-year-invoices.md">2</a></td><td>PRIOR YEAR INVOICES</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-capital-budget.md">3</a></td><td>CAPITAL BUDGET</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-marina-services-enterprise-fund-operating.md">4</a></td><td>MARINA SERVICES ENTERPRISE FUND OPERATING</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-water-enterprise-fund-operating-budget.md">5</a></td><td>WATER ENTERPRISE FUND OPERATING BUDGET:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-additional-marina-enterprise-fund-capital.md">6</a></td><td>ADDITIONAL MARINA ENTERPRISE FUND CAPITAL</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-transfers.md">7</a></td><td>TRANSFERS:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-transfer-unexpended-bond-proceeds.md">8</a></td><td>TRANSFER UNEXPENDED BOND PROCEEDS</td><td>the Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-shellfish-revolving-fund-spending-limit.md">9</a></td><td>SHELLFISH REVOLVING FUND SPENDING LIMIT:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-transfer-station-financial-model.md">10</a></td><td>TRANSFER STATION FINANCIAL MODEL:</td><td>the Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-marina-enterprise-fund-retained-earnings.md">11</a></td><td>MARINA ENTERPRISE FUND RETAINED EARNINGS:</td><td>the Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-sewer-commissioners.md">12</a></td><td>SEWER COMMISSIONERS:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-enhanced-septic-system-upgrade-program.md">13</a></td><td>ENHANCED SEPTIC SYSTEM UPGRADE PROGRAM:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-nrps-special-education-reserve-fund.md">14</a></td><td>NRPS SPECIAL EDUCATION RESERVE FUND:</td><td>the School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-personal-property-tax-exemption.md">16</a></td><td>PERSONAL PROPERTY TAX EXEMPTION:</td><td>the Assessor</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-community-preservation-administrative.md">17</a></td><td>COMMUNITY PRESERVATION — ADMINISTRATIVE</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-community-preservation-wellfleet.md">18</a></td><td>COMMUNITY PRESERVATION — WELLFLEET</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-community-preservation-community.md">19</a></td><td>COMMUNITY PRESERVATION — COMMUNITY</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-community-preservation-wellfleet.md">20</a></td><td>COMMUNITY PRESERVATION — WELLFLEET</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-community-preservation-lower-cape.md">21</a></td><td>COMMUNITY PRESERVATION —- LOWER CAPE</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-community-preservation-habitat-for.md">22</a></td><td>COMMUNITY PRESERVATION — HABITAT FOR</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-community-preservation-forward-at-the.md">23</a></td><td>COMMUNITY PRESERVATION — FORWARD AT THE</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-community-preservation-homeless.md">24</a></td><td>COMMUNITY PRESERVATION — HOMELESS</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-community-preservation-community.md">25</a></td><td>COMMUNITY PRESERVATION —- COMMUNITY</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-community-preservation-maurice-s.md">26</a></td><td>COMMUNITY PRESERVATION — MAURICE’S</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-community-preservation-wellfleet.md">27</a></td><td>COMMUNITY PRESERVATION — WELLFLEET</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-community-preservation-wellfleet.md">28</a></td><td>COMMUNITY PRESERVATION — WELLFLEET</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-community-preservation-cape-cod-trout.md">29</a></td><td>COMMUNITY PRESERVATION — CAPE COD TROUT</td><td>the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-creating-year-round-housing-resolution.md">30</a></td><td>CREATING YEAR-ROUND HOUSING RESOLUTION:</td><td>the Selectboard.</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-acceptance-of-massachusetts-general-law.md">32</a></td><td>ACCEPTANCE OF MASSACHUSETTS GENERAL LAW:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-surplus-property-disposal.md">33</a></td><td>SURPLUS PROPERTY DISPOSAL</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-collection-of-taxes.md">34</a></td><td>COLLECTION OF TAXES</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-nauset-schools-assessment-formula.md">35</a></td><td>NAUSET SCHOOLS ASSESSMENT FORMULA:</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-reports-of-boards-and-committees.md">36</a></td><td>REPORTS OF BOARDS AND COMMITTEES:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-other-business.md">37</a></td><td>OTHER BUSINESS:</td><td>the Selectboard</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-operating-budget.md">Article 1: OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to act on the operating budget, including recommendations and reports of the Selectboard, Finance Committee and other Town Officials, and to see if the Town will vote to raise and appropriate or transfer from receipts reserved for appropriation and other available funds and accounts, the sum of $33,073,887 for the purpose of funding the operating budget for fiscal year 2026, or take any other action relative thereto (Requested by the Selectboard) Budget Division...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-prior-year-invoices.md">Article 2: PRIOR YEAR INVOICES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sum the Town will vote to transfer from available funds for the purpose of paying the prior year’s unpaid bills listed below or to do or act on anything thereon. (Requested by the Selectboard) po rom Account | Amount 2019 IRS bill for tax assessment Article 17, 2020 ATM — Matching Grants | $5,312.90 2020 IRS bill for 1099 late filings Article 17, 2020 ATM — Matching Grants | 18,920.00 Four-Fifths Vote Required Recommendations: Selectboard: Yes — 5, No-0 Finance Committee:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-capital-budget.md">Article 3: CAPITAL BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $2, 565,150 to fund the fiscal year 2026 Capital Budget for the purposes, and from the sources, as listed below, or take any other action thereon. (Requested by the Selectboard) | 1 | Administration &amp; Finance Departments | | |___a| Town Hall Repair &amp; Maintenance Program [|_$75,000| __Free Cash__| |__b[TNetwork Replacement Program | 39,000] FreeCash | |__¢|IT PC &amp; Component Replacement Program...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-marina-services-enterprise-fund-operating.md">Article 4: MARINA SERVICES ENTERPRISE FUND OPERATING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BUDGET: To see what sums of money the Town will vote to appropriate, raise, or transfer from available funds, for the Marina Services Enterprise Fund operating budget for fiscal year 2026, or take any other action thereon. (Requested by the Selectboard) Budget Element FY 2025 FY 2026 Amounts Appropriated: Salaries &amp; Wages $284,003 $372,550 Expenses 260,625 271,420 Debt Service 339,939 189,275 Total Marina Fund appropriations $884,567 $833,245 Expenses appropriated in the General Fund 45,000...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-water-enterprise-fund-operating-budget.md">Article 5: WATER ENTERPRISE FUND OPERATING BUDGET:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sums of money the Town will vote to appropriate, raise, or transfer from available funds for the Water Enterprise Fund operating budget for fiscal year 2026, or take any other action thereon. (Requested by the Selectboard) Budget Element FY 2025 FY 2026 Amounts Appropriated: Salaries &amp; Wages $159,000 $41,535 Expenses 233,278 213,050 Debt Service 106,212 105,507 Total Appropriations $498,490 $360,092 Funding Sources: Water Revenue $179,000 $206,000 Water Enterprise Fund Retained...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-additional-marina-enterprise-fund-capital.md">Article 6: ADDITIONAL MARINA ENTERPRISE FUND CAPITAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PROJECTS: To see if the Town shall be allowed to assess an additional $600,000 in real estate and personal property taxes in order to complete extraordinary repairs at the Town Marina, provided, however, that no sums shall be expended hereunder unless and until the Town shall have voted to exclude the amounts expended pursuant to this Article from the limits of MGL Chapter 59, Section 21C (Proposition 24) or take any other action in relation thereto. (Requested by the Selectboard) Majority...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-transfers.md">Article 7: TRANSFERS:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate Free Cash, and/or transfer from available funds, a sum of money for the following purposes or to take any action relative thereto. (Requested by the Selectboard) Item to Fund Funding Source [ 1 _| Transfer to Unrestricted Stabilization Fund $60,000 Transfer to Capital Stabilization Fund $200,000 3 Transfer to Administration Consulting (Pond $15,000 Beach Fund Monitoring Transfer to Administration Consulting (Pond $30,000 Monitoring...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-transfer-unexpended-bond-proceeds.md">Article 8: TRANSFER UNEXPENDED BOND PROCEEDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the previously authorized borrowing for the construction of the new police station in the amount of $7,476,320 that was approved as Article 1 by the Special Town Meeting on November 15, 2016 to provide that the remaining bond proceeds of $319,881.09 be appropriated for the purpose of repairs to the police and fire buildings to be expended under the direction of the Director of Public Works; or to take any action relative thereto. (Requested by the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-shellfish-revolving-fund-spending-limit.md">Article 9: SHELLFISH REVOLVING FUND SPENDING LIMIT:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to establish a spending limit for FY2026 of $60,000.00 for the Shellfish Propagation Revolving Fund established pursuant to MGL Chapter 44, Section 53E¥, or to do or act on anything thereto. (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0 Finance Committee: Shellfish Advisory Board: Yes — 6, No-0 SUMMARY: The purpose of this article is to establish the spending limit for the Shellfish Revolving Fund. The Revolving...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-transfer-station-financial-model.md">Article 10: TRANSFER STATION FINANCIAL MODEL:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer $90,000 for the purpose of funding a comprehensive operational and financial model for the Wellfleet Transfer Station or take any action relative thereto. (Requested by the Town Administrator) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0 Finance Committee: SUMMARY: The Selectboard has directed staff to work to review and revise all activities at the Transfer Station (e.g., use of pay-per-throw purple...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-marina-enterprise-fund-retained-earnings.md">Article 11: MARINA ENTERPRISE FUND RETAINED EARNINGS:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $173,250 from the Marina Services Enterprise Fund’s retained earnings account to the Town’s Stabilization Fund for the purpose of reimbursing the Stabilization Fund for the action taken at the October 2024 Special Town Meeting or take any action relative thereto. (Requested by the Town Administrator) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0 Finance Committee: SUMMARY: At the October 2024 Special Town Meeting, the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-sewer-commissioners.md">Article 12: SEWER COMMISSIONERS:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to have the Selectboard act as its Sewer Commissioners in accordance with MGL Chapter 41, Section 21. (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes —5, No—0 SUMMARY: As the Town moves towards a sewer project, it requires Sewer Commissioners to act in the best interest of the Town. This Article allows the Selectboard to serve in this capacity pursuant to MGL Chapter 41, Section 21.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-enhanced-septic-system-upgrade-program.md">Article 13: ENHANCED SEPTIC SYSTEM UPGRADE PROGRAM:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money, not to exceed $360,000, to assist in the installation of high performance, so called “enhanced” Innovative &amp; Alternative (I&amp;A) Septic Systems within the Wellfleet Harbor watershed, and for the payment of all other costs incidental and related thereto, and that to meet this appropriation the Town Treasurer, with the approval of the Selectboard be and hereby is authorized to borrow said amount under and pursuant to MGL Chapter 44,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-nrps-special-education-reserve-fund.md">Article 14: NRPS SPECIAL EDUCATION RESERVE FUND:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the establishment of a Special Education Reserve Fund according to the Acts of 2016, Chapter 218, Section 24 and MGL Chapter 40, Section 13E, for the Nauset Regional School District. (Requested by the School Committee) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0 Finance Committee: Regional School Committee: Yes — 10, No-0 SUMMARY: This Article would establish a Special Education Reserve Fund for the Nauset Regional School...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-personal-property-tax-exemption.md">Article 16: PERSONAL PROPERTY TAX EXEMPTION:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Assessor</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To vote to see if the Town will vote to accept the provisions of MGL Chapter 59, Section 5, Clause 54 and establish a personal property tax exemption for any personal property valued at $5,100 or less or take any other action in relation thereto. (Requested by the Assessor) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0 Finance Committee: SUMMARY: By local option, cities and towns may exempt personal property from tax if the value of the personal property account does not...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-community-preservation-administrative.md">Article 17: COMMUNITY PRESERVATION — ADMINISTRATIVE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> EXPENSES AND ALLOCATION OF RESERVES: To see if the Town will vote to hear and act on the report of the Community Preservation Committee on the Fiscal Year 2026 Community Preservation budget and to appropriate from the Community Preservation Fund estimated annual revenues a sum of $45,750 to meet the administrative expenses and all other necessary and proper expenses of the Community Preservation Committee for Fiscal Year 2026; and further to appropriate from the Community Preservation Fund...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-community-preservation-wellfleet.md">Article 18: COMMUNITY PRESERVATION — WELLFLEET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ELEMENTARY SCHOOL AND MONTESSORI PRESCHOOL PLAYGROUND IMPROVEMENT: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Fund Undesignated Fund a sum of $35,000 for the purpose of purchasing and installing new playground equipment for use by the preschool students of the Wellfleet Montessori Preschool located within the Wellfleet Elementary School, thereby restoring and rehabilitating land for recreational use, and to authorize the Selectboard to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-community-preservation-community.md">Article 19: COMMUNITY PRESERVATION — COMMUNITY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SERVICES SUNSHADE FOR THE PLAYGROUND LOCATED AT THE ADULT COMMUNITY CENTER: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Undesignated Fund a sum of $15,084 to purchase and install a sunshade at the playground located at the Adult Community Center, thereby restoring and rehabilitating land for recreational use, and to authorize the Selectboard to enter into a grant agreement to set forth the terms and conditions thereof, or do or act...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-community-preservation-wellfleet.md">Article 20: COMMUNITY PRESERVATION — WELLFLEET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ELEMENTARY SCHOOL LEARNING GARDEN: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Undesignated Fund the sum of $11,342 for the purchase and installation of gardening equipment including irrigation at the Wellfleet Elementary School, thereby restoring and rehabilitating land for recreational use, and to authorize the Selectboard to enter into a grant agreement to set forth the terms and conditions thereof, or do or act anything thereon....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-community-preservation-lower-cape.md">Article 21: COMMUNITY PRESERVATION —- LOWER CAPE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> HOUSING INSTITUTE: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Community Housing Budgeted Reserve the sum of $10,000 for the purpose of making housing affordable by contributing to the cost of, and thereby supporting the continuance of the Community Development Partnership sponsored Lower Cape Housing Institute in Fiscal Year 2026, and to authorize the Selectboard to enter into a grant agreement to set forth the terms and conditions...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-community-preservation-habitat-for.md">Article 22: COMMUNITY PRESERVATION — HABITAT FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> HUMANITY OLD KING’S HIGHWAY SOLAR PANELS To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Community Housing Budgeted Reserve the sum of $32,000 for the purpose of supporting community housing by installing solar equipment on two of the four Habitat for Humanity’s low income-eligible, first time homebuyer houses on Old King’s Highway within the Town of Wellfleet, and to authorize the Selectboard to enter into a grant agreement to set forth...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-community-preservation-forward-at-the.md">Article 23: COMMUNITY PRESERVATION — FORWARD AT THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ROCK, PHASE It HOUSING: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Undesignated Fund the sum of $50,000 to contribute to the cost of, and thereby support community housing through the construction of 8 one-bedroom affordable apartments for individuals with Autism and Autism-related disabilities in the Town of Dennis being developed by Friends or Relatives With Autism and Related Disabilities (FORWARD), and to authorize the Selectboard...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-community-preservation-homeless.md">Article 24: COMMUNITY PRESERVATION — HOMELESS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PREVENTION COUNCIL DIRECT STABILIZATION ASSISTANCE FOR WELLFLEET RESIDENTS: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Community Housing Budgeted Reserve a sum of $34,500 for the purpose of supporting community housing by assisting Wellfleet residents who make less than 100% of the area median income who many not qualify for other types of assistance with the payment of bills that will afford them the opportunity to remain in their...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-community-preservation-community.md">Article 25: COMMUNITY PRESERVATION —- COMMUNITY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> HOUSING RESOURCE PAINE HOLLOW ROAD AFFORDABLE HOMES: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Fund Community Housing Budgeted Reserve a sum of $7,000 and from the Community Preservation Undesignated Fund a sum of $293,000 for a total of $300,000 to support community housing at 120 Paine Hollow Road, Assessors Map 29, Parcel 300-0, by providing funding for the construction of infrastructure to serve at least eight low-income homes,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-community-preservation-maurice-s.md">Article 26: COMMUNITY PRESERVATION — MAURICE’S</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CAMPGROUND PLANNING, SITE EVALUATIONS, ENGINEERING, AND GENERAL CONSULTING: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Undesignated Fund the sum of $125,000 for the purpose of funding the hiring of one or more consultants to write and manage the selection process for multiple Requests For Proposals (RFP’s) and additional professional services as needed to further the development plan to provide low and moderate income housing at...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-community-preservation-wellfleet.md">Article 27: COMMUNITY PRESERVATION — WELLFLEET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> HOUSING COORDINATOR: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Fund Community Housing Budgeted Reserve the sum of $4,125 and from the Community Preservation Undesignated Fund the sum of $245,875 for a total of $250,000 for the purpose of supporting community housing by hiring a Housing Coordinator, and to authorize the Selectboard to enter into a grant agreement to set forth the terms and conditions thereof, or do or act anything...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-community-preservation-wellfleet.md">Article 28: COMMUNITY PRESERVATION — WELLFLEET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> HISTORICAL COMMISSION HISTORIC PLAQUE PROGRAM To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Fund Historic Preservation Budgeted Reserve the sum of $14,000 for the purpose of preserving historically significant buildings in Wellfleet by partially funding an Historic Plaque program, and to authorize the Selectboard to enter into a grant agreement to set forth the terms and conditions thereof or do or act anything thereon. (Requested by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-community-preservation-cape-cod-trout.md">Article 29: COMMUNITY PRESERVATION — CAPE COD TROUT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> UNLIMITED ARCHEOLOGICAL SURVEY: To see if the Town will vote, pursuant to MGL c.44B, to appropriate from the Community Preservation Fund Historic Preservation Budgeted Reserve the sum of $20,000 for the purpose of preserving a potential historically significant archaeological site by funding an archeological dig east of the Cape Cod Rail Trail in the area of Fresh Brook Village located within the National Seashore Park, and to authorize the Selectboard to enter into a grant agreement to set...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-creating-year-round-housing-resolution.md">Article 30: CREATING YEAR-ROUND HOUSING RESOLUTION:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard.</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to adopt the following resolution: WHEREAS: short-term rentals are removing homes from the supply of year-round housing; and WHEREAS: this is inflating the cost of housing making it almost impossible for many to find places to live; and WHEREAS: this is making it much harder for young families to make a home in Wellfleet and; WHEREAS: this is impeding the ability to recruit and retain essential workers NOW THEREFORE, BE RESOLVED: To address Wellfleet’s lack of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-acceptance-of-massachusetts-general-law.md">Article 32: ACCEPTANCE OF MASSACHUSETTS GENERAL LAW:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SEASONAL COMMUNITY DESIGNATION: To see if the Town will vote to accept, on behalf of the Town of Wellfleet, the Seasonal Community Designation as provided for in Section 5 of Chapter 150 of the Acts of 2024 ; or to take any other action relative thereto. (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes — 3, No-2 SUMMARY: The designation makes new tools available for the Town of Wellfleet to address the unique housing challenges for seasonal communities....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-surplus-property-disposal.md">Article 33: SURPLUS PROPERTY DISPOSAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town Administrator or his/her designee to dispose of personal property by trade-in or sale, or to do or act on anything thereon. (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes — 5, No—0 SUMMARY: This is an annual request that the Town Administrator provides to sell, trade in or dispose of surplus property on behalf of the Town.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-collection-of-taxes.md">Article 34: COLLECTION OF TAXES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote in accordance with G.L. c. 41, sec. 38 to authorize the Town Collector to use all means for collecting taxes, which the Treasurer may use when appointed Collector, or to do or act on anything thereon. (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes — 5, No- 0</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-nauset-schools-assessment-formula.md">Article 35: NAUSET SCHOOLS ASSESSMENT FORMULA:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of General Law Chapter 71, Section 16B, which would reallocate the sum of member towns’ contributions to the Nauset Regional School District in accordance with the Regional Agreement rather than the Education Reform Formula, so called for fiscal year 2025; or take any action relative thereto. (Request of Nauset Regional School Committee) Majority Vote Required Recommendations: Selectboard: Yes — 5, No—0 Wellfleet School Committee: Yes —...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-reports-of-boards-and-committees.md">Article 36: REPORTS OF BOARDS AND COMMITTEES:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear reports of the Selectboard, Town Officers, and all other Committees and to act thereon, or do or act on anything thereon. (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-other-business.md">Article 37: OTHER BUSINESS:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Selectboard</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To act on any other business that may legally come before the meeting (Requested by the Selectboard) Majority Vote Required Recommendations: Selectboard: Yes — 5, No-0 Town of Wellfleet General Fund Operating Budget Fiscal Year 2026 ~ APPENDIX A Pv 2025 Fv 2026] % Change _| | AssessorsExpense | 89,300] 59,400 [0.17% | | Technology Services Expense | 239,500] 298,000 [24.43% | [Community Development Expense | 3,000] 5,000 | 66.67% | |General Government Total | 2,912,476 | 3,235,270 11.08% | |...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-c5e0c15d14">
+  <h3>Final 2025 Annual Town Meeting Warrant March 28, 2025</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-c5e0c15d14.pdf">local</a> | <a href="working/extracted-text/warrant-c5e0c15d14.txt">text</a> | <a href="https://www.wellfleet-ma.gov/DocumentCenter/View/3229/Final-2025-Annual-Town-Meeting-Warrant-March-28-2025">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
