@@ -20,6 +20,7 @@ Route the concrete work to the related skill:
 - [Article scope review](../article-scope-review/SKILL.md): compare an actual warrant article with a proposed motion or amendment.
 - [Proposition 2½ article review](../prop-2-5-article-review/SKILL.md): connect a warrant article or motion with overrides, exclusions, appropriations and ballot votes.
 - [Procedural research](../procedural-research/SKILL.md): analyze a floor question with current law and adopted local rules.
+- [Reasonable accommodations](../reasonable-accommodations/SKILL.md) helps respond to disability-related access requests and plan accessible Town Meetings.
 - [Session preparation](../session-preparation/SKILL.md): assemble briefs, proposed chair language and a session plan.
 - [Private TMT4 reference](../tmt4-reference/SKILL.md): prepare, audit or search an authorized local reference.
 - [Meeting closeout](../meeting-closeout/SKILL.md): reconcile final actions and follow-up duties.
