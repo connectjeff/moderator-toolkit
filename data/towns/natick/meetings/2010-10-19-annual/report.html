@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2010-10-19 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2010-10-19 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Natick, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.natickma.gov/Archive.aspx?AMID=47">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 37-article warrant at 2010-10-19 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, Omnibus Budget, Article 2, Creation of Capital Stabilization Fund, and Article 3, Funding of Capital Stabilization Fund.</p>
+<p>The warrant also includes zoning and land use, led by Article 26, Street Acceptance: Main Street, Article 27, Street Acceptance –Portion of North Main Street, and Article 28, Street Acceptance –East Central (portion); West Central (portion) Route 135. The warrant also includes community preservation and public facilities, led by Article 18, Amend Composition &amp; Charge of High School Building Committee, Article 31, Funding for Crossing Guard Positions, and Article 32, Consolidate School &amp; Town Administrative Functions, Including but not Limited to Financial, Personnel, and Maintenance Functions.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 36, Acceptance of Drainage Easement –East Central Street, with a Finance Committee recommendation of Finance Committee recommends FAVORABLE ACTION with regard to.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>37</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>1</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>4</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">4</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-omnibus-budget.md">1</a></td><td>Omnibus Budget</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-creation-of-capital-stabilization-fund.md">2</a></td><td>Creation of Capital Stabilization Fund</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-funding-of-capital-stabilization-fund.md">3</a></td><td>Funding of Capital Stabilization Fund</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-stabilization-fund.md">4</a></td><td>Stabilization Fund</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-collective-bargaining.md">5</a></td><td>Collective Bargaining</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-personnel-board-pay-plan.md">6</a></td><td>Personnel Board Pay Plan</td><td>Town Administrator and Personnel Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-amend-by-laws-article-24-town-employees-and-personnel-board.md">7</a></td><td>Amend By-Laws Article 24: Town Employees and Personnel Board</td><td>Town Administrator and Personnel Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-retiree-health-insurance.md">8</a></td><td>Retiree Health Insurance</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-capital-equipment.md">9</a></td><td>Capital Equipment</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-capital-improvement.md">10</a></td><td>Capital Improvement</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-acquisition-of-land-adjacent-to-fire-station-4.md">11</a></td><td>Acquisition of Land Adjacent to Fire Station #4</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-unpaid-bills.md">12</a></td><td>Unpaid Bills</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-natick-360-progress-report.md">13</a></td><td>Natick 360: Progress Report</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-home-rule-petition-regarding-duration-of-contract-with-police-chief.md">14</a></td><td>Home Rule Petition Regarding Duration of Contract with Police Chief</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-home-rule-petition-regarding-disposition-of-former-east-school.md">15</a></td><td>Home Rule Petition Regarding Disposition of Former East School</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-home-rule-petition-beer-wine-licenses.md">16</a></td><td>Home Rule Petition: Beer &amp; Wine Licenses</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-home-rule-petition-removal-of-building-inspector-position-from-civil-service.md">17</a></td><td>Home Rule Petition: Removal of Building Inspector Position from Civil Service</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-amend-composition-charge-of-high-school-building-committee.md">18</a></td><td>Amend Composition &amp; Charge of High School Building Committee</td><td>Superintendent of Schools</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-amend-by-laws-article-40-town-reports-and-records.md">19</a></td><td>Amend By-Laws Article 40: Town Reports and Records</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-amend-by-law-article-41-advance-actions-by-town-boards-on-town-meeting-warrant-articles.md">20</a></td><td>Amend By-Law Article 41 –Advance Actions by Town Boards on Town Meeting Warrant Articles</td><td>Paul E. Connolly, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-amend-by-laws-article-60-fire-regulations.md">21</a></td><td>Amend By-Laws Article 60: Fire Regulations</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-amend-by-laws-article-74-junk-dealers.md">22</a></td><td>Amend By-Laws Article 74: Junk Dealers</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-74-junk-dealers-section-1-licensing-the-selectmen-shall-license-suitable-persons-to-be-dealers-in-and-keepers-of-shops-for-the-purchase-sale-and-barter-of-junk-old-metal-and-second-hand-articles-no-person-shall-be-a-dealer-in-or-keep-9db1d27d15.md">74</a></td><td>JUNK DEALERS Section 1 Licensing The Selectmen shall license suitable persons to be dealers in and keepers of shops for the purchase, sale, and barter of junk, old metal and second-hand articles. No person shall be a dealer in or keeper of such a shop without a license. A copy of this by-law will be provided to each licensee at the time of licensing or renewal. After completion of the licensing/renewal process the Board of Selectmen shall forward a list to the police department of all licenses in good standing. Section 2 Inflammable Materials No person shall use any building, enclosure or other structure for the storage, sale or keeping of rags, waste paper, stock or other inflammable material without a written license therefor from the Selectmen. Section 3 Requirements of Licensees Every keeper of a shop for the purchase, sale or barter of junk, old metals, or second-hand articles, within the limits of the Town, shall keep a record in the form prescribed by the police department, on which shall be written, at the time of every purchase of any such article, a description thereof, the name, age and residence of the person from whom, and the day and hour when, such purchase was made. No article shall be accepted without a showing of positive photo identification by the person offering the article for sale to the shop keeper. The shop keeper’s record shall at all times be open to the inspection of the Selectmen, members of the police department and any other person authorized by the Board of Selectmen to make such inspection. A copy of the weekly record shall be forwarded to the police department operations division at the end of each week, and any article taken into possession by the shop keeper shall be held on premises for thirty (30) days before resale. Section 4 Fines Operating as a dealer in or keeper of a shop for the purchase, sale, and/or barter of junk, old metal and second-hand articles without this license shall be punishable by a fine as established by Massachusetts General Law Chapter 140, Section 55. Violations of the provisions of Section 2 or Section 3 of this by-law shall be punishable by a fine of one hundred dollars ($100.00), and each transaction in violation shall constitute a separate offense. Or take other action relative thereto.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-amend-town-by-laws-article-72-building-fees.md">23</a></td><td>Amend Town By-Laws Article 72: Building Fees</td><td>Larry Forshner, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-amend-town-by-laws-article-72-fences.md">24</a></td><td>Amend Town By-Laws Article 72 –Fences</td><td>Craig R. Oliver, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-amend-by-laws-article-79-construction-hours.md">25</a></td><td>Amend By-Laws Article 79: Construction Hours</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-street-acceptance-main-street.md">26</a></td><td>Street Acceptance: Main Street</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-street-acceptance-portion-of-north-main-street.md">27</a></td><td>Street Acceptance –Portion of North Main Street</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-street-acceptance-east-central-portion-west-central-portion-route-135.md">28</a></td><td>Street Acceptance –East Central (portion); West Central (portion) Route 135</td><td>Town Administrator</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-amend-by-law-create-sex-offender-by-law.md">29</a></td><td>Amend By-Law: Create Sex Offender By-Law</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-amend-zoning-by-laws-off-street-parking-and-loading-requirements.md">30</a></td><td>Amend Zoning By-Laws: Off-Street Parking and Loading Requirements</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-funding-for-crossing-guard-positions.md">31</a></td><td>Funding for Crossing Guard Positions</td><td>Michael Walz, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-consolidate-school-town-administrative-functions-including-but-not-limited-to-financial-personnel-and-maintenance-functions.md">32</a></td><td>Consolidate School &amp; Town Administrative Functions, Including but not Limited to Financial, Personnel, and Maintenance Functions</td><td>Patrick Hayes, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-school-and-municipal-budget-cooperation.md">33</a></td><td>School and Municipal Budget Cooperation</td><td>Patrick Hayes, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-funding-for-improvements-to-oak-street-gravel-pit-public-works-storage.md">34</a></td><td>Funding for Improvements to Oak Street Gravel Pit/Public Works Storage</td><td>Sarkis Sarkisian, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-funding-for-improvements-to-memorial-field-west-street-at-high-school.md">35</a></td><td>Funding for Improvements to Memorial Field/West Street at High School</td><td>Sarkis Sarkisian, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-36-acceptance-of-drainage-easement-east-central-street.md">36</a></td><td>Acceptance of Drainage Easement –East Central Street</td><td>Paul R. Croft, et al</td><td>Finance Committee recommends FAVORABLE ACTION with regard to</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-omnibus-budget.md">Article 1: Omnibus Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine what sum or sums of money the Town will raise and appropriate, or transfer from available funds, for the operation of the government of the Town of Natick, including debt and interest, and to provide for a reserve fund for Fiscal Year 2011 (July 1, 2010 to June 30, 2011), and to see what budgets for Fiscal 2011 will be reduced to offset said additional appropriations, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-creation-of-capital-stabilization-fund.md">Article 2: Creation of Capital Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to create a Capital Stabilization Fund for the purpose of funding any capital-related project, or pieces of capital equipment, or debt-service payment related thereto, as authorized by Chapter 40, Section 5B of the General Laws, as amended, or take other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-funding-of-capital-stabilization-fund.md">Article 3: Funding of Capital Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from available funds for the purpose of supplementing the Capital Stabilization Fund under Article 2 of the warrant for Fall Annual Town Meeting of 2010, as authorized by Chapter 40, Section 5B of the General Laws, as amended, or take other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-stabilization-fund.md">Article 4: Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from available funds for the purpose of supplementing the Stabilization Fund under Article 22 of the warrant for Annual Town Meeting of 1961, as authorized by Chapter 40, Section 5B of the General Laws, as amended, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-collective-bargaining.md">Article 5: Collective Bargaining</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide, the funds necessary to implement the Terms of Agreements reached between the Town and the following collective bargaining units: a) Public Employees Local Union 1116 of the Laborers International Union of North America –Clerical unit b) Public Employees Local Union 1116 of the Laborers International Union of North America –Public Works Laborers unit c) Public Employees Local Union 1116 of the Laborers International...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-personnel-board-pay-plan.md">Article 6: Personnel Board Pay Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator and Personnel Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town, pursuant to the authority contained in Section 108A of Chapter 41 of the General Laws, will vote to amend the by-laws by adding to Article 24, Section 3, a new paragraph deleting certain position titles, adding new position titles and effecting changes in the salary ranges as presently established and will provide the money necessary therefore, or take any action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-amend-by-laws-article-24-town-employees-and-personnel-board.md">Article 7: Amend By-Laws Article 24: Town Employees and Personnel Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator and Personnel Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 24 of the Town of Natick By Laws as follows: 1) In Section 7 –Employee Benefits, subsection 7.1 –Holidays, add a new paragraph at the end thereof to read as follows: “If the holiday falls on a Saturday, it will be observed on the preceding Friday, and if the holiday falls on a Sunday, it will be observed on the following Monday.” 2) In Section 7 –Employee Benefits, subsection 7.2.2, delete the subsection in its entirety and replace with the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-retiree-health-insurance.md">Article 8: Retiree Health Insurance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town, pursuant to the provisions of Chapter 32B, Section 9E of the Massachusetts General Laws, and any other applicable authority, will vote to authorize payment of other than fifty percent of the premium for any contributory group hospital, surgical, medical, dental and other health insurance offered to employees retired from the service of the Town, and their dependents and/or surviving spouses; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-capital-equipment.md">Article 9: Capital Equipment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide, a sum or sums of money as may be required for capital equipment for the various departments of the Town of Natick, determine whether this appropriation shall be raised by borrowing or otherwise, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-capital-improvement.md">Article 10: Capital Improvement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide, a sum or sums of money to implement a Capital Improvement Program, to protect the physical infrastructure of the Town of Natick, determine whether this appropriation shall be raised by borrowing or otherwise, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-acquisition-of-land-adjacent-to-fire-station-4.md">Article 11: Acquisition of Land Adjacent to Fire Station #4</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or otherwise provide, a sum of money for the purpose of purchasing from the Commonwealth of Massachusetts a parcel of land of approximately 29,011 square feet, said parcel being shown on Assessors’Map 25 as Parcel 251A, including costs associated with preparation of deeds and plans, or take other action relative thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-unpaid-bills.md">Article 12: Unpaid Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide such sums of money as may be required for the payment of unpaid bills of previous years, incurred by the departments, boards and officers of the Town of Natick, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-natick-360-progress-report.md">Article 13: Natick 360: Progress Report</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will hear a report from the Town and/or sponsoring boards and committees on progress with respect to the Natick 360 Strategic Plan, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-home-rule-petition-regarding-duration-of-contract-with-police-chief.md">Article 14: Home Rule Petition Regarding Duration of Contract with Police Chief</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to petition the General Court to enact legislation which, notwithstanding the provisions of Chapter 41, Section 97 of the Massachusetts General Laws, or any general or special law to the contrary, would authorize the Board of Selectmen to enter into an employment contract with the Chief of Police for a term not to exceed five (5) years, provided that the General Court may reasonably vary the form and substance of the requested...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-home-rule-petition-regarding-disposition-of-former-east-school.md">Article 15: Home Rule Petition Regarding Disposition of Former East School</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote: (1) to authorize the Board of Selectmen to petition the General Court to enact legislation which, notwithstanding the provisions of Chapter 40, Section 3 of the Massachusetts General Laws, or any general or special law to the contrary, would authorize the Board of Selectmen to issue a Request for Proposals to lease for a term not to exceed ninety-nine (99) years (including any extension or renewal terms) the property at 84 Oak Street in Natick, MA, which is now...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-home-rule-petition-beer-wine-licenses.md">Article 16: Home Rule Petition: Beer &amp; Wine Licenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to petition the General Court to enact legislation which would reduce the minimum seating requirement for a restaurant to be granted a license for the sale of wines and malt beverages and would increase the number of such licenses which may be in effect at any one time for such a restaurant within the total number of licenses which the Town of Natick may grant under Chapter 138 of the Massachusetts General Laws, provided that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-home-rule-petition-removal-of-building-inspector-position-from-civil-service.md">Article 17: Home Rule Petition: Removal of Building Inspector Position from Civil Service</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to petition the General Court to enact legislation in substantially the following form, that the General Court may reasonably vary the form and substance of the requested legislation within the scope of the general public objectives of this petition. AN ACT EXEMPTING THE POSITION OF INSPECTOR OF BUILDINGS, ALSO KNOWN AS THE BUILDING COMMISSIONER, OF THE TOWN OF NATICK FROM THE PROVISIONS OF CIVIL SERVICE LAWS Be it enacted by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-amend-composition-charge-of-high-school-building-committee.md">Article 18: Amend Composition &amp; Charge of High School Building Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Superintendent of Schools</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To amend Article 15 of the 2001 Fall Annual Town Meeting in order to see what action Town Meeting may take to amend the composition and charge of the High School Building Committee, including but not limited to ensuring compliance with the requirements of the Massachusetts School Building Authority, related statutes or regulations; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-amend-by-laws-article-40-town-reports-and-records.md">Article 19: Amend By-Laws Article 40: Town Reports and Records</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 40, Section 6 of the Town By-Laws to modify the deadline for distribution of Planning Board reports on warrant article recommendations to Town Meeting members, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-amend-by-law-article-41-advance-actions-by-town-boards-on-town-meeting-warrant-articles.md">Article 20: Amend By-Law Article 41 –Advance Actions by Town Boards on Town Meeting Warrant Articles</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Paul E. Connolly, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 41 of the Town of Natick By- Laws in order to regulate advance actions by Town boards on Town Meeting warrant articles, such actions to include, but not be limited to, preparation of agendas, publication of notices by electronic means, gathering of relevant information from the public, and voting a recommendation to Town Meeting.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-amend-by-laws-article-60-fire-regulations.md">Article 21: Amend By-Laws Article 60: Fire Regulations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 60 of the Town of Natick By Laws as follows: 1. Within Section 1, by renumbering subparagraphs “3”and “4”as subparagraphs “1”and “2”. Or otherwise act thereon</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-amend-by-laws-article-74-junk-dealers.md">Article 22: Amend By-Laws Article 74: Junk Dealers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 74 of the Town of Natick By Laws as follows: 1. By titling Section 1 “Licensing”. 2. In Section 1, by inserting a period after the phrase “second-hand articles” 3. In Section 1, by deleting the word “and”and capitalizing the “n” in the word “no” 4. In Section 1, by inserting a 2nd paragraph to read as follows: “A copy of this by-law will be provided to each licensee at the time of licensing or renewal.” 5. In Section 1, by inserting a 3rd...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-74">
+  <div class="article-title">
+    <h3><a href="articles/article-74-junk-dealers-section-1-licensing-the-selectmen-shall-license-suitable-persons-to-be-dealers-in-and-keepers-of-shops-for-the-purchase-sale-and-barter-of-junk-old-metal-and-second-hand-articles-no-person-shall-be-a-dealer-in-or-keep-9db1d27d15.md">Article 74: JUNK DEALERS Section 1 Licensing The Selectmen shall license suitable persons to be dealers in and keepers of shops for the purchase, sale, and barter of junk, old metal and second-hand articles. No person shall be a dealer in or keeper of such a shop without a license. A copy of this by-law will be provided to each licensee at the time of licensing or renewal. After completion of the licensing/renewal process the Board of Selectmen shall forward a list to the police department of all licenses in good standing. Section 2 Inflammable Materials No person shall use any building, enclosure or other structure for the storage, sale or keeping of rags, waste paper, stock or other inflammable material without a written license therefor from the Selectmen. Section 3 Requirements of Licensees Every keeper of a shop for the purchase, sale or barter of junk, old metals, or second-hand articles, within the limits of the Town, shall keep a record in the form prescribed by the police department, on which shall be written, at the time of every purchase of any such article, a description thereof, the name, age and residence of the person from whom, and the day and hour when, such purchase was made. No article shall be accepted without a showing of positive photo identification by the person offering the article for sale to the shop keeper. The shop keeper’s record shall at all times be open to the inspection of the Selectmen, members of the police department and any other person authorized by the Board of Selectmen to make such inspection. A copy of the weekly record shall be forwarded to the police department operations division at the end of each week, and any article taken into possession by the shop keeper shall be held on premises for thirty (30) days before resale. Section 4 Fines Operating as a dealer in or keeper of a shop for the purchase, sale, and/or barter of junk, old metal and second-hand articles without this license shall be punishable by a fine as established by Massachusetts General Law Chapter 140, Section 55. Violations of the provisions of Section 2 or Section 3 of this by-law shall be punishable by a fine of one hundred dollars ($100.00), and each transaction in violation shall constitute a separate offense. Or take other action relative thereto.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-amend-town-by-laws-article-72-building-fees.md">Article 23: Amend Town By-Laws Article 72: Building Fees</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Larry Forshner, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Add second paragraph to Article 72 Section 3 of the ByLaws Town of Natick Bylaws Article 72 Building Regulations Section 3 FEES A fee schedule for permits and certificates may be established or amended by the Selectmen and the Building Commissioner after due notice has been given by publication in a local newspaper at least fourteen (14) days prior to approval. At the completion of any new construction or renovations to property or structures in which the Town of Natick is the deed holder,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-amend-town-by-laws-article-72-fences.md">Article 24: Amend Town By-Laws Article 72 –Fences</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Craig R. Oliver, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> The undersigned submits this “Citizens Petition”as a request to amend Article 72, Section 4 of the Natick Town By-Laws regarding Fences and hereby request for good cause as shown in this petition that the town meeting representatives make the change requested herein. A. Action Requested: Amend Article 72, Section 4 All fences shall be erected with the finished side of the fence facing the property of the abutters and the frame side of the fence facing the property on which it is erected. The...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-amend-by-laws-article-79-construction-hours.md">Article 25: Amend By-Laws Article 79: Construction Hours</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town Bylaws to set hours for construction activity, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-street-acceptance-main-street.md">Article 26: Street Acceptance: Main Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept Main Street as a public way, and any appurtenant easements thereto, as laid out by the Board of Selectmen and as shown on a plan or plans, a copy of which is on file in the office of the Town Clerk; to see if the Town will vote to authorize the Board of Selectmen to acquire by gift, purchase, eminent domain or otherwise, easements in any land necessary for laying out and acceptance of Main Street, and any appurtenant drainage, utility or other easements...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-street-acceptance-portion-of-north-main-street.md">Article 27: Street Acceptance –Portion of North Main Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept a portion of North Main Street as a public way, and any appurtenant easements thereto, as laid out by the Board of Selectmen and as shown on a plan or plans, a copy of which is on file in the office of the Town Clerk; to see if the Town will vote to authorize the Board of Selectmen to acquire by gift, purchase, eminent domain or otherwise, easements in any land necessary for laying out and acceptance of North Main Street, and any appurtenant drainage,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-street-acceptance-east-central-portion-west-central-portion-route-135.md">Article 28: Street Acceptance –East Central (portion); West Central (portion) Route 135</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept as a public way of the Town of Natick that portion of Route 135 (East Central Street) between the Natick/Wellesley town line and Union Street (station 59+94.55), and that portion of Route 135 (West Central Street) between Cemetery Street (station 109+24.00) and the Natick/Framingham town line, in accordance with the vote of the 1996 Natick Fall Annual Town Meeting under Article 19, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-amend-by-law-create-sex-offender-by-law.md">Article 29: Amend By-Law: Create Sex Offender By-Law</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Natick By Laws by adding provisions which would limit the activities of registered or convicted sex offenders, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-amend-zoning-by-laws-off-street-parking-and-loading-requirements.md">Article 30: Amend Zoning By-Laws: Off-Street Parking and Loading Requirements</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to provide for payment of parking mitigation funds to an offsite parking construction and acquisition fund, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-funding-for-crossing-guard-positions.md">Article 31: Funding for Crossing Guard Positions</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Michael Walz, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see what sum of money the Town will vote to appropriate and raise or otherwise provide for the purpose of funding necessary crossing guard positions for the 2010-2011 school year.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-consolidate-school-town-administrative-functions-including-but-not-limited-to-financial-personnel-and-maintenance-functions.md">Article 32: Consolidate School &amp; Town Administrative Functions, Including but not Limited to Financial, Personnel, and Maintenance Functions</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Patrick Hayes, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept M.G.L. c.71 §37M relative to the consolidation of the financial, personnel, IT and maintenance functions of the School Committee with those of the Town; or act on anything relative thereto. This article authorizes the creation (but does not require implementation) of a consolidated administrative and facilities maintenance function between the Town and the Natick Public Schools (NPS) Committee. This State statute permits such consolidation if it is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-school-and-municipal-budget-cooperation.md">Article 33: School and Municipal Budget Cooperation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Patrick Hayes, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept M.G.L. c.71 §37M ½(a) which was amended by the Municipal Relief Act (H8477) relative to School and Municipal Budget Cooperation and which states..”. the superintendent of schools for each school district serving such municipality shall meet with the mayor, town manager, or chief municipal officer or his designee for that municipality to review the fiscal status of the school district budget and to identify opportunities for cost savings and efficiencies...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-funding-for-improvements-to-oak-street-gravel-pit-public-works-storage.md">Article 34: Funding for Improvements to Oak Street Gravel Pit/Public Works Storage</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Sarkis Sarkisian, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town of Natick will vote to raise and appropriate or otherwise provide a sum or sums of money to be expended to make improvements to the Oak Street Gravel Pit/Public Works Storage area which shall include demolition of structures, design and construction of an additional fields and determine whether this appropriate shall be raised by borrowing or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-funding-for-improvements-to-memorial-field-west-street-at-high-school.md">Article 35: Funding for Improvements to Memorial Field/West Street at High School</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Sarkis Sarkisian, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town of Natick will vote to raise and appropriate or otherwise provide a sum or sums of money to be expended to make improvements to Memorial Field/West Street at Natick High School which shall include design and construction of an additional turf field and determine whether this appropriation shall be raised by borrowing or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-acceptance-of-drainage-easement-east-central-street.md">Article 36: Acceptance of Drainage Easement –East Central Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Paul R. Croft, et al</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee recommends FAVORABLE ACTION with regard to</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Board of Selectmen to accept on behalf of the Town of Natick, a drainage easement from the owner(s) of property at 186 East Central Street, Natick, Assessors Map parcel 37 104B, provided that no money or other consideration shall be paid by or on behalf of the Town of Natick for the grant of such easement, and to accept as a gift, by the Developer Paul Croft or his assigns, the replacement of the existing deteriorated and improperly installed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee recommends FAVORABLE ACTION with regard to; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Attorney General</h3><div class="source-list">
+<article class="source-card" id="source-attorney-general-8d2eb546c5">
+  <h3>Legal Notice of 2010 Fall Annual Town Meeting Attorney General Approval</h3>
+  <p><span class="tag">Attorney General</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/attorney-general-8d2eb546c5.pdf">local</a> | <a href="working/extracted-text/attorney-general-8d2eb546c5.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/127">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-c067e6a544">
+  <h3>2010 Fall Annual Town Meeting Book</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/finance-committee-c067e6a544.pdf">local</a> | <a href="working/extracted-text/finance-committee-c067e6a544.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/131">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-finance-committee-6d84538e19">
+  <h3>Reconsideration Packet for Town Meeting Finance Committee - November 12, 2010</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/finance-committee-6d84538e19.pdf">local</a> | <a href="working/extracted-text/finance-committee-6d84538e19.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/132">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-997610ffb7">
+  <h3>2010 Fall Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-997610ffb7.pdf">local</a> | <a href="working/extracted-text/warrant-997610ffb7.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/133">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>This parser uses extracted PDF text and should be reviewer-checked.</li><li>The next feature should merge these article records with the manifest article-source index.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

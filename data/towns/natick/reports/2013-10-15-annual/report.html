@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2013-10-15 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2013-10-15 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Natick, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.natickma.gov/Archive.aspx?AMID=40">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 23-article warrant at 2013-10-15 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 10, Rescind Authorized, Unissued Debt, Article 11, Appropriation from Receipts Reserved Funds from Bernardi Development to Fund Purchase of Foam Concentrate for the Natick Fire Department, and Article 12, Unpaid Bills.</p>
+<p>The warrant also includes zoning and land use, led by Article 1, Report from South Middlesex Regional Vocational Technical School District Regarding Roof Replacement Project, Article 3, Street Acceptance –Portion of Summer Street, and Article 5, Amend Zoning By-Laws: Limited Salesroom for Motor Vehicles. The warrant also includes community preservation and public facilities, led by Article 9, Feasibility Study of the Kennedy Middle School.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 1, Report from South Middlesex Regional Vocational Technical School District Regarding Roof Replacement Project, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:, Article 2, Personnel Board Classification and Pay Plan, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:, Article 3, Street Acceptance –Portion of Summer Street, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:, and Article 5, Amend Zoning By-Laws: Limited Salesroom for Motor Vehicles, with a Finance Committee recommendation of FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:. The report includes parsed final-action records for 23 articles, making it useful for reviewing how the meeting unfolded as well as for preparation.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>23</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>21</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>23</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>4</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">4</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-01-report-from-south-middlesex-regional-vocational-technical-school-district-regarding-roof-replacement-project.md">1</a></td><td>Report from South Middlesex Regional Vocational Technical School District Regarding Roof Replacement Project</td><td>Town Administrator</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="true"><td><a href="articles/article-02-personnel-board-classification-and-pay-plan.md">2</a></td><td>Personnel Board Classification and Pay Plan</td><td>Town Administrator</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="true"><td><a href="articles/article-03-street-acceptance-portion-of-summer-street.md">3</a></td><td>Street Acceptance –Portion of Summer Street</td><td>Board of Selectmen</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="false"><td><a href="articles/article-04-committee-article.md">4</a></td><td>Committee Article</td><td>Board of Selectmen</td><td>Favorable Action</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="true"><td><a href="articles/article-05-amend-zoning-by-laws-limited-salesroom-for-motor-vehicles.md">5</a></td><td>Amend Zoning By-Laws: Limited Salesroom for Motor Vehicles</td><td>Planning Board</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="true"><td><a href="articles/article-06-amend-section-6-3-of-the-charter-to-allow-greater-flexibility-re-comptroller-position.md">6</a></td><td>Amend Section 6-3 of the Charter to Allow Greater Flexibility Re: Comptroller Position</td><td>Board of Selectmen</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>referred · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="true"><td><a href="articles/article-07-senior-tax-work-program-to-specify-up-to-125-hours-of-work-vs-current-1-000-dollar-limit.md">7</a></td><td>Senior Tax Work Program (to Specify up to 125 Hours of Work vs Current $1,000 Dollar Limit</td><td>Council on Aging</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-08-amend-town-by-laws-re-contracts-procurement.md">8</a></td><td>Amend Town By-Laws Re: Contracts/Procurement</td><td>Town Administrator</td><td>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="false"><td><a href="articles/article-09-feasibility-study-of-the-kennedy-middle-school.md">9</a></td><td>Feasibility Study of the Kennedy Middle School</td><td>Superintendent of Schools</td><td>Favorable Action</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-10-rescind-authorized-unissued-debt.md">10</a></td><td>Rescind Authorized, Unissued Debt</td><td>Town Administrator</td><td>No Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="false"><td><a href="articles/article-11-appropriation-from-receipts-reserved-funds-from-bernardi-development-to-fund-purchase-of-foam-concentrate-for-the-natick-fire-department.md">11</a></td><td>Appropriation from Receipts Reserved Funds from Bernardi Development to Fund Purchase of Foam Concentrate for the Natick Fire Department</td><td>Board of Selectmen</td><td>Favorable Action</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-12-unpaid-bills.md">12</a></td><td>Unpaid Bills</td><td>Town Administrator</td><td>No Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-13-fiscal-2014-omnibus-budget-article.md">13</a></td><td>Fiscal 2014 Omnibus Budget Article</td><td>Town Administrator</td><td>Favorable Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-14-stabilization-fund.md">14</a></td><td>Stabilization Fund</td><td>Town Administrator</td><td>No Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="false"><td><a href="articles/article-15-stabilization-fund-operating-rainy-day.md">15</a></td><td>Stabilization Fund –Operating/Rainy Day</td><td>Town Administrator</td><td>Favorable Action</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="false" data-attention="false"><td><a href="articles/article-16-stabilization-fund-capital.md">16</a></td><td>Stabilization Fund –Capital</td><td>Town Administrator</td><td>Favorable Action</td><td>No parsed article motion</td><td>passed · Official source · Parsed</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-17-collective-bargaining.md">17</a></td><td>Collective Bargaining</td><td>Town Administrator</td><td>No Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="false"><td><a href="articles/article-18-capital-equipment.md">18</a></td><td>Capital Equipment</td><td>Town Administrator</td><td>Favorable Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-19-capital-improvement.md">19</a></td><td>Capital Improvement</td><td>Town Administrator</td><td>Favorable Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-section-101-increase.md">20</a></td><td>Section 101 Increase</td><td>Retirement Board</td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-21-cola-increase.md">21</a></td><td>COLA Increase</td><td>Retirement Board</td><td>No Action</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-statutory-minimum-survivor-allowance.md">22</a></td><td>Statutory Minimum Survivor Allowance</td><td>Retirement Board</td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="true"><td><a href="articles/article-23-amend-zoning-by-laws-modification-of-the-dimensional-requirements-of-the-rs-zoning-districts-to-encourage-the-development-of-compact-energy-efficient-dwelling-units.md">23</a></td><td>Amend Zoning By-Laws: Modification of the Dimensional Requirements of the RS Zoning Districts to Encourage the Development of Compact, Energy, Efficient Dwelling Units</td><td>Randy Johnson, et al</td><td>Not parsed</td><td>No parsed article motion</td><td>Final disposition needs review</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-report-from-south-middlesex-regional-vocational-technical-school-district-regarding-roof-replacement-project.md">Article 1: Report from South Middlesex Regional Vocational Technical School District Regarding Roof Replacement Project</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to receive a report from the South Middlesex Regional Vocational Technical School District regarding the Massachusetts School Building Authority’ s invitation for said School to participate in the Accelerated Repair Program in conducting a feasibility study for a roof replacement project, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-personnel-board-classification-and-pay-plan.md">Article 2: Personnel Board Classification and Pay Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town, pursuant to the authority contained in Section 108A of Chapter 41 of the General Laws, will vote to amend the by-laws by amending the Classification and Pay Plan as referenced in Article 24, Section 3, by deleting certain position titles, adding new position titles and effecting changes in the salary ranges as presently established, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-street-acceptance-portion-of-summer-street.md">Article 3: Street Acceptance –Portion of Summer Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept a portion of Summer Street as a public way, and any appurtenant easements thereto, as laid out by the Board of Selectmen and as shown on a plan or plans, a copy of which is on file in the office of the Town Clerk; to see if the Town will vote to authorize the Board of Selectmen to acquire by gift, purchase, eminent domain or otherwise, easements in any land necessary for laying out and acceptance of a portion of Summer Street, and any appurtenant...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-committee-article.md">Article 4: Committee Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to receive the reports of town officers, boards, and committees, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-amend-zoning-by-laws-limited-salesroom-for-motor-vehicles.md">Article 5: Amend Zoning By-Laws: Limited Salesroom for Motor Vehicles</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaws to add a new use of “Limited Salesroom for Motor Vehicles”; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amend-section-6-3-of-the-charter-to-allow-greater-flexibility-re-comptroller-position.md">Article 6: Amend Section 6-3 of the Charter to Allow Greater Flexibility Re: Comptroller Position</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>referred · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town Charter, specifically by deleting in its entirety the fourth sentence of Section 6-3, paragraph (a) and replacing it with the following: “The comptroller shall devote his entire time, as committed to and agreed upon by the Board of Selectmen, to the performance of his duties and the supervision of the employees of his department.” Or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li><li>Final action record may affect retrospective review: Gloff to postpone consideration of Article 6 until Tuesday, October 22, 2013.</li><li>Final action record may affect retrospective review: The motion to postpone consideration of Article 6 until Tuesday, October 22nd passed unanimously.</li><li>Final action record may affect retrospective review: The motion to refer Article 6 to the Board of Selectmen passed by majority vote.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-senior-tax-work-program-to-specify-up-to-125-hours-of-work-vs-current-1-000-dollar-limit.md">Article 7: Senior Tax Work Program (to Specify up to 125 Hours of Work vs Current $1,000 Dollar Limit</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Council on Aging</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, pursuant to Massachusetts General Laws Chapter 59, Section 5K, which Section was previously accepted by the Town of Natick, to adjust the maximum reduction of the real property tax bill to be based on 125 volunteer service hours to the Town in a given tax year, rather than $1,000, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-amend-town-by-laws-re-contracts-procurement.md">Article 8: Amend Town By-Laws Re: Contracts/Procurement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town By-Laws, Specifically Article 41, Section 1, by deleting in their entirety the second, third and fifth paragraphs therein, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is FINANCE COMMITTEE RECOMMENDATION AND DISCUSSION:; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-feasibility-study-of-the-kennedy-middle-school.md">Article 9: Feasibility Study of the Kennedy Middle School</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Superintendent of Schools</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town of Natick will vote to appropriate, borrow or transfer from available funds, an amount of money to be expended under the direction of the School Committee for a feasibility study of the Kennedy Middle School, 165 Mill Street, Natick, MA, for which feasibility study the Town may be eligible for a grant from the Massachusetts School Building Authority. The MSBA’ s grant program is a non-entitlement, discretionary program based on need, as determined by the MSBA, and any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-rescind-authorized-unissued-debt.md">Article 10: Rescind Authorized, Unissued Debt</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to rescind the authorization for unissued debt that has been determined is no longer needed for the completion of various projects, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-appropriation-from-receipts-reserved-funds-from-bernardi-development-to-fund-purchase-of-foam-concentrate-for-the-natick-fire-department.md">Article 11: Appropriation from Receipts Reserved Funds from Bernardi Development to Fund Purchase of Foam Concentrate for the Natick Fire Department</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $9,625 from mitigation funds from the Bernardi Auto Group Expansion Project, pursuant to a decision of the Natick Planning Board, said funds to be expended under the direction of the Natick Fire Chief for the purchase of foam concentrate for the Natick Fire Department to assist in the suppression of fires and/or spills, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-unpaid-bills.md">Article 12: Unpaid Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide such sums of money as may be required for the payment of unpaid bills of previous years, incurred by the departments, boards and officers of the Town of Natick, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fiscal-2014-omnibus-budget-article.md">Article 13: Fiscal 2014 Omnibus Budget Article</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine what sum or sums of money the Town will appropriate and raise, or transfer from available funds, for the operation of the government of the Town of Natick, including debt and interest, during Fiscal Year 2014 (July 1, 2013 through June 30, 2014) and to provide for a reserve fund for Fiscal Year 2014, and to see what budgets for Fiscal Year 2014 will be reduced to offset said additional appropriations, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-stabilization-fund.md">Article 14: Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from available funds for the purpose of supplementing the stabilization fund under Article 22 of the warrant for Annual Town Meeting of 1961, as authorized by Chapter 40, Section 5B of the General Laws, as amended, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-stabilization-fund-operating-rainy-day.md">Article 15: Stabilization Fund –Operating/Rainy Day</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from available funds for the purpose of supplementing the Operational Stabilization Fund established by vote of the 2011 Spring Annual Town Meeting under Article 4, as authorized by Chapter 40, Section 5B of the General Laws, as amended, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-stabilization-fund-capital.md">Article 16: Stabilization Fund –Capital</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>passed · Official source · Parsed</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from available funds for the purpose of supplementing the Capital Stabilization Fund under Article 2 of the warrant for Fall Annual Town Meeting of 2010, as authorized by Chapter 40, Section 5B of the General Laws, as amended, or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-collective-bargaining.md">Article 17: Collective Bargaining</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>No Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or otherwise provide, the funds necessary to implement the Terms of Agreements reached between the Town and the following collective bargaining units: a) Local 1707 International Association of Firefighters b) The Deputy Fire Chiefs Association Or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-capital-equipment.md">Article 18: Capital Equipment</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and raise, or otherwise provide, a sum or sums of money as may be required for capital equipment for the various departments of the Town of Natick; to determine whether this appropriation shall be raised by borrowing or otherwise; or otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-capital-improvement.md">Article 19: Capital Improvement</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Administrator</div>
+    <div class="field"><label>Finance Committee</label>Favorable Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and raise, or otherwise provide, a sum or sums of money to implement a Capital Improvement Program, to protect the physical infrastructure of the Town of Natick; to determine whether this appropriation shall be raised by borrowing or otherwise; or to otherwise act thereon.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: The motion to refer item #3 under Motion B of Article 19 failed.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-section-101-increase.md">Article 20: Section 101 Increase</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Retirement Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the Natick Retirement Board&#x27;s vote to adopt the provisions Sections 27 and 28 of Chapter 131 of the Acts of 2010 to amend Massachusetts General Laws, Chapter 32, Section 101, to increase the benefit provided therein to widows and widowers of the Natick Retirement System from $6,000 to $9,000.00 per year.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-cola-increase.md">Article 21: COLA Increase</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Retirement Board</div>
+    <div class="field"><label>Finance Committee</label>No Action</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the Natick Retirement Board’ s vote to increase the cost of living for retirees and survivors of the Natick Retirement System from $12,000.00 to $13,000.00 for FY 15; to $14,000 for FY 16; to $15,000 for FY 17; to $16,000 for FY 18; to $17,000 for FY 19; and to $18,000 for FY 20 consistent with the provision of Section 19 of Chapter 188 of the Acts of 2010.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is No Action; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-statutory-minimum-survivor-allowance.md">Article 22: Statutory Minimum Survivor Allowance</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Retirement Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve the Natick Retirement Board’ s vote to adopt the provisions of Section 30 of Chapter 176 of the Acts of 2011 to increase the statutory minimum payment made to the survivors of deceased members of the Natick Retirement System pursuant to Massachusetts General Laws, Chapter 32, Section 12(2)(d), from $250 to $500.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-amend-zoning-by-laws-modification-of-the-dimensional-requirements-of-the-rs-zoning-districts-to-encourage-the-development-of-compact-energy-efficient-dwelling-units.md">Article 23: Amend Zoning By-Laws: Modification of the Dimensional Requirements of the RS Zoning Districts to Encourage the Development of Compact, Energy, Efficient Dwelling Units</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Randy Johnson, et al</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>Final disposition needs review</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning By-Laws to allow the creation of small, energy efficient dwelling units, facilitated by the revision of the dimensional requirements of the RS zoning districts for dwelling units complying with specific energy conservation and life safety requirements. The above articles are to be acted upon and determined exclusively by Town Meeting Members in accordance with Chapter 2 of the Acts of 1938 and Amendments thereto and the Town Charter and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Final action record may affect retrospective review: The motion to refer the subject matter of Article 23 to the Sponsor, the Planning Board, and the Community Development Department passed unanimously.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-7c28e98f73">
+  <h3>2013 Fall Annual Town Meeting Book</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2013-10-15-annual/sources/finance-committee-7c28e98f73.pdf">local</a> | <a href="../../meetings/2013-10-15-annual/working/extracted-text/finance-committee-7c28e98f73.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/71">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-978dc71c66">
+  <h3>Session 2 - October 17, 2013</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2013-10-15-annual/sources/minutes-or-actions-978dc71c66.pdf">local</a> | <a href="../../meetings/2013-10-15-annual/working/extracted-text/minutes-or-actions-978dc71c66.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/73">source URL</a></p>
+  <p></p>
+</article>
+
+<article class="source-card" id="source-minutes-or-actions-e1a8a75c48">
+  <h3>Session 3 - October 22, 2013</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2013-10-15-annual/sources/minutes-or-actions-e1a8a75c48.pdf">local</a> | <a href="../../meetings/2013-10-15-annual/working/extracted-text/minutes-or-actions-e1a8a75c48.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/72">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-39cc9a30fa">
+  <h3>2013 Fall Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2013-10-15-annual/sources/warrant-39cc9a30fa.pdf">local</a> | <a href="../../meetings/2013-10-15-annual/working/extracted-text/warrant-39cc9a30fa.txt">text</a> | <a href="https://www.natickma.gov/ArchiveCenter/ViewFile/Item/69">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>This parser uses extracted PDF text and should be reviewer-checked.</li><li>The next feature should merge these article records with the manifest article-source index.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 52. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
