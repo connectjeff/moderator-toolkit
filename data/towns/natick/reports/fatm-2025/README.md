@@ -8,6 +8,7 @@ Source meeting workspace: [../../../../meetings/FATM 2025](../../../../meetings/
 
 - [Moderator report](report.html)
 - [Article briefs](articles/)
+- [Markdown moderator packet](moderator-packet.md)
 - [Machine-readable review data](review-data/)
 - [Build summary](build-summary.json)
 

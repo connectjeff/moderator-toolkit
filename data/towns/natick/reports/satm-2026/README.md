@@ -8,6 +8,7 @@ Source meeting workspace: [../../../../meetings/SATM 2026](../../../../meetings/
 
 - [Moderator report](report.html)
 - [Article briefs](articles/)
+- [Markdown moderator packet](moderator-packet.md)
 - [Machine-readable review data](review-data/)
 - [Build summary](build-summary.json)
 
@@ -15,7 +16,7 @@ Source meeting workspace: [../../../../meetings/SATM 2026](../../../../meetings/
 
 | Measure | Count |
 | --- | ---: |
-| Manifest sources | 57 |
+| Manifest sources | 58 |
 | Warrant articles | 18 |
 | Finance Committee article records | 18 |
 | Motion/amendment records | 9 |
