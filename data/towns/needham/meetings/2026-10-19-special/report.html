@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-10-19 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-10-19 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Needham, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.needhamma.gov/5779/October-2026-Special-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 15-article warrant at 2026-10-19 Special, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, APPROPRIATE FOR POLLARD MIDDLE SCHOOL CONSTRUCTION, Article 2, APPROPRIATE BALANCE OF FEASIBILITY FUNDING FOR, and Article 4, APPROPRIATE FOR UNPAID BILLS OF A PRIOR YEAR.</p>
+<p>The warrant also includes zoning and land use, led by Article 3, HOME RULE PETITION – CHANGE IN USE OF WARNER FIELD AT, Article 8, AMEND ZONING BY-LAW – HALF STORY (ATTIC) REQUIREMENTS, and Article 9, AMEND ZONING BY-LAW – HEIGHT REQUIREMENTS IN THE. The warrant also includes governance, bylaws, and committees, led by Article 12, ACCEPT PROVISIONS OF M.G.L., CHAPTER 59, SECTION 5 and Article 15, AUTHORIZE ACQUISITION FOR RIGHT OF WAY AT GREAT PLAIN.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>15</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-appropriate-for-pollard-middle-school-construction.md">1</a></td><td>APPROPRIATE FOR POLLARD MIDDLE SCHOOL CONSTRUCTION</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-appropriate-balance-of-feasibility-funding-for.md">2</a></td><td>APPROPRIATE BALANCE OF FEASIBILITY FUNDING FOR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-home-rule-petition-change-in-use-of-warner-field-at.md">3</a></td><td>HOME RULE PETITION – CHANGE IN USE OF WARNER FIELD AT</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-appropriate-for-unpaid-bills-of-a-prior-year.md">4</a></td><td>APPROPRIATE FOR UNPAID BILLS OF A PRIOR YEAR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-amend-the-fy2027-sewer-enterprise-fund-budget.md">5</a></td><td>AMEND THE FY2027 SEWER ENTERPRISE FUND BUDGET</td><td>Select Board &amp; Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-amend-the-fy2027-water-enterprise-fund-budget.md">6</a></td><td>AMEND THE FY2027 WATER ENTERPRISE FUND BUDGET</td><td>Select Board &amp; Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-appropriate-for-public-educational-and-government.md">7</a></td><td>APPROPRIATE FOR PUBLIC, EDUCATIONAL, AND GOVERNMENT</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-amend-zoning-by-law-half-story-attic-requirements.md">8</a></td><td>AMEND ZONING BY-LAW – HALF STORY (ATTIC) REQUIREMENTS</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-amend-zoning-by-law-height-requirements-in-the.md">9</a></td><td>AMEND ZONING BY-LAW – HEIGHT REQUIREMENTS IN THE</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-amend-general-by-law-178-south-street-wyeth-house.md">10</a></td><td>AMEND GENERAL BY-LAW - 178 SOUTH STREET/WYETH HOUSE</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-amend-general-by-law-tree-protection-and.md">11</a></td><td>AMEND GENERAL BY-LAW - TREE PROTECTION AND</td><td>a Certified Arborist, and be approved by the Tree Warden and/or their designated</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-accept-provisions-of-m-g-l-chapter-59-section-5.md">12</a></td><td>ACCEPT PROVISIONS OF M.G.L., CHAPTER 59, SECTION 5</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-amend-general-by-law-establish-a-park-and.md">13</a></td><td>AMEND GENERAL BY-LAW – ESTABLISH A PARK AND</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-amend-general-by-laws-traveling-meals-revolving.md">14</a></td><td>AMEND GENERAL BY-LAWS – TRAVELING MEALS REVOLVING</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-authorize-acquisition-for-right-of-way-at-great-plain.md">15</a></td><td>AUTHORIZE ACQUISITION FOR RIGHT OF WAY AT GREAT PLAIN</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-appropriate-for-pollard-middle-school-construction.md">Article 1: APPROPRIATE FOR POLLARD MIDDLE SCHOOL CONSTRUCTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and/or transfer and appropriate the sum of $322,655,945, which is in addition to the $2,750,000 that was previously appropriated for feasibility study and schematic design costs at the May 8, 2024 Annual Town Meeting, for the purpose of paying the costs of architectural, engineering and design services for the construction of a new Pollard Middle School located at 200 Harris Avenue, the construction of said new Pollard Middle School, and all other costs...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-appropriate-balance-of-feasibility-funding-for.md">Article 2: APPROPRIATE BALANCE OF FEASIBILITY FUNDING FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> POLLARD MIDDLE SCHOOL CONSTRUCTION To see if the Town will vote to amend the vote under Article 26 of the May 6, 2024 Annual Town Meeting to provide that the funds appropriated thereunder shall be spent for the purposes of a feasibility study of the Pollard Middle School, located at 200 Harris Avenue, Needham MA 02492, including the payment of all costs incidental or related thereto, and, additionally, for the purpose of paying the costs of architectural, engineering and design services for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-home-rule-petition-change-in-use-of-warner-field-at.md">Article 3: HOME RULE PETITION – CHANGE IN USE OF WARNER FIELD AT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> DEFAZIO PARK UNDER ARTICLE 97 To see if the Town will vote to authorize the Select Board to petition the General Court for special legislation to authorize the subsurface use of a portion of Warner Field at DeFazio Park as geothermal wells October 19, 2026 Special Town Meeting Page 2 and associated infrastructure in substantially the following form, and to authorize the General Court to make any revisions that are necessary or appropriate to the form of such bill, including any changes...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-appropriate-for-unpaid-bills-of-a-prior-year.md">Article 4: APPROPRIATE FOR UNPAID BILLS OF A PRIOR YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and/or transfer and appropriate the sum of $431.75 for the payment of unpaid bills of previous years, incurred by the departments, boards and officers of the Town of Needham, as follows, and to meet this appropriation that $431.75 be raised from the Tax Levy; or take any other action relative thereto. Department Vendor Description of Goods/Services Fiscal Year Amount Police Department Xerox Copier Services 2026 $168.95 Police Department Xerox Copier...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-amend-the-fy2027-sewer-enterprise-fund-budget.md">Article 5: AMEND THE FY2027 SEWER ENTERPRISE FUND BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board &amp; Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend and thereby supersede certain parts of the fiscal year 2027 Sewer Enterprise Fund Budget adopted under Article 14 of the 2026 Annual Town Meeting by increasing the amount under the following line item, and appropriating the new amounts as follows: Line Appropriation Changing From Changing To Item 201D MWRA Assessment $7,763,087 $7,831,474 and to meet this appropriation that $68,387 be raised from Sewer Enterprise Fund receipts; or take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amend-the-fy2027-water-enterprise-fund-budget.md">Article 6: AMEND THE FY2027 WATER ENTERPRISE FUND BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board &amp; Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend and thereby supersede certain parts of the fiscal year 2027 Water Enterprise Fund Budget adopted under Article 15 of the 2026 Annual Town Meeting by increasing the amount under the following line item, and appropriating the new amounts as follows: Line Appropriation Changing From Changing To Item 301A Salary and Wages $1,780,420 $1,793,480 301D MWRA Assessment $1,776,283 $2,192,971 and to meet this appropriation that $429,748 be raised from the Water...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-appropriate-for-public-educational-and-government.md">Article 7: APPROPRIATE FOR PUBLIC, EDUCATIONAL, AND GOVERNMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (PEG) PROGRAMMING To see if the Town will vote to raise and/or transfer and appropriate $279,263 for the purpose of funding and supporting public, educational, and government (PEG) programming provided by the Needham Channel, said sum to be spent under the direction of the Town Manager, and to meet this appropriation that said sum be transferred from the PEG Access and Cable Related Fund; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-amend-zoning-by-law-half-story-attic-requirements.md">Article 8: AMEND ZONING BY-LAW – HALF STORY (ATTIC) REQUIREMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> IN THE SINGLE RESIDENCE B DISTRICT To see if the Town will vote to amend the Needham Zoning By-Law as follows: In Section 4.2, Dimensional Regulations for Rural Residence-Conservation, Single Residence A, Single Residence B, General Residence, and Institutional Districts, by inserting a new footnote (k) to the entry in Table 4.2.3 for Maximum Stories in the Single Residence B District, by inserting the text of a new footnote (k) as set forth below: “(k) In the Single Residence B district,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-amend-zoning-by-law-height-requirements-in-the.md">Article 9: AMEND ZONING BY-LAW – HEIGHT REQUIREMENTS IN THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SINGLE RESIDENCE B DISTRICT To see if the Town will vote to amend the Needham Zoning By-Law as follows: (a) In Section 4.2, Dimensional Regulations for Rural Residence-Conservation, Single Residence A, Single Residence B, General Residence, and Institutional Districts, by inserting a new footnote (d) and footnote (e) to the entry in Table 4.2.1 for Maximum Building Height in the Single Residence B District, by inserting the text of a new footnote (d) and footnote (e) to read as set forth...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-general-by-law-178-south-street-wyeth-house.md">Article 10: AMEND GENERAL BY-LAW - 178 SOUTH STREET/WYETH HOUSE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SINGLE PARCEL HISTORIC DISTRICT To see if the Town will vote to amend the General By-Laws as follows: 1. By adding a new appendix to Section 2.12, to read as follows: Appendix 2: Zirngiebel-Wyeth House (Joshua Lewis House) Local Historic District The Zirngiebel-Wyeth House (Joshua Lewis House) Local Historic District shall be a district area under this By-Law. The location and boundaries of the Zirngiebel-Wyeth House (Joshua Lewis House) Local Historic District are defined and shown on the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-general-by-law-tree-protection-and.md">Article 11: AMEND GENERAL BY-LAW - TREE PROTECTION AND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>a Certified Arborist, and be approved by the Tree Warden and/or their designated</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PRESERVATION To see if the Town will vote to amend the General By-Laws as follows: 1. By adding new Article 8 (Tree Protection and Preservation) to read as follows: October 19, 2026 Special Town Meeting Page 10 ARTICLE 8 TREE PROTECTION AND PRESERVATION SECTION 8.1 GENERAL 8.1.1 Purpose The intent of Article 8 is to encourage the preservation and protection of private tree canopy during demolition and/or development activity. Trees are recognized for their intrinsic value to the community...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-accept-provisions-of-m-g-l-chapter-59-section-5.md">Article 12: ACCEPT PROVISIONS OF M.G.L., CHAPTER 59, SECTION 5</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (41A) To see if the Town will vote to increase the maximum gross receipts that seniors may have in the prior calendar year to be eligible to defer property taxes under M.G.L., Chapter 59, Section 5, Clause 41A to $75,000, and to further increase said amount to 100% of the amount established annually by the Commissioner of Revenue under M.G.L. Chapter 62, Section 6(k) as the maximum qualifying gross receipts for a single person who is not a head of household to qualify for the “circuit...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-amend-general-by-law-establish-a-park-and.md">Article 13: AMEND GENERAL BY-LAW – ESTABLISH A PARK AND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> RECREATION ACTIVITIES AND PROGRAM REVOLVING FUND To see if the Town will vote to amend the General By-Laws by inserting a new section 2.2.7.5.12, as follows: 2.2.7.5.12 Park and Recreation Activities and Programs Revolving Fund Fund Name There shall be a separate fund called the Park and Recreation Activities and Programs Revolving Fund authorized for use by the Park and Recreation Department. Nothing in this bylaw shall prevent the Town from appropriating funds for purposes of public...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-amend-general-by-laws-traveling-meals-revolving.md">Article 14: AMEND GENERAL BY-LAWS – TRAVELING MEALS REVOLVING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FUND To see if the Town will vote to amend Section 2.2.7.5.6 (Traveling Meals Revolving Fund) of the General By-Laws to rename the revolving fund from the “Traveling Meals Revolving Fund” to the “Community Nutrition Revolving Fund”, and to add community nutrition programs including congregate meal site operations, special community dinners, supplemental nutrition activities, the Traveling Meals program and other food delivery services, and other related activities as departmental services...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-authorize-acquisition-for-right-of-way-at-great-plain.md">Article 15: AUTHORIZE ACQUISITION FOR RIGHT OF WAY AT GREAT PLAIN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AVENUE AND CENTRAL AVENUE To see if the Town will vote to authorize the Select Board to acquire by gift, purchase, or eminent domain the following land parcels and/or easement rights therein for the purpose of public right of way, including construction and maintenance of roadway, safety improvements and associated infrastructure at the intersection of Central Avenue with Great Plain Avenue: 1. Parcel 1-T, supposedly owned by Trustees of the Presbytery of Boston, containing 2,011 square feet...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-078a750d77">
+  <h3>October 19, 2026 Special Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-078a750d77.pdf">local</a> | <a href="working/extracted-text/warrant-078a750d77.txt">text</a> | <a href="https://www.needhamma.gov/DocumentCenter/View/62983">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-05-12 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-05-12 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Mattapoisett, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.mattapoisett.gov/542/Town-Meeting-Info">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 34-article warrant at 2025-05-12 Annual, with business spanning budgets and town finances, community preservation and public facilities, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 2, GENERAL OPERATING BUDGET, Article 3, APPROPRIATION FOR OPEB LIABILITIES, and Article 4, DEPARTMENTAL REVOLVING FUND AUTHORIZATION.</p>
+<p>The warrant also includes community preservation and public facilities, led by Article 1, ELECTED OFFICERS’ COMPENSATION, Article 25, CPA FUNDING – MUSEUM CARRIAGE HOUSE ACCESS, and Article 26, CPA FUNDING – HAMMOND CEMETERY RESTORATION. The warrant also includes governance, bylaws, and committees, led by Article 12, WATER RESERVE ACCOUNT, Article 13, SEWER RESERVE ACCOUNT, and Article 14, CYCLICAL ANNUAL PROPERTY REVALUATION AND TOWN MAPPING.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>34</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-elected-officers-compensation.md">1</a></td><td>ELECTED OFFICERS’ COMPENSATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-general-operating-budget.md">2</a></td><td>GENERAL OPERATING BUDGET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-appropriation-for-opeb-liabilities.md">3</a></td><td>APPROPRIATION FOR OPEB LIABILITIES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-departmental-revolving-fund-authorization.md">4</a></td><td>DEPARTMENTAL REVOLVING FUND AUTHORIZATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-amendement-to-roadway-design-and-construction-revolving.md">5</a></td><td>AMENDEMENT TO ROADWAY DESIGN AND CONSTRUCTION REVOLVING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-amendment-to-conservation-commission-revolving-fund.md">6</a></td><td>AMENDMENT TO CONSERVATION COMMISSION REVOLVING FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-memorial-brick-revolving-fund.md">7</a></td><td>MEMORIAL BRICK REVOLVING FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-police-department-vehicle-revolving-fund.md">8</a></td><td>POLICE DEPARTMENT VEHICLE REVOLVING FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-ev-charging-stations-revolving-fund.md">9</a></td><td>EV CHARGING STATIONS REVOLVING FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-dissolve-opioid-settlement-stabilization-fund.md">10</a></td><td>DISSOLVE OPIOID SETTLEMENT STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-opioid-settlement-special-revenue-fund.md">11</a></td><td>OPIOID SETTLEMENT SPECIAL REVENUE FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-water-reserve-account.md">12</a></td><td>WATER RESERVE ACCOUNT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-sewer-reserve-account.md">13</a></td><td>SEWER RESERVE ACCOUNT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-cyclical-annual-property-revaluation-and-town-mapping.md">14</a></td><td>CYCLICAL ANNUAL PROPERTY REVALUATION AND TOWN MAPPING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-cyclical-annual-opeb-actuarial-report.md">15</a></td><td>CYCLICAL ANNUAL OPEB ACTUARIAL REPORT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-personnel-schedules.md">16</a></td><td>PERSONNEL SCHEDULES</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-reserve-allocation-collective-bargaining-agreements.md">17</a></td><td>RESERVE ALLOCATION COLLECTIVE BARGAINING AGREEMENTS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-acceptance-of-report-of-capital-planning-committee.md">18</a></td><td>ACCEPTANCE OF REPORT OF CAPITAL PLANNING COMMITTEE</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-capital-plan-funding.md">19</a></td><td>CAPITAL PLAN FUNDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-authorize-lease-purchase-of-a-medium-duty-truck.md">20</a></td><td>AUTHORIZE LEASE PURCHASE OF A MEDIUM DUTY TRUCK</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-various-project-funding.md">21</a></td><td>VARIOUS PROJECT FUNDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-renovation-of-highway-building.md">22</a></td><td>RENOVATION OF HIGHWAY BUILDING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-reconstruction-of-oakland-street.md">23</a></td><td>RECONSTRUCTION OF OAKLAND STREET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-allocation-of-revenues-community-preservation-act.md">24</a></td><td>ALLOCATION OF REVENUES COMMUNITY PRESERVATION ACT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-cpa-funding-museum-carriage-house-access.md">25</a></td><td>CPA FUNDING – MUSEUM CARRIAGE HOUSE ACCESS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-cpa-funding-hammond-cemetery-restoration.md">26</a></td><td>CPA FUNDING – HAMMOND CEMETERY RESTORATION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-cpa-funding-historical-commission.md">27</a></td><td>CPA FUNDING – HISTORICAL COMMISSION</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-cpa-funding-florence-eastman-american-legion-post-280.md">28</a></td><td>CPA FUNDING – FLORENCE EASTMAN AMERICAN LEGION POST 280</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-cpa-funding-old-hammondtown-school-community-garden.md">29</a></td><td>CPA FUNDING - OLD HAMMONDTOWN SCHOOL COMMUNITY GARDEN</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-cpa-funding-transfer-affordable-housing.md">30</a></td><td>CPA FUNDING TRANSFER – AFFORDABLE HOUSING</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-acceptance-of-statutes-relating-to-veterans.md">31</a></td><td>ACCEPTANCE OF STATUTES RELATING TO VETERANS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-amendment-to-by-laws-for-parking-of-trailers-on-public.md">32</a></td><td>AMENDMENT TO BY-LAWS FOR PARKING OF TRAILERS ON PUBLIC</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-permanent-easement-pearl-street.md">33</a></td><td>PERMANENT EASEMENT PEARL STREET</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-increase-the-mattapoisett-select-board-from-three-3-to.md">34</a></td><td>INCREASE THE MATTAPOISETT SELECT BOARD FROM THREE (3) TO</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-elected-officers-compensation.md">Article 1: ELECTED OFFICERS’ COMPENSATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to fix the salaries of elected officers of the Town for Fiscal Year 2026 as follows: CURRENT PROSPOSED Moderator 296.00 303.00 Board of Selectmen, Chairman 6,065.00 6,186.00 Board of Selectmen, Members – each 5,465.00 5,602.00 Assessor – each 5,465.00 5,602.00 Town Clerk 77,500.00 79,825.00 Board of Health – each 706.00 724.00 Highway Surveyor 89,500.00 92,185.00 Mattapoisett School Committee – each 706. 00 724.00 Water/Sewer Commissioner – each 706.00 724.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-general-operating-budget.md">Article 2: GENERAL OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to defray general operating expense of the Town for Fiscal Year 2026, including debt and interest, the money to be raised by taxation, borrowing, or transfer from available funds, or take any action relative thereto. Amounts to be voted are shown in Attachment “A”. BY VARIOUS TOWN DEPARTMENTS Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-appropriation-for-opeb-liabilities.md">Article 3: APPROPRIATION FOR OPEB LIABILITIES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the total sum of $229,100 to meet the Town’s obligations under the Government Accounting Standards Board (GASB) Statement 45 to fund the Town’s future costs of other post-employment benefits (OPEB) identified by the GASB 45 Report; and as funding therefor, to raise $175,000 from the Tax Levy and appropriate $25,000 from Available Free Cash, with $160,000 to be appropriated to the Town of Mattapoisett OPEB Account, and $40,000 to be paid for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-departmental-revolving-fund-authorization.md">Article 4: DEPARTMENTAL REVOLVING FUND AUTHORIZATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize revolving fund annual expenditure limits for Fiscal Year 2026 as shown in the table below, as set forth in Article 27, Section 27.2(1) of the Town’s General By-laws. Revolving Fund FY26 Limit Public Health Nursing Services $5,000 Heritage Days $10,000 Local Cultural Council $15,000 Wood Waste Recycling $10,000 Community Farmer&#x27;s Market $7,500 Library Fines $10,000 Private Road Maintenance $25,000 Fire Alarm Bylaw Penalties $10,000 Public Access...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-amendement-to-roadway-design-and-construction-revolving.md">Article 5: AMENDEMENT TO ROADWAY DESIGN AND CONSTRUCTION REVOLVING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FUND To see if the Town will vote to amend Article 27 of the Town’s General By-laws to add to the list set forth in Section 27.2(1) to establish a revolving fund, pursuant to MGL c. 44, § 53E½, entitled “Roadway Design and Construction”, for which the receipt of payments of fines and roadway opening fees for the engineering, design, construction and paving of roadway projects in the Town of Mattapoisett shall be credited to the fund and funds may be expended consistent with the purpose for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amendment-to-conservation-commission-revolving-fund.md">Article 6: AMENDMENT TO CONSERVATION COMMISSION REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 27 of the Town’s General By-laws to add to the list set forth in Section 27.2(1) to establish a revolving fund, pursuant to G.L. c. 44, § 53E½, entitled “Conservation Commission”, for which the receipt of payments made by applicants before the Commission for engineering and other applicable fees incurred by the Conservation Commission for processing the requests shall be credited to the fund and funds may be expended by the Conservation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-memorial-brick-revolving-fund.md">Article 7: MEMORIAL BRICK REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 27 of the Town’s General By-laws to add to the list set forth in Section 27.2(1) to establish a revolving fund, pursuant to MGL c. 44, §53E ½ , entitled “Memorial Brick Revolving Fund,” for which the receipt of monies collected from the sale of memorial bricks shall be credited to the fund and funds may be expended by the Cemetery/Memorial Committee for the purpose of paying for costs associated with the manufacturing and installation of memorial...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-police-department-vehicle-revolving-fund.md">Article 8: POLICE DEPARTMENT VEHICLE REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 27 of the Town’s General By-laws to add to the list set forth in Section 27.2(1) to establish a revolving fund, pursuant to MGL c. 44, § 53E½, entitled “Police Vehicle Revolving Fund,” for which the receipt of payments for cruiser fees related to officer detail work in the Town of Mattapoisett shall be credited to the fund and funds may be expended by the Mattapoisett Police Department for the purpose repairing or replacing cruisers for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-ev-charging-stations-revolving-fund.md">Article 9: EV CHARGING STATIONS REVOLVING FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize a revolving fund known as the “EV Charging Stations Revolving Fund” in accordance with the provisions of General Laws Chapter 44, §53E ½ , for which the receipt of monies collected from users of the electric vehicle charging stations shall be credited to the fund and funds may be expended by the Town Accountant for the purpose of paying for costs associated with operating and maintaining the electrical vehicle charging stations, provided that no more...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-dissolve-opioid-settlement-stabilization-fund.md">Article 10: DISSOLVE OPIOID SETTLEMENT STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, in accordance with the provisions of Chapter 77 of the Acts of 2023, to rescind the vote taken under Article 9 of the November 6, 2023 Special Town Meeting creating an Opioid Settlement Stabilization Fund and revoke the dedication of 100% of the opioid litigation settlement funds received by the Town to such fund pursuant to Massachusetts General Law Chapter 40 Section 5B and Section 197 of said Chapter 77, with such funds to henceforth be placed in a Opioid...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-opioid-settlement-special-revenue-fund.md">Article 11: OPIOID SETTLEMENT SPECIAL REVENUE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the entire balance of $98,912.90 and all additional receipts and subsequent accrued interest from the “Opioid Settlement Stabilization Fund,” to the “Opioid Settlement Special Revenue Fund,” or take any action relative thereto. BY SELECT BOARD Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-water-reserve-account.md">Article 12: WATER RESERVE ACCOUNT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $10,000 from Water Retained Earnings for the purpose of establishing a Water Reserve Fund for unforeseen expenses of the Department in FY2026, or take any action relative thereto. BY BOARD OF WATER AND SEWER COMMISSIONERS Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-sewer-reserve-account.md">Article 13: SEWER RESERVE ACCOUNT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $10,000 from Sewer Retained Earnings for the purpose of establishing a Sewer Betterment Reserves for unforeseen expenses of the Department in FY2026, or take any action relative thereto. BY BOARD OF WATER AND SEWER COMMISSIONERS Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-cyclical-annual-property-revaluation-and-town-mapping.md">Article 14: CYCLICAL ANNUAL PROPERTY REVALUATION AND TOWN MAPPING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $42,000 from the Town’s Tax Levy for the purpose of funding the Department of Revenue mandated cyclical revaluation of property in Mattapoisett and mapping updates, including all incidental and related expenses, or take any action relative thereto. BY BOARD OF ASSESSORS Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-cyclical-annual-opeb-actuarial-report.md">Article 15: CYCLICAL ANNUAL OPEB ACTUARIAL REPORT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $4,500 from the Town’s Tax Levy for the purpose of funding the mandated actuarial analysis of the Town’s OPEB liability, including all incidental and related expenses, or take any action relative thereto. BY SELECT BOARD Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-personnel-schedules.md">Article 16: PERSONNEL SCHEDULES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town of Mattapoisett Personnel Compensation Schedules, by adding the Personnel Schedules all as shown in Attachment “B”, or take any action relative thereto. BY SELECT BOARD Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-reserve-allocation-collective-bargaining-agreements.md">Article 17: RESERVE ALLOCATION COLLECTIVE BARGAINING AGREEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $60,000 from the Town&#x27;s Tax Levy or other available funds, to fund and implement the cost items of the first year of separate collective bargaining agreements between the Town and all employee unions, with each agreement covering the period of July 1, 2025, through June 30, 2028, and, further, to authorize the Town Accountant to allocate such funds accordingly, or take any action relative thereto. BY SELECT BOARD Select Board Recommends...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-acceptance-of-report-of-capital-planning-committee.md">Article 18: ACCEPTANCE OF REPORT OF CAPITAL PLANNING COMMITTEE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept a report of the Capital Planning Committee outlining the needs of the various town departments as to both short and long-term capital equipment, improvements, and project needs all as shown in Attachment “C”, or take any action relative thereto. BY CAPITAL PLANNING COMMITTEE Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-capital-plan-funding.md">Article 19: CAPITAL PLAN FUNDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the total sum of $1,145,344, with $975,344 from Surplus Revenue/Free Cash, $90,000 from Water Retained Earnings, and $80,000 from Sewer Betterment Reserves for the purpose of replacing and/or purchasing and /or lease purchasing for terms up to or more than three years, as appropriate, the following items including equipping of vehicles and equipment and as applicable, professional engineering, architectural services, design, site preparation and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-authorize-lease-purchase-of-a-medium-duty-truck.md">Article 20: AUTHORIZE LEASE PURCHASE OF A MEDIUM DUTY TRUCK</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will authorize, pursuant to G.L c.44, §21C, upon the recommendation of the Select Board, a lease purchase financing agreement for the acquisition of a medium duty truck (Ford F-550) for the Highway Department, for a term of up to the useful life of said equipment, as determined by the Select Board, who shall be authorized to enter into such agreement on behalf of the Town, or take any action relative thereto. BY SELECT BOARD Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-various-project-funding.md">Article 21: VARIOUS PROJECT FUNDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $150,000 from Available Free Cash for the purpose of funding the following purposes and projects as listed below; or take any other action relative thereto. FY2026 Budget Line-Item Amount Math Curriculum $ 70,000 The school department requests up to $70,000 to purchase a three-year license for a high quality, standards-aligned math curriculum for the students at Center School and Old Hammondtown School. Grant Matching Funds $ 30,000 Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-renovation-of-highway-building.md">Article 22: RENOVATION OF HIGHWAY BUILDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, or borrow, the sum of $4,000,000 to pay the costs of the design, planning, engineering, bidding, construction, equipping and furnishing the renovation of the Mattapoisett Highway Building located on Mattapoisett’s Assessor’s Map 17, Lot 100, including the payment of any and all costs incidental and related thereto; and, to authorize the Treasurer, with approval of the Select Board, to borrow a sum of money...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-reconstruction-of-oakland-street.md">Article 23: RECONSTRUCTION OF OAKLAND STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds or borrow the sum of $1,300,000 to pay the costs of the design, planning, engineering, bidding, construction, reconstruction, rehabilitation, and installation associated with the Oakland Street project, including all incidental and related expenses; and that the appropriation and debt authorized hereunder shall be contingent upon passage of a so-called Proposition 2 ½ debt exclusion question pursuant to G.L....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-allocation-of-revenues-community-preservation-act.md">Article 24: ALLOCATION OF REVENUES COMMUNITY PRESERVATION ACT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear and act on the report of the Community Preservation Committee on the FY2026 Community Preservation Budget, and to appropriate or reserve from the Community Preservation Fund, FY2026 estimated annual revenues to meet the administrative expenses and all other necessary and proper expenses of the Committee for FY2026 and reserve for future appropriation from said annual revenues a sum of money for open space, historic preservation and community housing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-cpa-funding-museum-carriage-house-access.md">Article 25: CPA FUNDING – MUSEUM CARRIAGE HOUSE ACCESS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the CPA Historic Preservation Fund, or other available Community Preservation Fund revenues, the sum of $45,000 for the preservation, rehabilitation and restoration of the historic Church Street building including construction of a universal access entrance on Baptist St. and improve ADA entrance accessibility, or take any action relative thereto. BY COMMUNITY PRESERVATION COMMITTEE Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-cpa-funding-hammond-cemetery-restoration.md">Article 26: CPA FUNDING – HAMMOND CEMETERY RESTORATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the CPA Historic Preservation Fund, or other available Community Preservation Fund revenues, the sum of $10,000 for the purpose of performing restoration for up to thirty-five antique and historic gravestones located at Hammond Cemetery, or take any action relative thereto. BY COMMUNITY PRESERVATION COMMITTEE Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-cpa-funding-historical-commission.md">Article 27: CPA FUNDING – HISTORICAL COMMISSION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the CPA Historic Preservation Fund, or other available Community Preservation Fund revenues, the sum of $30,000 for the purpose of entering into a services contract with a preservation consultant to complete the survey plan that is Phase III of the Mattapoisett Historic Resource Inventory Project, including all incidental and related expenses, or take any action relative thereto. BY COMMUNITY PRESERVATION COMMITTEE Select Board Recommends...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-cpa-funding-florence-eastman-american-legion-post-280.md">Article 28: CPA FUNDING – FLORENCE EASTMAN AMERICAN LEGION POST 280</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the CPA Historic Preservation Fund, or other available Community Preservation Fund revenues, the sum of $10,544 for the purpose of funding the rehabilitation of the Depot Street Legion Hall by providing building insulation by MassSave and a ramp handrail system, or take any action relative thereto. BY COMMUNITY PRESERVATION COMMITTEE Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-cpa-funding-old-hammondtown-school-community-garden.md">Article 29: CPA FUNDING - OLD HAMMONDTOWN SCHOOL COMMUNITY GARDEN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the CPA Historic Preservation Fund, or other available Community Preservation Fund revenues, the sum of $17,500 for the purpose of establishing a school-based community garden at Old Hammondtown School as an outdoor classroom, or take any action relative thereto. BY COMMUNITY PRESERVATION COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-cpa-funding-transfer-affordable-housing.md">Article 30: CPA FUNDING TRANSFER – AFFORDABLE HOUSING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town, upon the recommendation of the Community Preservation Committee, will vote to appropriate and transfer the sum of $250,000 from the CPA Undesignated Fund to the CPA Community Housing Fund to be available for future appropriation for the acquisition, creation, preservation and support of community housing in the Town of Mattapoisett, or take any action relative thereto. BY COMMUNITY PRESERVATION COMMITTEE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-acceptance-of-statutes-relating-to-veterans.md">Article 31: ACCEPTANCE OF STATUTES RELATING TO VETERANS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept M.G.L. Chapter 60 Section 3F so the Town may designate a place on its motor vehicle excise bills whereby the taxpayers of the Town may voluntarily check off, donate and pledge an amount of money which shall increase the amount already due to establish and fund a municipal veterans’ assistance fund (Pre- existing Veterans Discretionary Fund), or take any other action relative thereto. BY VETERANS’ OFFICE Select Board Recommends Finance Committee Recommends</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-amendment-to-by-laws-for-parking-of-trailers-on-public.md">Article 32: AMENDMENT TO BY-LAWS FOR PARKING OF TRAILERS ON PUBLIC</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WAYS 10.6 PARKING AND TOWING OF VEHICLES AND TRAILERS To see if the Town will vote to amend Article 10, by adding a new Section 10.6.6, as set forth below, or take any other action relative thereto. 10.6.6 Unattached Trailers. No automobile trailer, boat trailer, utility trailer, trailer coach, any portable structure or vehicle so constructed and designed as to be attached to a motor vehicle and any portable structure or nonmotorized vehicle so constructed and designed as to permit occupancy...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-permanent-easement-pearl-street.md">Article 33: PERMANENT EASEMENT PEARL STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire, by purchase, gift, eminent domain pursuant to General Laws Chapters 79 and 82, or otherwise, and upon such terms and conditions as the Select Board deem appropriate, such interests in land as are necessary, which may include public way, slope, drainage, public utility, and temporary construction easements, to carry out the reconstruction of Pearl Street, the location of such interests being more or less depicted on that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-increase-the-mattapoisett-select-board-from-three-3-to.md">Article 34: INCREASE THE MATTAPOISETT SELECT BOARD FROM THREE (3) TO</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FIVE (5) MEMBERS To see if the Town will vote to authorize the Select Board to petition the General Court for a special act in the form set forth below, increasing the membership of the Select Board from three (3) members to five (5) members; provided, however, that the General Court may make clerical or editorial changes of form only to the bill, unless the Select Board approve amendments to the bill before enactment by the General Court; and, provided further that the Select Board is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-0d600fc049">
+  <h3>Annual Town Meeting Warrant (May 2025)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-0d600fc049.pdf">local</a> | <a href="working/extracted-text/warrant-0d600fc049.txt">text</a> | <a href="https://www.mattapoisett.gov/DocumentCenter/View/1723">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

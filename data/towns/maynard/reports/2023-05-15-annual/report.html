@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2023-05-15 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2023-05-15 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Maynard, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.townofmaynard-ma.gov/576/May-15-2023">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 38-article warrant at 2023-05-15 Annual, with business spanning budgets and town finances. Fiscal matters are a central part of the warrant, including Article 1, TOWN REPORT ACCEPTANCE, Article 2, OBSOLETE EQUIPMENT, MATERIAL, and Article 3, AUTHORIZE REVOLVING FUNDS CHAPTER 44, SECTION 53E1/2.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>38</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-town-report-acceptance.md">1</a></td><td>TOWN REPORT ACCEPTANCE</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-obsolete-equipment-material.md">2</a></td><td>OBSOLETE EQUIPMENT, MATERIAL</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-authorize-revolving-funds-chapter-44-section-53e1-2.md">3</a></td><td>AUTHORIZE REVOLVING FUNDS CHAPTER 44, SECTION 53E1/2</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-certified-free-cash-appropriation-for-fiscal-year.md">4</a></td><td>CERTIFIED FREE CASH APPROPRIATION FOR FISCAL YEAR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fiscal-year-2024-salary-administration-plan.md">5</a></td><td>FISCAL YEAR 2024 SALARY ADMINISTRATION PLAN</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-town-general-fund-budget-fiscal-year-2024.md">6</a></td><td>TOWN GENERAL FUND BUDGET FISCAL YEAR 2024</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-maynard-public-education-budget-fiscal-year-2024.md">7</a></td><td>MAYNARD PUBLIC EDUCATION BUDGET FISCAL YEAR 2024</td><td>School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-transfer-ambulance-receipts-reserved-for-lease.md">8</a></td><td>TRANSFER AMBULANCE RECEIPTS RESERVED FOR LEASE</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-amend-town-charter-article-1-incorporation.md">9</a></td><td>AMEND TOWN CHARTER ARTICLE 1: INCORPORATION;</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-amend-town-charter-article-2-legislative.md">10</a></td><td>AMEND TOWN CHARTER ARTICLE 2: LEGISLATIVE</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-amend-town-charter-article-3-elected-officials.md">11</a></td><td>AMEND TOWN CHARTER ARTICLE 3: ELECTED OFFICIALS</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-amend-town-charter-article-4-town.md">12</a></td><td>AMEND TOWN CHARTER ARTICLE 4: TOWN</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-amend-town-charter-article-5-administrative.md">13</a></td><td>AMEND TOWN CHARTER ARTICLE 5: ADMINISTRATIVE</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-amend-town-charter-article-6-finance-and-fiscal.md">14</a></td><td>AMEND TOWN CHARTER ARTICLE 6: FINANCE AND FISCAL</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-amend-town-charter-article-7-general.md">15</a></td><td>AMEND TOWN CHARTER ARTICLE 7: GENERAL</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-amend-town-charter-introduction.md">16</a></td><td>AMEND TOWN CHARTER INTRODUCTION</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-amend-town-charter-omnibus-changes.md">17</a></td><td>AMEND TOWN CHARTER OMNIBUS CHANGES</td><td>Charter Review Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-water-enterprise-fund-budget-2024-fiscal-year.md">18</a></td><td>WATER ENTERPRISE FUND BUDGET 2024 FISCAL YEAR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-wastewater-treatment-facility-operations.md">19</a></td><td>WASTEWATER TREATMENT FACILITY OPERATIONS</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-sewer-enterprise-fund-budget-fiscal-year-2024.md">20</a></td><td>SEWER ENTERPRISE FUND BUDGET FISCAL YEAR 2024</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-water-retained-earnings-transfer-for-water.md">21</a></td><td>WATER RETAINED EARNINGS TRANSFER FOR WATER</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-sewer-retained-earnings-transfer-for-sewer.md">22</a></td><td>SEWER RETAINED EARNINGS TRANSFER FOR SEWER</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-water-enterprise-retained-earnings-transfer-for.md">23</a></td><td>WATER ENTERPRISE RETAINED EARNINGS TRANSFER FOR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-sewer-enterprise-retained-earnings-transfer-for.md">24</a></td><td>SEWER ENTERPRISE RETAINED EARNINGS TRANSFER FOR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-sewer-enterprise-retained-earnings-transfer-for.md">25</a></td><td>SEWER ENTERPRISE RETAINED EARNINGS TRANSFER FOR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-cemetery-perpetual-care-trust-fund-transfer.md">26</a></td><td>CEMETERY PERPETUAL CARE TRUST FUND TRANSFER</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-disposition-of-1-summer-street.md">27</a></td><td>DISPOSITION OF 1 SUMMER STREET</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-special-stabilization-account-purpose-definition.md">28</a></td><td>SPECIAL STABILIZATION ACCOUNT PURPOSE DEFINITION</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-maynard-golf-course-receipts-transfer-fiscal.md">29</a></td><td>MAYNARD GOLF COURSE RECEIPTS TRANSFER FISCAL</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-community-preservation-fund-budget-fiscal-year.md">30</a></td><td>COMMUNITY PRESERVATION FUND BUDGET FISCAL YEAR</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-community-preservation-fund-reserve-fund.md">31</a></td><td>COMMUNITY PRESERVATION FUND RESERVE FUND</td><td>Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-prior-year-bills-fiscal-year-2023.md">32</a></td><td>PRIOR YEAR BILLS FISCAL YEAR 2023</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-citizens-petition-recommend-new-elementary.md">33</a></td><td>CITIZENS&#x27; PETITION: RECOMMEND NEW ELEMENTARY</td><td>Citizens’ Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-citizens-petition-adopt-new-municipal-opt-in.md">34</a></td><td>CITIZENS&#x27; PETITION: ADOPT NEW MUNICIPAL OPT-IN</td><td>Citizens’ Petition</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-amend-zoning-by-law-section-9-4-5-mixed-use-and.md">35</a></td><td>AMEND ZONING BY-LAW SECTION 9.4.5, MIXED USE AND</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-amend-zoning-by-law-section-3-1-2-7-2-and-11-0-body.md">36</a></td><td>AMEND ZONING BY-LAW SECTION 3.1.2, 7.2, AND 11.0: BODY</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-amend-zoning-by-law-section-3-1-2-3-2-6-1-5-and-8-3.md">37</a></td><td>AMEND ZONING BY-LAW SECTION 3.1.2, 3.2, 6.1.5, AND 8.3:</td><td>PLANNING BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-amend-zoning-by-law-section-3-1-2-and-11-business.md">38</a></td><td>AMEND ZONING BY-LAW SECTION 3.1.2 AND 11: BUSINESS</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-town-report-acceptance.md">Article 1: TOWN REPORT ACCEPTANCE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear and act upon the reports of Town Officers and Committees. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: None FINCOM RECOMMENDATION: Recommends Comments: (Sponsor) This is an annual procedural article to accept reports from various Town committees. The town’s Annual Report is the specific report propose for acceptance. Comments: (Finance Committee) This is an annual procedural article to accept reports from various Town Committees. …………………………………………………………………….</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-obsolete-equipment-material.md">Article 2: OBSOLETE EQUIPMENT, MATERIAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to authorize the Select Board to dispose of surplus and or obsolete equipment or materials, as authorized by M.G.L. Chapter 30B To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: None FINCOM RECOMMENDATION: Recommends Comments: (Sponsor): Annual article to allow sale/disposal of surplus equipment, if any, in accordance with state law. Comments: (Finance Committee) This is an annual procedural article to allow the Select Board to sell or dispose of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-authorize-revolving-funds-chapter-44-section-53e1-2.md">Article 3: AUTHORIZE REVOLVING FUNDS CHAPTER 44, SECTION 53E1/2</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to authorize the total expenditures for the following revolving funds pursuant to MGL Chapter 44, Section 53E ½ for the fiscal year beginning July 1, 2023, (FY24) to be expended in accordance with the bylaws heretofore approved. Revolving Fund Spending Limit Conservation Commission - Wetlands Bylaw Consultant Fees $25,000.00 Planning Board - Site Plan Review $25,000.00 Disposal - Drop Off Center $15,000.00 Page |8 Board of Health - Licensing Fees $25,000.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-certified-free-cash-appropriation-for-fiscal-year.md">Article 4: CERTIFIED FREE CASH APPROPRIATION FOR FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to appropriate from available free cash the following amounts for designated purposes: Snow &amp; Ice Deficit $ 327,000.00 Capital Stabilization Fund $50,000.00 General Stabilization Fund $ 100,000.00 Other Post Employment Benefits Fund $25,000.00 Personnel Contracts $65,000.00 Personal Property Software $25,000.00 Alumni Bleachers Planning / Design $50,000.00 Public Safety Active Shooter Training $20,000.00 Election Poll Pads $12,000.00 Prior Year Bills $10,375.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fiscal-year-2024-salary-administration-plan.md">Article 5: FISCAL YEAR 2024 SALARY ADMINISTRATION PLAN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town, under the authority of G. L. c.41 sec. 108A, will vote to amend the Maynard Salary Administration Plan Salary Table: Appendix B: Salary Table Minimum Maximum Full-Time Employees $20.00 $45.00 Part-Time Employees (no less than MA minimum wage) $15.00 $40.00 Part-Time Specialized (i.e., certified/licensed) $20.00 $50.00 Veterans’ Agent Annually $10,489.31 Inspector of Animals Annual Stipend $105.00 Registrar of Voters Annual Stipend $105.00 Clerk, Registrar of Voters Annual...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-town-general-fund-budget-fiscal-year-2024.md">Article 6: TOWN GENERAL FUND BUDGET FISCAL YEAR 2024</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds or otherwise provide to meet the salaries and wages of Town Officers and employees, expense, and outlays of the Town Departments, and other sundry and miscellaneous, but regular, expenditures necessary for the Town for Fiscal Year 2024 (July 1, 2023 – June 30, 2024) and further, to accept and expend Federal and State Funds to offset certain salaries or expenses or outlays. General Government $ 3,613,181...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-maynard-public-education-budget-fiscal-year-2024.md">Article 7: MAYNARD PUBLIC EDUCATION BUDGET FISCAL YEAR 2024</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from General Stabilization or other available funds in the treasury, the combined sum of $22,744,577 for the level service operating expenses of the Maynard School Department for the Fiscal Year 2024. To do or act thereon. SPONSORED BY: School Committee APPROPRIATION: $22,744,577 P a g e | 12 FINCOM RECOMMENDATION: At Town Meeting Comments (Sponsor): The School Committee may provide an updated FY24 operating budget...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-transfer-ambulance-receipts-reserved-for-lease.md">Article 8: TRANSFER AMBULANCE RECEIPTS RESERVED FOR LEASE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> APPROPRIATION To see if the town will vote to transfer the sum of $194,555.26 from Fund 3017 Ambulance Receipts Reserved for Appropriation to pay for both the third year of the five-year lease appropriated at the June 2020 Town Meeting for the purchase of an ambulance, and the second year of the seven-year lease appropriated at the May 2022 Town Meeting for the purchase of a E-One Typhoon Pumper with Emax pump. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $194,555.26...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-amend-town-charter-article-1-incorporation.md">Article 9: AMEND TOWN CHARTER ARTICLE 1: INCORPORATION;</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SHORT TITLE; POWERS To see if the Town will adopt the changes to Article 1, “Incorporation; Short Title; Powers”, of the Town of Maynard Charter which said changes incorporates the phrase “of the Commonwealth”, to clarify the source of the law establishing the incorporation of the town of Maynard, as set forth in the Draft Charter dated November 10, 2022, recommended by the Charter Review Committee dated November 9, 2022, and which is on file with the Town Clerk, To do or act thereon....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-town-charter-article-2-legislative.md">Article 10: AMEND TOWN CHARTER ARTICLE 2: LEGISLATIVE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BRANCH To see if the Town will adopt the changes to Article 2, “Legislative Branch”, of the Town of Maynard Charter which rearranged the order of the sections and subsections of Article 2, and further delineates the power and duties of the Finance Committee. The requirement for a Finance Committee member to resign prior to running for elected office or requesting appointment to another town position has been removed. The requirement for giving notice of a town initiated Special Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-town-charter-article-3-elected-officials.md">Article 11: AMEND TOWN CHARTER ARTICLE 3: ELECTED OFFICIALS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will adopt the changes to Article 3, “Elected Officials”, of the Town of Maynard Charter which adds an exception to the start of an elected term of office of filling vacancies of elected officials to begin as soon as the election results are known and the individual has been sworn in, this being applicable to positions on multiple member boards and the regional vocational school representative. A new section “Notice of Resignation of Office” details the process of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-amend-town-charter-article-4-town.md">Article 12: AMEND TOWN CHARTER ARTICLE 4: TOWN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ADMINISTRATOR To see if the Town will adopt the changes to Article 4, “Town Administrator”, of the Town of Maynard Charter which includes the addition of “town by-laws” to the subjected provisions governing Town Administrator appointments and listing those proposed appointments on the official town website, rather than the town bulletin board; adding a requirement for financial reporting by town by-law. The length of term for a renewal of a temporary appointment of an acting Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-amend-town-charter-article-5-administrative.md">Article 13: AMEND TOWN CHARTER ARTICLE 5: ADMINISTRATIVE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ORGANIZATION To see if the Town will adopt changes to Article 5, “Administrative Organization” of the Town of Maynard Charter which inserts the section “Removals and Suspensions” from Article 7 of the Charter and clarifies who is responsible for the removal or suspension of an appointed individual based on the appointing authority and further clarifies that a suspension of an individual is to protect the interests of the town against negligence or willful harm. The number of members for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-amend-town-charter-article-6-finance-and-fiscal.md">Article 14: AMEND TOWN CHARTER ARTICLE 6: FINANCE AND FISCAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PROCEDURES To see if the Town will adopt changes to Article 6, “Finance and Fiscal Procedures”, of the Town of Maynard Charter, which clarifies that the Town Administrator shall develop an overall long term financial projection of the town, and the relocation of an ending sentence of one section to the beginning of the following section as set forth in the Draft Charter dated November 10, 2022, recommended by the Charter Review Committee dated November 9, 2022, and which is on file with the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-amend-town-charter-article-7-general.md">Article 15: AMEND TOWN CHARTER ARTICLE 7: GENERAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> PROVISIONS AND DEFINITIONS To see if the Town will adopt changes to Article 7, “General Provisions”, of the Town of Maynard Charter, which changes the title to “General Provisions and Definitions”, and reintroduces the previously eliminated section, “Continuation of Existing Laws”. Additional changes will simplify preexisting wording for gender neutrality within the Charter, update relevant definitions, and revise section “Rules and Regulations” to streamline the implementation process when...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-amend-town-charter-introduction.md">Article 16: AMEND TOWN CHARTER INTRODUCTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will adopt the new “Introduction” to the Town of Maynard Charter which said “Introduction” provides an overview of the purposes of the Charter and the reason for having it for the town, the authority from which the Charter is derived and addresses the Town By-laws, Community Development Principles, and the Maynard Master Plan which are used as a guide in how the Town operates, as set forth in the Draft Charter dated November 10, 2022, recommended by the Charter Review...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-amend-town-charter-omnibus-changes.md">Article 17: AMEND TOWN CHARTER OMNIBUS CHANGES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Charter Review Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will adopt the typographical error corrections and grammatical corrections throughout the Town of Maynard Charter, and style changes in referring to the “official town website” and use of the phrase, “by town by-law”, and to keep the text of the Charter gender neutral, as set forth in the Draft Charter dated November 10, 2022, recommended by the Charter Review Committee dated November 9, 2022, and which is on file with the Town Clerk, P a g e | 22 To do or act thereon....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-water-enterprise-fund-budget-2024-fiscal-year.md">Article 18: WATER ENTERPRISE FUND BUDGET 2024 FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to recommend that the following sums be appropriated to operate the Water Enterprise Fund, in accordance with provisions of M.G.L. c. 44 §53F ½ such sums of money as may be necessary, together with revenue from Water Enterprise Fund operations, to defray the expenses for FY2024 (July 1, 2023 – June 30, 2024). TOTAL REVENUES $ 2,691,023.00 EXPENSES - DIRECT Water - Salaries $ 399,700.00 Water – Expense $ 911,950.00 Water - Capital $ 236,450.00 Water – Long Term...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-wastewater-treatment-facility-operations.md">Article 19: WASTEWATER TREATMENT FACILITY OPERATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MANAGEMENT CONTRACT AUTHORIZATION To see if the Town will vote to authorize the Select Board, pursuant to M. G. L. c. 30B section 12(b) to negotiate and enter into a contract with the most appropriate vendor in respect to operations &amp; management of the Maynard Municipal Wastewater Treatment Facility, through an equitable and fair process, for three (3) or more years but not greater than seven (7) years, To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: None FINCOM...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-sewer-enterprise-fund-budget-fiscal-year-2024.md">Article 20: SEWER ENTERPRISE FUND BUDGET FISCAL YEAR 2024</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to recommend that the following sums be appropriated to operate the Sewer Enterprise Fund, in accordance with the provisions of M.G.L. c. 44 § 53F ½. Such sums of money as may be necessary, together with revenue from the Sewer Enterprise Fund operations, to defray the expenses for Fiscal Year 2024 (July 1, 2023 – June 30, 2024). TOTAL REVENUES $ 3,668,179.00 EXPENSES - DIRECT Sewer - Salaries $ 374,900.00 Sewer – Expense $ 371,450.00 Sewer - Capital $ 375,229.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-water-retained-earnings-transfer-for-water.md">Article 21: WATER RETAINED EARNINGS TRANSFER FOR WATER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ENTERPRISE RESERVE FISCAL YEAR 2024 P a g e | 25 To see if the town will vote to transfer from “Water Retained Earnings” the sum $500,000.00 for the purpose of establishing a reserve fund within the Fiscal Year 2024 (FY24) Water Enterprise operating budget to provide for unanticipated expenditures. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $500,000.00 FINCOM RECOMMENDATION: Recommends Comments: (Sponsor) The transfer of Water Retained Earnings for the purpose of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-sewer-retained-earnings-transfer-for-sewer.md">Article 22: SEWER RETAINED EARNINGS TRANSFER FOR SEWER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ENTERPRISE RESERVE FISCAL YEAR 2024 To see if the town will vote to transfer from “Sewer Retained Earnings” the sum $200,000.00 for the purpose of establishing a reserve fund within the Fiscal Year 2024 (FY24) Sewer Enterprise operating budget to provide for unanticipated expenditures. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $200,000.00 FINCOM RECOMMENDATION: Recommends Comments (Sponsor): The transfer of Sewer Retained Earnings for the purpose of establishing a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-water-enterprise-retained-earnings-transfer-for.md">Article 23: WATER ENTERPRISE RETAINED EARNINGS TRANSFER FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CAPITAL IMPROVEMENTS To see if the town will vote to transfer from “Water Retained Earnings” the sum of $90,000.00 to be used for the purpose of funding capital equipment procurement for the Town of Maynard’s Department of Public Works’ water division. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $90,000.00 FINCOM RECOMMENDATION: Recommends Comments (Sponsor): The transfer of Water Retained Earnings is for the purpose of supporting the capital equipment procurement of one...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-sewer-enterprise-retained-earnings-transfer-for.md">Article 24: SEWER ENTERPRISE RETAINED EARNINGS TRANSFER FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUMMER HILL ROAD SEWER CAPITAL IMPROVEMENTS P a g e | 27 To see if the town will vote to transfer from “Sewer Retained Earnings” the sum of $120,000.00 to be used for the purpose of funding capital equipment improvements on the sewer collection system located on Summer Hill Road. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $120,000.00 FINCOM RECOMMENDATION: Recommends Comments (Sponsor): The transfer of Sewer Retained Earnings is for the purpose of supporting sewer...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-sewer-enterprise-retained-earnings-transfer-for.md">Article 25: SEWER ENTERPRISE RETAINED EARNINGS TRANSFER FOR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WASTEWATER TREATMENT FACILITY CAPITAL IMPROVEMENTS To see if the town will vote to transfer from “Sewer Retained Earnings” the sum of $100,000.00 to be used for the purpose of funding Capital Equipment Improvements at the Town of Maynard’s Wastewater Treatment Facility. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $100,000.00 FINCOM RECOMMENDATION: Recommends Comments: (Sponsor) The transfer of Sewer Retained Earnings for the purpose of supporting capital equipment...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-cemetery-perpetual-care-trust-fund-transfer.md">Article 26: CEMETERY PERPETUAL CARE TRUST FUND TRANSFER</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to transfer from “Cemetery Perpetual Care Trust” the sum of $50,000.00 for the purpose of maintenance and operations at the Town of Maynard’s municipal cemetery. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $50,000.00 FINCOM RECOMMENDATION: Recommends Comments: (Sponsor) The transfer of Cemetery Perpetual Care trust funds for the purpose of supporting annual maintenance and operational requirements in support of yearly operating budget for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-disposition-of-1-summer-street.md">Article 27: DISPOSITION OF 1 SUMMER STREET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to change the use of the property at 1 Summer Street (former fire station) from general municipal use to a property for sale and to authorize the Select Board to sell the property on the terms and conditions it deems appropriate and are in the best interest of the Town and to enter into any and all agreements to effectuate same. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: None FINCOM RECOMMENDATION: Recommends Comments (Sponsor): The former...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-special-stabilization-account-purpose-definition.md">Article 28: SPECIAL STABILIZATION ACCOUNT PURPOSE DEFINITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to amend the vote taken to accept M.G.L. c. 40 sec. 5B establishing a special revenue stabilization account by including that the purpose of said account established under Article 12 of the October 16, 2021 Special Town meeting is as follows: The purpose of this fund shall be Community Improvements, including but not limited to, infrastructure improvements, beautification efforts, and cultural district programming. To do or act thereon. SPONSORED BY: Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-maynard-golf-course-receipts-transfer-fiscal.md">Article 29: MAYNARD GOLF COURSE RECEIPTS TRANSFER FISCAL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> YEAR 2023 To see if the town will vote to transfer the sum of $56,000.00 from the Maynard Golf Course Receipts Reserved for Appropriation to pay for capital improvement to the golf course. To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $56,000.00 FINCOM RECOMMENDATION: Recommends Comments: (Sponsor) The transfer of revenue receipts provided to the Town of Maynard per contractual agreement with Sterling Golf Management Inc. will be utilized to complete capital P a g e | 30...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-community-preservation-fund-budget-fiscal-year.md">Article 30: COMMUNITY PRESERVATION FUND BUDGET FISCAL YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate or reserve from FY2024 Community Preservation Fund revenues in the amounts recommended by the Community Preservation Committee (CPC), with each item to be considered a separate appropriation: Appropriations: Administrative &amp; Operating Expenses $10,000.00 Long-Term Debt - Principal $115,000.00 Long-Term Debt - Interest $9,700.00 Reserves: Historic Preservation Reserve $45,000.00 Open Space Reserve $45,000.00 Community Housing Reserve $45,000.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-community-preservation-fund-reserve-fund.md">Article 31: COMMUNITY PRESERVATION FUND RESERVE FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> APPROPRIATIONS FISCAL YEAR 2024 To see if the Town will vote to appropriate from Community Preservation Funds the amounts recommended by the Community Preservation Committee (CPC) for community preservation projects, as presented to the CPC, with each item to be considered a separate appropriation, in accordance with the requirements of Massachusetts General Laws Chapter 44B. At the discretion of the CPC, the deadline to return unexpended funds to their funding source may be granted an...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-prior-year-bills-fiscal-year-2023.md">Article 32: PRIOR YEAR BILLS FISCAL YEAR 2023</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from certified free cash as of January 12th 2023, the sum of $10,367.52 to pay a bill of a prior year and to be appropriated as follows: Cabot Risk Strategies $ 2,874.22 P a g e | 33 Eversource $ 7,213.34 Drivetech $ 279.96 To do or act thereon. SPONSORED BY: Select Board APPROPRIATION: $ 10,367.52 FINCOM RECOMMENDATION: Recommends Comments (Sponsor):Reportedly due to company computer systems conversion error, the town’s liability insurance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-citizens-petition-recommend-new-elementary.md">Article 33: CITIZENS&#x27; PETITION: RECOMMEND NEW ELEMENTARY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizens’ Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SCHOOL OPERATE WITHOUT FOSSIL FUELS To see if the Town will vote to recommend to the Select Board that the proposed new Green Meadow Elementary School be designed and built to operate without fossil fuel for heating and cooking. To do or act thereon. SPONSORED BY: Citizens’ Petition APPROPRIATION: None FINCOM RECOMMENDATION: Recommends Comments: (Sponsor) As part of the measures to address climate change, both the state and federal governments are committed to electrifying the buildings and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-citizens-petition-adopt-new-municipal-opt-in.md">Article 34: CITIZENS&#x27; PETITION: ADOPT NEW MUNICIPAL OPT-IN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Citizens’ Petition</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SPECIALIZED STRETCH CODE OF 2022 To see if the Town will vote to Amend the Town By-laws by adopting the Department of Energy Resources (DOER) Municipal Opt-in Specialized Stretch Code of 2022 as the building code applicable for new construction of residential, commercial, and mixed-use structures, with an effective date of July 1, 2024 by deleting the current Chapter 25 Stretch Energy Code and replacing it with the following Chapter 25 Stretch and Specialized Energy Codes. “CHAPTER 25...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-amend-zoning-by-law-section-9-4-5-mixed-use-and.md">Article 35: AMEND ZONING BY-LAW SECTION 9.4.5, MIXED USE AND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> MULTIFAMILY REDUCED AREA REQUIREMENT; DEVELOPMENT AGREEMENT To see if the town will vote to Amend Section 9.4.5, USE REGULATIONS, TABLE A, “4. BUSINESS USES”, of the Zoning By-Laws, by replacing it in its entirety so that it reads (the proposed additional text is underlined, deleted text is stricken.): 9.4.5 Mixed Use and Multifamily Reduced Area Requirement; Development Agreement. In order to provide maximum flexibility to prospective developers while ensuring sufficient safeguards for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-amend-zoning-by-law-section-3-1-2-7-2-and-11-0-body.md">Article 36: AMEND ZONING BY-LAW SECTION 3.1.2, 7.2, AND 11.0: BODY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ART ESTABLISHMENTS To see if the town will vote to 1. Amend Section 3.1.2, USE REGULATIONS, TABLE A, “4. BUSINESS USES”, to allow Body Art Establishments use “by right” in the Business, Central Business and Health Care Industrial Zoning Districts and by Special Permit of the Planning Board within the Industrial Zoning District (I) so that it reads (the proposed additional text is underlined, deleted text is stricken.): 4. Business Uses S-1 S-2 GR B CB HCI I GA OS Body Art Establishments N N...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-amend-zoning-by-law-section-3-1-2-3-2-6-1-5-and-8-3.md">Article 37: AMEND ZONING BY-LAW SECTION 3.1.2, 3.2, 6.1.5, AND 8.3:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>PLANNING BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> USE REGULATIONS, PARKING SPACE REQUIREMENTS, ACCESSORY HOME-BASED ACTIVITIES P a g e | 43 To see if the town will vote to amend the Town of Maynard Zoning By-laws as follows: A. Amend Section 3.1.2, USE REGULATIONS, TABLE A, “4. BUSINESS USES”, to incorporate the new categories of Type “A” or Type “B” Accessory Home-Based Business Activities (AHBBA). Additionally, several other changes are proposed to clarify the regulatory framework for AHBBAs. The amendment would amend Table A Section 6...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-amend-zoning-by-law-section-3-1-2-and-11-business.md">Article 38: AMEND ZONING BY-LAW SECTION 3.1.2 AND 11: BUSINESS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> USES FOR TRADE SHOP AND DEFINITIONS To see if the town will vote to 1. Amend Section 3.1.2, USE REGULATIONS, TABLE A, “4. BUSINESS USES”, of the Zoning By-Laws, to add a Trade Shop use “by right” in the Business, Central Business and Industrial Zoning District and by Special Permit of the Planning Board within the Health Care Industrial Zoning Districts. This will amend the Use Regulations Table, Section 4 Business Uses, as depicted below: (the proposed new text is underlined.): Principal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Minutes And Actions</h3><div class="source-list">
+<article class="source-card" id="source-minutes-or-actions-bf59d77448">
+  <h3>Annual Town Meeting Minutes</h3>
+  <p><span class="tag">Minutes And Actions</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2023-05-15-annual/sources/minutes-or-actions-bf59d77448.pdf">local</a> | <a href="../../meetings/2023-05-15-annual/working/extracted-text/minutes-or-actions-bf59d77448.txt">text</a> | <a href="https://www.townofmaynard-ma.gov/DocumentCenter/View/1923/Official-Minutes-of-ATM-05-15-2023">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-a75810dfd4">
+  <h3>Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2023-05-15-annual/sources/warrant-a75810dfd4.pdf">local</a> | <a href="../../meetings/2023-05-15-annual/working/extracted-text/warrant-a75810dfd4.txt">text</a> | <a href="https://www.townofmaynard-ma.gov/DocumentCenter/View/1803/Annual-Town-Meeting-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

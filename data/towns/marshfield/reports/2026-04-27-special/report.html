@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-04-27 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-04-27 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Marshfield, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.marshfield-ma.gov/government/boards_commissions/town_meeting/index.php">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 40-article warrant at 2026-04-27 Special, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Will the Town vote to establish the salaries and compensation of all elected Town, Article 3A, Will the Town vote to raise and appropriate, or transfer from available funds, such, and Article 3B, 1st Contingency Budget.</p>
+<p>The warrant also includes zoning and land use, led by Article 25, Will the Town vote in accordance with the provisions of Massachusetts General, Article 27, Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning, and Article 28, Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning. The warrant also includes community preservation and public facilities, led by Article 16, Will the Town vote to act upon the recommendation of the Community and Article 31, Will the Town vote to authorize the Select Board to acquire by purchase, gift,.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>40</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-will-the-town-vote-to-receive-reports-of-the-town-officers-and-committees-or-to.md">1</a></td><td>Will the Town vote to receive reports of the Town Officers and Committees, or to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-will-the-town-vote-to-establish-the-salaries-and-compensation-of-all-elected-town.md">2</a></td><td>Will the Town vote to establish the salaries and compensation of all elected Town</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3A-will-the-town-vote-to-raise-and-appropriate-or-transfer-from-available-funds-such.md">3A</a></td><td>Will the Town vote to raise and appropriate, or transfer from available funds, such</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3B-1st-contingency-budget.md">3B</a></td><td>1st Contingency Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-3C-2nd-contingency-budget.md">3C</a></td><td>2ND Contingency Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-will-the-town-vote-to-raise-and-appropriate-transfer-from-available-funds-including.md">4</a></td><td>Will the Town vote to raise and appropriate, transfer from available funds, including</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-article-5.md">5</a></td><td>Article 5</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-article-6.md">6</a></td><td>Article 6</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-article-7.md">7</a></td><td>Article 7</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code-division.md">8</a></td><td>Will the Town vote to amend the provisions of the Marshfield Town Code, Division</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code-division.md">9</a></td><td>Will the Town vote to amend the provisions of the Marshfield Town Code, Division</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code.md">10</a></td><td>Will the Town vote to amend the provisions of the Marshfield Town Code,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code.md">11</a></td><td>Will the Town vote to amend the provisions of the Marshfield Town Code,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code.md">12</a></td><td>Will the Town vote to amend the provisions of the Marshfield Town Code,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-will-the-town-to-set-the-fiscal-year-2027-total-expenditure-limitations-for-under.md">13</a></td><td>Will the Town to set the Fiscal Year 2027 total expenditure limitations for under</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-will-the-town-vote-to-raise-and-appropriate-and-or-borrow-in-anticipation-of.md">14</a></td><td>Will the Town vote to raise and appropriate, and/or borrow in anticipation of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-will-the-town-vote-to-appropriate-the-sum-of-475-000-00-to-support-peg-access.md">15</a></td><td>Will the Town vote to appropriate the sum of $475,000.00 to support PEG access</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-will-the-town-vote-to-act-upon-the-recommendation-of-the-community.md">16</a></td><td>Will the Town vote to act upon the recommendation of the Community</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-will-the-town-vote-to-act-upon-the-recommendation-of-the-community.md">17</a></td><td>Will the Town vote to act upon the recommendation of the Community</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the.md">18</a></td><td>Will the Town vote to ratify the collective bargaining agreement for the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the-marshfield.md">19</a></td><td>Will the Town vote to ratify the collective bargaining agreement for the Marshfield</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the-dpw.md">20</a></td><td>Will the Town vote to ratify the collective bargaining agreement for the DPW</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the-ventress.md">21</a></td><td>Will the Town vote to ratify the collective bargaining agreement for the Ventress</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-will-the-town-vote-to-authorize-the-select-board-to-petition-the-general-court-in.md">22</a></td><td>Will the Town vote to authorize the Select Board to petition the General Court, in</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">23</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 2: General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">24</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 2: General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-will-the-town-vote-in-accordance-with-the-provisions-of-massachusetts-general.md">25</a></td><td>Will the Town vote in accordance with the provisions of Massachusetts General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-will-the-town-vote-to-approve-the-amended-south-shore-regional-vocational.md">26</a></td><td>Will the Town vote to approve the amended South Shore Regional Vocational</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">27</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">28</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">29</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">30</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-will-the-town-vote-to-authorize-the-select-board-to-acquire-by-purchase-gift.md">31</a></td><td>Will the Town vote to authorize the Select Board to acquire by purchase, gift,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">32</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 2: General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">33</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 2: General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">34</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 2: General</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-will-the-town-vote-to-accept-the-provisions-of-g-l-c-40-5b-for-the-purpose-of.md">35</a></td><td>Will the Town vote to accept the provisions of G.L. c. 40, §5B for the purpose of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-will-the-town-vote-to-rescind-previously-authorized-but-unissued-debt-as.md">36</a></td><td>Will the Town vote to rescind previously authorized but unissued debt, as</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">37</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">38</a></td><td>Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-will-the-town-vote-to-receive-reports-of-the-town-officers-and-committees-or-to.md">Article 1: Will the Town vote to receive reports of the Town Officers and Committees, or to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> take any other action relative thereto. Select Board Recommendations: Select Board: Yes 3, No 0, Abs. 0 Advisory Board: Recommendation deferred until Town Meeting Explanation/Comment This article serves to accept the reports of Marshfield Town Officials and the various departments or divisions. Set Compensation for Elected Officials</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-will-the-town-vote-to-establish-the-salaries-and-compensation-of-all-elected-town.md">Article 2: Will the Town vote to establish the salaries and compensation of all elected Town</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Officers for Fiscal Year 2027, or to take any other action relative thereto. Positions Amount Description Select Board $3,417.00 Chair - $1,299.00 and 2 members $1,094.00 Assessors $3,687.00 Chair - $1,363.00 and 2 members $1,162.00 Public Works $2,180.00 Chair - $816.00 and 2 members $682.00 Planning Board $1,120.00 Chair - $320.00 and 4 members $200.00 Board of Health $1,490.00 Chair - $588.00 and 2 members $451.00 Town Clerk $83,000.00 Town Moderator $300.00 Total $95,194.00 Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3A">
+  <div class="article-title">
+    <h3><a href="articles/article-3A-will-the-town-vote-to-raise-and-appropriate-or-transfer-from-available-funds-such.md">Article 3A: Will the Town vote to raise and appropriate, or transfer from available funds, such</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> sums of money as it determines necessary for Town expenses and charges including without limitation of the foregoing, debt and interest, wages, salaries, reserve fund and expenses for operations of the Town’s departments and offices, all for the Fiscal Year 2027 (beginning July 1, 2026 and ending on June 30, 2027) inclusive, in accordance with the following schedule which is incorporated herein, or to take any other action relative thereto. Town of Marshfield Fiscal Year 2027 Budget...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3B">
+  <div class="article-title">
+    <h3><a href="articles/article-3B-1st-contingency-budget.md">Article 3B: 1st Contingency Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to raise and appropriate or transfer from available funds, the sum of $4,000,000.00 to supplement the Annual Town Budget adopted under Article 3A of this warrant for Town expenses and charges including without limitation of the foregoing, debt and interest, wages, salaries, reserve fund and expenses for operations of the Town’s departments and offices, provided, however, that the vote appropriating the additional sum shall be expressly contingent upon approval by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3C">
+  <div class="article-title">
+    <h3><a href="articles/article-3C-2nd-contingency-budget.md">Article 3C: 2ND Contingency Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Will the Town vote to raise and appropriate or transfer from available funds, the sum of $7,000,000.00 to supplement the Annual Town Budget adopted under Article 3A of this warrant for Town expenses and charges including without limitation of the foregoing, debt and interest, wages, salaries, reserve fund and expenses for operations of the Town’s departments and offices, provided, however, that the vote appropriating the additional sum shall be expressly contingent upon approval by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-will-the-town-vote-to-raise-and-appropriate-transfer-from-available-funds-including.md">Article 4: Will the Town vote to raise and appropriate, transfer from available funds, including</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the Water, Wastewater and Solid Waste Retained Earnings, borrow, including from Water, Wastewater or Solid Waste Retained Enterprise funds, or otherwise provide the sums recommended, or any other sum or sums, for Capital Outlay as set forth in the following schedule, or to take any other action relative thereto. (See Appendix A for current debt information). Department Project/Program FY2027 Capital Funding Budget Sources Request Committee Recommends 1 Police Department Replace Police...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-article-5.md">Article 5: Article 5</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from Water Retained Earnings, in accordance with General Law Chapter 44 Section 53F1/2, a sum of money for Fiscal Year 2027 costs associated with Department of Public Works Water Division related expenses including, but not limited to acquiring professional services and equipment, personnel and maintaining facilities and operations, including authorization for lease purchases of up to five years; all expenditures to be made by the Department of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-article-6.md">Article 6: Article 6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the Wastewater Retained Earnings, in accordance with General Law Chapter 44 Section 53F1/2, a sum of money for Fiscal Year 2027 costs associated with Department of Public Works Wastewater Division related expenses including, but not limited to acquiring professional services and equipment, personnel and maintaining facilities and operations, including authorization for lease purchases of up to five years; all expenditures to be made by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-article-7.md">Article 7: Article 7</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate from the Solid Waste Fund, in accordance with General Law Chapter 44 Section 53F1/2, a sum of money for Fiscal Year 2027 costs associated with Department of Public Works Solid Waste Division, related expenses including, but not limited to acquiring professional services and equipment, personnel and maintaining facilities and operations, including authorization for lease purchases of up to five years; all expenditures to be made by the Solid Waste...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code-division.md">Article 8: Will the Town vote to amend the provisions of the Marshfield Town Code, Division</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2: General Bylaws, Chapter 95, Finance and Budget Section 95-20, Revolving Fund Bylaw, by adding a new proposed subsection E (7), Marshfield Municipal Airport Revolving Funds, as follows: E. Authorized revolving funds. (7) Marshfield Municipal Airport Services Revolving Fund. (a) Fund name. There shall be a separate fund called the Marshfield Municipal Airport Services Revolving Fund for the use of the Marshfield Airport Commission. (b) Revenues. The Town Accountant shall establish the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code-division.md">Article 9: Will the Town vote to amend the provisions of the Marshfield Town Code, Division</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> 2: General Law, Chapter 95, Finance and Budget Section 95-20, Revolving Fund Bylaw, by adding a new proposed subsection E (8), Ventress Library Revolving Funds, as follows: E. Authorized revolving funds. (8) Ventress Library Services Revolving Fund. (a) Fund name. There shall be a separate fund called the Ventress Library Services Revolving Fund for the use of the Ventress Library Committee. (b) Revenues. The Town Accountant shall establish the Ventress Library Services Revolving Fund as a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code.md">Article 10: Will the Town vote to amend the provisions of the Marshfield Town Code,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Division 2: General Bylaw, Chapter 95, Finance and Budget Section 95-20, Revolving Fund Bylaw, by adding a new proposed subsection E (9), Council on Aging Lifetime Learners Revolving Funds, as follows: E. Authorized revolving funds. (9) Council on Aging Lifetime Learners Services Revolving Fund. (a) Fund name. There shall be a separate fund called the Lifetime Learners Services Revolving Fund for the use of the Council on Aging. (b) Revenues. The Town Accountant shall establish the Lifetime...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code.md">Article 11: Will the Town vote to amend the provisions of the Marshfield Town Code,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Division 2: General Bylaws, Chapter 95, Finance and Budget Section 95-20, Revolving Fund Bylaw, by adding a new proposed subsection E (10), Council on Aging Social Day Revolving Funds, as follows: E. Authorized revolving funds. (10) Council on Aging Social Day Services Revolving Fund. (a) Fund name. There shall be a separate fund called the Social Day Services Revolving Fund for the use of the Council on Aging. (b) Revenues. The Town Accountant shall establish the Social Day Services...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-will-the-town-vote-to-amend-the-provisions-of-the-marshfield-town-code.md">Article 12: Will the Town vote to amend the provisions of the Marshfield Town Code,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Division 2: General Bylaws, Chapter 95, Finance and Budget Section 95-20, Revolving Fund Bylaw, by adding a new proposed subsection E (11), Public Pier Access Revolving Funds, as follows: E. Authorized revolving funds. (11) Pier Public Access Services Revolving Fund. (a) Fund name. There shall be a separate fund called the Pier Public Access Services Revolving Fund for the use of the Harbormaster at the Green Harbor Boat Ramp. (b) Revenues. The Town Accountant shall establish the Pier Public...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-will-the-town-to-set-the-fiscal-year-2027-total-expenditure-limitations-for-under.md">Article 13: Will the Town to set the Fiscal Year 2027 total expenditure limitations for under</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Revolving Funds under Marshfield Town Code, Chapter 95, Finance and Budget Section 95-20, Revolving Fund Bylaw, as set forth in the chart below, or to take any other action relative thereto. Revolving Fund Account No. Expenditure Limit 1 Integrated Pe-School Programs 4003 $225,000.00 2 Turf Fields 4015 $75,000.00 3 Recreation 2340 $320,000.00 4 Beaches 2100 $450,000.00 5 GATRA Bus 2410 $125,000.00 6 Senior Center General Services 2102 $75,000.00 7 Airport TBD $85,000.00 8 Library TBD...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-will-the-town-vote-to-raise-and-appropriate-and-or-borrow-in-anticipation-of.md">Article 14: Will the Town vote to raise and appropriate, and/or borrow in anticipation of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> receipts of grant(s) or reimbursements, in accordance with Massachusetts General Laws, Chapter 44, Section 4 and 6A a sum of money to be used with such sum or sums as may be available from the State Highway Fund (or more commonly referred to as Chapter 90 Fund(s), together with the provisions of easement for the payment of damages and expenses in connection herewith, as well as to authorize the transfer and use for said purposes of any unused balances, or to take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-will-the-town-vote-to-appropriate-the-sum-of-475-000-00-to-support-peg-access.md">Article 15: Will the Town vote to appropriate the sum of $475,000.00 to support PEG access</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> services performed by Marshfield Community Media, Inc. consistent with the cable franchise agreements during Fiscal Year 2027, and to meet this appropriation, transfer said sum from the PEG Access and Cable Related Fund, or to take any other action relative thereto. Select Board Recommendations: Select Board – Yes 3, No 0, Abs. 0 Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This article appropriates funds received from the Town’s cable television providers...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-will-the-town-vote-to-act-upon-the-recommendation-of-the-community.md">Article 16: Will the Town vote to act upon the recommendation of the Community</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Preservation Committee for the fiscal year beginning July 1, 2026, to expend, or set aside for later expenditure, sums of money from the Community Preservation Fund established pursuant to Massachusetts General Laws Chapter 44B for the following warrant articles: Item Fund Category Project Amount Department/Applicant 1 Historic To set aside $259,217 Community $259,217 from FY2027 CPA Preservation Committee revenues for Historic Reserves Open To set aside $259,217 Community 2 Space/Recreation...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-will-the-town-vote-to-act-upon-the-recommendation-of-the-community.md">Article 17: Will the Town vote to act upon the recommendation of the Community</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Preservation Committee to expend sums of money from the Community Preservation Fund reserves established pursuant to Massachusetts General Laws Chapter 44B for the following warrant articles: Item CPC Category Project Amount Department/Applicant 1 Historic To appropriate $31,000 Community Preservation $31,000 from CPA Committee/DPW/Historic reserves to restore Cemetery Commission Chapel Cemetery 2 Historic To appropriate $250,000 Community Preservation $250,000 from CPA...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the.md">Article 18: Will the Town vote to ratify the collective bargaining agreement for the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Association of Marshfield Police with respect to the fiscal year beginning July 1, 2026 through June 30, 2029 and to raise and appropriate and/or transfer a sum of money for this purpose, or to take any other action relative thereto. Select Board Recommendations: Select Board – Recommendation deferred until Town Meeting Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This collective bargaining agreement expires on June 30, 2026, and serves as a placeholder...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the-marshfield.md">Article 19: Will the Town vote to ratify the collective bargaining agreement for the Marshfield</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Firefighters Local 2568 with respect to the fiscal year beginning July 1, 2026 through June 30, 2029 and to raise and appropriate and/or transfer a sum of money for this purpose, or to take any other action relative thereto. Select Board Recommendations: Select Board – Recommendation deferred until Town Meeting Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This collective bargaining agreement expires on June 30, 2026, and serves as a placeholder should we...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the-dpw.md">Article 20: Will the Town vote to ratify the collective bargaining agreement for the DPW</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Employees State Council 93 Local 1700 with respect to the fiscal year beginning July 1, 2026 through June 30, 2029 and to raise and appropriate and/or transfer a sum of money for this purpose, or to take any other action relative thereto. Select Board Recommendations: Select Board – Recommendation deferred until Town Meeting Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This collective bargaining agreement expires on June 30, 2026, and serves as a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-will-the-town-vote-to-ratify-the-collective-bargaining-agreement-for-the-ventress.md">Article 21: Will the Town vote to ratify the collective bargaining agreement for the Ventress</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Library Professional Staff with respect to the fiscal year beginning July 1, 2026 through June 30, 2029 and to raise and appropriate and/or transfer a sum of money for this purpose, or to take any other action relative thereto. Select Board Recommendations: Select Board – Recommendation deferred until Town Meeting Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This collective bargaining agreement expires on June 30, 2026, and serves as a placeholder should we...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-will-the-town-vote-to-authorize-the-select-board-to-petition-the-general-court-in.md">Article 22: Will the Town vote to authorize the Select Board to petition the General Court, in</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> compliance with clause (1), section 8 of Article LXXXIX of the Amendments of the Constitution, to the end that legislation be adopted precisely as follows; provided, however, that the General Court may make clerical or editorial changes of form only to the bill, unless the Select Board approves amendments to the bill before enactment by the General Court; and provided further that the Select Board is hereby authorized to approve amendments which shall be within the scope of the general...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">Article 23: Will the Town vote to amend the Marshfield Town Code, Division 2: General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaws, as follows 1. By amending Chapter 52, Article I, Advisory Board, §52-1 Membership; terms of office, with the deletions shown in strike-through and insertion shown in bold font language as follows: § 52-1 Membership; terms of office. The Advisory Board shall consist of a nine members board with up to two additional associate members who shall be voters of the Town, holding no other Town office, and shall serve without pay. Three members shall be appointed by the Select Board annually...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">Article 24: Will the Town vote to amend the Marshfield Town Code, Division 2: General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaws, as follows: 1. By amending Chapter 95, Article VII, Advisory Board, by adding a new §95-20, Special provision for review of capital project estimated to cost $1,000,000 or more, as follows: §95-20 Special provision for review of capital project estimated to cost $1,000,000 or more. At least six months before any capital project with a projected cost of $1,000,000 is submitted to for preliminary or schematic design, for federal, state or county funding or grant funding or other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-will-the-town-vote-in-accordance-with-the-provisions-of-massachusetts-general.md">Article 25: Will the Town vote in accordance with the provisions of Massachusetts General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Laws Chapter 30B, §12(b), to authorize the Town Administrator or the Superintendent of Schools to solicit and award contracts, except personnel contracts, for terms exceeding three years, including any renewal, extension or option, provided in each instance the longer term is determined to be in the best interest of the Town by vote of at least a majority of the members of the Select Board or at least four (4) members of the School Committee or at least two (2) members of the Board of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-will-the-town-vote-to-approve-the-amended-south-shore-regional-vocational.md">Article 26: Will the Town vote to approve the amended South Shore Regional Vocational</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> School District regional agreement, which is on file in the Town Clerk’s office, or take any other action relative thereto. South Shore Regional Vocational School Committee Recommendations: Select Board – Yes 3, No 0, Abs. 0 Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This article seeks to amend the existing regional agreement to allow for the town of Pembroke to join the district, effective July 1, 2027. This article follows the same process as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">Article 27: Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw; Chapter 305 Zoning, Article XII, Special Regulations, §305-12.07 Protected Accessory Dwelling Unit, by deleting the word shown in strikethrough and adding the words shown in bold underline, as follows: § 305-12.07 Protected Accessory Dwelling Unit (PADU) A. Purpose: The purpose of this bylaw is to advance the public good by enabling the creation and expansion of new, diverse housing opportunities intended to increase the supply of healthy, accessible, affordable, and sustainable...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">Article 28: Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw; Chapter 305 Zoning, Article II Definitions, by modifying the current definition of the term “Protected Accessory Dwelling Unit (PADU)” by deleting the language shown in strikethrough as follows: Protected Accessory Dwelling Unit (PADU) A self-contained housing unit, inclusive of sleeping, cooking and sanitary facilities on the same lot as a principal one-family dwelling, subject to otherwise applicable dimensional and parking requirements, that: I. maintains a separate entrance,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">Article 29: Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw; Chapter 305 Zoning, § 305-13.06. Planned mixed-use development, D. Required performance standards (3), by modifying the current (3) by deleting the words shown in strikethrough and adding the words shown in bold underline, as follows: (3) Residential units (including affordable village, age restricted and residential above commercial) shall not exceed a total of 65 units in the PMUD. Residential units in the Affordable Village or permitted through a Chapter 40B process shall not count...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">Article 30: Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw; Chapter 305 Zoning, § 305-6.10 by adding a new footnote 6, as follows: § 305-6.10. Table of Dimensional and Density Regulation Minimum Yards Minimum Lot Width and Minimum Lot Maximum Minimum Area2 Frontage Depth Front Side Rear Height Maximum Maximum Open Space Zone Use (square feet) (feet) (feet) (feet) (feet) (feet) (feet) Stories Building Area Area R-1 Any permitted 43,560 125 150 40 20 40 35 2.51 15% 50% use R-2 Any permitted 20,000 100 120 40 15 40 35 2.51 25% 40% use R-3 Any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-will-the-town-vote-to-authorize-the-select-board-to-acquire-by-purchase-gift.md">Article 31: Will the Town vote to authorize the Select Board to acquire by purchase, gift,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> eminent domain or otherwise accept, an easement for public access trails, vegetation management and/or other public purposes, on such terms and conditions and in a final location or locations as the Select Board may determine, over a portion of land shown on the Town of Marshfield Assessor’s Map as Parcel H09-02-02A on South River Street now or formerly owned by Carleton E. Chandler and Barbara Chandler, or take any other action relative thereto. Select Board and Recreational Trails...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">Article 32: Will the Town vote to amend the Marshfield Town Code, Division 2: General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw, Chapter 223: Sewers, § 223-5: Building sewers and connections by modifying §223-5 by striking the language in strikethrough and adding the language in bold, as follows, Chapter 223 SEWERS § 223-5 Building Sewers and connections D. A No more than one (1) separate and independent building sewer connection shall be provided for every building lot. E. If a lot does not abut a street, except where one building stands at the rear of another on an interior lot and no private sewer is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">Article 33: Will the Town vote to amend the Marshfield Town Code, Division 2: General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw, Chapter 246: Stormwater Management, by modifying § 246-1. Purpose and objective, § 246-2. Definitions, § 246-10. Prohibited activities; exemptions., § 246-14. Permit as follows: Chapter 246 STORMWATER MANAGEMENT § 246-1. Purpose and objective A. The purpose of this bylaw is to protect public health, safety, general welfare, and the environment by regulating illicit connections and discharges to the storm drain system, as well as to control the adverse effects of construction site...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-will-the-town-vote-to-amend-the-marshfield-town-code-division-2-general.md">Article 34: Will the Town vote to amend the Marshfield Town Code, Division 2: General</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaws, as follows: 1. By amending Chapter 118, Article I, Demolition of Historically Significant Buildings or Structures, §118-4 with the deletions shown in strike-through and insertion shown in bold font language as follows: § 118-4 Procedure for issuance of demolition permit. A. The Inspector shall forward a copy of each demolition permit application or building permit application including exterior renovations for a building, structure or property to the Commission within seven days...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-will-the-town-vote-to-accept-the-provisions-of-g-l-c-40-5b-for-the-purpose-of.md">Article 35: Will the Town vote to accept the provisions of G.L. c. 40, §5B for the purpose of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> establishing a Capital Stabilization Fund; and to see if the Town will raise and appropriate and/or transfer from available funds a sum of money for said stabilization fund, or take any other action relative thereto. Select Board Recommendations: Select Board – Yes 3, No 0, Abs. 0 Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment State law now allows municipalities to create a special purpose stabilization funds to pay for certain expenses including capital and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-will-the-town-vote-to-rescind-previously-authorized-but-unissued-debt-as.md">Article 36: Will the Town vote to rescind previously authorized but unissued debt, as</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> follows: Article No. Authorization Project Amount of Amount of Date Original Unissued Authorization Debt to be Rescinded Article no. 11/7/2011 &amp; High School Construction - $101,438,839 $4,271,339 1 11/9/2011 Exempt Article 3 4/28/2014 Water Main Upgrades $120,000 $120,000 Article 13 10/24/2014 Land Acquisition $50,000 $50,000 Article 3 4/27/2017 &amp; Furnace Brook Middle $8,503,235 891,703 4/29/2017 School - Exempt Article 13 10/16/2017 Beach Nourishment $375,000 $375,000 Article 9 10/15/2018...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">Article 37: Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw, by removing Article XVI, MBTA Communities Multi-family Overlay District adopted under Article 13 of the October 20, 2025 Special Town Meeting and further, that the Town Clerk be authorized to make clerical, editorial or other adjustments to effectuate the purposes hereof, or take any other action relative thereto. Select Board Recommendations: Select Board – Yes 2, No 1, Abs. 0 Advisory Board – Recommendation deferred until Town Meeting Explanation/Comment This article seeks to repeal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-will-the-town-vote-to-amend-the-marshfield-town-code-division-3-zoning.md">Article 38: Will the Town vote to amend the Marshfield Town Code, Division 3: Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Bylaw, Article III, Establishment of Zoning Districts, §305-3.02 Superimposed zoning districts, by removing the overlay district as shown on the map entitled “MBTA Communities Multi-Family Overlay District (MCMOD), dated August 18, 2025” on file with the Town Clerk adopted under Article 14 of the October 20, 2025 Special Town Meeting, or take any other action relative thereto. Select Board Recommendations: Select Board – Yes 2, No 1, Abs. 0 Advisory Board – Recommendation deferred until Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-bec92e056d">
+  <h3>STM ATM 2026 WARRANT</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-04-27-special/sources/warrant-bec92e056d.pdf">local</a> | <a href="../../meetings/2026-04-27-special/working/extracted-text/warrant-bec92e056d.txt">text</a> | <a href="https://www.marshfield-ma.gov/FINAL STM ATM 2026 WARRANT x.pdf?t=202603261357470">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-04 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-04 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Medfield, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.town.medfield.net/2483/2026-Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 38-article warrant at 2026-05-04 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3, Personnel Administration Plan, Article 4, Authorization for a New Community CPR Training Revolving Fund, and Article 5, Authorization for a New Hometown Hero Banner Revolving Fund.</p>
+<p>The warrant also includes zoning and land use, led by Article 33, Transfer of Care, Custody, and Control of Baxter Park, Article 34, Sign Bylaw Update, and Article 35, Mixed Use Zoning Overlay (MUOD). The warrant also includes community preservation and public facilities, led by Article 2, Elected Officer Compensation and Article 37, Dog Access to Town-Owned Property.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>38</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-annual-town-report.md">1</a></td><td>Annual Town Report</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-elected-officer-compensation.md">2</a></td><td>Elected Officer Compensation</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-personnel-administration-plan.md">3</a></td><td>Personnel Administration Plan</td><td>the Personnel Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-authorization-for-a-new-community-cpr-training-revolving-fund.md">4</a></td><td>Authorization for a New Community CPR Training Revolving Fund</td><td>Fire Chief</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-authorization-for-a-new-hometown-hero-banner-revolving-fund.md">5</a></td><td>Authorization for a New Hometown Hero Banner Revolving Fund</td><td>Select Board and Veterans Agent</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-annual-revolving-fund-expenditure-limit-authorization.md">6</a></td><td>Annual Revolving Fund Expenditure Limit Authorization</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-cemetery-perpetual-care-trust-funds.md">7</a></td><td>Cemetery Perpetual Care Trust Funds</td><td>the Cemetery Commission/Department of Public Works Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-local-peg-access-appropriation.md">8</a></td><td>Local PEG Access Appropriation</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-appropriation-transfer-to-the-capital-stabilization-fund.md">9</a></td><td>Appropriation/Transfer to the Capital Stabilization Fund</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-capital-budget-appropriation-non-buildings.md">10</a></td><td>Capital Budget Appropriation: Non-Buildings</td><td>the Select Board/Capital Budget Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-transfers-to-the-municipal-building-capital-stabilization-fund.md">11</a></td><td>Transfers to the Municipal Building Capital Stabilization Fund</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-capital-budget-appropriation-municipal-buildings.md">12</a></td><td>Capital Budget Appropriation: Municipal Buildings</td><td>the Select Board/Capital Budget Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-fy2027-operating-budget.md">13</a></td><td>FY2027 Operating Budget</td><td>the Warrant Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-create-override-reserve-stabilization-fund.md">14</a></td><td>Create Override Reserve Stabilization Fund</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-fy2027-operating-override-budget.md">15</a></td><td>FY2027 Operating Override Budget</td><td>the Warrant Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-fy2027-water-and-sewer-enterprise-fund-budget.md">16</a></td><td>FY2027 Water and Sewer Enterprise Fund Budget</td><td>the Board of Water and Sewerage/Department of Public Works Director</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-transfer-of-surplus-bond-proceeds.md">17</a></td><td>Transfer of Surplus Bond Proceeds</td><td>the Board of Water and Sewerage</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-elementary-school-tax-mitigation-stabilization-fund.md">18</a></td><td>Elementary School Tax Mitigation Stabilization Fund</td><td>the Select Board/School Committee/School Building Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-appropriation-for-literacy-curriculum.md">19</a></td><td>Appropriation for Literacy Curriculum</td><td>the School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-medfield-state-hospital-environmental-review-overlook-and.md">20</a></td><td>Medfield State Hospital Environmental Review: Overlook and</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-medfield-state-hospital-maintenance-and-security.md">21</a></td><td>Medfield State Hospital Maintenance and Security</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-appropriation-for-landfill-closure-attorney-and-engineers.md">22</a></td><td>Appropriation for Landfill Closure Attorney and Engineers</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-appropriation-for-medfield-state-hospital-engineering-parcel-b.md">23</a></td><td>Appropriation for Medfield State Hospital Engineering (Parcel B)</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-conservation-trust-fund.md">24</a></td><td>Conservation Trust Fund</td><td>the Conservation Commission</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-appropriate-funds-for-economic-vitality.md">25</a></td><td>Appropriate Funds for Economic Vitality</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-snow-and-ice-deficit.md">26</a></td><td>Snow and Ice Deficit</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-prior-year-bills.md">27</a></td><td>Prior Year Bills</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-reduction-of-town-meeting-quorum.md">28</a></td><td>Reduction of Town Meeting Quorum</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-town-charter-amendment-time-of-elections.md">29</a></td><td>Town Charter Amendment: Time of Elections</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-authorize-transfer-of-castle-hill-sewer-system-to-board-of-water.md">30</a></td><td>Authorize Transfer of Castle Hill Sewer System to Board of Water</td><td>the Board of Water and Sewerage</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-special-legislation-to-allow-digital-legal-notices.md">31</a></td><td>Special Legislation to Allow Digital Legal Notices</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-special-legislation-to-waive-mandatory-retirement-age-for-a-fire.md">32</a></td><td>Special Legislation to Waive Mandatory Retirement Age for a Fire</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-transfer-of-care-custody-and-control-of-baxter-park.md">33</a></td><td>Transfer of Care, Custody, and Control of Baxter Park</td><td>the Select Board/Parks and Recreation</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-sign-bylaw-update.md">34</a></td><td>Sign Bylaw Update</td><td>the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-mixed-use-zoning-overlay-muod.md">35</a></td><td>Mixed Use Zoning Overlay (MUOD)</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-citizen-petition-feasibility-study-for-intergenerational.md">36</a></td><td>Citizen Petition: Feasibility Study for Intergenerational</td><td>Peter Saladino</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-dog-access-to-town-owned-property.md">37</a></td><td>Dog Access to Town-Owned Property</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-free-cash.md">38</a></td><td>Free Cash</td><td>the Board of Assessors</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-annual-town-report.md">Article 1: Annual Town Report</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to accept the reports of the several Town Officers for the past year; or do or act anything in relation thereto. Positive Motion Move that Article 1 be passed as set out in the Warrant. Warrant Committee Report The Annual Town Report is available online at www.town.medfield.net, and printed copies will be available at the Town House in the Select Board Office. Select Board Recommends Passage Warrant Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-elected-officer-compensation.md">Article 2: Elected Officer Compensation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to fix the salaries and compensation of the following elected officers: Moderator, Town Clerk, Select Board, Assessors, School Committee, Trustees of the Public Library, Parks and Recreation Commissioners, Planning Board, Housing Authority, and Trust Fund Commissioners; or do or act anything in relation thereto. Warrant Committee Officer Present Salary Recommends Town Clerk $95,000 $96,425 Select Board, Chair...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-personnel-administration-plan.md">Article 3: Personnel Administration Plan</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Personnel Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Personnel Board Type of Vote: Majority To see if the Town will vote to amend the Personnel Administration Plan, Classification of Positions, and Pay Schedule, effective July 1, 2026, as set out in the Warrant Report; or do or act anything in relation thereto. POLICE DEPARTMENT AS PER COLLECTIVE BARGAINING AGREEMENT Sergeants Step 1 Step 2 Step 3 Step 4 07/01/2025 $1,645.41 $1,704.45 $1,726.15 $1,758.70 Biweekly $3,290.83 $3,408.91 $3,452.30 $3,517.40 Step 1 Step 2 Step 3...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-authorization-for-a-new-community-cpr-training-revolving-fund.md">Article 4: Authorization for a New Community CPR Training Revolving Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Fire Chief</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by Fire Chief Type of Vote: Majority To see if the Town will vote to amend the Code of the Town of Medfield, Chapter 117 Departmental Revolving Funds by adding a new Section N, to establish and authorize the following revolving fund under Massachusetts General Laws, Chapter 44, Section 53E ½ as follows: N. Community CPR Revolving Fund (1)​Fund Name: There shall be a separate fund called the Community CPR Revolving Fund, authorized for use by the Fire Chief (2)​Revenues: The Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-authorization-for-a-new-hometown-hero-banner-revolving-fund.md">Article 5: Authorization for a New Hometown Hero Banner Revolving Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board and Veterans Agent</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by Select Board and Veterans Agent Type of Vote: Majority To see if the Town will vote to amend the Code of the Town of Medfield, Chapter 117 Departmental Revolving Funds by adding a new Section O, to establish and authorize the following revolving fund under Massachusetts General Laws, Chapter 44, Section 53E ½ as follows: O. Hometown Hero Banner Revolving Fund (1)​Fund Name: There shall be a separate fund called the Hometown Hero Banner Revolving Fund, authorized for use by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-annual-revolving-fund-expenditure-limit-authorization.md">Article 6: Annual Revolving Fund Expenditure Limit Authorization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to set Expenditure Limits for Massachusetts General Laws Chapter 44, Section 53E ½ Revolving Funds established under the Code of the Town of Medfield, Chapter 117 Departmental Revolving Funds for Fiscal Year 2027, as follows: Section Amount A Fire Alarm Revolving Fund $10,000 B Ambulance Revolving Fund $100,000 C Advanced Life Support Revolving Fund $600,000 D Community Gardens Revolving Fund $3,000 E CENTER at...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-cemetery-perpetual-care-trust-funds.md">Article 7: Cemetery Perpetual Care Trust Funds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Cemetery Commission/Department of Public Works Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Cemetery Commission/Department of Public Works Director Type of Vote: Majority To see if the Town will vote to accept the following named sums as Perpetual Trust Funds for the care of lots in the Vine Lake Cemetery, the interest thereof as may be necessary for said care; Name Amount Angus K Macdonald $1,500.00 Judith Felton &amp; Jennifer Bhujle $3,000.00 Loretta &amp; Mark Jr Carrigan $600.00 Angus Macdonald $1,500.00 Gregory &amp; Edward Kay $3,000.00 Elizabeth Hamilton $1,500.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-local-peg-access-appropriation.md">Article 8: Local PEG Access Appropriation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to appropriate $278,704.72 from the Public, Educational, and Governmental (PEG) Access and Cable Related Fund to Medfield TV for the purpose of providing local cable access services, equipment, and programming for the Town of Medfield; or do or act anything in relation thereto. Positive Motion Move that Article 8 be passed as set out in the Warrant. Warrant Committee Report The 2019 Annual Town Meeting passed...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-appropriation-transfer-to-the-capital-stabilization-fund.md">Article 9: Appropriation/Transfer to the Capital Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to transfer the sum of $900,000 from Certified Free Cash and the sum of $35,664.09 in unexpended prior appropriations as described below into the designated “Capital Stabilization Fund;” or do or act anything in relation thereto. Unexpended Prior Year Articles Account Amount Article 18, 2013 ATM 011229-590077 $5,500.00 Article 16, 2024 ATM 011229-590145 BLDST $100.00 Article 16, 2006 ATM 011349-590001 $675.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-capital-budget-appropriation-non-buildings.md">Article 10: Capital Budget Appropriation: Non-Buildings</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board/Capital Budget Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board/Capital Budget Committee Type of Vote: Majority To see if the Town will vote to raise and appropriate and/or transfer from available funds the sum of $3,122,508 to pay the costs of the capital projects described below, including all costs incidental and related thereto; and to determine whether this appropriation shall be raised by taxes, transfers, grants, and/or otherwise; or do or act anything in relation thereto. Department Project Funding Source Request...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-transfers-to-the-municipal-building-capital-stabilization-fund.md">Article 11: Transfers to the Municipal Building Capital Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to transfer $269,014.76 in unexpended appropriation funds as described below and the remaining balance of the FY2026 Emergency Repairs funds at June 30, 2026, to the Municipal Buildings Capital Stabilization Fund; or do or act anything in relation thereto. Unexpended Prior Year Articles Account Amount Article 8, 2020 ATM 013009-590117-BLDST $13,343.00 Article 8, 2021 ATM 013009-590136-BLDST $1,133.44 Article 8,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-capital-budget-appropriation-municipal-buildings.md">Article 12: Capital Budget Appropriation: Municipal Buildings</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board/Capital Budget Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board/Capital Budget Committee Type of Vote: Majority To see if the Town will vote to raise and appropriate and/or transfer from available funds the sum of $1,575,133 to pay the costs of the municipal building capital projects as described below, including all costs incidental and related thereto; and to determine whether this appropriation shall be raised by, taxes, transfers, grants and/or otherwise; or do or act anything in relation thereto. Recommended Facility...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fy2027-operating-budget.md">Article 13: FY2027 Operating Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Warrant Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Warrant Committee Type of Vote: Majority To see if the Town will vote to raise and appropriate and/or transfer from available funds, sums of money requested by the Select Board or any other Town Officer, Board, Commission, or Committee to defray operating expenses of the Town for the fiscal year commencing July 1, 2026, or such other sums as the Town may determine, as required by Massachusetts General Laws, Chapter 41, Section 108; or do or act anything in relation thereto....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-create-override-reserve-stabilization-fund.md">Article 14: Create Override Reserve Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Two-Thirds (⅔) To see if the Town will vote to establish pursuant to G.L. C. 40, S. 5B, an Override Reserve Stabilization Fund for purposes of defraying future town and school operating budget expenses, contingent upon the passage of the alternative override budget detailed in Article 15 and associated Proposition 2½ referendum question; or do or act anything in relation thereto. Positive Motion Move that the Town vote to create an Override Reserve...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-fy2027-operating-override-budget.md">Article 15: FY2027 Operating Override Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Warrant Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Warrant Committee Type of Vote: Majority To see if the Town will vote to raise and appropriate and/or transfer from available funds, sums of money requested by the Select Board or any other Town Officer, Board, Commission, or Committee to defray operating expenses of the Town for the fiscal year commencing July 1, 2026, or such other sums as the Town may determine, with said appropriations to be made in place of any funds appropriated under Article 13, as required by...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-fy2027-water-and-sewer-enterprise-fund-budget.md">Article 16: FY2027 Water and Sewer Enterprise Fund Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Water and Sewerage/Department of Public Works Director</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Board of Water and Sewerage/Department of Public Works Director Type of Vote: Majority To see if the Town will vote to raise, appropriate, or transfer from available funds the sum of money for the Water Enterprise Fund and the Sewer Enterprise Fund as follows; or do or act anything in relation thereto. Water Enterprise Fund Direct Costs Expense FY2027 Amount Salaries $575,741 Operations $735,570 Emergency Reserve Fund $100,000 Capital Outlay $412,800 Total $1,824,111 Water...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-transfer-of-surplus-bond-proceeds.md">Article 17: Transfer of Surplus Bond Proceeds</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Water and Sewerage</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Board of Water and Sewerage Type of Vote: Majority To see if the Town will vote to authorize the transfer of $948,949.14 of surplus proceeds from previously issued bonds, which are no longer needed to complete the Elm Street Water Treatment Plant project for which they were initially borrowed, to pay costs of the Harding Street Infiltration and Inflow construction project; or do or act anything in relation thereto. Positive Motion Move that Article 17 be passed as set out in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-elementary-school-tax-mitigation-stabilization-fund.md">Article 18: Elementary School Tax Mitigation Stabilization Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board/School Committee/School Building Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Appropriation Submitted by the Select Board/School Committee/School Building Committee Type of Vote: Majority To see if the Town will vote to appropriate and transfer the sum of $900,000 from Certified Free Cash into the “Elementary School Tax Mitigation Stabilization Fund” for the purpose of paying debt service payments for the excluded debt notes and/or bonds to be issued for the new Elementary School Project in order to reduce the need to raise these funds through the annual tax rate; or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-appropriation-for-literacy-curriculum.md">Article 19: Appropriation for Literacy Curriculum</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the School Committee Type of Vote: Majority To see if the Town will vote to appropriate and transfer the sum of $221,000 from Certified Free Cash for the sole purpose of purchasing a new literacy curriculum entitled “Bookworms”, said funds to be expended under the direction of the School Committee or Superintendent of Schools; or do or act anything in relation thereto. Positive Motion Move that Article 19 be passed as set out in the Warrant. Warrant Committee Report Bookworms is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-medfield-state-hospital-environmental-review-overlook-and.md">Article 20: Medfield State Hospital Environmental Review: Overlook and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Laundry Parcel Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to appropriate and transfer the sum of $50,000 from Certified Free Cash for the purpose of hiring consultants, engineers, and/or attorneys to assist the Town and advise the Town on matters concerning a portion of the former Medfield State Hospital site’s disposition, reuse, or environmental remediation, said funds to be expended under the direction of the Select Board, with the understanding that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-medfield-state-hospital-maintenance-and-security.md">Article 21: Medfield State Hospital Maintenance and Security</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to transfer and appropriate the sum of $50,000 from Certified Free Cash for the purpose of providing ongoing maintenance and security at the site of the former Medfield State Hospital; or do or act anything in relation thereto. Positive Motion Move that Article 21 be passed as set out in the Warrant. Warrant Committee Report Although the Town has a land disposition agreement (LDA) with Trinity Financial for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-appropriation-for-landfill-closure-attorney-and-engineers.md">Article 22: Appropriation for Landfill Closure Attorney and Engineers</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to transfer and appropriate the sum of $50,000 from Certified Free Cash to fund consultants, engineers, and/or attorneys to assist the Town and advise the Town on matters concerning the closure and/or associated costs for the former landfill located at 65 North Meadows Road (Route 27), said funds to be expended under the direction of the Select Board, with the understanding that the Select Board may authorize...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-appropriation-for-medfield-state-hospital-engineering-parcel-b.md">Article 23: Appropriation for Medfield State Hospital Engineering (Parcel B)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to transfer and appropriate the sum of $50,000 from Certified Free Cash to fund consultants, engineers, and/or attorneys to assist the Town in identifying twelve (12) acres for future development and to place an agricultural restriction on the remainder of Parcel B, said funds to be expended under the direction of the Select Board, with the understanding that the Select Board may authorize any other Town,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-conservation-trust-fund.md">Article 24: Conservation Trust Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Conservation Commission</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Conservation Commission Type of Vote: Majority To see if the Town will vote to appropriate and transfer the sum of $5,000 from Certified Free Cash to the Conservation Trust Fund to be used by the Conservation Commission for any purpose authorized by Chapter 40, Section 8C of the Massachusetts General Laws; or do or act anything in relation thereto. Positive Motion Move that Article 24 be passed as set out in the Warrant. Warrant Committee Report The Conservation Trust Fund...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-appropriate-funds-for-economic-vitality.md">Article 25: Appropriate Funds for Economic Vitality</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to appropriate and transfer a sum of $15,000 from Certified Free Cash for the purpose of making improvements to the economic vitality of the Town; said funds to be expended under the direction of the Select Board, with the understanding that the Select Board may authorize any other Town, board, commission, committee or department to expend a portion of said fund for such purposes; or do or act anything in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-snow-and-ice-deficit.md">Article 26: Snow and Ice Deficit</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to transfer and appropriate a sum of $75,000 from Overlay Surplus and a sum of $187,137 from Certified Free Cash for the purpose of funding the Snow &amp; Ice Fiscal Year 2026 appropriation deficit, or do or act anything in relation thereto. Positive Motion Move that Article 26 be passed as set out in the Warrant. Warrant Committee Report The snowfall this past winter was one for the record books, culminating in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-prior-year-bills.md">Article 27: Prior Year Bills</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Four-Fifths (⅘) To see if the Town will vote to raise and appropriate, transfer from available funds, or otherwise provide a sum of money for the purpose of paying the prior year bills incurred in a prior fiscal year; or do or act anything in relation thereto. Positive Motion Move that the Town appropriate and transfer the sum of $19,337.30 from FY2026 operating budget and or other available funds for the purpose of paying prior year bills incurred...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-reduction-of-town-meeting-quorum.md">Article 28: Reduction of Town Meeting Quorum</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to amend the Code of the Town of Medfield Chapter 70 Town Elections and Meetings Section 70-4 Quorum for Town Meeting to reduce the minimum number of voters required for a quorum as follows: § 70-4 Quorum for Town Meeting. The number of voters necessary to constitute a quorum at any Town Meeting shall be 150 250, provided that a number less than a quorum may, from time to time, adjourn the same; or do or act...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-town-charter-amendment-time-of-elections.md">Article 29: Town Charter Amendment: Time of Elections</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Two-Thirds (⅔) To see if the Town will vote to propose an amendment to the Town Charter, to be submitted to the voters at the next annual town election for the election of officers, for their approval, pursuant to the Home Rule Procedures Act, G.L. Chapter 43B, Sections 10 and 11, as follows: Article 7 Elections Section 7-1 Time of Elections Regular Town Elections for the elective offices specified in this Charter and for other elective offices as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-authorize-transfer-of-castle-hill-sewer-system-to-board-of-water.md">Article 30: Authorize Transfer of Castle Hill Sewer System to Board of Water</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Water and Sewerage</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> and Sewerage Submitted by the Board of Water and Sewerage Type of Vote: Majority To see if the Town will vote to authorize Medfield Board of Water and Sewerage to acquire by gift, eminent domain with individual property owner(s)&#x27; claims for damages waived, or otherwise, the gravity main, force main, pumping station, any lift stations, and all appurtenances thereto necessary to transmit sanitary sewage from Deerfield Drive, along North Street and Farm Street to Blacksmith Drive where the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-special-legislation-to-allow-digital-legal-notices.md">Article 31: Special Legislation to Allow Digital Legal Notices</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to authorize and request the Select Board to petition the Massachusetts General Court substantially as follows; or do or act anything in relation thereto. That the Town does hereby request and authorize the Select Board to file Home Rule Legislation to provide substantially as follows: “AN ACT AUTHORIZING THE TOWN OF MEDFIELD TO UTILIZE ALTERNATIVE METHODS FOR NOTICE OF PUBLIC HEARINGS” SECTION 1....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-special-legislation-to-waive-mandatory-retirement-age-for-a-fire.md">Article 32: Special Legislation to Waive Mandatory Retirement Age for a Fire</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Department Member Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to authorize the Select Board to petition the General Court for special legislation to provide, as set forth below; provided, however, that the General Court may make clerical or editorial changes of form only to the bill so submitted, unless the Select Board approves amendments to the bill before enactment by the General Court, and further that the Select Board is hereby authorized to approve...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-transfer-of-care-custody-and-control-of-baxter-park.md">Article 33: Transfer of Care, Custody, and Control of Baxter Park</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board/Parks and Recreation</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board/Parks and Recreation Type of Vote: Two-Thirds (⅔) To see if the Town will vote to transfer care, custody, maintenance, and control of a parcel of land known as Baxter Park, shown on the Board of Assessors’ Maps as map 36 lot 122, from the Parks and Recreation Commissioners to the Select Board; or do or act anything in relation thereto. Positive Motion Move that Article 33 be passed as set out in the Warrant. Warrant Committee Report Baxter Park, located at the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-sign-bylaw-update.md">Article 34: Sign Bylaw Update</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Planning Board Type of Vote: Two-Thirds (⅔) To see if the Town will vote to amend Chapter 300, Zoning, of the Code of the Town of Medfield, by amending Section 300-13, Sign Bylaw, and Section 300-14, Administration and Enforcement, for the purpose of updating sign illumination standards and home occupation signage standards; and further to authorize the Planning Board, Town Clerk, and any other appropriate Town officials to make any necessary numbering, formatting,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-mixed-use-zoning-overlay-muod.md">Article 35: Mixed Use Zoning Overlay (MUOD)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by Planning Board Type of Vote: Majority To see if the Town will vote to amend the Code of the Town of Medfield, Chapter 300 Zoning, by adding a new Article 300-22, entitled “Mixed Use Overlay District (MUOD)” as set out below; and by amending the Official Zoning Map of the Town of Medfield to depict the Mixed Use Overlay District, a copy of which is attached hereto. And further to authorize the Planning Board, Town Clerk, and any other appropriate Town officials to make any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-citizen-petition-feasibility-study-for-intergenerational.md">Article 36: Citizen Petition: Feasibility Study for Intergenerational</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Peter Saladino</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Community Center Submitted by Peter Saladino Type of Vote: Majority To see if the Town will vote to: 1. Direct the Permanent Planning and Building Committee (PPBC), as established in Medfield Town Code Section 10-21, to oversee a Feasibility Study for the design, site evaluation, and eventual construction of the proposed Intergenerational Community Center as envisioned in the 2020 Townwide Master Plan and budgeted in the 2021 Long Range Capital Plan at 124 North Street (Pfaff Center site)....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-dog-access-to-town-owned-property.md">Article 37: Dog Access to Town-Owned Property</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Select Board Type of Vote: Majority To see if the Town will vote to amend Chapter 100 of the Code of the Town of Medfield (Animals) by adding a new Section 100-5.3, as follows, and updating Section 100-11 (A) &amp; (B) with items in bold, or do or act anything in relation thereto. § 100-5.3. Dog Access to Town-Owned Property. A. Applicability.​ This section shall apply to all Town-owned land and to any person owning, keeping, or having custody or control of a dog thereon,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-free-cash.md">Article 38: Free Cash</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Board of Assessors</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Submitted by the Board of Assessors Type of Vote: Majority To see if the Town will authorize the Board of Assessors to use a sum of money from free cash in the Treasury for the reduction of the tax rate for the Fiscal Year 2027; or do or act anything in relation thereto. Motion No Positive Motion Warrant Committee Report Consistent with the Town’s Financial Policies, Certified Free Cash is not being used to balance the operating budgets. Therefore, this warrant article is not necessary....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-a597255238">
+  <h3>Annual Town Meeting Warrant Report mailed to all households (April 2026)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-a597255238.pdf">local</a> | <a href="working/extracted-text/warrant-a597255238.txt">text</a> | <a href="https://www.town.medfield.net/DocumentCenter/View/9558">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

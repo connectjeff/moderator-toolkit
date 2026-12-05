@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-11 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-11 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Millville, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="http://www.millvillema.org">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 22-article warrant at 2026-05-11 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, MONETARY INCREASES., Article 3, SNOW AND ICE DEFICIT., and Article 5, CABLE LICENSE FEES..</p>
+<p>The warrant also includes zoning and land use, led by Article 12, BMR SCHOOL COMMITTEE STIPENDS. The warrant also includes governance, bylaws, and committees, led by Article 4, HIGHWAY DEPARTMENT – CHAPTER 90..</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>22</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-monetary-increases.md">1</a></td><td>MONETARY INCREASES.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-bills-of-prior-fiscal-year.md">2</a></td><td>BILLS OF PRIOR FISCAL YEAR.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-snow-and-ice-deficit.md">3</a></td><td>SNOW AND ICE DEFICIT.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-highway-department-chapter-90.md">4</a></td><td>HIGHWAY DEPARTMENT – CHAPTER 90.</td><td>Highway Surveyor &amp; Finance Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-cable-license-fees.md">5</a></td><td>CABLE LICENSE FEES.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-highway-and-bridge-stabilization-fund.md">6</a></td><td>HIGHWAY AND BRIDGE STABILIZATION FUND</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-capital-stabilization-fund.md">7</a></td><td>CAPITAL STABILIZATION FUND.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-general-stabilization-fund.md">8</a></td><td>GENERAL STABILIZATION FUND.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fund-other-post-employment-benefits-opeb.md">9</a></td><td>FUND OTHER POST-EMPLOYMENT BENEFITS (OPEB).</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fiscal-year-2027-budget.md">10</a></td><td>FISCAL YEAR 2027 BUDGET.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-bmr-other-post-employment-benefits.md">11</a></td><td>BMR OTHER POST EMPLOYMENT BENEFITS</td><td>Blackstone Millville Regional District School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-bmr-school-committee-stipends.md">12</a></td><td>BMR SCHOOL COMMITTEE STIPENDS</td><td>Blackstone Millville Regional District School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-cable-appropriations.md">13</a></td><td>CABLE APPROPRIATIONS</td><td>Town Accountant and Cable Advisory Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-capital-item-senior-center-upgrades.md">14</a></td><td>CAPITAL ITEM: SENIOR CENTER UPGRADES.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-capital-item-mes-generator.md">15</a></td><td>CAPITAL ITEM: MES GENERATOR.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-capital-item-police-cruiser.md">16</a></td><td>CAPITAL ITEM: POLICE CRUISER.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-capital-item-town-hall-computers.md">17</a></td><td>CAPITAL ITEM: TOWN HALL COMPUTERS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-capital-item-forestry-truck.md">18</a></td><td>CAPITAL ITEM: FORESTRY TRUCK</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-mes-monthly-generator-rental-funding.md">19</a></td><td>MES MONTHLY GENERATOR RENTAL FUNDING:</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-senior-center-van.md">20</a></td><td>SENIOR CENTER VAN</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-highway-department-roadway-and-culvert-repairs.md">21</a></td><td>HIGHWAY DEPARTMENT ROADWAY AND CULVERT REPAIRS</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-amend-town-of-millville-bylaws-chapter-20-personnel.md">22</a></td><td>AMEND TOWN OF MILLVILLE BYLAWS, CHAPTER 20-PERSONNEL</td><td>Board of Selectmen</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-monetary-increases.md">Article 1: MONETARY INCREASES.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize that any motion or amendment to increase any monetary articles or line items as recommended by the Finance Committee, presented at this Town Meeting, shall be Out of Order unless such motion or amendment states the source of funding as being from available free cash, or the line item, article, or other funding source that will be reduced by the same amount; or take any other action in relation thereto. Submitted by: Finance Committee Explanation:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-bills-of-prior-fiscal-year.md">Article 2: BILLS OF PRIOR FISCAL YEAR.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to G.L. c.44, §64 to raise and appropriate and/or transfer from available funds such sums of money necessary for the purpose of paying outstanding bills from prior fiscal years, and/or take any other action relative thereto. Submitted by: Town Accountant Explanation: This article seeks Town Meeting authorization to pay prior years bills; which is required pursuant to M.G.L. c.44, §64. At this time of writing there are 6 outstanding invoices for FY25...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-snow-and-ice-deficit.md">Article 3: SNOW AND ICE DEFICIT.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer and appropriate a sum of monies from the Free Cash or available funds to fund deficits incurred with the Snow/Ice budget per M.G.L. Chapter 44; Section 31D; or take any other action in relation thereto. Submitted by: Finance Committee &amp; Highway Surveyor Explanation: This annual article seeks a transfer of approximately $145,000 from Free Cash and approximately $68,000 from Highway and Bridge Stabilization, in order to pay the deficit in the Snow/Ice...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-highway-department-chapter-90.md">Article 4: HIGHWAY DEPARTMENT – CHAPTER 90.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Highway Surveyor &amp; Finance Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept and expend such sum or sums of money allotted or to be allotted to the Town from the Commonwealth of Massachusetts under the provisions of M.G.L. Chapter 90 or under any other state roadway reimbursement programs for fiscal year 2027, and to authorize the Board of Selectmen to enter into a contract or contracts with the Massachusetts Department of Transportation Highway Division for such purposes; and, further, to authorize the Treasurer, with the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-cable-license-fees.md">Article 5: CABLE LICENSE FEES.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from the PEG Access and Cable Related Funds account the sum of Seven Thousand Five Hundred and 00/100 Dollars ($7,500.00) to forward to the Superintendent of Schools of the Blackstone-Millville Regional School District for use by the Director of Library and Media Services to enhance the curriculum offerings that are available in the School District; or take any other action in relation thereto. Submitted by: Board of Selectmen and Cable Advisory...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-highway-and-bridge-stabilization-fund.md">Article 6: HIGHWAY AND BRIDGE STABILIZATION FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from any available funds a sum of money to the Highway and Bridge Stabilization Fund; or take any other action relative thereto. Submitted by: Highway Surveyor &amp; Board of Selectmen Explanation: This article allows for future strategic funding of Roadway and Bridge Projects which have previously been funded out of the operational budget and is part of the Town’s continuing goal to manage a Capital Plan and in order to address the numerous Roadway and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-capital-stabilization-fund.md">Article 7: CAPITAL STABILIZATION FUND.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from any available funds a sum of money to the Capital Stabilization Fund; or take any other action relative thereto. Submitted by: Finance Committee &amp; Town Administrator Explanation: This article allows for future strategic funding of Capital Projects which have previously been funded out of the operational budget and is part of the Town’s and its Capital Program Committee’s continuing goal to manage a Capital Plan in order to address the numerous...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-general-stabilization-fund.md">Article 8: GENERAL STABILIZATION FUND.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from any available funds a sum of money to be placed in the General Stabilization Fund; or take any other action in relation thereto. Submitted by: Town Administrator &amp; Finance Committee Explanation: This annual article allows for transferring funds into the Stabilization Fund as part of the Town’s ongoing goal to build up the Town’s financial reserves. The Stabilization Fund is a reserve fund which can be used for catastrophic or emergency events, or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fund-other-post-employment-benefits-opeb.md">Article 9: FUND OTHER POST-EMPLOYMENT BENEFITS (OPEB).</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from any available funds a sum of money to the OPEB Liability Trust Fund for the purpose of reducing the unfunded actuarial liability of health care and other post-employment benefits of retired employees; or take any other action in relation thereto. Submitted by: Town Administrator &amp; Finance Committee Explanation: This article authorizes the Town to partially fund in FY26 the existing OPEB Liability Trust Fund to address the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fiscal-year-2027-budget.md">Article 10: FISCAL YEAR 2027 BUDGET.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, to borrow, or to transfer from available funds such sums of money as may be deemed necessary to defray Town expenses for all departments, including debt and interest and compensation for Town Officers, and to provide for the Reserve Fund for the Fiscal Year beginning July 1, 2026 and ending June 30, 2027; or take any other action in relation thereto. Submitted by: Finance Committee Explanation: This annual article provides for all...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-bmr-other-post-employment-benefits.md">Article 11: BMR OTHER POST EMPLOYMENT BENEFITS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Blackstone Millville Regional District School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will raise and appropriate or transfer from available funds the sum of $23,480 into Other Post-Employment Benefits Liability Trust Fund (OPEB Fund) of the Blackstone- Millville Regional School District established under General Laws Chapter 32B, Section 20, said funds to be used only to pay some portion of health benefits for retirees from the Blackstone- Millville Regional School District or take any other action relative there, too. Submitted by: Blackstone Millville...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-bmr-school-committee-stipends.md">Article 12: BMR SCHOOL COMMITTEE STIPENDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Blackstone Millville Regional District School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to authorize the members of the Blackstone Millville Regional District School Committee to be compensated for their services as such members and to set the amount of said compensation at $1,500.00 per member and $1,800.00 for the chairman, such compensation to be paid in three (3) equal installments in the months of July, November and March provided, however, that no such installment shall be paid a) to a member who is not in attendance at least 60% of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-cable-appropriations.md">Article 13: CABLE APPROPRIATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Town Accountant and Cable Advisory Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will vote to appropriate $38,000 from the Peg Access and Cable Fund available fund balance to fund the cable operation for FY 2027, starting July 1, 2026 through June 30, 2027 under the direction of the Cable Coordinator, said funds to be spent on professional wages in the amount of $22,000, part time wages $1,000, and expenses $15,000. Submitted by: Town Accountant and Cable Advisory Committee Explanation: This article appropriates sufficient amounts to fund the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-capital-item-senior-center-upgrades.md">Article 14: CAPITAL ITEM: SENIOR CENTER UPGRADES.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, the sum of Ten Thousand Dollars ($10,000.00) for the purpose of making necessary Senior Center and Senior Van repairs, or take any other action relative thereto. Submitted by Council on Aging Explanation: This article allows for the capital purchase of “bundled” needs to effect necessary repairs to the existing facility fire suppression system, senior center emergency exit lighting, stairway, and railing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-capital-item-mes-generator.md">Article 15: CAPITAL ITEM: MES GENERATOR.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, the sum of up to Fifty Thousand Dollars ($50,000.00) for the purpose of repairing the backup emergency generator at Millville Elementary School, or take any other action relative thereto. Submitted by Blackstone Millville Regional School District Explanation: This article appropriates Millville’s capital cost for repair to the non-functioning emergency generator at Millville Elementary School at an...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-capital-item-police-cruiser.md">Article 16: CAPITAL ITEM: POLICE CRUISER.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, the sum of Seventy-five Thousand Dollars ($75,000.00) for the purchase of a Police Cruiser, or take any other action relative thereto. Submitted by Police Chief Explanation: This article appropriates up to $75,000 for the cost of a new police cruiser replacing an existing 2017 police cruiser with over 120,000 miles and that is currently in very poor condition and at the end of its useful life. Funding to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-capital-item-town-hall-computers.md">Article 17: CAPITAL ITEM: TOWN HALL COMPUTERS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, the sum of Forty Thousand Dollars ($40,000.00) for the purchase of a new server and desk top computers for Town Hall operations, or take any other action relative thereto. Submitted by Town Administrator Explanation: This article appropriates up to $40,000 for the cost and installation of a new main server for the Town as well as replacement of appropriately 15 antiquated desk top computers which are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-capital-item-forestry-truck.md">Article 18: CAPITAL ITEM: FORESTRY TRUCK</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, the sum of Seventy Thousand Dollars ($70,000.00) for the purchase/lease of a Ford F350 Forestry Truck, or take any other action relative thereto. Submitted by Fire Chief Explanation: This article appropriates up to $70,000 for the cost of a new Forestry Truck to replace an existing 1996 Ford F350 forestry truck with over 50,000 miles and that is currently in poor condition, outside of NFPA Standards, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-mes-monthly-generator-rental-funding.md">Article 19: MES MONTHLY GENERATOR RENTAL FUNDING:</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town would vote to appropriate up to $55,000 to reimburse the Blackstone-Millville Regional School District for Millville Elementary School monthly generator rental costs using General Stabilization Funds. Submitted by: Board of Selectmen Explanation: This article allows for voter approval of payment of certain MES operating costs for FY 26 into FY 27 otherwise not provided for in the existing Regional Agreement. At the October 3, 2020 Special Town Meeting, under Article 9, the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-senior-center-van.md">Article 20: SENIOR CENTER VAN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town would vote to transfer $20,000 from Millville’s General Stabilization account to be used to fund 15% of the cost of a 12-passenger minibus/van, provided the balance comes from a MASS DOT grant. Submitted by: Council on Aging &amp; Capital Program Committee Explanation: The Senior Center is looking to take advantage of a MASS DOT Grant opportunity which provides 85% funding towards a new Senior Center 12 passenger minibus/van. The anticipated cost of the new 12 passenger...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-highway-department-roadway-and-culvert-repairs.md">Article 21: HIGHWAY DEPARTMENT ROADWAY AND CULVERT REPAIRS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town would vote to transfer $80,000 from Millville’s Public Highway and Bridge Stabilization account to be used for Roadway and Culvert Repairs by the Highway Department not otherwise funded by Chapter 90 Funds. Submitted by: Highway Surveyor Explanation: This article ensures Highway will have the resources they need to supplement Chapter 90 Funding for necessary roadway and culvert repairs made during Fiscal 2026 not covered by the Operating Budget as well as going forward. At...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-amend-town-of-millville-bylaws-chapter-20-personnel.md">Article 22: AMEND TOWN OF MILLVILLE BYLAWS, CHAPTER 20-PERSONNEL</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Board of Selectmen</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Town Bylaw, Chapter 20, §20-8. D. Compensation System by replacing the existing Classification and Compensation Plan Effective July 1, 2025 with the following Classification and Compensation Plan Effective July 1, 2026 as follows, or take any action relative thereto: CLASSIFICATION and COMPENSATION PLAN Effective July 1, 2026 POSITIONS GRADE MINIMUM MEDIUM MAXIMUM Highway Laborer 1 $18.32/hr $22.39/hr $26.46/hr Library Assistant Clerical Worker 1...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-4db97d805e">
+  <h3>TOWN OF MILLVILLE</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-4db97d805e.pdf">local</a> | <a href="working/extracted-text/warrant-4db97d805e.txt">text</a> | <a href="https://www.millvillema.org/sites/g/files/vyhlif906/f/uploads/atm_warrant_5_11_26_with_explanations_and_recommendations_final.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

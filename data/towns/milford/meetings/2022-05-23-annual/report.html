@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2022-05-23 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2022-05-23 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Milford, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.milfordma.gov/Archive.aspx?ADID=280">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 40-article warrant at 2022-05-23 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 2, Personnel Board, Article 4, Select Board, and Article 5, Town Treasurer / Select Board.</p>
+<p>The warrant also includes zoning and land use, led by Article 13, Planning Board, Article 17, Planning Board, and Article 36, Select Board. The warrant also includes community preservation and public facilities, led by Article 11, Conservation Commission, Article 21, Harold Rhodes et. al, and Article 22, Conservation Committee.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>40</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-article-1.md">1</a></td><td>Article 1</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-personnel-board.md">2</a></td><td>Personnel Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-select-board.md">3</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-select-board.md">4</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-town-treasurer-select-board.md">5</a></td><td>Town Treasurer / Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-select-board-town-treasurer.md">6</a></td><td>Select Board &amp; Town Treasurer</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-select-board.md">7</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-finance-committee.md">8</a></td><td>Finance Committee</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-parks-department.md">9</a></td><td>Parks Department</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-select-board.md">10</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-conservation-commission.md">11</a></td><td>Conservation Commission</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-sewer-commission.md">12</a></td><td>Sewer Commission</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-planning-board.md">13</a></td><td>Planning Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-select-board.md">14</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-board-of-water-commissioners.md">15</a></td><td>Board of Water Commissioners</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-select-board.md">16</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-planning-board.md">17</a></td><td>Planning Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-board-of-water-commissioners.md">18</a></td><td>Board of Water Commissioners</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-select-board.md">19</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-harold-rhodes-et-al.md">20</a></td><td>Harold Rhodes et. al</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-harold-rhodes-et-al.md">21</a></td><td>Harold Rhodes et. al</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-conservation-committee.md">22</a></td><td>Conservation Committee</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-jerry-hiatt-et-al.md">23</a></td><td>Jerry Hiatt et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-select-board.md">24</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-conservation-commission.md">25</a></td><td>Conservation Commission</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-jerry-hiatt-et-al.md">26</a></td><td>Jerry Hiatt et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-school-committee.md">27</a></td><td>School Committee</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-harold-rhodes-et-al.md">28</a></td><td>Harold Rhodes et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-conservation-commission.md">29</a></td><td>Conservation Commission</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-jerry-hiatt-et-al.md">30</a></td><td>Jerry Hiatt et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-jerry-hiatt-et-al.md">31</a></td><td>Jerry Hiatt et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-select-board.md">32</a></td><td>Select Board.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-jerry-hiatt-et-al.md">33</a></td><td>Jerry Hiatt et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-ct-market-bw-llc.md">34</a></td><td>CT Market BW, LLC</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-select-board.md">35</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-select-board.md">36</a></td><td>Select Board</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-37-constandinos-giokas-d-b-a-charlie-s-mini-mart.md">37</a></td><td>Constandinos Giokas d/b/a Charlie’s Mini Mart</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-38-bryan-cole-et-al.md">38</a></td><td>Bryan Cole, et. al.</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-39-finance-director.md">39</a></td><td>Finance Director</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-40-finance-director.md">40</a></td><td>Finance Director</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-article-1.md">Article 1: Article 1</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To hear and act upon reports of all Town Officers and Committees of the Town. INFO: Recurring annual vote that allows reports to be presented to the town meeting FINCOM: no discussion required.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-personnel-board.md">Article 2: Personnel Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Wage and Salary Schedule of the Wage and Salary Administration Plan by establishing new position levels and salary levels, as recommended by the Personnel Board for the Fiscal Year beginning July 1, 2022, as follows: A POSITION LEVELS – SALARIED POSITIONS GRADE POSITION TITLE (* denotes contract) 7 Water Operations Manager Paralegal/Office Manager Local Building Inspector Assistant Town Counsel Fleet Maintenance Supervisor Benefits Coordinator HR/...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-select-board.md">Article 3: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to fix the salary and compensation of all elected officers of the Town, as provided by Section 108 of Chapter 41 of the General Laws, as follows: INFO: Recurring annual vote that fixes the salary and compensation of all elected officers of the town. FINCOM: There are two full time elected officials on this list. These salaries were adjusted more than the 2.9% that all others were increased. FINANCE COMMITTEE RECOMMENDATION IS FAVORABLE</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-select-board.md">Article 4: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate such sum or sums of money as may be necessary to defray expenses for the financial year beginning July 1, 2022 or take any other action in relation thereto. INFO: This a recurring annual vote through which the Finance Committee proposes an annual budget to Town Meeting. FINCOM: The total budget for the year is being proposed by the Financial Group and the Fincom at $131 million. This includes a one-year extension on the library contract....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-town-treasurer-select-board.md">Article 5: Town Treasurer / Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum a money to address the impact of the passage of the Personnel Board’s new Wage and Salary Administration Plan on the operational budget, or take any other action in relation thereto. INFO: This adds the funds necessary to the budget to implement the new wage structure proposed by the Personnel Board FINCOM: Discussion is noted in Article 2. This adds the funds necessary if the salary changes are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-select-board-town-treasurer.md">Article 6: Select Board &amp; Town Treasurer</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to enact certain measures as set forth herein which are presented each year to the Annual Town Meeting: A. That the Town vote to authorize the Town Treasurer, with the approval of the Select Board, to borrow money from time to time in anticipation of the revenue of the financial year beginning July 1, 2022 in accordance with the provisions of General Laws, Chapter 44, Section 4 and to issue a note or notes therefor, payable within one year, and to renew any note...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-select-board.md">Article 7: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum of money to be utilized to supplement the Liability Claims Fund or take any other action in relation thereto. INFO: This allows us to be self-insured. Over the years this has saved the town a substantial amount of money as we pay out substantially less than the insurance premiums we were paying. FINCOM: It is recommended that we add $300,000 to have sufficient funds to cover any claim. FINANCE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-finance-committee.md">Article 8: Finance Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum of money to offset snow and ice deficit in the current fiscal year or take any other action in relation thereto. INFO: This is a normal article when the snow and ice expenses are in excess of the budget FINCOM: This is the only budget that the town is allowed to overspend and pay the next year. There is a requirement that the budget can only be increased and never lowered. This is the reason that...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-parks-department.md">Article 9: Parks Department</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum of money to be utilized for repair work to be performed at Plains Park, or take any other action in relation thereto. INFO: Plains Park was built on a land fill site. As the fill decomposes the surface of the field lowers. There has been an area which is depressed and would fill with water causing issues with people walking in between fields. This has been getting worse over the years. This winter...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-select-board.md">Article 10: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt June 19th (Juneteenth) as a legal holiday for all town employees, personnel, and union members, or take any other action in relation thereto. INFO: Juneteenth commemorates the effective end of slavery in the United States. Juneteenth (short for “June Nineteenth”) marks the day when federal troops arrived in Galveston, Texas in 1865 to take control of the state and ensure that all enslaved people be freed FINCOM: This is now a Federal and State Holiday...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-conservation-commission.md">Article 11: Conservation Commission</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to M.G.L. c. 40 § 15 to transfer the care, custody, and jurisdiction of the following three (3) Town-owned parcels, totaling 12.89 acres, to the Milford Conservation Commission: Assessors Map Block Lots Area/Acres 12 0 3 5.1 12 0 14 3.6 12 0 15 4.19 The purpose thereof is to preserve said parcels that are located south of Camp Street, for open space and wetlands protection, and for conservation purposes, as recommended in the Milford Comprehensive Plan,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-sewer-commission.md">Article 12: Sewer Commission</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate $4,400,000, said sum to be expended under the jurisdiction of the Board of Sewer Commissioners, for replacement of the Field Pond Pumping Station and Forced Main, and further to determine how said funds shall be raised, whether by transfer from available funds, by borrowing, or otherwise, or take any other action in relation thereto. INFO: The Field Pond pumping station has been troublesome over the past years. Many interim service actions have...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-planning-board.md">Article 13: Planning Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Section 2.3 Use Regulation Schedule of the Zoning Bylaw relating to Residential Uses within the CB Neighborhood Commercial District as follows: 2.3 Use Regulation Schedule. DISTRICT ACTIVITY OR USE RA RB RC RD OR BP CA CB CC IA IB I RESIDENTIAL USES C Dwelling/ Single- P P P P P O O O O O O O Dwelling/ Two-family A21 O O O A21 O O O O O O O or take any other action related thereto INFO: no additional information available FINCOM: no financial impact...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-select-board.md">Article 14: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum of money to be spent under the jurisdiction of the Select Board to supplement the funds for operating Countryside Health Care of Milford, said sum to be repaid by the Milford Geriatric Authority under terms and conditions to be agreed upon by the Select Board, or take any other action in relation thereto. INFO: Countryside has made good progress in cutting the deficit they have been facing....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-board-of-water-commissioners.md">Article 15: Board of Water Commissioners</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Personnel By-Laws of the Town by adding a new section 5.14 as follows: WATER DEPARTMENT 5.14 Hours of work for Water Department employees shall regularly be forty (40) hours per week. Operator License Increment. Water Department employees may be paid an hourly increment for achievement of state Operator License Grades 1 through 4. The increment is $.50 per Grade, per hour, with a maximum increment not to exceed $2.00 per hour in total. Said increment...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-select-board.md">Article 16: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum of money to be used for payment for Labor Counsel to represent the Town in labor negotiations and labor matters with all Unions or take any other action in relation thereto. INFO: In the past, the town was represented by the Town Attorney. This became too large of a task to dedicate the required amount of time. FINCOM: It seems like we should have the best person we can get who has adequate time to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-planning-board.md">Article 17: Planning Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw relating to Supplemental Apartments as follows: BY REPLACING in Section 2.3 Use Regulations Schedule Accessory Uses the term “Supplemental Apartment9 ” with the term “Supplemental Suite9 ”, and by replacing the text of footnote # 9 with the words &quot;Subject to the requirements of Section 3.19 herein.&quot;, AND BY ADOPTING a new Section 3.19 Supplemental Suite as follows: “3.19 Supplemental Suite – All Supplemental Suites require a special...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-board-of-water-commissioners.md">Article 18: Board of Water Commissioners</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money, to be spent under the jurisdiction of the Board of Water Commissioners, for purposes of rehabilitation of the Congress Street water tank and related facilities, and to determine how such sum shall be raised, whether from the current tax levy, by transfer from available funds, or by borrowing pursuant to the provisions of G.L. c. 44, or any other Act enabling, or take any other action in relation thereto. INFO: The water tanks are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-select-board.md">Article 19: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend, replace or repeal Article 32 of the Milford Town By-Laws – Police Chief Selection Review Committee, or take any other action in relation thereto. INFO: The article notes “amend, replace or repeal” the process. FINCOM: It appears that passing this would only allow for the repeal of the process as no alternatives are proposed at this time. If the article is repealed, there would be under the state general selection guidelines in place as to the process...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-harold-rhodes-et-al.md">Article 20: Harold Rhodes et. al</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend the Town By-Laws with a new by-law to appoint Ad-Hoc Committees for Town Appointments. There shall be an Ad-Hoc Appointments Committee for appointments to all boards, commissions, committees, other decision-making units, and advisory units. The Ad-Hoc Appointments Committee shall recommend to the Appointing Authority the three best candidates for appointment from which the Appointing Authority shall make its appointment. Each Ad-Hoc Appointments Committee shall...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-harold-rhodes-et-al.md">Article 21: Harold Rhodes et. al</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Article 32 by striking the following existing section and inserting a new section in its stead: 2. POLICE CHIEF SELECTION REVIEW COMMITTEE. A Police Chief Selection Review Committee shall be comprised of the following seven (9) members, as follows: A. Chairman of the Select Board, or his/her designee; B. Representative of the Milford Police Association, elected by said Association, provided he/she is not a candidate for said chief’s position; C. Chief of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-conservation-committee.md">Article 22: Conservation Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to M.G.L. c. 40 § 15 to transfer the care, custody, and jurisdiction of the following Town-owned parcel, totaling 12.0 acres, to the Milford Conservation Commission: Assessors Map Block Lots Area/Acres 37 0 14 12.0 The purpose thereof is to preserve said parcel located in the Mill River corridor on Fiske Mill Road for wetlands and open space protection, stormwater management, and conservation purposes, as recommended in the Milford Comprehensive Plan, or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-jerry-hiatt-et-al.md">Article 23: Jerry Hiatt et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend the Milford Town By-Laws by deleting Section 3 and replacing Section 3 with the following: Section 3. Any representative town meeting held under the provisions of this Act, except as otherwise provided herein, shall be limited to the voters elected under section two. The Town Clerk shall notify the town meeting members of the time and place at which representative town meetings are to be held, the notices to be sent by mail at least seven days before the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-select-board.md">Article 24: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the General Court for Special Legislation to authorize the appointment of Water Commissioners in Milford, which Legislation would provide substantially as follows: Be it enacted, etc., as follows: Section 1. Notwithstanding the provisions of section 39A of the General Laws, Chapter 127 of the Acts of 2017, or any other special or general law to the contrary, at such time as this Act shall take effect, The Town of Milford...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-conservation-commission.md">Article 25: Conservation Commission</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to M.G.L. c. 40 § 15 to transfer the care, custody and jurisdiction of the following Town-owned parcel totaling 6.5 acres, to the Milford Conservation Commission: Assessors Map Block Lots Area/Acres 53 0 7 6.5 The purpose thereof is to preserve said parcel located easterly off of Charles River Street along the Charles River, for aquifer and water resource protection, open space and wetlands protection, and for conservation and drinking water supply...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-jerry-hiatt-et-al.md">Article 26: Jerry Hiatt et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town vote to amend Article 1 of the General By-Laws of the Town of Milford, “Annual Town Meeting”, by striking the words “first Tuesday in April” and inserting the words in their place and stead. “second Tuesday in June”. INFO: This change is proposed to save money by not paying facilities charges on voting locations. Moving the date away from April may make the voting days weather better and increase participation. FINCOM: The article refers to the “Annual Town Meeting” due to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-school-committee.md">Article 27: School Committee</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the expenditure of the available balance in fund 2696 Comcast Verizon PEG access, under the jurisdiction of the School Committee, for purposes of performing upgrades in accordance with the PEG Access Agreement, or take any other action in relation thereto. INFO: Each cable subscriber in Milford pays a monthly fee (noted on the monthly bill as “Cost of Franchise”) to support local cable operations. Recently the laws have changed and for the school to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-harold-rhodes-et-al.md">Article 28: Harold Rhodes et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will allocate $100,000 to conduct an initial in-depth internal audit by an audit firm that specializes in municipal finance under the direction of Milford Audit Board, whose members shall include one member of the Finance Committee, one member of Milford’s Finance Department, and three residents, each (1) having a Masters in Business Administration with at 20 years of experience in the private section, or equivalent, or (2) being a Certified Public Accountant with...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-conservation-commission.md">Article 29: Conservation Commission</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote pursuant to M.G.L. c. 40 § 15 to transfer the care, custody, and jurisdiction of the following three (3) Town-owned parcels, totaling 16.65 acres, to the Milford Conservation Commission: Assessors Map Block Lots Area/Acres 58 0 10 0.85 58 139 13 13.80 60 0 3 2.0 The purpose thereof is to preserve said parcels located off of Howard Street and adjacent to the Charles River, for aquifer and water resource protection, stormwater management, wetlands and open space...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-jerry-hiatt-et-al.md">Article 30: Jerry Hiatt et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will increase the number of Select Board members to five (5): At the first annual town election for Select Board following acceptance of this article by Town Meeting members, but not before the 2023 annual town election, five (5) members shall be elected. Each voter in the annual town election may cast up to two votes. The two candidates receiving the first and second highest number of votes in that election shall serve a 3-year term; the two candidates receiving the third...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-jerry-hiatt-et-al.md">Article 31: Jerry Hiatt et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will increase the number of Select Board members to seven (7): At the first annual town election for Select Board following acceptance of this article by Town Meeting members, but not before the 2023 annual town election, seven (7) members shall be elected. Each voter in the annual town election may cast up to three votes. The three candidates receiving the first, second, and third highest number of votes in that election shall serve a 3-year term; the two candidates...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-select-board.md">Article 32: Select Board.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to seek special legislation authorizing said Board to establish employment contracts for certain positions, which legislation would provide substantially as follows: Be it enacted, etc., as follows: SECTION 1. Notwithstanding sections 108A and 108C of chapter 41 of the General Laws, and any by-law adopted thereunder, the Town of Milford, acting by and through its Select Board, may establish employment contracts with the person...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-jerry-hiatt-et-al.md">Article 33: Jerry Hiatt et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will amend &lt;&lt;…&gt;&gt; to require the amount of total tax collections that is greater than the total budget spent and amount paid to the stabilization funds to be exclusively used to lower the residential tax rate in the following fiscal year. INFO: This article would control how money not spent is allocated. The thought is that if we have extra money at the end of the year we taxed too much and it should be returned in its entirety. There is an impression that we should be more...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-ct-market-bw-llc.md">Article 34: CT Market BW, LLC</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the Legislature for special legislation to provide for the grant of an additional license for the sale of all alcoholic beverages not to be consumed on the premises, which legislation will provide substantially as follows: Be it enacted, etc. as follows: SECTION 1. (a) Notwithstanding section 17 of chapter 138 of the General Laws, the licensing authority of the Town of Milford may grant 1 additional license for the sale...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-select-board.md">Article 35: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum of money to be used to retain a consultant to provide a report regarding the repairs of the water infiltration issue at the Milford Youth Center or take any other action in relation thereto. INFO: We continue to have issues with water infiltration into the front of the Youth Center. If allowed to continue this will eventually cause deterioration in the building. The culverts have worked well to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-select-board.md">Article 36: Select Board</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning By-Law to include the following provisions relating to Residential Sports Courts as follows: BY AMENDING Section 2.3 Use Regulation Schedule as follows: Section 2.3 Use Regulation Schedule DISTRICT ACTIVITY OR USE RA RB RC RD OR BP CA CB CC IA IB IC ACCESSORY USES Residential Sports Court 1 A34 A34 P34 P34 A34 O O O O O O O Subject to the requirements of Section 3.20 herein. AND BY ADOPTING a new Section 3.20 Residential Sports Court as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-37">
+  <div class="article-title">
+    <h3><a href="articles/article-37-constandinos-giokas-d-b-a-charlie-s-mini-mart.md">Article 37: Constandinos Giokas d/b/a Charlie’s Mini Mart</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to petition the Legislature for special legislation to provide for the grant of an additional license for the sale of all alcoholic beverages not to be consumed on the premises, which legislation shall provide substantially as follows: “Section 1. Notwithstanding Section 17 of Chapter 138 of the General Laws, the licensing authority of the Town of Milford may, upon receipt of a completed application, payment of any applicable fees,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-38">
+  <div class="article-title">
+    <h3><a href="articles/article-38-bryan-cole-et-al.md">Article 38: Bryan Cole, et. al.</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the town will amend the Town By-Laws with a new by-law to provide for meetings to promote good government. Section 1. All public meetings of all boards, commissions, committees, other decision- making units, and other advisory units shall allow for an Invitation to Speak at the beginning of each meeting. Speakers may speak for a maximum of five minutes, unless extended by the meeting chairman. The chairman of the meeting, or their designee, shall provide a substantive response to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-39">
+  <div class="article-title">
+    <h3><a href="articles/article-39-finance-director.md">Article 39: Finance Director</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to close out certain Special Article Accounts to the General Funds of the Town, or take any other action in relation thereto. INFO: The Town Meeting must approve every dollar spent and returned to the town. When a project is completed and has funds remaining, the town meeting is asked to close the account by reclaiming the remaining funds. FINCOM: These articles (see below) represent $499,837 coming back to the town that was not spent. FINANCE COMMITTEE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-40">
+  <div class="article-title">
+    <h3><a href="articles/article-40-finance-director.md">Article 40: Finance Director</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer funds between certain line items voted under Article 4 of the May 24, 2021 Annual Town Meeting for the purpose of making funds available in line-item accounts not sufficiently funded through the end of Fiscal Year 2022, or take any other action in relation thereto. INFO: Each department must have a balanced budget. The department budget is broken into personnel and expenses. The funds cannot be moved from one to the other without Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-96602dd95c">
+  <h3>Milford Town Warrant 22-05-23 (PDF)</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-96602dd95c.pdf">local</a> | <a href="working/extracted-text/warrant-96602dd95c.txt">text</a> | <a href="https://www.milfordma.gov/ArchiveCenter/ViewFile/Item/280">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

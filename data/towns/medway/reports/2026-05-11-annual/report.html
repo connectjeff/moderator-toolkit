@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-11 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-11 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Medway, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://medwayma.gov/finance-committee/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 26-article warrant at 2026-05-11 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 1, (Purchase Winthrop St Properties with CPA Funds), Article 2, (Transfer from Ambulance Receipts to General Fund), and Article 3, (Appropriation: FY27 Operating Budget).</p>
+<p>The warrant also includes zoning and land use, led by Article 22, (Amend Zoning Bylaws: Small Clean Energy Facilities), Article 23, (Amend Zoning Bylaws: Central Business Uses), and Article 24, (Amend Zoning Bylaws: Oak Grove/Central Business District Dimensional Regulations). The warrant also includes community preservation and public facilities, led by Article 18, (Authorization of Superintendent of Schools to Execute Contracts in Excess of Three Years) and Article 19, (Transfer 17 Colonial Road to Conservation Commission).</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>26</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-purchase-winthrop-st-properties-with-cpa-funds.md">1</a></td><td>(Purchase Winthrop St Properties with CPA Funds)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-transfer-from-ambulance-receipts-to-general-fund.md">2</a></td><td>(Transfer from Ambulance Receipts to General Fund)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-appropriation-fy27-operating-budget.md">3</a></td><td>(Appropriation: FY27 Operating Budget)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-appropriation-fy27-water-enterprise-fund.md">4</a></td><td>(Appropriation: FY27 Water Enterprise Fund)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-appropriation-fy27-sewer-enterprise-fund.md">5</a></td><td>(Appropriation: FY27 Sewer Enterprise Fund)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-appropriation-fy27-solid-waste-enterprise-fund.md">6</a></td><td>(Appropriation: FY27 Solid Waste Enterprise Fund)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-free-cash-appropriation-capital-and-other-items.md">7</a></td><td>(Free Cash Appropriation: Capital and Other Items)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-athletic-fields-stabilization-transfer-for-field-design.md">8</a></td><td>(Athletic Fields Stabilization Transfer for Field Design)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-water-enterprise-borrowing-lovering-tank-rehabilitation.md">9</a></td><td>(Water Enterprise Borrowing – Lovering Tank Rehabilitation)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-water-retained-earnings-transfer-replace-ford-ranger.md">10</a></td><td>(Water Retained Earnings Transfer – Replace Ford Ranger)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-raise-appropriate-roads-sidewalks.md">11</a></td><td>(Raise &amp; Appropriate: Roads &amp; Sidewalks)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-appropriation-opeb-trust.md">12</a></td><td>(Appropriation: OPEB Trust)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-appropriation-general-stabilization.md">13</a></td><td>(Appropriation: General Stabilization)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-appropriation-community-preservation-committee.md">14</a></td><td>(Appropriation: Community Preservation Committee)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-revolving-funds-authorize-fy27-spending-limits.md">15</a></td><td>(Revolving Funds – Authorize FY27 Spending Limits)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-medway-energy-center-pilot-authorization.md">16</a></td><td>(Medway Energy Center PILOT Authorization)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-accept-mgl-c-41-sec-111m-and-111n-emt-injury-leave-and-indemnification.md">17</a></td><td>(Accept MGL C. 41, Sec. 111M and 111N, EMT Injury Leave and Indemnification)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-authorization-of-superintendent-of-schools-to-execute-contracts-in-excess-of-three-years.md">18</a></td><td>(Authorization of Superintendent of Schools to Execute Contracts in Excess of Three Years)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-transfer-17-colonial-road-to-conservation-commission.md">19</a></td><td>(Transfer 17 Colonial Road to Conservation Commission)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-13-populatic-street-disposition.md">20</a></td><td>(13 Populatic Street Disposition)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-amend-general-bylaws-civil-fingerprinting.md">21</a></td><td>(Amend General Bylaws: Civil Fingerprinting)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-amend-zoning-bylaws-small-clean-energy-facilities.md">22</a></td><td>(Amend Zoning Bylaws: Small Clean Energy Facilities)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-amend-zoning-bylaws-central-business-uses.md">23</a></td><td>(Amend Zoning Bylaws: Central Business Uses)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-amend-zoning-bylaws-oak-grove-central-business-district-dimensional-regulations.md">24</a></td><td>(Amend Zoning Bylaws: Oak Grove/Central Business District Dimensional Regulations)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-amend-zoning-bylaws-municipal-buildings-and-uses.md">25</a></td><td>(Amend Zoning Bylaws: Municipal Buildings and Uses)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-amend-zoning-bylaws-housekeeping.md">26</a></td><td>(Amend Zoning Bylaws: Housekeeping)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-purchase-winthrop-st-properties-with-cpa-funds.md">Article 1: (Purchase Winthrop St Properties with CPA Funds)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds or borrow, including transfer from the Community Preservation Fund revenues or available funds, the sum of $5,620,000 for the purchase, and acceptance of the deed to the Town, of a fee simple interest in all or a portion of the below listed properties, including any structures thereon, and for additional costs including but not limited to engineering, site preparation, environmental remediation, structure...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-transfer-from-ambulance-receipts-to-general-fund.md">Article 2: (Transfer from Ambulance Receipts to General Fund)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $1,010,000 from Ambulance Receipts Reserved for Appropriation to the Fiscal Year 2027 General Fund Operating Budget, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-appropriation-fy27-operating-budget.md">Article 3: (Appropriation: FY27 Operating Budget)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to fix the salary and compensation of all elected officers of the Town, provide for a Reserve Fund, and determine what sums of money the Town will raise and appropriate, including appropriation from available funds, to defray charges and expenses of the Town including debt and interest, for the Fiscal Year ending June 30, 2027, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-appropriation-fy27-water-enterprise-fund.md">Article 4: (Appropriation: FY27 Water Enterprise Fund)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $5,605,353 for the maintenance of the Water Department Enterprise Fund in Fiscal Year 2027 as follows, or act in any manner relating thereto. Direct Costs Amount Salaries $ 1,129,172 Expenses 929,200 Debt 3,032,861 Direct Costs Total $ 5,091,233 Indirect Costs Indirect costs consisting of health insurance, workers’ compensation, Medicare, liability insurance, administrative and operational...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-appropriation-fy27-sewer-enterprise-fund.md">Article 5: (Appropriation: FY27 Sewer Enterprise Fund)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $2,205,536 for the maintenance of the Sewer Department Enterprise Fund in Fiscal Year 2027 as follows, or act in any manner relating thereto. Direct Costs Amount Salaries $ 319,186 Expenses 1,517,100 Debt 192,499 Direct Costs Total $2,028,735 Indirect Costs Indirect costs consisting of health insurance, workers’ compensation, Medicare, liability insurance, administrative and operational...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-appropriation-fy27-solid-waste-enterprise-fund.md">Article 6: (Appropriation: FY27 Solid Waste Enterprise Fund)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $1,978,393 to operate the Solid Waste/Recycling Department Enterprise Fund in Fiscal Year 2027 as follows, or act in any manner relating thereto. Direct Costs Amount Salaries $ 103,070 Expenses 1,692,000 Debt Service 45,218 Direct Costs Total $1,840,288 Indirect Costs Indirect costs consisting of health insurance, workers’ compensation, Medicare, liability insurance, administrative and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-free-cash-appropriation-capital-and-other-items.md">Article 7: (Free Cash Appropriation: Capital and Other Items)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate the sum of $2,993,711 from Certified Free Cash for the purpose of funding the following capital and other items, including associated engineering, personnel, maintenance, vehicle equipping, and legal service costs, and for the payment of all other costs incidental and related thereto: Project Dept Cost Technology Equipment IT $75,000 Security Systems IT 67,000 Infrastructure Equipment IT 85,000 Projection Equipment IT 75,000 Battery Backup System...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-athletic-fields-stabilization-transfer-for-field-design.md">Article 8: (Athletic Fields Stabilization Transfer for Field Design)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $50,000 from the Athletic Fields Stabilization Fund for the purpose of designing the turf replacement of Lamson and North Fields at Medway High School and for the payment of all other costs incidental and related thereto, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-water-enterprise-borrowing-lovering-tank-rehabilitation.md">Article 9: (Water Enterprise Borrowing – Lovering Tank Rehabilitation)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, borrow or transfer from available funds the sum of $1,800,000 for the purpose of funding the rehabilitation of the Lovering Street Water Tank, including engineering, design and project management services, site preparation, and for the payment of all other costs incidental and related thereto; and further, to authorize the Select Board to apply for, accept and expend any county, state or federal grant for this purpose, or act in any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-water-retained-earnings-transfer-replace-ford-ranger.md">Article 10: (Water Retained Earnings Transfer – Replace Ford Ranger)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $45,000 from Water Enterprise Retained Earnings for the purpose of purchasing and equipping a Ford Ranger truck and for the payment of all other costs incidental and related thereto, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-raise-appropriate-roads-sidewalks.md">Article 11: (Raise &amp; Appropriate: Roads &amp; Sidewalks)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of $800,000 for the purposes of making repairs to various roads, sidewalks, bridges, and related appurtenances, and to fund, as needed, design, engineering, and construction management services, and for the payment of all other costs incidental and related thereto, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-appropriation-opeb-trust.md">Article 12: (Appropriation: OPEB Trust)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $300,000 to the Town of Medway Other Post-Employment Benefits (OPEB) Trust account, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-appropriation-general-stabilization.md">Article 13: (Appropriation: General Stabilization)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the sum of $100,000 to be allocated to the General Stabilization Fund, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-appropriation-community-preservation-committee.md">Article 14: (Appropriation: Community Preservation Committee)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to act on the report of the Community Preservation Committee for the Fiscal Year 2027 Community Preservation budget and to appropriate, or reserve for later appropriations, monies from the Community Preservation Fund annual revenues or available funds for the administrative expenses of the Community Preservation Committee, the payment of debt service, the undertaking of community preservation projects and all other necessary and proper expenses for the Fiscal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-revolving-funds-authorize-fy27-spending-limits.md">Article 15: (Revolving Funds – Authorize FY27 Spending Limits)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, pursuant to Massachusetts General Laws Chapter 44, Section 53E ½, to set the Fiscal Year 2027 spending limits for revolving fund as follows: Program or Purpose FY2027 Spending Limit Self-supporting parks and recreation $900,000 services, including salaries and benefits Dial-a-ride van service for seniors and disabled; shuttle service to Norfolk $135,000 commuter rail station, and other necessary transportation services Library printer, copier and fax expenses...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-medway-energy-center-pilot-authorization.md">Article 16: (Medway Energy Center PILOT Authorization)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to execute the negotiated Payment In Lieu of Taxes (PILOT) agreement with Medway Energy Center, LLC, for the new battery energy storage project proposed to be constructed and installed at 15 West Street, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-accept-mgl-c-41-sec-111m-and-111n-emt-injury-leave-and-indemnification.md">Article 17: (Accept MGL C. 41, Sec. 111M and 111N, EMT Injury Leave and Indemnification)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws chapter 41, sections 111M and 111N, relative to emergency medical technician leave without loss of pay while incapacitated and indemnification for certain expenses respectively, or act in any manner relating thereto. SELECT BOARD SELECT BOARD RECOMMENDATION: Approve FINANCE COMMITTEE RECOMMENDATION: Approve</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-authorization-of-superintendent-of-schools-to-execute-contracts-in-excess-of-three-years.md">Article 18: (Authorization of Superintendent of Schools to Execute Contracts in Excess of Three Years)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote in accordance with the provisions of Massachusetts General Laws Chapter 30B, §12(b), to authorize the Superintendent of Schools to solicit and award contracts, except personnel contracts, for terms exceeding three years, including any renewal, extension or option, provided in each instance the longer term does not exceed five years and is determined to be in the best interest of the Town by vote of at least four (4) members of the School Committee, or act in any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-transfer-17-colonial-road-to-conservation-commission.md">Article 19: (Transfer 17 Colonial Road to Conservation Commission)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer the care, custody, management, and control of the property located at 17 Colonial Road, Assessor’s parcel No. 02-023, acquired by the Town in 1977 by tax foreclosure instrument recorded at the Norfolk County Registry of Deeds at Book 5367, page 714, consisting of approximately 9.8 acres of land, from the board or officer having custody thereof for the purposes for which said property is currently held to the Conservation Commission for open space,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-13-populatic-street-disposition.md">Article 20: (13 Populatic Street Disposition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to convey by sale or lease all or a portion or portions of the fee title to or a lesser interest in the parcel of land located at 13 Populatic Street, identified as Parcel 61-052 on the Town of Medway’s Assessors’ Map and containing 4.2 acres more or less, including any structures, buildings, or fixtures thereon, said disposition to be undertaken in accordance with the provisions of G.L. c. 30B, sec. 16 upon such terms and conditions...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-amend-general-bylaws-civil-fingerprinting.md">Article 21: (Amend General Bylaws: Civil Fingerprinting)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the General Bylaws to insert a new section 37 as follows, or act in any manner relating thereto. Civil Fingerprinting Section 1. Purpose and Scope This bylaw authorizes the Police Department to conduct state and national fingerprint-based criminal history checks for individuals applying for specific licenses in Town to enhance public safety, as authorized by Massachusetts General Laws Chapter 6, Section 172B½. To carry out the criminal history checks...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-amend-zoning-bylaws-small-clean-energy-facilities.md">Article 22: (Amend Zoning Bylaws: Small Clean Energy Facilities)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw by inserting the following new section 3.6, Consolidated Local Permit for Small Clean Energy Facilities, or act in any manner relating thereto. SECTION 3.6: Consolidated Local Permit for Small Clean Energy Infrastructure Facilities 3.6.1 Purpose The purpose of this Section 3.6 is to provide a Consolidated Local Permit process for Small Clean Energy Infrastructure Facilities that conforms to the requirements of Chapter 239 of the Acts of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-amend-zoning-bylaws-central-business-uses.md">Article 23: (Amend Zoning Bylaws: Central Business Uses)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw, Section 5.4, Table 1 Schedule of Uses Section D, Business uses, by changing “Car Wash” from a prohibited use to a use allowed by special permit in the Central Business District. And by amending Section 10.4.C.1 by adding: h. Car Wash: A Car Wash shall be subject to the dimensional and density requirements in Table 2. Or act in any manner related thereto. PLANNING AND ECONOMIC DEVELOPMENT BOARD SELECT BOARD RECOMMENDATION: Approve...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-amend-zoning-bylaws-oak-grove-central-business-district-dimensional-regulations.md">Article 24: (Amend Zoning Bylaws: Oak Grove/Central Business District Dimensional Regulations)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw as follows: Amend Table 9.4.C.1.B by deleting the maximum Street Facing Wall width for Mixed Use Buildings and General Commercial Buildings; Amend Table 9.4.C.1.B by deleting the maximum Frontage, and by amending the maximum Building Footprint from 4,000 square feet to 6,000 square feet for Gas Station and Convenience Store; Amend Table 9.4.C.1.C by deleting the maximum Street Facing Wall Width for Fabrication or Flex Building and for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-amend-zoning-bylaws-municipal-buildings-and-uses.md">Article 25: (Amend Zoning Bylaws: Municipal Buildings and Uses)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw by adding the following new Section 6.2.H: The dimensional requirements for all municipal buildings and uses, including fire stations and police stations, set forth in this bylaw, including but not limited to setbacks, height, lot size, frontage, lot coverage, impervious coverage, open space, building size or footprint, buffer zones, and other dimensional requirements, including but not limited to, the provisions of Table 2, Dimensional...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-amend-zoning-bylaws-housekeeping.md">Article 26: (Amend Zoning Bylaws: Housekeeping)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw as follows, new language shown in bold, deleted language shown in strikethrough: 1. Amend Section 3.4.H.2 and Section 3.5.4.J.4 as follows: If a proposed activity or use requires administrative site plan review and one or more special permits, the Special Permit Granting Authority Planning and Economic Development Board shall serve as the Administrative Site Plan Review Team. permitting granting authority for all, except for special...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-f5a446670f">
+  <h3>Report to 2026 Annual Town Meeting</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-11-annual/sources/warrant-f5a446670f.pdf">local</a> | <a href="../../meetings/2026-05-11-annual/working/extracted-text/warrant-f5a446670f.txt">text</a> | <a href="https://storage.googleapis.com/juniper-media-library/117/2026/04/FinCom-Report-to-2026-ATM-1.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

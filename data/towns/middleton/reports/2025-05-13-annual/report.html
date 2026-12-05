@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2025-05-13 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2025-05-13 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Middleton, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://middletonma.gov/504/Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 23-article warrant at 2025-05-13 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 3, FY25 Snow &amp; Ice Deficit, Article 5, FY2026 Omnibus Budget, and Article 6, FY2026 Public Safety Operating Budget Override.</p>
+<p>The warrant also includes zoning and land use, led by Article 18, Litigation Expenses for 3A (MBTA) Zoning and Article 21, Floodplain Zoning Bylaw. The warrant also includes governance, bylaws, and committees, led by Article 1, Hear Committee Reports, Article 2, Pay Bills of Prior Fiscal Years, and Article 4, Approve FY2026 Compensation for Elected Officials.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>23</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-hear-committee-reports.md">1</a></td><td>Hear Committee Reports</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-pay-bills-of-prior-fiscal-years.md">2</a></td><td>Pay Bills of Prior Fiscal Years</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-fy25-snow-ice-deficit.md">3</a></td><td>FY25 Snow &amp; Ice Deficit</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-approve-fy2026-compensation-for-elected-officials.md">4</a></td><td>Approve FY2026 Compensation for Elected Officials</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-fy2026-omnibus-budget.md">5</a></td><td>FY2026 Omnibus Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-fy2026-public-safety-operating-budget-override.md">6</a></td><td>FY2026 Public Safety Operating Budget Override</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-fy2026-elementary-school-operating-budget-override.md">7</a></td><td>FY2026 Elementary School Operating Budget Override</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-fy2026-masconomet-regional-school-district-operating-budget-override.md">8</a></td><td>FY2026 Masconomet Regional School District Operating Budget Override</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-fy2026-community-preservation-budget-debt-service-projects-expenses.md">9</a></td><td>FY2026 Community Preservation Budget - Debt Service, Projects, Expenses</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-fy2026-community-preservation-budget-new-projects.md">10</a></td><td>FY2026 Community Preservation Budget - New Projects</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-authorize-fy2026-revolving-fund-spending-limits.md">11</a></td><td>Authorize FY2026 Revolving Fund Spending Limits</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-fy2026-south-essex-sewerage-district-enterprise-budget.md">12</a></td><td>FY2026 South Essex Sewerage District Enterprise Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-fy2026-water-enterprise-budget.md">13</a></td><td>FY2026 Water Enterprise Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-accept-sum-from-middleton-electric-light-department-meld.md">14</a></td><td>Accept Sum from Middleton Electric Light Department (MELD)</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-transfers-to-reserve-accounts.md">15</a></td><td>Transfers to Reserve Accounts</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-fy2026-capital-budget.md">16</a></td><td>FY2026 Capital Budget</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-masconomet-regional-capital-request.md">17</a></td><td>Masconomet Regional Capital Request</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-litigation-expenses-for-3a-mbta-zoning.md">18</a></td><td>Litigation Expenses for 3A (MBTA) Zoning</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-middleton-300th-anniversary-committee-appropriation.md">19</a></td><td>Middleton 300th Anniversary Committee Appropriation</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-charter-review-recommendations.md">20</a></td><td>Charter Review Recommendations</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-floodplain-zoning-bylaw.md">21</a></td><td>Floodplain Zoning Bylaw</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-surplus-town-properties-police-station-65-north-main-street.md">22</a></td><td>Surplus Town Properties – Police Station – 65 North Main Street</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-conservation-restriction-for-105-s-main-street.md">23</a></td><td>Conservation Restriction for 105 S Main Street</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-hear-committee-reports.md">Article 1: Hear Committee Reports</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> </p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-pay-bills-of-prior-fiscal-years.md">Article 2: Pay Bills of Prior Fiscal Years</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to pay prior fiscal year bills; or take any other action relative thereto. Purpose: This article authorizes payment of bills from prior fiscal years. Under General Law c. 44, s. 64, bills from prior fiscal years can only be paid if approved by Town Meeting unless funds were encumbered. Requires a 4/5 majority vote. • Assessing – Catalis $ 500.00 • Town Buildings – Rocky’s Ace Hardware $ 59.67 • MELD –...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-fy25-snow-ice-deficit.md">Article 3: FY25 Snow &amp; Ice Deficit</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to raise and appropriate, borrow, or transfer from available funds a certain sum to be used to fund the deficit incurred in the Department of Public Works (snow removal and winter road maintenance) budget; or take any other action relative thereto. Purpose: This article will transfer funds to close the deficit for snow and ice removal. At the time of printing, the snow and ice deficit was $25,000. The snow...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-approve-fy2026-compensation-for-elected-officials.md">Article 4: Approve FY2026 Compensation for Elected Officials</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to set the salaries of elected officials pursuant to Massachusetts General Law Chapter 41, Section 108; or take any other action relative thereto. Purpose: This article establishes the compensation of elected officials. The schedule of salaries which shows the compensation of elected officials and employees is located in the back of the warrant book in Table A. Requires a simple majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-fy2026-omnibus-budget.md">Article 5: FY2026 Omnibus Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to raise and appropriate, borrow, or transfer from available funds a certain sum to fund the Omnibus Budget for Fiscal Year 2026; or take any other action relative thereto. Purpose: This article requests approval of the Town’s operating budget for the coming fiscal year beginning on July 1, 2025 and running through June 30, 2026. Detailed descriptions of expenditures are presented in the warrant book on the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-fy2026-public-safety-operating-budget-override.md">Article 6: FY2026 Public Safety Operating Budget Override</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee to see if the Town will vote to raise and appropriate or transfer from available funds the sum of $975,000 to fund the following in the Fiscal Year 2026 Omnibus Budget, contingent upon the passage of a Proposition 2 ½ referendum under Massachusetts General Laws, Chapter 59, Section 21C; or take any other action relative thereto. Town of Middleton Three (3) Police Officer Salaries $278,700 Insurance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-fy2026-elementary-school-operating-budget-override.md">Article 7: FY2026 Elementary School Operating Budget Override</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Middleton School Committee, to see if the Town will vote to raise and appropriate or transfer from available funds the sum of $537,276 to fund the following in the Fiscal Year 2026 Omnibus Budget, contingent upon the passage of a Proposition 2 ½ referendum under Massachusetts General Laws, Chapter 59, Section 21C; or take any other action relative thereto. Middleton Elementary School Three (3) Classroom Teachers $195,000 Two (2) Special Education Teachers $124,724 One (1)...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-fy2026-masconomet-regional-school-district-operating-budget-override.md">Article 8: FY2026 Masconomet Regional School District Operating Budget Override</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Masconomet Regional District School Committee, to see if the Town will vote to raise and appropriate or transfer from available funds the sum of $467,194 to fund the following in the Fiscal Year 2026 Omnibus Budget, contingent upon the passage of a Proposition 2 ½ referendum under Massachusetts General Laws, Chapter 59, Section 21C; or take any other action relative thereto. Masconomet Regional School District Additional FY26 Operating Budget Assessment $467,194 Masconomet...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-fy2026-community-preservation-budget-debt-service-projects-expenses.md">Article 9: FY2026 Community Preservation Budget - Debt Service, Projects, Expenses</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Community Preservation Committee, to see if the Town will vote to appropriate or reserve from the Community Preservation Fund annual revenues or available funds the amounts recommended by the Community Preservation Committee for debt service, community preservation projects, and other expenses in Fiscal Year 2026 with each item to be considered a separate appropriation; or take any other action relative thereto. Proposed Fiscal Year 2026 Community...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-fy2026-community-preservation-budget-new-projects.md">Article 10: FY2026 Community Preservation Budget - New Projects</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Community Preservation Committee, to see if the Town will vote to appropriate from the Community Preservation Fund annual revenues the following amounts recommended by the Community Preservation Committee for new community preservation projects in Fiscal Year 2026 with each item to be considered a separate appropriation; or take any other action relative thereto. Project Amount Funding Source Assessors Historic Records Digitalization $26,260 Fund Balance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-authorize-fy2026-revolving-fund-spending-limits.md">Article 11: Authorize FY2026 Revolving Fund Spending Limits</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to authorize the spending limits of the following revolving funds established under the Town Bylaw and General Laws Chapter 44, Section 53E ½; or take any other action relative thereto. Revolving Fund Spending Limit Council on Aging $35,000 Recreation $15,000 Stormwater Management $5,000 Purpose: Massachusetts General Law Chapter 44, Section 53E ½ requires annual reauthorization of Revolving Funds which are...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-fy2026-south-essex-sewerage-district-enterprise-budget.md">Article 12: FY2026 South Essex Sewerage District Enterprise Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to appropriate a certain sum from the Sewer Enterprise receipts to pay expenses and contractual services required to operate the Sewer Enterprise Fund for Fiscal Year 2026; or take any other action relative thereto. Direct Costs SESD Assessment $ 107,430 Expenses $ 100 Extra/Unforeseen $ 1,000 Total Direct Costs: $ 108,530 Indirect Costs * Salaries and Wages $5,562 Insurance &amp; Benefits $1,362 Total Indirect...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-fy2026-water-enterprise-budget.md">Article 13: FY2026 Water Enterprise Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to appropriate a certain sum from the Water Enterprise receipts to pay expenses and contractual services required to operate the Water Enterprise Fund for Fiscal Year 2026; or take any other action relative thereto. Direct Costs Salaries and Wages $108,687 Expenses $ 74,600 Extra/Unforeseen $ 50,000 Total Direct Costs: $ 233,287 Indirect Costs * Salaries and Wages $58,559 Insurance &amp; Benefits $38,645 Total...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-accept-sum-from-middleton-electric-light-department-meld.md">Article 14: Accept Sum from Middleton Electric Light Department (MELD)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Electric Light Commissioners, to see if the Town will vote to accept a sum of money from the earnings of the Electric Light Department, said sum to be used for the reduction of taxes; or take any other action relative thereto. Purpose: Each year the Light Commission votes a sum to be used to reduce taxes. The FY2026 amount is expected to be $260,000. Requires a simple majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-transfers-to-reserve-accounts.md">Article 15: Transfers to Reserve Accounts</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to raise and appropriate, borrow or transfer from available funds to various reserve, stabilization and trust funds; or take any other action relative thereto. Purpose: This article transfers funds from Free Cash to various reserve funds as noted below. Requires a simple majority vote. Fund Amount OPEB Trust Fund $100,000 Facilities Stabilization Fund $250,000 Stablization Fund $50,000 Pension Stabilization...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-fy2026-capital-budget.md">Article 16: FY2026 Capital Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board and Finance Committee, to see if the Town will vote to appropriate, borrow or transfer from available funds in the amount of $4,936,995 to fund the Capital expenditures for Fiscal Year 2026; and to authorize the Town Administrator to sell or trade items rendered surplus by such purchases; or take any other action relative thereto. See table on next page Department/Location Project Expenditure Funding Source Information Technology Public, Educational, and...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-masconomet-regional-capital-request.md">Article 17: Masconomet Regional Capital Request</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Masconomet Regional School District, to see if the Town will appropriate $230,652 to pay a portion of the costs of Fiscal Year 2026 capital needs, to be funded by Free Cash; or take any other action relative thereto. Department/Location Project Expenditure Funding Source Masconomet HVAC Electrification Feasibility Study $ 156,500 Free Cash Softball and Track &amp; Field Feasibility Study 16,150 Free Cash High School Elevator Modernization Project 207,639 Free Cash Middle...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-litigation-expenses-for-3a-mbta-zoning.md">Article 18: Litigation Expenses for 3A (MBTA) Zoning</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On the petition of the Select Board, to see if the Town will vote to appropriate, borrow or transfer from available funds, $25,000 to be expended under the direction of the Select Board for the purpose of expected legal expenses relative to non-compliance with 3A (MBTA) Zoning. Purpose: 3A (MBTA) Zoning was voted down at both the May 14, 2024 Annual Town Meeting and December 12, 2024 Special Town Meeting. The Town of Middleton is now out of compliance with this law. Article 18 appropriates...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-middleton-300th-anniversary-committee-appropriation.md">Article 19: Middleton 300th Anniversary Committee Appropriation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On the petition of the Select Board, to see if the Town will vote to appropriate, borrow or transfer from available funds, $15,000 to be expended under the direction of the Middleton 300th Anniversary Committee for the purpose of planning and executing a 300th Anniversary Celebration for the community. Purpose: The Town of Middleton will see its 300th year in 2028. This funding would help kick off planning and fund-raising efforts for the Middleton 300th Anniversary Committee. Requires a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-charter-review-recommendations.md">Article 20: Charter Review Recommendations</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Charter Review Committee, to see if the Town will accept the revisions to the Town Charter (as outlined in Appendix A and on file in the Town Clerk’s Office); and authorize the Select Board to submit a home rule petition relative to those changes; or take any other action relative thereto. Purpose: Created by Annual Town Meeting 2021, the Charter Review Committee brought an initial recommendation to Annual Town Meeting 2023. This article is the second and final...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-floodplain-zoning-bylaw.md">Article 21: Floodplain Zoning Bylaw</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Planning Board, to see if the Town will accept the revisions to the Town Bylaws (as outlined in Appendix B and on file in the Town Clerk’s Office); or take any other action relative thereto. Purpose: This update is required for property owners in Middleton to remain eligible flood insurance. Requires a 2/3rds majority vote.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-surplus-town-properties-police-station-65-north-main-street.md">Article 22: Surplus Town Properties – Police Station – 65 North Main Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board, to see if the Town will vote to authorize the Select Board to dispose of real property at 65 North Main Street shown on the Assessors maps as Parcel# 0017-0000-0096 at terms and conditions determined by the Select Board to be in the best interests of the Town; or take any other action relative thereto. Purpose: The proceeds of this sale are intended to offset the project cost of the new Municipal Campus at 99 &amp; 105 South Main Street. Requires a 2/3rds...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-conservation-restriction-for-105-s-main-street.md">Article 23: Conservation Restriction for 105 S Main Street</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> On petition of the Select Board, to see if the Town will authorize the Select Board to convey the Conservation Restriction for a certain parcel of land at 105 South Main Street: Lot 184 on Middleton Assessor’s Map 29 consisting of 51.576 acres more or less; and to authorize the Select Board to convey and accept easements relative thereto; or take any other action relative thereto. Purpose: This article authorizes the Select Board to convey a conservation restriction on a portion of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-472305fbc3">
+  <h3>May 13, 2025 Annual Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2025-05-13-annual/sources/warrant-472305fbc3.pdf">local</a> | <a href="../../meetings/2025-05-13-annual/working/extracted-text/warrant-472305fbc3.txt">text</a> | <a href="https://middletonma.gov/DocumentCenter/View/5112/May-13-2025-Annual-Town-Meeting-Warrant">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

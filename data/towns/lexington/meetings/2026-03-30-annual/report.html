@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-03-30 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-03-30 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Lexington, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.lexingtonma.gov/2499/2026-Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 35-article warrant at 2026-03-30 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 4, APPROPRIATE FY2027 OPERATING BUDGET, Article 5, APPROPRIATE FY2027 ENTERPRISE FUNDS BUDGETS, and Article 6, AMEND FY2026 OPERATING, ENTERPRISE AND CPA BUDGETS.</p>
+<p>The warrant also includes zoning and land use, led by Article 22, STREET ACCEPTANCE: WILLARD CIRCLE, CART PATH LANE AND, Article 34, SKIP THE STUFF (Citizen Petition), and Article 35, AMEND ZONING BYLAW - TECHNICAL CORRECTIONS. The warrant also includes community preservation and public facilities, led by Article 1, NOTICE OF ELECTION and Article 26, OVERSEE FINANCIAL EXPENDITURES LEXINGTON HIGH SCHOOL PROJECT.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>35</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-notice-of-election.md">1</a></td><td>NOTICE OF ELECTION</td><td>the Moderator as follows:</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-election-of-deputy-moderator-and-reports-of-town-boards.md">2</a></td><td>ELECTION OF DEPUTY MODERATOR AND REPORTS OF TOWN BOARDS,</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-appointments-to-cary-lecture-series.md">3</a></td><td>APPOINTMENTS TO CARY LECTURE SERIES</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-appropriate-fy2027-operating-budget.md">4</a></td><td>APPROPRIATE FY2027 OPERATING BUDGET</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-appropriate-fy2027-enterprise-funds-budgets.md">5</a></td><td>APPROPRIATE FY2027 ENTERPRISE FUNDS BUDGETS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-amend-fy2026-operating-enterprise-and-cpa-budgets.md">6</a></td><td>AMEND FY2026 OPERATING, ENTERPRISE AND CPA BUDGETS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-sustainable-projects.md">7</a></td><td>SUSTAINABLE PROJECTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-appropriate-for-vision-for-lexington-survey.md">8</a></td><td>APPROPRIATE FOR VISION FOR LEXINGTON SURVEY</td><td>the Select Board at the request of Vision for Lexington</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-establish-and-continue-departmental-revolving-funds.md">9</a></td><td>ESTABLISH AND CONTINUE DEPARTMENTAL REVOLVING FUNDS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-appropriate-for-the-fy2027-community-preservation-committee.md">10</a></td><td>APPROPRIATE FOR THE FY2027 COMMUNITY PRESERVATION COMMITTEE</td><td>the Select Board at the request of the Community Preservation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-appropriate-for-recreation-capital-projects.md">11</a></td><td>APPROPRIATE FOR RECREATION CAPITAL PROJECTS</td><td>the Select Board at the request of the Recreation Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-appropriate-for-municipal-capital-projects-and-equipment.md">12</a></td><td>APPROPRIATE FOR MUNICIPAL CAPITAL PROJECTS AND EQUIPMENT</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-appropriate-for-water-system-improvements.md">13</a></td><td>APPROPRIATE FOR WATER SYSTEM IMPROVEMENTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-appropriate-for-wastewater-system-improvements.md">14</a></td><td>APPROPRIATE FOR WASTEWATER SYSTEM IMPROVEMENTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-appropriate-for-school-capital-projects-and-equipment.md">15</a></td><td>APPROPRIATE FOR SCHOOL CAPITAL PROJECTS AND EQUIPMENT</td><td>the Select Board at the request of the School Committee</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-appropriate-for-public-facilities-capital-projects.md">16</a></td><td>APPROPRIATE FOR PUBLIC FACILITIES CAPITAL PROJECTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-appropriate-to-post-employment-insurance-liability-fund.md">17</a></td><td>APPROPRIATE TO POST EMPLOYMENT INSURANCE LIABILITY FUND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-rescind-prior-borrowing-authorizations.md">18</a></td><td>RESCIND PRIOR BORROWING AUTHORIZATIONS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-establish-amend-dissolve-and-appropriate-to-and-from-specified.md">19</a></td><td>ESTABLISH, AMEND, DISSOLVE AND APPROPRIATE TO AND FROM SPECIFIED</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-appropriate-for-prior-years-unpaid-bills.md">20</a></td><td>APPROPRIATE FOR PRIOR YEARS’ UNPAID BILLS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-appropriate-for-authorized-capital-improvements.md">21</a></td><td>APPROPRIATE FOR AUTHORIZED CAPITAL IMPROVEMENTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-street-acceptance-willard-circle-cart-path-lane-and.md">22</a></td><td>STREET ACCEPTANCE: WILLARD CIRCLE, CART PATH LANE AND</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-appropriate-for-trash-recycling-bins.md">23</a></td><td>APPROPRIATE FOR TRASH/RECYCLING BINS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-elderly-and-disabled-taxation-aid-fund-committee-gl-c-60-3d.md">24</a></td><td>ELDERLY AND DISABLED TAXATION AID FUND &amp; COMMITTEE (GL c. 60, § 3D)</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-surcharge-on-specific-residential-development-citizen-petition.md">25</a></td><td>SURCHARGE ON SPECIFIC RESIDENTIAL DEVELOPMENT (Citizen Petition)</td><td>Matthew Daggett and 9 or more registered voters</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-oversee-financial-expenditures-lexington-high-school-project.md">26</a></td><td>OVERSEE FINANCIAL EXPENDITURES LEXINGTON HIGH SCHOOL PROJECT</td><td>Gauri Govil and 9 or more registered voters</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-procurement-for-online-capital-project-platform-citizen-petition.md">27</a></td><td>PROCUREMENT FOR ONLINE CAPITAL PROJECT PLATFORM (Citizen Petition)</td><td>Steven Kaufman and 9 or more registered voters</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-speed-humps-walnut-street-citizen-petition.md">28</a></td><td>SPEED HUMPS - WALNUT STREET (Citizen Petition)</td><td>Robert Rotberg and 9 or more registered voters</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-select-board-to-accept-easements.md">29</a></td><td>SELECT BOARD TO ACCEPT EASEMENTS</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-amendment-to-annual-meeting-date-election-provisions-in-town.md">30</a></td><td>AMENDMENT TO ANNUAL MEETING DATE (ELECTION) PROVISIONS IN TOWN</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-amendment-chapter-90-9-regulation-of-refuse-disposal.md">31</a></td><td>AMENDMENT-CHAPTER 90, § 9 &quot;REGULATION OF REFUSE DISPOSAL&quot;</td><td>the Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-amend-general-bylaws-chapter-35.md">32</a></td><td>AMEND GENERAL BYLAWS CHAPTER 35</td><td>the Select Board at the request of the Council on Aging</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-universal-design-resolution.md">33</a></td><td>UNIVERSAL DESIGN RESOLUTION</td><td>the Select Board at the request of the Commission on Disabilities</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-skip-the-stuff-citizen-petition.md">34</a></td><td>SKIP THE STUFF (Citizen Petition)</td><td>Laura Swain and 9 or more registered voters</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-amend-zoning-bylaw-technical-corrections.md">35</a></td><td>AMEND ZONING BYLAW - TECHNICAL CORRECTIONS</td><td>the Select Board at the request of the Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-notice-of-election.md">Article 1: NOTICE OF ELECTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Moderator as follows:</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Two Select Board members; for a term of three years; One Moderator for a term of one year; One School Committee member for a term of three years; Two Planning Board members; for a term of three years; One Lexington Housing Authority Member for a term of five years. Nine Town Meeting Members in Precinct One, the seven receiving the highest number of votes to serve for terms of three years;the two receiving the next highest number of votes to fill unexpired terms for seats ending in March 2028...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-election-of-deputy-moderator-and-reports-of-town-boards.md">Article 2: ELECTION OF DEPUTY MODERATOR AND REPORTS OF TOWN BOARDS,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> OFFICERS AND COMMITTEES To see if the Town will vote to approve the Deputy Moderator nominated by the Moderator; receive the reports of any Board or Town Officer or of any Committee of the Town; or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: This article remains open throughout Town Meeting and reports may be presented at any Town Meeting session by boards, officers, or committees. In addition, the Town will consider the approval of the nomination...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-appointments-to-cary-lecture-series.md">Article 3: APPOINTMENTS TO CARY LECTURE SERIES</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will authorize the appointment of the committee on lectures under the wills of Eliza Cary Farnham and Susanna E. Cary; or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: This is an annual article that provides for the appointment of citizens to the Cary Lecture Series by the Moderator. FINANCIAL ARTICLES</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-appropriate-fy2027-operating-budget.md">Article 4: APPROPRIATE FY2027 OPERATING BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to make appropriations for expenditures by departments, officers, boards and committees of the Town for the ensuing fiscal year and determine whether the money shall be provided by the tax levy, by transfer from available funds, by transfer from enterprise funds, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board) FUNDS REQUESTED: See the most recent version of the FY2027 budget proposals posted...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-appropriate-fy2027-enterprise-funds-budgets.md">Article 5: APPROPRIATE FY2027 ENTERPRISE FUNDS BUDGETS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to fund the operations of the Department of Public Works, Water and Wastewater Divisions, and the Department of Recreation and Community Programs; determine whether the money shall be provided by the estimated income to be derived in FY2027 from the operations of the related enterprise, by the tax levy, by transfer from available funds, including the retained earnings of the relevant enterprise fund, or by any combination of these...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amend-fy2026-operating-enterprise-and-cpa-budgets.md">Article 6: AMEND FY2026 OPERATING, ENTERPRISE AND CPA BUDGETS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to make supplementary appropriations, to be used in conjunction with money appropriated under Articles 4, 5, 9, and 10 of the 2025 Annual Town Meeting, and Articles 4 and 6 of the warrant for the Special Town Meeting 2025-2, to be used during the current fiscal year, or make any other adjustments to the current fiscal year budgets and appropriations that may be necessary; to determine whether the money shall be provided by transfer from available funds including...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-sustainable-projects.md">Article 7: SUSTAINABLE PROJECTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money for sustainable capital projects including electric vehicle charging equipment and related infrastructure improvements; the study, design, purchase and installation of a solar collector, canopy, rooftop or other solar energy collection systems, including battery storage and any costs incidental or related thereto; and to determine whether the money shall be provided by the tax levy, by transfer from available funds, by borrowing, or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-appropriate-for-vision-for-lexington-survey.md">Article 8: APPROPRIATE FOR VISION FOR LEXINGTON SURVEY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of Vision for Lexington</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money for the purpose of conducting a Town-wide Vision for Lexington survey and related expenses and determine whether the money shall be provided by the tax levy, by transfer from available funds, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board at the request of Vision for Lexington) FUNDS REQUESTED: $75,000 DESCRIPTION: This article will allow the Vision for Lexington...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-establish-and-continue-departmental-revolving-funds.md">Article 9: ESTABLISH AND CONTINUE DEPARTMENTAL REVOLVING FUNDS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote, pursuant to the Massachusetts General Laws Chapter 44, Section 53E½ and Chapter 110 of the Code of the Town of Lexington, to continue existing revolving funds; to amend said Chapter 110 to establish new revolving funds; to determine whether the maximum amounts that may be expended from such new and existing revolving fund accounts in FY2027 shall be the following amounts or any other amounts; or act in any other manner in relation thereto. (Inserted by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-appropriate-for-the-fy2027-community-preservation-committee.md">Article 10: APPROPRIATE FOR THE FY2027 COMMUNITY PRESERVATION COMMITTEE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of the Community Preservation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> OPERATING BUDGET AND CPA PROJECTS To see if the Town will vote to hear and act on the report of the Community Preservation Committee on the FY2027 Community Preservation budget and, pursuant to the recommendations of the Community Preservation Committee, to appropriate from the Community Preservation Fund, or to reserve amounts in the Community Preservation Fund for future appropriations; for the debt service on previously authorized financing; for the administrative expenses of the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-appropriate-for-recreation-capital-projects.md">Article 11: APPROPRIATE FOR RECREATION CAPITAL PROJECTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of the Recreation Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money for recreation-related capital projects and equipment; and determine whether the money shall be provided by the tax levy, by transfer from available funds, including the Recreation and Community Programs Enterprise Fund, by borrowing, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board at the request of the Recreation Committee) FUNDS REQUESTED: $190,000 DESCRIPTION:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-appropriate-for-municipal-capital-projects-and-equipment.md">Article 12: APPROPRIATE FOR MUNICIPAL CAPITAL PROJECTS AND EQUIPMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money for the following capital projects and equipment: a) Transportation Mitigation; b) Bicycle-Pedestrian Plan Implementation: Minuteman Bikeway to LHS; c) Townwide Bicycle-Pedestrian Plan Implementation; d) Fire Ladder Truck; e) Equipment Replacement; f) Sidewalk Improvements; g) Hydrant Replacement; h) Street Improvements; i) Stormwater Management Program; j) DPW Building Floor Repairs; k) Burlington &amp; North Streets Sidewalk; l) Adams...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-appropriate-for-water-system-improvements.md">Article 13: APPROPRIATE FOR WATER SYSTEM IMPROVEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to make water distribution system improvements, including the installation of new water mains and replacement or cleaning and lining of existing water mains and standpipes, the replacement or rehabilitation of water towers, engineering studies and the purchase and installation of equipment in connection therewith, in such accepted or unaccepted streets or other land as the Select Board may determine, subject to the assessment of betterments or otherwise; and to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-appropriate-for-wastewater-system-improvements.md">Article 14: APPROPRIATE FOR WASTEWATER SYSTEM IMPROVEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to install and line sanitary sewer mains and sewerage systems and replacements and upgrades to pump stations thereof, including engineering studies and the purchase of equipment in connection therewith; in such accepted or unaccepted streets or other land as the Select Board may determine, subject to the assessment of betterments or otherwise, in accordance with Chapter 504 of the Acts of 1897, and acts in addition thereto and in amendment thereof, or otherwise;...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-appropriate-for-school-capital-projects-and-equipment.md">Article 15: APPROPRIATE FOR SCHOOL CAPITAL PROJECTS AND EQUIPMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of the School Committee</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to maintain and upgrade the schools’ technology systems and equipment; determine whether the money shall be provided by the tax levy, by transfer from available funds, by borrowing, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board at the request of the School Committee) FUNDS REQUESTED: $1,425,657 DESCRIPTION: For a description of the proposed projects, see Section...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-appropriate-for-public-facilities-capital-projects.md">Article 16: APPROPRIATE FOR PUBLIC FACILITIES CAPITAL PROJECTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money for capital improvements and renovations, including new construction of public facilities for: a) Public Facilities Bid Documents; b) Public Facilities Interior Finishes; c) School Paving and Sidewalks; d) Public Facilities Mechanical/Electrical/Plumbing Replacements; and e) LHS Equipment Emergency Needs. and to determine whether the money shall be provided by the tax levy, by transfer from available funds, including enterprise...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-appropriate-to-post-employment-insurance-liability-fund.md">Article 17: APPROPRIATE TO POST EMPLOYMENT INSURANCE LIABILITY FUND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to the Town of Lexington Post Retirement Insurance Liability Fund, as established by Chapter 317 of the Acts of 2002; determine whether the money shall be provided by the tax levy, by transfer from available funds, including enterprise funds, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board) FUNDS REQUESTED: Unknown at press time DESCRIPTION: This article will allow...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-rescind-prior-borrowing-authorizations.md">Article 18: RESCIND PRIOR BORROWING AUTHORIZATIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to rescind the unused borrowing authority voted under previous Town Meeting articles; or act in any other manner in relation thereto. (Inserted by the Select Board) FUNDS REQUESTED: Unknown at press time DESCRIPTION: State law requires that Town Meeting vote to rescind authorized and unissued debt that is no longer required for its intended purpose.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-establish-amend-dissolve-and-appropriate-to-and-from-specified.md">Article 19: ESTABLISH, AMEND, DISSOLVE AND APPROPRIATE TO AND FROM SPECIFIED</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> STABILIZATION FUNDS To see if the Town will vote to create, amend, dissolve, rename or appropriate sums of money to and from Stabilization Funds in accordance with Massachusetts General Laws, Section 5B of Chapter 40, for the purposes of: (a) Section 135, Zoning By-Law; (b) Traffic Mitigation; (c) Transportation Demand Management/Public Transportation; (d) Special Education; (e) Center Improvement District; (f) Transportation Management Overlay District; (g) Capital; (h) Payment in Lieu of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-appropriate-for-prior-years-unpaid-bills.md">Article 20: APPROPRIATE FOR PRIOR YEARS’ UNPAID BILLS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate money to pay any unpaid bills rendered to the Town for prior years; to determine whether the money shall be provided by the tax levy, by transfer from available funds, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board) FUNDS REQUESTED: Unknown at press time DESCRIPTION: This is an annual article to request funds to pay bills after the close of the fiscal year in which the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-appropriate-for-authorized-capital-improvements.md">Article 21: APPROPRIATE FOR AUTHORIZED CAPITAL IMPROVEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to make supplementary appropriations to be used in conjunction with sums appropriated in prior years for the installation or construction of water mains, sewers and sewerage systems, drains, streets, buildings, recreational facilities or other capital improvements and equipment that have heretofore been authorized; determine whether the money shall be provided by the tax levy, by transfer from the balances in other articles, by transfer from available funds,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-street-acceptance-willard-circle-cart-path-lane-and.md">Article 22: STREET ACCEPTANCE: WILLARD CIRCLE, CART PATH LANE AND</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> STAGE COACH ROAD To see if the Town will vote to accept as a Town way Willard Circle as shown on a plan dated November 19, 2025 and Cart Path Lane and Stage Coach Road, shown on a plan set (2 pages) dated December 29, 2025, all of which are on file with the Town Clerk and to take by eminent domain, donation or otherwise acquire any fee, easement, or other interest in land necessary therefore; or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: This...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-appropriate-for-trash-recycling-bins.md">Article 23: APPROPRIATE FOR TRASH/RECYCLING BINS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money to purchase recycling and trash wheeled carts for all households served by the municipal solid waste program; determine whether the money shall be provided by the tax levy, by transfer from available funds, or by any combination of these methods; or act in any other manner in relation thereto. (Inserted by the Select Board) FUNDS REQUESTED: $1,204,000 DESCRIPTION: This article requests funds for wheeled carts for all households who...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-elderly-and-disabled-taxation-aid-fund-committee-gl-c-60-3d.md">Article 24: ELDERLY AND DISABLED TAXATION AID FUND &amp; COMMITTEE (GL c. 60, § 3D)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of Massachusetts General Laws Chapter 60, Section 3D, which authorizes municipalities to establish a dedicated Elderly and Disabled Taxation Aid Fund; or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: The purpose of this article is to establish a fund to provide financial assistance to elderly and disabled residents of low income who, in the judgment of the fund’s administrators, are unable to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-surcharge-on-specific-residential-development-citizen-petition.md">Article 25: SURCHARGE ON SPECIFIC RESIDENTIAL DEVELOPMENT (Citizen Petition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Matthew Daggett and 9 or more registered voters</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to establish a surcharge on specific residential development activities for the purpose of funding affordable and community housing construction, renovation, associated land acquisition or easements; and further to authorize the Select Board to petition the Massachusetts General Court to enact legislation to enable this surcharge in the Town of Lexington, and further to authorize the Select Board to approve amendments to said act before its enactment by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-oversee-financial-expenditures-lexington-high-school-project.md">Article 26: OVERSEE FINANCIAL EXPENDITURES LEXINGTON HIGH SCHOOL PROJECT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Gauri Govil and 9 or more registered voters</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (Citizen Petition) To see if the Town Meeting will authorize the Select Board to form a committee to oversee financial expenditures for the BLOOM project (new Lexington High School). Additionally, for the committee to periodically report back to the Town Meeting Members Association, and/or the Select Board, School Committee, and financial committees on the fiscal progress of the project, or to act in any other manner in relation thereto. (Inserted by Gauri Govil and 9 or more registered...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-procurement-for-online-capital-project-platform-citizen-petition.md">Article 27: PROCUREMENT FOR ONLINE CAPITAL PROJECT PLATFORM (Citizen Petition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Steven Kaufman and 9 or more registered voters</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Town Manager, in consultation with the Purchasing Director, Procurement Office and the Assistant Town Manager for Finance, to procure, through a competitive process consistent with M.G.L. c. 30B and other applicable law, an online capital project financial transparency platform to provide the public with searchable, downloadable, and regularly updated visibility into Town and School Department capital projects; such platform to present...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-speed-humps-walnut-street-citizen-petition.md">Article 28: SPEED HUMPS - WALNUT STREET (Citizen Petition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Robert Rotberg and 9 or more registered voters</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> That the Town install three speed humps or speed cushions on Walnut St. in order to help calm speeding traffic on a dangerous and hazardous road. Car numbers traversing on Walnut St. are bound to increase when massive new construction in the area and especially on Concord Ave. commences. The positive experience of speed humps on Shade St. should guide the town&#x27;s experience. (Inserted by Robert Rotberg and 9 or more registered voters) DESCRIPTION: This article would request that the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-select-board-to-accept-easements.md">Article 29: SELECT BOARD TO ACCEPT EASEMENTS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to acquire by purchase, gift, or eminent domain or otherwise accept, easement interests for trails, drainage, sewer, utility or other public purposes, on such terms and conditions and in a final location or locations as the Select Board may determine, or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: This article would permit the Select Board to accept easements for trails and utility...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-amendment-to-annual-meeting-date-election-provisions-in-town.md">Article 30: AMENDMENT TO ANNUAL MEETING DATE (ELECTION) PROVISIONS IN TOWN</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> BYLAW To see if the Town will vote to amend Chapter 118, Section 118-4 of the Code of Lexington to hold the annual municipal election on a Tuesday, rather than a Monday; or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: This article would change future municipal elections from Mondays to Tuesdays.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-amendment-chapter-90-9-regulation-of-refuse-disposal.md">Article 31: AMENDMENT-CHAPTER 90, § 9 &quot;REGULATION OF REFUSE DISPOSAL&quot;</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend § 90-9 of the Code of the Town of Lexington to permit the Select Board to impose reasonable fees in connection with the disposal of waste and to otherwise update and modernize the terminology in said section; or act in any other manner in relation thereto. (Inserted by the Select Board) DESCRIPTION: This Article proposes to update § 90-9 of the Town bylaws to reflect modern practices for trash disposal, including (a) state regulation of solid waste...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-amend-general-bylaws-chapter-35.md">Article 32: AMEND GENERAL BYLAWS CHAPTER 35</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of the Council on Aging</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend Chapter 35 of the Town of Lexington General Bylaws to reflect a change in the name of a state agency referenced therein; or act in any other manner in relation thereto. (Inserted by the Select Board at the request of the Council on Aging) DESCRIPTION: This article would amend the Town of Lexington General Bylaws to reflect a name change to a state department from the Office of Elder Affairs to the Executive Office of Aging and Independence (AGE).</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-universal-design-resolution.md">Article 33: UNIVERSAL DESIGN RESOLUTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of the Commission on Disabilities</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt a non-binding resolution to reaffirm the Town&#x27;s public commitment to inclusivity, as well as to the ongoing improvement of accessibility and usability in housing for all community members. (Inserted by the Select Board at the request of the Commission on Disabilities) DESCRIPTION: This article aims to broaden the community’s understanding of what accessibility truly means. Practical examples of universal design features include no-step entries, wide...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-skip-the-stuff-citizen-petition.md">Article 34: SKIP THE STUFF (Citizen Petition)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Laura Swain and 9 or more registered voters</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the general by-laws to establish a customer opt-in requirement for distribution of single-use service ware and single-use packaged condiments or act in any other manner in relation thereto. (Inserted by Laura Swain and 9 or more registered voters) DESCRIPTION: This article would reduce plastic waste by prohibiting the distribution of certain food and beverage serviceware and single-use items unless they are requested by the customer. ZONING ARTICLES</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-amend-zoning-bylaw-technical-corrections.md">Article 35: AMEND ZONING BYLAW - TECHNICAL CORRECTIONS</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the Select Board at the request of the Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to approve amendments to the Zoning Bylaw, Chapter 135 of the Code of the Town of Lexington, that are clerical in nature to correct any typographical errors, create consistency, or make other non- substantive changes; or act in any other manner in relation thereto. (Inserted by the Select Board at the request of the Planning Board) DESCRIPTION: This article would not change the Zoning Bylaw in any substantive way, but would correct typos, changes to section...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-7feed0b4d1">
+  <h3>Appropriation Committee report to 2026 Annual Town Meeting</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/finance-committee-7feed0b4d1.pdf">local</a> | <a href="working/extracted-text/finance-committee-7feed0b4d1.txt">text</a> | <a href="https://www.lexingtonma.gov/DocumentCenter/View/16728">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-6bd62732c1">
+  <h3>2026 Annual Town Meeting warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-6bd62732c1.pdf">local</a> | <a href="working/extracted-text/warrant-6bd62732c1.txt">text</a> | <a href="https://www.lexingtonma.gov/DocumentCenter/View/16265/2026-Annual-Town-Meeting-Warrant---PDF">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

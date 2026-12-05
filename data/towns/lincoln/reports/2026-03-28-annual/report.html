@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-03-28 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-03-28 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Lincoln, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.lincolntown.org/1595/2026-Annual-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 36-article warrant at 2026-03-28 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 5, Town Operating Budget – Majority Vote, Article 6, Community Preservation Act Fund Expenditures – Majority Vote, and Article 7, Library Geothermal Heating/Cooling System – 2/3 Majority Vote.</p>
+<p>The warrant also includes zoning and land use, led by Article 1, Election Ballot, Article 30, Grant of Easement to Doherty’s to Connect EV Chargers - CONSENT CALENDAR – 2/3 Majority, and Article 33, Lincoln-Sudbury Regional High School Regional Agreement Update – Majority Vote. The warrant also includes community preservation and public facilities, led by Article 8, Library Conventional Gas Boiler – Majority Vote.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>36</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-election-ballot.md">1</a></td><td>Election Ballot</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-fence-viewers-and-measurers-of-wood-and-bark-majority-vote.md">2</a></td><td>Fence Viewers and Measurers of Wood and Bark – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-town-meeting-study-committee-report-majority-vote.md">3</a></td><td>Town Meeting Study Committee Report – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-community-center-building-committee-report-majority-vote.md">4</a></td><td>Community Center Building Committee Report – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-town-operating-budget-majority-vote.md">5</a></td><td>Town Operating Budget – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-community-preservation-act-fund-expenditures-majority-vote.md">6</a></td><td>Community Preservation Act Fund Expenditures – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-library-geothermal-heating-cooling-system-2-3-majority-vote.md">7</a></td><td>Library Geothermal Heating/Cooling System – 2/3 Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-library-conventional-gas-boiler-majority-vote.md">8</a></td><td>Library Conventional Gas Boiler – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-capital-planning-committee-projects-majority-vote.md">9</a></td><td>Capital Planning Committee Projects – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-new-fire-engine-majority-vote.md">10</a></td><td>New Fire Engine – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-add-funds-to-the-stabilization-fund-for-future-capital-expenditures-majority-vote.md">11</a></td><td>Add Funds to the Stabilization Fund for Future Capital Expenditures – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-bright-light-award-majority-vote.md">12</a></td><td>Bright Light Award – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-vote-to-use-free-cash-to-reduce-property-taxes-majority-vote.md">13</a></td><td>Vote to Use Free Cash to Reduce Property Taxes – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-water-department-capital-projects-2-3-majority-vote.md">14</a></td><td>Water Department Capital Projects – 2/3 Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-accept-committee-reports-consent-calendar-majority-vote.md">15</a></td><td>Accept Committee Reports – CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-fix-salaries-of-elected-officials-consent-calendar-majority-vote.md">16</a></td><td>Fix Salaries of Elected Officials– CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-senior-property-tax-work-off-program-consent-calendar-majority-vote.md">17</a></td><td>Senior Property Tax Work-off Program – CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-veterans-property-tax-work-off-program-consent-calendar-majority-vote.md">18</a></td><td>Veterans’ Property Tax Work-off Program – CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-town-buildings-maintenance-funds-consent-calendar-majority-vote.md">19</a></td><td>Town Buildings Maintenance Funds– CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-library-maintenance-funds-consent-calendar-majority-vote.md">20</a></td><td>Library Maintenance Funds – CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-town-contribution-to-opeb-other-post-retirement-employment-benefits-fund-consent.md">21</a></td><td>Town Contribution to OPEB (Other Post-Retirement Employment Benefits) Fund – CONSENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-contribution-to-lincoln-sudbury-regional-high-school-opeb-fund-consent-calendar.md">22</a></td><td>Contribution to Lincoln-Sudbury Regional High School OPEB Fund – CONSENT CALENDAR –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-state-chapter-90-funds-for-roadway-maintenance-and-repair-consent-calendar-majority.md">23</a></td><td>State Chapter 90 Funds for Roadway Maintenance and Repair – CONSENT CALENDAR – Majority</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-lincoln-public-schools-special-education-medicaid-reimbursement-consent-calendar.md">24</a></td><td>Lincoln Public Schools Special Education Medicaid Reimbursement – CONSENT CALENDAR –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-cable-revolving-fund-consent-calendar-majority-vote.md">25</a></td><td>Cable Revolving Fund – CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-establish-an-energy-efficiency-decarbonization-program-revolving-fund-consent.md">26</a></td><td>Establish an Energy Efficiency &amp; Decarbonization Program Revolving Fund – CONSENT</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-establish-a-receipts-reserved-appropriation-fund-for-community-center-maintenance.md">27</a></td><td>Establish a Receipts Reserved Appropriation Fund for Community Center Maintenance –</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-cemetery-funds-consent-calendar-majority-vote.md">28</a></td><td>Cemetery Funds – CONSENT CALENDAR – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-appropriate-cemetery-funds-for-surveying-a-parcel-of-land-consent-calendar-majority.md">29</a></td><td>Appropriate Cemetery Funds for Surveying a Parcel of Land – CONSENT CALENDAR – Majority</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-30-grant-of-easement-to-doherty-s-to-connect-ev-chargers-consent-calendar-2-3-majority.md">30</a></td><td>Grant of Easement to Doherty’s to Connect EV Chargers - CONSENT CALENDAR – 2/3 Majority</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-31-free-cash-to-balance-budget-reduce-the-tax-rate-majority-vote.md">31</a></td><td>Free Cash to Balance Budget/Reduce the Tax Rate – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-32-lincoln250-event-majority-vote.md">32</a></td><td>Lincoln250 Event – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-33-lincoln-sudbury-regional-high-school-regional-agreement-update-majority-vote.md">33</a></td><td>Lincoln-Sudbury Regional High School Regional Agreement Update – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-34-eliminate-conflict-between-wetlands-bylaws-2-3-majority-vote.md">34</a></td><td>Eliminate Conflict Between Wetlands Bylaws – 2/3 Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-35-amendment-to-dark-skies-zoning-bylaw-2-3-majority-vote.md">35</a></td><td>Amendment to “Dark Skies” Zoning Bylaw – 2/3 Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-36-citizens-petition-to-allow-the-town-to-ban-anticoagulant-rodenticides-majority-vote.md">36</a></td><td>Citizens’ Petition to Allow the Town to Ban Anticoagulant Rodenticides – Majority Vote</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-election-ballot.md">Article 1: Election Ballot</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To bring in their votes for one or more members of each of the following offices: • Board of Assessors - one seat for three years • Board of Health - one seat for three years • Cemetery Commission - one seat for three years • Commissioners of Trust Funds - one seat for three years • Lincoln-Sudbury Regional District School Committee - two seats for three years • Moderator - one seat for three years • Parks and Recreation Committee - one seat for three years • Planning Board - two seats for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-fence-viewers-and-measurers-of-wood-and-bark-majority-vote.md">Article 2: Fence Viewers and Measurers of Wood and Bark – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To bring in their votes for any Committees, Commissioners, Trustees, and other officers required by law to be elected by ballot or otherwise. Select Board Summary: This article is the traditional way to honor Town Board and Committee members who are stepping down by being granted the honorary titles of Fence Viewers and Measurers of Wood &amp; Bark.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-town-meeting-study-committee-report-majority-vote.md">Article 3: Town Meeting Study Committee Report – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear a report from the Select Board and Town Moderator appointed Town Meeting Study Committee (TMSC), and to act, as appropriate, on any recommendations; or take any action relative thereto. Select Board Summary: The TMSC was jointly appointed by the Moderator and Select Board to identify those aspects of Town Meeting that work well and those that might be improved. The TMSC will present a summary of its report and recommendations which are also available on...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-community-center-building-committee-report-majority-vote.md">Article 4: Community Center Building Committee Report – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to hear a report from the Community Center Building Committee (CCBC); or take any action relative thereto. Select Board Summary: CCBC will provide a brief update on the status of the construction of the new Ballfield Road Community Center which is expected to be open in December of this year.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-town-operating-budget-majority-vote.md">Article 5: Town Operating Budget – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate by taxation, by transfer from available funds or otherwise a sum of money for the necessary and expedient purposes of the Town for Fiscal Year 2027; or take any other action relative thereto. Finance Committee Summary: Funds the operating expenses for all Town departments for Fiscal Year 2027. The budget is presented and voted on department-by-department under Table 1 of the Finance Committee’s Report:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-community-preservation-act-fund-expenditures-majority-vote.md">Article 6: Community Preservation Act Fund Expenditures – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To receive and act upon a report from the Community Preservation Committee on the Fiscal Year 2027 Community Preservation Budget, and to appropriate or reserve for later appropriation monies for the administrative expenses of the Community Preservation Committee, the payment of debt service, the undertaking of Community Preservation projects and all other necessary and proper expenses for the year, and to determine whether such sums shall be raised from the Community Preservation Fund,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-library-geothermal-heating-cooling-system-2-3-majority-vote.md">Article 7: Library Geothermal Heating/Cooling System – 2/3 Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from taxation, by transfer from available funds, including from Community Preservation Fund, or by borrowing under General Laws Chapter 44B, Section 11 or Chapter 44, Section 7, or any other enabling authority, for the preservation, restoration, and rehabilitation of the historic Library, specifically to replace the Library heating, ventilation, and air conditioning system with a ground source heat pump solution, including all costs...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-library-conventional-gas-boiler-majority-vote.md">Article 8: Library Conventional Gas Boiler – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from taxation, by transfer from available funds, including from Community Preservation Funds, or borrow under General Laws Chapter 44B, Section 11, Chapter 44, Section 7, or any other enabling authority, for the preservation, restoration, and rehabilitation of the historic Library, specifically, to replace the Library heating, ventilation, and air conditioning system with a conventional, gas powered solution, including all costs...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-capital-planning-committee-projects-majority-vote.md">Article 9: Capital Planning Committee Projects – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To receive and act upon a report of the Capital Planning Committee on the Fiscal Year 2027 Capital Budget, and to see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, including stabilization funds, by borrowing, or any combination thereof, to purchase and equip various capital items, or to fund capital projects all as recommended by the Capital Planning Committee, including all costs incidental and related thereto; or take any other...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-new-fire-engine-majority-vote.md">Article 10: New Fire Engine – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, including stabilization funds, by borrowing, or any combination thereof, to purchase and equip a new fire engine, including all costs incidental and related thereto; or take any other action relative thereto. Capital Planning Committee Summary: The Capital Planning Committee is recommending the replacement of a 27-year-old fire engine that has exceeded its useful life.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-add-funds-to-the-stabilization-fund-for-future-capital-expenditures-majority-vote.md">Article 11: Add Funds to the Stabilization Fund for Future Capital Expenditures – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds in accordance with law, by borrowing or any combination thereof, to add funds to the Debt Stabilization Fund, so called, previously established in accordance with Massachusetts General Laws, Chapter 40, Section 5B at the March 26, 2011 Annual Town Meeting, Article 19, for the purpose of funding future debt service obligations; or take any other action relative thereto. Finance...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-bright-light-award-majority-vote.md">Article 12: Bright Light Award – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To receive and act on a recommendation from the Select Board with regard to the presentation of the annual Bright Light Award, and to appropriate and transfer from Free Cash a sum of money to support this award; or take any other action relative thereto. Select Board Summary: The Bright Light Award was established to recognize residents, board members, or staff who have contributed to the Community in special ways.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-vote-to-use-free-cash-to-reduce-property-taxes-majority-vote.md">Article 13: Vote to Use Free Cash to Reduce Property Taxes – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer from Free Cash a sum of money to reduce FY 27 debt service payments; or take any other action relative thereto. Finance Committee Summary: Uses Free Cash to reduce FY27 debt service payments (for the Lincoln School and Community Center projects), thereby lowering the amount raised by taxes. -5-</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-water-department-capital-projects-2-3-majority-vote.md">Article 14: Water Department Capital Projects – 2/3 Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds, including bond proceed balances from previously authorized projects in accordance with the provisions of G.L. c.44, S. 20, and/or borrow a sum of money or any combination thereof, to purchase and equip various capital items, and/or to fund capital projects of the Water Department, as recommended by the Water Commissioners, including all costs incidental or related thereto, and to authorize the Treasurer,...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-accept-committee-reports-consent-calendar-majority-vote.md">Article 15: Accept Committee Reports – CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (First of 16 Articles that appear on the Consent Calendar, a mechanism for expediting voting on routine items which, in the Moderator’s judgment, are likely to be adopted without debate. Voters are free to ask the Moderator to hold out any item they wish to be discussed and voted on separately. The entire Consent Calendar can be approved by a majority vote.) To receive and act upon the reports of the Town Officers, Committees, Commissioners and Trustees. Select Board Summary: Accept the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-fix-salaries-of-elected-officials-consent-calendar-majority-vote.md">Article 16: Fix Salaries of Elected Officials– CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to fix the salaries and compensation of the several elective officers of the Town; or take any other action relative thereto. Select Board Summary: Sets the annual salary for the Town Clerk and stipends for Select Board members. .</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-senior-property-tax-work-off-program-consent-calendar-majority-vote.md">Article 17: Senior Property Tax Work-off Program – CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, or otherwise, to fund the Town’s Senior Tax Work-off Program, as established pursuant to Massachusetts General Laws, Chapter 59, Section 5K, as it may be amended from time to time; or take any other action relative thereto. Select Board Summary: The Town provides a program under which eligible seniors earn a property tax discount by working in support of a variety of Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-veterans-property-tax-work-off-program-consent-calendar-majority-vote.md">Article 18: Veterans’ Property Tax Work-off Program – CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, or otherwise, to fund the Town’s Veteran Tax Work-off Program, as established pursuant to Massachusetts General Laws, Chapter 59, Section 5N, as it may be amended from time to time; or take any other action relative thereto. Select Board Summary: The Town provides a program for eligible veterans to earn a property tax discount by working in support of a variety of Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-town-buildings-maintenance-funds-consent-calendar-majority-vote.md">Article 19: Town Buildings Maintenance Funds– CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, by borrowing, or any combination thereof, to be used for the repair and maintenance of certain Town buildings, including all costs incidental and related thereto; or take any other action relative thereto. Select Board Summary: Funds routine maintenance and repairs for Town buildings. -7-</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-library-maintenance-funds-consent-calendar-majority-vote.md">Article 20: Library Maintenance Funds – CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, by borrowing, or any combination thereof, to be used for the repair and maintenance of the Lincoln Library, including all costs incidental and related thereto; or take any other action relative thereto. Library Trustees Summary: Funds routine maintenance and repairs at the Lincoln Library.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-town-contribution-to-opeb-other-post-retirement-employment-benefits-fund-consent.md">Article 21: Town Contribution to OPEB (Other Post-Retirement Employment Benefits) Fund – CONSENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CALENDAR – Majority Vote To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, by borrowing, or any combination thereof, to add funds to the Group Insurance Liability Fund established by Chapter 474 of the Acts of 2008, which Fund will help offset the Town’s so-called “Other Post- employment Benefits (OPEB)” liability established by Statements 74 and 75 of the Governmental Accounting Standards Board; or take any other action...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-contribution-to-lincoln-sudbury-regional-high-school-opeb-fund-consent-calendar.md">Article 22: Contribution to Lincoln-Sudbury Regional High School OPEB Fund – CONSENT CALENDAR –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote To see if the Town will vote to raise and appropriate a sum of money by taxation, by transfer from available funds, by borrowing or any combination thereof, to add funds, representing Lincoln’s proportionate share of the contribution recommended by the Lincoln Sudbury Regional High School (“LSRHS”) School Committee, to the Lincoln Sudbury Regional School District Retirees Health Insurance Trust Fund, established by the acceptance of Chapter 32B, Section 20 of the Massachusetts...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-state-chapter-90-funds-for-roadway-maintenance-and-repair-consent-calendar-majority.md">Article 23: State Chapter 90 Funds for Roadway Maintenance and Repair – CONSENT CALENDAR – Majority</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Vote To see if the Town will vote to accept and expend such sum or sums of money that may be available under the provisions of Massachusetts General Laws, Chapter 90 or any other state roadway reimbursement programs and to authorize the Select Board to enter into a contract with the Massachusetts Department of Transportation Highway Division for such purposes, and further to authorize the Treasurer, with the approval of the Select Board, to borrow in anticipation of 100% reimbursement of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-lincoln-public-schools-special-education-medicaid-reimbursement-consent-calendar.md">Article 24: Lincoln Public Schools Special Education Medicaid Reimbursement – CONSENT CALENDAR –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Majority Vote To see if the Town will vote to transfer from Free Cash a sum of money equal to the state reimbursement amount for Special Education Medicaid expenses to supplement the Fiscal Year 27 Lincoln School operating budget; or take any other action relative thereto. School Committee Summary: Transfers Free Cash equal to state Special Education Medicaid reimbursements to support the Lincoln School budget.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-cable-revolving-fund-consent-calendar-majority-vote.md">Article 25: Cable Revolving Fund – CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate a sum of money from the PEG Access and Cable Revolving Fund, established under Article 32 of the March 19, 2016 Town Meeting, to support cable related purposes consistent with the franchise agreement between cable operators and the Town of Lincoln, including, but not limited to: (i) support of public, educational or governmental access cable television services; (ii) monitor compliance of the cable operator with the franchise agreement; and/or...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-establish-an-energy-efficiency-decarbonization-program-revolving-fund-consent.md">Article 26: Establish an Energy Efficiency &amp; Decarbonization Program Revolving Fund – CONSENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CALENDAR – Majority Vote To see if the Town will vote to amend its General Bylaw, Article XXVIII, Section 1, titled: “Revolving Funds” by creating a new revolving fund entitled, “Energy Efficiency &amp; Decarbonization Program,” and for such purposes, to insert a new row in the table listing such funds as follows: PROGRAM or PURPOSE REVENUE AUTHORITY USE OF FUNDS SOURCE TO SPEND FUNDS Energy Efficiency &amp; Landfill Solar Select Board To defray and augment payment of Decarbonization Lease expenses...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-establish-a-receipts-reserved-appropriation-fund-for-community-center-maintenance.md">Article 27: Establish a Receipts Reserved Appropriation Fund for Community Center Maintenance –</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CONSENT CALENDAR – Majority Vote To see if the Town will vote to accept the proviso, contained in the second paragraph of G.L. c.40, s. 3, that allows the balance of rental amounts from the lease of a Town building to remain in a separate account from fiscal year to fiscal year, to be expended solely for upkeep and maintenance of such building; or take any other action relative thereto. Select Board Summary: Allows rental income from the new Community Center to be retained year-to-year for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-cemetery-funds-consent-calendar-majority-vote.md">Article 28: Cemetery Funds – CONSENT CALENDAR – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the vote taken under Article # 22 of the March 28, 2015 Annual Town Meeting to authorize the appropriation and transfer of funds from the Cemetery Sale of Lots account voted under said article to be used for a broader scope of Cemetery maintenance and improvement purposes, and all costs incidental and related thereto; or take any other action relative thereto. Cemetery Commission Summary: Allows funds previously approved for a specific set of Cemetery...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-appropriate-cemetery-funds-for-surveying-a-parcel-of-land-consent-calendar-majority.md">Article 29: Appropriate Cemetery Funds for Surveying a Parcel of Land – CONSENT CALENDAR – Majority</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Vote To see if the Town will vote to appropriate a sum of money from the Sale of Lots fund for the purposes surveying and appraisal costs, and all incidental and related costs, in connection with an effort to convert a .3 acre parcel (Parcel 133-2-0), from conservation to cemetery use, and other cemetery improvements; or take any other action relative thereto. Cemetery Commission Summary: Authorized funds for surveying and related costs to convert a parcel to cemetery use and support...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-30">
+  <div class="article-title">
+    <h3><a href="articles/article-30-grant-of-easement-to-doherty-s-to-connect-ev-chargers-consent-calendar-2-3-majority.md">Article 30: Grant of Easement to Doherty’s to Connect EV Chargers - CONSENT CALENDAR – 2/3 Majority</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Vote To see if the Town will vote to authorize the Select Board to grant a permanent non-exclusive easement to 161 Lincoln Road, LLC and/or Doherty’s Garage, Inc. on a portion of the Town-owned property located at 0 Lincoln Street, which property is shown on a plan recorded with the Middlesex South District Registry of Deeds as Plan No. 1738 of 1962 and described in an Order of Taking recorded in Book 10188, Page 445, for the purpose of connecting the EV chargers located at 161 Lincoln...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-31">
+  <div class="article-title">
+    <h3><a href="articles/article-31-free-cash-to-balance-budget-reduce-the-tax-rate-majority-vote.md">Article 31: Free Cash to Balance Budget/Reduce the Tax Rate – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer from Free Cash or any other source of funds a sum of money to reduce the total amount to be raised by taxation pursuant to the votes previously taken under Article 5, or any other article of this Warrant authorizing the appropriation of funds from taxation; or take any other action relative thereto. Finance Committee Summary: Uses available funds to reduce the amount that must be raised through property taxes.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-32">
+  <div class="article-title">
+    <h3><a href="articles/article-32-lincoln250-event-majority-vote.md">Article 32: Lincoln250 Event – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote on the following question that was put before the voters on May 20, 1776: “To advise the person who shall be chosen as aforesaid whether in case the Continental Congress shall declare the United American Colonies independent of Great Britain, they will engage to support such independence with their lives and fortunes.” - 11 - Select Board Summary: The Town will be asked to vote on the proposition that was laid before the voters in 1776 on whether the colonies...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-33">
+  <div class="article-title">
+    <h3><a href="articles/article-33-lincoln-sudbury-regional-high-school-regional-agreement-update-majority-vote.md">Article 33: Lincoln-Sudbury Regional High School Regional Agreement Update – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Regional Agreement entered into by the Town of Lincoln and the Town of Sudbury pursuant to Massachusetts General Laws Chapter 71, Section 16 and establishing the Lincoln-Sudbury Regional High School District, to eliminate outdated provisions, to make technical and administerial language updates, and to bring said agreement into alignment with law and existing practices, the full text of which is available on the District’s website and on file with...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-34">
+  <div class="article-title">
+    <h3><a href="articles/article-34-eliminate-conflict-between-wetlands-bylaws-2-3-majority-vote.md">Article 34: Eliminate Conflict Between Wetlands Bylaws – 2/3 Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Zoning Bylaw by deleting, in its entirety, Section 12.2, entitled, “W-Wetland and Watershed Protection District,” found on the Town’s website at https://www.lincolntown.org/DocumentCenter/View/105110/Zoning-Bylaw-ATM-2025, to amend the Zoning Map accordingly, and further, to delete internal references to Section 12.2 and the Wetlands and Watershed Protection District appearing in the Zoning Bylaw as shown in strikethrough text, below, all for the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-35">
+  <div class="article-title">
+    <h3><a href="articles/article-35-amendment-to-dark-skies-zoning-bylaw-2-3-majority-vote.md">Article 35: Amendment to “Dark Skies” Zoning Bylaw – 2/3 Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend its Zoning Bylaw by deleting, in its entirety, Section 13.5 entitled Exterior Lighting, found on the Town’s website at https://www.lincolntown.org/DocumentCenter/View/105110/Zoning-Bylaw-ATM-2025, and replacing it with a new Section 13.5, a copy of which is on file with the Town Clerk and available for viewing, for the purposes of regulating exterior lighting and light pollution; or take any other action relative thereto. Planning Board Summary: Replaces...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-36">
+  <div class="article-title">
+    <h3><a href="articles/article-36-citizens-petition-to-allow-the-town-to-ban-anticoagulant-rodenticides-majority-vote.md">Article 36: Citizens’ Petition to Allow the Town to Ban Anticoagulant Rodenticides – Majority Vote</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To determine whether the Town will authorize the Select Board to petition the General Court for special legislation substantially in the form below: That notwithstanding chapter 132B of the general laws or any other general or special law to the contrary, the Town of Lincoln may by ordinance prohibit the application of anticoagulant rodenticides with the Town of Lincoln, including application of such pesticides by licensed commercial applicators as defined in C.M.R. 333 10.00. except as...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-1c2af314e2">
+  <h3>Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-03-28-annual/sources/warrant-1c2af314e2.pdf">local</a> | <a href="../../meetings/2026-03-28-annual/working/extracted-text/warrant-1c2af314e2.txt">text</a> | <a href="https://www.lincolntown.org/DocumentCenter/View/105277">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

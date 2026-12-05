@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-04-27 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-04-27 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Manchester-by-the-Sea, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.manchester.ma.us/">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2026-04-27 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3, To see if the Town will vote to raise and appropriate, transfer from, Article 4, To see what sums of money the Town will raise by taxation or otherwise, and Article 5, To see if the Town will vote to raise and appropriate the sums of money.</p>
+<p>The warrant also includes zoning and land use, led by Article 7, To see if the Town will vote to raise and appropriate or transfer from, Article 20, To see if the Town will vote to amend the Zoning Map of Manchester, and Article 21, To see if the Town will vote to amend the Town of Manchester-by-the-. The warrant also includes community preservation and public facilities, led by Article 28, (CITIZENS PETITION) Resolution in Support of the U.S. Constitution.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-to-see-if-the-town-will-vote-to-receive-and-place-on-file-the-reports-of.md">1</a></td><td>To see if the Town will vote to receive and place on file the reports of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-to-see-if-the-town-will-vote-to-fix-the-12-month-fiscal-year-salary-and.md">2</a></td><td>To see if the Town will vote to fix the 12-month fiscal year salary and</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-to-see-if-the-town-will-vote-to-raise-and-appropriate-transfer-from.md">3</a></td><td>To see if the Town will vote to raise and appropriate, transfer from</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-to-see-what-sums-of-money-the-town-will-raise-by-taxation-or-otherwise.md">4</a></td><td>To see what sums of money the Town will raise by taxation or otherwise</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-to-see-if-the-town-will-vote-to-raise-and-appropriate-the-sums-of-money.md">5</a></td><td>To see if the Town will vote to raise and appropriate the sums of money</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-article-6.md">6</a></td><td>Article 6</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">7</a></td><td>To see if the Town will vote to raise and appropriate or transfer from</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">8</a></td><td>To see if the Town will vote to raise and appropriate or transfer from</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">9</a></td><td>To see if the Town will vote to raise and appropriate or transfer from</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-to-see-if-the-town-will-vote-pursuant-to-the-provisions-of-mgl-c-44.md">10</a></td><td>To see if the Town will vote, pursuant to the provisions of MGL c.44,</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-to-see-if-the-town-will-vote-to-appropriate-16-500-000-to-pay-costs.md">11</a></td><td>To see if the Town will vote to appropriate $16,500,000 to pay costs</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-to-see-if-the-town-will-vote-to-appropriate-5-000-000-to-pay-costs-of.md">12</a></td><td>To see if the Town will vote to appropriate $5,000,000 to pay costs of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-to-see-if-the-town-will-vote-to-appropriate-1-900-000-to-pay-costs-of.md">13</a></td><td>To see if the Town will vote to appropriate $1,900,000 to pay costs of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-to-see-if-the-town-will-vote-to-appropriate-2-000-000-to-pay-costs-of.md">14</a></td><td>To see if the Town will vote to appropriate $2,000,000 to pay costs of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-to-see-if-the-town-will-vote-to-appropriate-4-100-000-to-pay-costs-of.md">15</a></td><td>To see if the Town will vote to appropriate $4,100,000 to pay costs of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-to-see-if-the-town-will-vote-to-transfer-from-available-funds-a-sum-of.md">16</a></td><td>To see if the Town will vote to transfer from available funds a sum of</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-to-see-if-the-town-in-connection-with-the-town-s-outstanding-bond.md">17</a></td><td>To see if the Town, in connection with the Town’s outstanding bond</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-to-see-if-the-town-will-vote-to-raise-and-appropriate-250-000-for-the.md">18</a></td><td>To see if the Town will vote to raise and appropriate $250,000 for the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-to-see-if-the-town-will-vote-to-hear-and-act-on-the-report-of-the-com.md">19</a></td><td>To see if the Town will vote to hear and act on the report of the Com-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-to-see-if-the-town-will-vote-to-amend-the-zoning-map-of-manchester.md">20</a></td><td>To see if the Town will vote to amend the Zoning Map of Manchester</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by-the.md">21</a></td><td>To see if the Town will vote to amend the Town of Manchester-by-the-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by.md">22</a></td><td>To see if the Town will vote to amend the Town of Manchester-by-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by-the.md">23</a></td><td>To see if the Town will vote to amend the Town of Manchester-by-the-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by-the.md">24</a></td><td>To see if the Town will vote to amend the Town of Manchester-by-the-</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-to-see-if-the-town-will-vote-to-authorize-the-select-board-to-convey-the.md">25</a></td><td>To see if the Town will vote to authorize the Select Board to convey the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-citizens-petition-to-see-if-the-town-will-vote-to-establish.md">26</a></td><td>(CITIZENS PETITION) To see if the Town will vote to establish</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-citizens-petition-to-see-if-the-town-will-vote-to-amend-the.md">27</a></td><td>(CITIZENS PETITION) To see if the Town will vote to amend the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-citizens-petition-resolution-in-support-of-the-u-s-constitution.md">28</a></td><td>(CITIZENS PETITION) Resolution in Support of the U.S. Constitution</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-to-see-what-sum-of-money-the-town-will-vote-to-appropriate-or-transfer.md">29</a></td><td>To see what sum of money the Town will vote to appropriate or transfer</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-to-see-if-the-town-will-vote-to-receive-and-place-on-file-the-reports-of.md">Article 1: To see if the Town will vote to receive and place on file the reports of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the Town boards and committees appearing in the Annual Report; or take any other action relative thereto. Per petition of the Select Board The Finance Committee takes no position The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-to-see-if-the-town-will-vote-to-fix-the-12-month-fiscal-year-salary-and.md">Article 2: To see if the Town will vote to fix the 12-month fiscal year salary and</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> compensation of all elective officers of the Town as provided in Section 108 of MGL Chapter 41, as amended, as follows; or take any other action relative thereto. Moderator $0.00 Chairman, Selectmen $0.00 Other four Selectmen $0.00 Per petition of the Select Board The Finance Committee takes no position The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-to-see-if-the-town-will-vote-to-raise-and-appropriate-transfer-from.md">Article 3: To see if the Town will vote to raise and appropriate, transfer from</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> available funds, or otherwise provide a sum of money to pay unpaid bills from a prior fiscal year, pursuant to M.G.L. Chapter 44, Section 64; or ARTICLE 3. To see if the Town will vote to raise and appropriate, transfer from available funds, or otherwise provide a sum of money to pay unpaid bills from a prior fiscal year, pursuant to M.G.L. Chapter 44, Section 64; or take any any take other other action relative actionthereto. relative thereto. Vendor Amount Funding Source ProFormance $...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-to-see-what-sums-of-money-the-town-will-raise-by-taxation-or-otherwise.md">Article 4: To see what sums of money the Town will raise by taxation or otherwise</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> to pay Town debts and charges for the ensuing 12 months, effective July 1, 2026, and appropriate the same. DEPARTMENTAL REQUESTS AND FINANCE COMMITTEE RECOMMENDATIONS Item Appropriations Requests Recommendations No. FY - 2026 FY - 2027 FY - 2027 Funding Sources GENERAL GOVERNMENT 35.93% SELECTMEN’S DEPARTMENT 1 Salaries 361,735 379,115 379,115 TAXATION 2 Expenses 63,900 74,900 74,900 TAXATION 3 Audit 48,000 54,000 54,000 TAXATION INFORMATION TECHNOLOGY 4 Expenses 190,880 200,648 200,648...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-to-see-if-the-town-will-vote-to-raise-and-appropriate-the-sums-of-money.md">Article 5: To see if the Town will vote to raise and appropriate the sums of money</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> called for under the following items, or any other sums, for the purposes indicated, and to determine whether the money shall be provided by taxation, by appropriation from available funds in the Treasury, or by borrowing; or take any other action relative thereto: Dept. Item Requested Recommended Funding Source 1. DPW Road resurfacing $ 450,000 $ 450,000 Taxation &amp; Fund Bal. 2. DPW Drainage/Sidewalk Improvements $ 300,000 $ 300,000 Taxation 3. DPW General Building Upgrades $ 75,000 $ 75,000...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-article-6.md">Article 6: Article 6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds a sum of money for design services up to schematic design for the Senior/ Community Center project, including related and incidental costs; or take any other action relative thereto. Senior/Community Center $350,000 Recreation Revolving Funds Per petition of the Select Board The Finance Committee will make their recommendation at the ATM The Select Board will make their recommendation at the ATM</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">Article 7: To see if the Town will vote to raise and appropriate or transfer from</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> available funds $171,435 as the Town’s share of the Essex North Shore Agricultural and Technical School District; or take any other action rel- ative thereto. Per petition of the Select Board The Finance Committee recommends approval The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">Article 8: To see if the Town will vote to raise and appropriate or transfer from</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> available funds a sum of money for the Town’s assessment from the District for the Gross Operating and Maintenance Budget of the Man- chester-Essex Regional School District including debt service - said sum to be calculated solely in accordance with the “Agreement Between the Towns of Essex and Manchester-by-the-Sea, Massachusetts with Respect to the Formation of a Regional School District”, as most recently amended, by invoking and approving the provision found in paragraph four of MGL c....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-to-see-if-the-town-will-vote-to-raise-and-appropriate-or-transfer-from.md">Article 9: To see if the Town will vote to raise and appropriate or transfer from</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> available funds $420,000 to be deposited into the Town’s Other Post Employment Benefits Trust Fund, subject to said appropriation being expended from the Trust Fund only for the purposes authorized by sec- tion 20 of Chapter 32B of the General Laws of the Commonwealth of Massachusetts; or take any other action relative thereto. Other Post Employment Benefits $420,000 Taxation Per petition of the Select Board The Finance Committee recommends approval The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-to-see-if-the-town-will-vote-pursuant-to-the-provisions-of-mgl-c-44.md">Article 10: To see if the Town will vote, pursuant to the provisions of MGL c.44,</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> §53E½ to set the following Fiscal Year 2027 spending limitations on expenditures from the revolving fund(s) set forth in the Town’s Revolv- ing Fund By-law, Article IV, Section 11 of the General By-laws: 1. Program or Purpose: Costs Associated with Town of Man- chester-by-the-Sea Recreation Programs; FY27 spending limit: $550,000. 2. Program or Purpose: Costs Associated with Town of Man- chester Board of Health Emergency Dispensing Sites and Clinics Programs; FY27 spending limit: $50,000...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-to-see-if-the-town-will-vote-to-appropriate-16-500-000-to-pay-costs.md">Article 11: To see if the Town will vote to appropriate $16,500,000 to pay costs</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> of capital improvements to the Town’s water system, including but not limited to the Lincoln Street Well and PFAS improvements, including the payment of all costs incidental and related thereto, and to meet this appropriation, the Treasurer, with the approval of the Select Board, is authorized to borrow said amounts under and pursuant to Chapter 44, Sections 7 or 8, and/or Chapter 29C, of the General Laws, or pursuant to any other enabling authority, and to issue bonds or notes of the Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-to-see-if-the-town-will-vote-to-appropriate-5-000-000-to-pay-costs-of.md">Article 12: To see if the Town will vote to appropriate $5,000,000 to pay costs of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> capital improvements to the Central Street Culvert, including the pay- ment of all costs incidental and related thereto, and to meet this appropri- ation, the Treasurer, with the approval of the Select Board, is authorized to borrow said amounts under and pursuant to Chapter 44, Section 7 of the General Laws, or pursuant to any other enabling authority, to issue bonds or notes of the Town therefor; and further that the incurrence of such indebtedness shall be submitted to the voters as a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-to-see-if-the-town-will-vote-to-appropriate-1-900-000-to-pay-costs-of.md">Article 13: To see if the Town will vote to appropriate $1,900,000 to pay costs of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Manchester Harbor dredging, including the payment of all costs inciden- tal and related thereto, and to meet this appropriation, the Treasurer, with the approval of the Select Board, is authorized to borrow said amounts under and pursuant to Chapter 44, Section 7 of the General Laws, or pursuant to any other enabling authority, to issue bonds or notes of the Town therefor; and further that the incurrence of such indebtedness shall be submitted to the voters as a ballot question at a Town...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-to-see-if-the-town-will-vote-to-appropriate-2-000-000-to-pay-costs-of.md">Article 14: To see if the Town will vote to appropriate $2,000,000 to pay costs of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> capital improvements to the Rotunda at Tuck’s Point, including the pay- ment of all costs incidental and related thereto, and to meet this appropri- ation, the Treasurer, with the approval of the Select Board, is authorized to borrow said amounts under and pursuant to Chapter 44, Section 7 of the General Laws, or pursuant to any other enabling authority, to issue bonds or notes of the Town therefor; and further that the incurrence of such indebtedness shall be submitted to the voters as a...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-to-see-if-the-town-will-vote-to-appropriate-4-100-000-to-pay-costs-of.md">Article 15: To see if the Town will vote to appropriate $4,100,000 to pay costs of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> capital improvements to underground utilities and roadways and side- walks including but not limited to Tappan Street, including the payment of all costs incidental and related thereto, and to meet this appropriation, the Treasurer, with the approval of the Select Board, is authorized to borrow said amounts under and pursuant to Chapter 44, Sections 7 and 8 of the General Laws, or pursuant to any other enabling authority, to issue bonds or notes of the Town therefor; and further that the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-to-see-if-the-town-will-vote-to-transfer-from-available-funds-a-sum-of.md">Article 16: To see if the Town will vote to transfer from available funds a sum of</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> money to be used to supplement certain line items in the current fiscal year budget; or take any other action relative thereto. Snow &amp; Ice Deficit $250,000 Undesignated Fund Balance/Free Cash Per petition of the Select Board The Finance Committee recommends approval The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-to-see-if-the-town-in-connection-with-the-town-s-outstanding-bond.md">Article 17: To see if the Town, in connection with the Town’s outstanding bond</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> anticipation notes, dated June 26, 2025 and maturing June 26, 2026 (the “Notes”), will vote: (i) to raise from current fiscal year taxation, appro- priate, or transfer from available funds $164,000 to pay interest on the Notes, due and payable June 26, 2026; and (ii) to appropriate or transfer from the Town’s Water Enterprise Fund retained earnings in the amount of $271,000 to pay a portion of the principal amount of the Notes due and payable June 26, 2026; or take any other action relative...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-to-see-if-the-town-will-vote-to-raise-and-appropriate-250-000-for-the.md">Article 18: To see if the Town will vote to raise and appropriate $250,000 for the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> purpose of capital improvements at the Manchester-by-the-Sea Public Library including but not limited to the construction of an ADA compli- ant bathroom; provided, however, that said appropriation shall be contin- gent upon the approval by the voters of a Capital Expenditure Exclusion question in accordance with G.L. c.59, §21C; or take any other action relative thereto. Per petition of the Select Board The Finance Committee recommends approval The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-to-see-if-the-town-will-vote-to-hear-and-act-on-the-report-of-the-com.md">Article 19: To see if the Town will vote to hear and act on the report of the Com-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> munity Preservation Committee on the Fiscal Year 2027 Community Preservation budget and to appropriate from the Community Preserva- tion Fund estimated annual revenues a sum of money to meet the admin- istrative expenses and all other necessary and proper expenses of the Community Preservation Committee for Fiscal Year 2027; and further to reserve for future appropriation a sum of money from the Community Preservation Fund estimated annual revenues for open space, including land for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-to-see-if-the-town-will-vote-to-amend-the-zoning-map-of-manchester.md">Article 20: To see if the Town will vote to amend the Zoning Map of Manchester</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> by-the-Sea and the Town of Manchester-by-the-Sea Zoning By-Law to create and regulate two new zoning districts as shown on the Map on file with the Town Clerk entitled “Town Center and Harbor’s Edge Districts”, and as set forth in the document on file with the Town Clerk entitled: “Proposed Downtown Zoning Districts” and available online at www. manchester.ma.us/838/downtown-zoning, and to authorize the Town Clerk to do any necessary renumbering; or take any action relative thereto. Per...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by-the.md">Article 21: To see if the Town will vote to amend the Town of Manchester-by-the-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sea Zoning By-Law relative to the regulation of Senior Housing as set forth in the document on file with the Town Clerk entitled “Zoning By-law- Amendments Regarding Senior housing” and available online at www.manchester.ma.us/855/senior-housing-zoning, and to authorize the Town Clerk to do any necessary renumbering; or take any action relative thereto. Per petition of the Planning Board The Finance Committee takes no position The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by.md">Article 22: To see if the Town will vote to amend the Town of Manchester-by-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> the-Sea Zoning By-Law relative to the regulation of Inns as set forth in the document on file with the Town Clerk entitled: “Zoning By-law Amendments Regarding Inns” and available online at www.manchester. ma.us/384/planning-board; or take any action relative thereto. Per petition of the Planning Board The Finance Committee takes no position The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by-the.md">Article 23: To see if the Town will vote to amend the Town of Manchester-by-the-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sea Zoning By-Law relative to the regulation of Accessory Dwelling Units as set forth in the document on file with the Town Clerk entitled: “Zoning By-Law- Amendments Regarding ADUs” and available online at www.manchester.ma.us/384/planning-board; or take any action rela- tive thereto. Per petition of the Planning Board The Finance Committee takes no position The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-to-see-if-the-town-will-vote-to-amend-the-town-of-manchester-by-the.md">Article 24: To see if the Town will vote to amend the Town of Manchester-by-the-</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Sea General By-Laws, Article X, Section 46: Driveway Entrances, as set forth in the document on file with the Town Clerk entitled: “Proposed Amendments to General By-laws, Article X, Section 46: Driveway Entrances” and available online at www.manchester.ma.us/384/plan- ning-board; or take any action relative thereto. Per petition of the Planning Board The Finance Committee takes no position The Select Board recommends approval</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-to-see-if-the-town-will-vote-to-authorize-the-select-board-to-convey-the.md">Article 25: To see if the Town will vote to authorize the Select Board to convey the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Town-owned parcel of land on Elm Street, which parcel contains 914 square feet, more or less, is identified as Assessor’s Parcel 53-24,, and shown as “M53L24” on a plan dated July, 2020 and recorded with the Essex South District Registry of Deeds in Book 38867, Page 354, on such terms and conditions as the Select Board deems appropriate, which may include, without limitation, the reservation of an access and main- tenance easement; or take any other action relative thereto. Per petition of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-citizens-petition-to-see-if-the-town-will-vote-to-establish.md">Article 26: (CITIZENS PETITION) To see if the Town will vote to establish</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> a study committee to examine the feasibility and effects of adopting ranked choice voting for municipal town elections; or take any action related thereto. Per Citizen petition The Finance Committee takes no position The Select Board takes no position</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-citizens-petition-to-see-if-the-town-will-vote-to-amend-the.md">Article 27: (CITIZENS PETITION) To see if the Town will vote to amend the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> Zoning Map of the Town of Manchester-by-the-Sea by changing the zoning classification of the following parcels from Residential District A (R-A) to Residential District B (R-B): • 115 School Street (Assessor’s Parcel ID 40-0-3) • 117 School Street (Assessor’s Parcel ID 40-0-2) • 119 School Street (Assessor’s Parcel ID 40-0-19) • 121 School Street (Assessor’s Parcel ID 40-40-0-1) and to amend the official Zoning Map accordingly; or take any other action relative thereto. Per Citizen petition...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-citizens-petition-resolution-in-support-of-the-u-s-constitution.md">Article 28: (CITIZENS PETITION) Resolution in Support of the U.S. Constitution</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> WHEREAS, July 4, 2026, will be celebrated as the 250th anniversary of the founding of our country, the townspeople of Manchester of the 1770’s participated in the debates and then the struggle for independence from tyranny. WHEREAS the warrant of the town meeting in Manchester of January 8, 1775 shows they voted 9 men to a committee of correspondence. That same town meeting raised money for the support of the local Minute Men militia, and then almost 50 in that militia from Manchester...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-to-see-what-sum-of-money-the-town-will-vote-to-appropriate-or-transfer.md">Article 29: To see what sum of money the Town will vote to appropriate or transfer</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> from available funds for the purpose of reducing the tax rate; or take any other action relative thereto. Per petition of the Board of Selectmen The Finance Committee will make their recommenda- tion at the ATM The Select Board will make their recommendation at the ATM - ANNUAL TOWN ELECTION WARRANT Polls will be open from 7:00 A.M. to 8:00 P.M. for the purpose of choosing by ballot the following officers. One member of the MANCHESTER HOUSING AUTHORITY for a five-year term One member of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-749b79c3e2">
+  <h3>Manchester-by-the-Sea</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-749b79c3e2.pdf">local</a> | <a href="working/extracted-text/warrant-749b79c3e2.txt">text</a> | <a href="https://www.manchester.ma.us/DocumentCenter/View/9596/2026-Finance-Committee-Report">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-12 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-12 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Newbury, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.newburyma.gov/1210/Finance-Committee-Appropriations-Booklet">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2026-05-12 Annual, with business spanning budgets and town finances, zoning and land use, and community preservation and public facilities. Fiscal matters are a central part of the warrant, including Article 3, Article 3, Article 4, Article 4, and Article 5, Article 5.</p>
+<p>The warrant also includes zoning and land use, led by Article 1, To meet in our respective voting districts on Tuesday, May 12, 2026; the, Article 24, Article 24, and Article 25, Article 25. The warrant also includes community preservation and public facilities, led by Article 2, Article 2 and Article 14, Article 14.</p>
+<p>Several articles may draw extra attention because the Finance Committee did not simply recommend favorable action, including Article 3, Article 3, with a Finance Committee recommendation of Finance Committee Recommendation: 6-0-0, Article 4, Article 4, with a Finance Committee recommendation of Finance Committee Recommendation: 6-0-0, Article 5, Article 5, with a Finance Committee recommendation of Finance Committee Recommendation: 6-0-0, and Article 6, Article 6, with a Finance Committee recommendation of Finance Committee Recommendation: 6-0-0.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>23</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>2</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">2</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-to-meet-in-our-respective-voting-districts-on-tuesday-may-12-2026-the.md">1</a></td><td>To meet in our respective voting districts on Tuesday, May 12, 2026; the</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-article-2.md">2</a></td><td>Article 2</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-03-article-3.md">3</a></td><td>Article 3</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-04-article-4.md">4</a></td><td>Article 4</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-05-article-5.md">5</a></td><td>Article 5</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-06-article-6.md">6</a></td><td>Article 6</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-07-article-7.md">7</a></td><td>Article 7</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-08-article-8.md">8</a></td><td>Article 8</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-09-article-9.md">9</a></td><td>Article 9</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-10-article-10.md">10</a></td><td>Article 10</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-11-article-11.md">11</a></td><td>Article 11</td><td></td><td>Finance Committee Recommendation: 0-6-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-12-article-12.md">12</a></td><td>Article 12</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-13-article-13.md">13</a></td><td>Article 13</td><td></td><td>Finance Committee Recommendation: 0-6-0 (COA Vehicle)</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-14-article-14.md">14</a></td><td>Article 14</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-15-article-15.md">15</a></td><td>Article 15</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-16-article-16.md">16</a></td><td>Article 16</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-will-the-town-of-newbury-support-an-initiative-to-the-select-board-to.md">17</a></td><td>Will the town of Newbury support an initiative to the Select Board to</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-article-18.md">18</a></td><td>Article 18</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-article-19.md">19</a></td><td>Article 19</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-article-20.md">20</a></td><td>Article 20</td><td></td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-21-article-21.md">21</a></td><td>Article 21</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-22-article-22.md">22</a></td><td>Article 22</td><td></td><td>Finance Committee Recommendation: 6-0-0</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-23-article-23.md">23</a></td><td>Article 23</td><td></td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-24-article-24.md">24</a></td><td>Article 24</td><td></td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-25-article-25.md">25</a></td><td>Article 25</td><td></td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-26-article-26.md">26</a></td><td>Article 26</td><td>the applicant and approved by the Planning Board and HLC.</td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-27-article-27.md">27</a></td><td>Article 27</td><td></td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-28-article-28.md">28</a></td><td>Article 28</td><td></td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="true" data-review="true" data-attention="true"><td><a href="articles/article-29-article-29.md">29</a></td><td>Article 29</td><td></td><td>Finance Committee Recommendation: Will of the Town</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-to-meet-in-our-respective-voting-districts-on-tuesday-may-12-2026-the.md">Article 1: To meet in our respective voting districts on Tuesday, May 12, 2026; the</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> polls will open at 7:00 AM and close at 8:00 PM, to vote on the following offices: Pct. 1 – Firefighter’s Memorial Hall, 3 Morgan Ave. Pct. 2 – Newbury Town Library – 0 Lunt St. Position Term Select Board (2) Three Years Board of Assessors (1) Three Years Board of Health (1) Three Years Constable (1) Four Years Fish Commissioner (1) Three Years Library Trustee (2) Three Years Moderator (1) Three Years Planning Board (1) Five Years Tree Warden (1) Three Years Triton Regional School Committee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-article-2.md">Article 2: Article 2</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To receive the reports of the Select Board, School Committee, Regular and Special Committees, and all other Town Officers, or take any other action in relation thereto.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-article-3.md">Article 3: Article 3</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will fix the salaries and compensation of certain elective officers of the Town as follows: Town Moderator $ 500.00 Select Board Each Member $ 7,500.00 Board of Assessors Chair $ 3,500.00 Board of Assessors Each Member $ 2,500.00 Town Clerk $82,000.00 Tree Warden $ 5,500.00 Fish Commissioner Each Member $ 1,300.00 Planning Board Chair $ 1,500.00 Planning Board Each Member $ 1,000.00 Board of Health Chair $ 1,500.00 Board of Health Each Member $ 1,000.00 Select Board...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-article-4.md">Article 4: Article 4</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, transfer from available funds or otherwise provide to meet the salaries and wages of Town Officers and employees, expense and outlays of the Town Departments, and other sundry and miscellaneous, but regular expenditures necessary for the operation of the Town for Fiscal Year 2027; General Government $ 3,165,522.00 Public Safety 4,104,490.00 Education 13,885,048.00 DPW 1,505,207.00 Human Services 524,867.00 Culture &amp; Recreation 519,303.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-article-5.md">Article 5: Article 5</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of $50,000.00, to be added to the Stabilization Fund; or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The Stabilization Fund is the Town’s savings account. The annual appropriation of funds into the Stabilization Fund in conjunction with a schedule of capital replacements and building repairs are critical components of sound fiscal policy. This...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-article-6.md">Article 6: Article 6</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of $200,000.00, to fund Other Post-Employment Benefits; or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The Town of Newbury provides healthcare and life insurance benefits to its retirees and their spouses and dependents. The amount Newbury pays is uniform across all groups. All employees who retire directly from Newbury and meet the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-article-7.md">Article 7: Article 7</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from available funds the sum of $7,400.00, to fund the biannual OPEB actuarial valuation; or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The OPEB Actuarial Valuation is updated every two years in order to ascertain the town’s unfunded liability. The $7,400 fee will fund the cost of this study.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-article-8.md">Article 8: Article 8</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the total expenditures for the following revolving funds pursuant to G.L. c. 44 Section 53E ½ for the fiscal year beginning July 1, 2026 to be expended in accordance with the bylaws heretofore approved: Spending Fund Limit Recreation Revolving Fund $50,000.00 Municipal Waterways Improvement and $95,251.00 Maintenance Fund or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-article-9.md">Article 9: Article 9</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer from available funds the following sums, or any other sums, to operate the Ambulance Enterprise for the fiscal year beginning July 1, 2026: Salaries &amp; Wages $ 131,623.00 Expenses 113,188.00 Capital Outlay 0.00 Debt Service 0.00 Insurance 5,000.00 Medicare 2,195.00 Indirect Costs 78,723.00 Extraordinary/Unforeseen 12,000.00 Prior Year Deficit 0.00 Total: $ 342,729.00 And further that $342,729.00 be raised as follows:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-article-10.md">Article 10: Article 10</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Ambulance Enterprise Free Cash the sum of $147,900.00 for the following specific capital purchases outlined below: Lease Payment Ambulance $77,900.00 Cardiac Monitor Defibrillator $45,000.00 Lucas Chest Compression Device $25,000.00 or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: Authorization of the lease was voted at the FY2025 ATM, this article will allow us to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-article-11.md">Article 11: Article 11</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 0-6-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $250,000.00 for a Feasibility Study/Conceptual Design Plan for the Senior Center. Select Board Recommendation: 4-1-0 Finance Committee Recommendation: 0-6-0 Rationale: An Ad Hoc Committee was formed to evaluate both space needs and potential sites associated with a new Senior Center. Their report, which is available on the Town’s website, outlines the needs of the COA and how they serve the Newbury Community and ranks...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 0-6-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-article-12.md">Article 12: Article 12</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $914,000.00 for the following specific public safety capital purchases outlined below: Emergency Management Response Vehicle $ 69,000.00 Morgan Ave Fire Station Repairs $ 611,000.00 Hydraulic Extrication Tools (2 sets) $ 134,000.00 Fire Department Records Software $ 100,000.00 or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The above list...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-article-13.md">Article 13: Article 13</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 0-6-0 (COA Vehicle)</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $72,000.00 for the following specific capital purchases outlined below: PEG Equipment Purchase $ 10,000.00 Town Dock Piling Replacements $ 22,000.00 COA Transport Vehicle $ 40,000.00 or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 0-6-0 (COA Vehicle) 6-0-0 (PEG/ Pilings) Rationale: The above list represents the Town’s additional proposed spending for capital...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 0-6-0 (COA Vehicle); confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-article-14.md">Article 14: Article 14</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $25,700.00 for the following specific purchases outlined below: Municipal Offices Security System $ 9,000.00 Public Safety Website Updates $ 6,000.00 Library Printer $ 7,200.00 Historic Committee Celebrations, Restorations $ 3,500.00 or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The remaining purchases from Free Cash include: The Municipal...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-article-15.md">Article 15: Article 15</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $5,600.00 to pay the following outstanding bill from Fiscal Year 2025: UMTC $ 5,600.00 or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The Town’s Fiscal Year closes on June 30th. We are allowed to pay bills through July 15th. Every now and then bills arrive past the July 15th deadline. This bill requires Town Meeting action (4/5 vote of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-article-16.md">Article 16: Article 16</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate the sum of $25,000.00 for the purpose of establishing a Reserve Compensation Fund. Use of the Reserve Compensation Fund shall require authorization by the Town Administrator and approval by the Select Board, with the Human Resources Board serving in an advisory capacity when appropriate; or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: This article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-will-the-town-of-newbury-support-an-initiative-to-the-select-board-to.md">Article 17: Will the town of Newbury support an initiative to the Select Board to</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (re)submit a Home Rule Petition which permits the Town to adopt a bylaw which will restrict the use of second-generation anticoagulant rodenticides (SGARs) on privately owned properties, as has been enacted by the Select Board on town-owned properties; whereas these rat poisons pose a danger not only to their intended targets but also to wildlife, pets, and humans; eliminating SGARs from our environment would help protect our ecosystem; such Home Rule Petition and later adopted bylaw would...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-article-18.md">Article 18: Article 18</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $500,000.00 for the specific purpose of paying its full assessed share of the education assessments for the fiscal year beginning July first, two thousand and twenty-six, required to fully fund such assessments and thereby approve the Districts’ budgets for the year; or take any other action in relation thereto. (Inserted at the request of Leo J. Rybicki and twelve registered voters.)</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-article-19.md">Article 19: Article 19</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to adopt the following General Bylaw establishing a voluntary Payment in Lieu of Taxes (PILOT) Program applicable to certain large private tax-exempt property owners, or take any action relative thereto: (Inserted at the request of Robert D. Connors and twelve registered voters.) TOWN OF NEWBURY GENERAL BYLAW - PAYMENT IN LIEU OF TAXES (PILOT) BYLAW Section 1. Purpose and Findings The Town of Newbury finds that: 1. A substantial portion of real Property within...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-article-20.md">Article 20: Article 20</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will adopt the following resolution, viz: RESOLUTION EXPRESSING THE CONVICTION OF THE TOWN OF NEWBURY, MASSACHUSETTS, REGARDING THE CONDUCT OF THE PRESIDENT OF THE UNITED STATES AND MEMBERS OF HIS CABINET, AND CALLING UPON CONGRESS TO EXERCISE ITS CONSTITUTIONAL OVERSIGHT AUTHORITY: (Inserted at the request of Melissa Mashburn and thirteen registered voters.) WHEREAS, we, the residents of Newbury, take pride in our Commonwealth as the birthplace of the American Revolution...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-article-21.md">Article 21: Article 21</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of G.L. c. 64L, § 2(a) to impose a local meals excise in the amount of seventy-five hundredths of one percent (0.75%); or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0 Rationale: The adoption of this local option meals tax will generate over $60,000 annually in estimated town receipts.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-article-22.md">Article 22: Article 22</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: 6-0-0</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the provisions of G.L. c. 64G, § 3A, authorizing the imposition of a local excise upon the transfer of occupancy of a room in a bed and breakfast establishment, hotel, lodging house, short-term rental, or motel located within the Town of Newbury at a rate of six percent (6%) of the total amount of rent for each such occupancy; or take any other action in relation thereto. Select Board Recommendation: 5-0-0 Finance Committee Recommendation: 6-0-0...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: 6-0-0; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-article-23.md">Article 23: Article 23</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Newbury General Bylaws by adding a new bylaw, Chapter 83 Solicitation/Canvassing, as follows: § 83-1 Purpose A. This bylaw, adopted pursuant to M.G.L. c. 43B, § 13, and Article 89 of the Amendments to the Constitution of the Commonwealth of Massachusetts, is intended to secure for the residents of the Town of Newbury the tranquility which they reasonably expect to enjoy in the privacy of their homes and to protect them from...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-article-24.md">Article 24: Article 24</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Newbury, Part II, GENERAL LEGISLATION, by adding a new Chapter 66 Newbury Historic Districts, pursuant to Chapter 40C of the General Laws of the Commonwealth of Massachusetts, as amended, as set forth below: Chapter 66 Newbury Historic Districts 66-1 Definitions. For the purposes of this Chapter 66 only, the following terms shall have their respective meanings: 1.1 “APPLICANT” – Any person or entity who files an application for...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-article-25.md">Article 25: Article 25</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Newbury, Chapter 97, Zoning, Article XI ADMINISTRATION, Section 97-11(B) entitled “Zoning Board of Appeals,” by amending Sub-Section (1), entitled “Establishment,” to increase the number of Zoning Board of Appeals members from three (3) to five (5), as set forth below (with new text shown in bold and underlined and text to be removed shown with strikethrough): § 97-11 Administration B. Zoning Board of Appeals. (1) Establishment....</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-article-26.md">Article 26: Article 26</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>the applicant and approved by the Planning Board and HLC.</div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Newbury, Chapter 97, Zoning, ARTICLE X GENERAL REGULATIONS, by adding a new § 97- 10.H. Inclusionary Zoning as set forth below: § 97-10 GENERAL REGULATIONS H. Inclusionary Zoning. (1) Purpose. The purpose of this bylaw is to encourage the development of new housing that is affordable to low- and moderate-income households and diversify the Town’s housing stock. (a) Affordable Housing Units produced through this bylaw shall be in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-article-27.md">Article 27: Article 27</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to recodify, amend, revise, delete, renumber and make technical corrections to the provisions of the Code of the Town of Newbury, Chapter 97, Zoning, as follows: Article II USE DISTRICTS: § 97-2 Establishment of Use Districts Article III REGULATIONS OF USE DISTRICTS: § 97-3 Regulations of Use Districts Article IV REGULATIONS OF OVERLAY DISTRICTS: § 97-4 Regulations of Overlay Districts Article V SPECIAL PERMITS: § 97-5 Special Permits Article VI DIMENSIONAL...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-article-28.md">Article 28: Article 28</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Newbury, Chapter 97, Zoning, 97 Attachment 4 Town of Newbury TABLE OF USE REGULATIONS with revisions to use descriptions, level of permitting required, and designation of Special Permit Granting Authority (where Special Permits are required) for various uses within the Principal Use categories below, along with revisions to related notes, as follows: Commercial Uses Food Services Municipal and Community Facilities Educational Uses...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-article-29.md">Article 29: Article 29</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label></div>
+    <div class="field"><label>Finance Committee</label>Finance Committee Recommendation: Will of the Town</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend the Code of the Town of Newbury, Chapter 97, Zoning, 97 Attachment 4 Town of Newbury TABLE OF USE REGULATIONS with revisions, Zoning, by adding a new Zoning Bylaw Article entitled CLEAN ENERGY FACILITIES and making related amendments to the Industrial Uses section of 97 Attachment 4 Table of Use Regulations, to § 97-4.B. Water Supply Protection, § 97-9.A. Site Plan Review, and to the numbering of existing Articles within the Bylaw, with new text shown in...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+  <details>
+    <summary>Floor attention notes</summary>
+    <ul class="open-items"><li>Finance Committee posture is Finance Committee Recommendation: Will of the Town; confirm how this affects the motion expected on the floor.</li></ul>
+  </details>
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Finance Committee</h3><div class="source-list">
+<article class="source-card" id="source-finance-committee-3db3bba27b">
+  <h3>Finance Committee Appropriations Booklet FY2027 (PDF)</h3>
+  <p><span class="tag">Finance Committee</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-12-annual/sources/finance-committee-3db3bba27b.pdf">local</a> | <a href="../../meetings/2026-05-12-annual/working/extracted-text/finance-committee-3db3bba27b.txt">text</a> | <a href="https://www.newburyma.gov/DocumentCenter/View/3526/Finance-Committee-Appropriations-Booklet-FY2027-PDF">source URL</a></p>
+  <p></p>
+</article>
+</div><h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-3db3bba27b">
+  <h3>SPECIAL TOWN MEETING WARRANT</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-12-annual/sources/warrant-3db3bba27b.pdf">local</a> | <a href="../../meetings/2026-05-12-annual/working/extracted-text/warrant-3db3bba27b.txt">text</a> | <a href="https://www.newburyma.gov/DocumentCenter/View/3526/Finance-Committee-Appropriations-Booklet-FY2027-PDF?bidId=">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>Only explicitly attributed article recommendations are extracted. See the full archived report.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

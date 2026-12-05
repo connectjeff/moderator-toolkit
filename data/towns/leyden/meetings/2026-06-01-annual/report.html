@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-06-01 Annual Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-06-01 Annual Moderator Report</h1>
+    <div class="meta">
+      <span>Leyden, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.townofleyden.com/f/0/1051/Annual-Town-Meetings">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 29-article warrant at 2026-06-01 Annual, with business spanning budgets and town finances, zoning and land use, and governance, bylaws, and committees. Fiscal matters are a central part of the warrant, including Article 1, Article 1, Article 3, Consent Vote -, and Article 5, Consent vote :.</p>
+<p>The warrant also includes zoning and land use, led by Article 27, Bylaw Change: Use of Buildings, Structures and Land, Article 28, Bylaw Change: Accessory Dwelling Units(ADU’s), and Article 29, Floodplain Bylaw “. The warrant also includes governance, bylaws, and committees, led by Article 2, Consent vote on annually recurring articles, Article 4, Consent vote :, and Article 6, Consent vote ..</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>29</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-article-1.md">1</a></td><td>Article 1</td><td>THE SELECT BOARD : :</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-consent-vote-on-annually-recurring-articles.md">2</a></td><td>Consent vote on annually recurring articles</td><td>THE SELECT BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-consent-vote.md">3</a></td><td>Consent Vote -</td><td>THE SELECT BOARD .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-consent-vote.md">4</a></td><td>Consent vote :</td><td>THE SELECT BOARD .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-consent-vote.md">5</a></td><td>Consent vote :</td><td>THE SELECT BOARD :</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-consent-vote.md">6</a></td><td>Consent vote .</td><td>THE SELECT BOARD :</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-consent-vote.md">7</a></td><td>Consent vote - :</td><td>THE SELECT BOARD .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-consent-vote.md">8</a></td><td>Consent Vote :</td><td>THE SELECT BOARD .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-audit-fund.md">9</a></td><td>Audit Fund</td><td>THE FINANCE COMMITTEE ;</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-highway-stabilization-a.md">10</a></td><td>Highway Stabilization a</td><td>THE SELECT BOARD -</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-highway-building-improvement-projects.md">11</a></td><td>Highway Building Improvement Projects :</td><td>THE SELECT BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-fire-stabilization-i.md">12</a></td><td>Fire Stabilization i ‘</td><td>THE SELECT BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-police-stabilization.md">13</a></td><td>Police Stabilization .</td><td>THE FINANCE COMMITTEE :,</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-transfer-funds-to-general-stabilization.md">14</a></td><td>Transfer funds to General Stabilization</td><td>FINANCE COMMITTEE *</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-15-assessors-stabilization-transfer.md">15</a></td><td>Assessors Stabilization Transfer</td><td>THE FINANCE COMMITTEE:</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-16-revolving-accounts.md">16</a></td><td>Revolving Accounts</td><td>THE SELECT BOARD . ‘ :</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-17-franklin-county-technical-school-budget.md">17</a></td><td>Franklin County Technical School Budget</td><td>SELECT BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-18-pioneer-valley-regional-school-district-budget.md">18</a></td><td>Pioneer Valley Regional School District Budget</td><td>FINANCE COMMITTEE . i</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-19-leyden-operating-budget-os.md">19</a></td><td>Leyden Operating Budget os</td><td>FINANCE COMMITTEE ,</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-20-transfer-funds-to-fy27-operating-expenses.md">20</a></td><td>Transfer funds to FY27 Operating Expenses :</td><td>SELECT BOARD :</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-21-mlp-operating-budget-ae.md">21</a></td><td>MLP Operating Budget ae</td><td>MLP BOARD ,</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-22-broadband-loan-payment-from-free-cash.md">22</a></td><td>Broadband loan payment from Free Cash</td><td>FINANCE COMMITTEE .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-23-broadband-loan-payment-from-mlp-retained-earning.md">23</a></td><td>Broadband loan payment from MLP Retained Earning ‘</td><td>THE MLP BOARD .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-24-broadband-stabilization.md">24</a></td><td>Broadband stabilization</td><td>THE MLP BOARD a</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-25-portion-of-north-bernardston-rd-discontinuation.md">25</a></td><td>Portion of North Bernardston Rd discontinuation</td><td>THE SELECT BOARD :</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-26-endorsement-of-ma-medicare-for-all.md">26</a></td><td>Endorsement of MA Medicare for All</td><td>THE SELECT BOARD .</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-27-bylaw-change-use-of-buildings-structures-and-land.md">27</a></td><td>Bylaw Change: Use of Buildings, Structures and Land</td><td>THE PLANNING BOARD ,</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-28-bylaw-change-accessory-dwelling-units-adu-s.md">28</a></td><td>Bylaw Change: Accessory Dwelling Units(ADU’s)</td><td>THE PLANNING BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-29-floodplain-bylaw.md">29</a></td><td>Floodplain Bylaw “</td><td>THE PLANNING BOARD</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-article-1.md">Article 1: Article 1</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD : :</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to act upon the reports of the Town Officers and Committees as contained in the Annual Town Report for FY 2025, and to hear a : report from the Select Board and Finance Committee Chair regarding the FY 2027 Town Budget or take any vote or votes in relation thereto. : SUBMITTED BY THE SELECT BOARD : : 1 } SELECT BOARD RECOMMENDS . co</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-consent-vote-on-annually-recurring-articles.md">Article 2: Consent vote on annually recurring articles</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote by consent articles 3-8 or take any vote or votes in relation thereto. : SUBMITTED BY THE SELECT BOARD SELECT BOARD RECOMMENDS .</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-consent-vote.md">Article 3: Consent Vote -</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to set the stipend compensation for the elected Officials who receive compensation from the Town as provided by M.G.L. ¢.41, section 108 to be made effective from July 1, 2026, as contained in the budget or take any vote or votes in relation thereto. SUBMITTED BY THE SELECT BOARD . SELECT BOARD RECOMMENDS Lo</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-consent-vote.md">Article 4: Consent vote :</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Treasurer to enter into compensating balance agreements during the fiscal year ending June 30, 2026, as permitted by M.G.L. c. 44, section 53F, or take any vote or votes in relation thereto. SUBMITTED BY THE SELECT BOARD . SELECT BOARD RECOMMENDS |</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-consent-vote.md">Article 5: Consent vote :</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD :</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize all Town departments, boards, and . committees to apply for any new state or federal grants and authorize the Select Board to accept, approve and to expend such grants. Any grant requiring matching funds will be subject to appropriation at a Town Meeting or take any vote or votes in relation thereto. aa SUBMITTED BY THE SELECT BOARD : SELECT BOARD RECOMMENDS :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-consent-vote.md">Article 6: Consent vote .</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD :</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept the Library Incentive Grant, Municipal Equalization Grant, and the Non-Resident Circulation Grant (state aid award) and to transfer those sums to the Robertson Memorial Library account for : expenditures or take any vote or votes in relation thereto. SUBMITTED BY THE SELECT BOARD : SELECT BOARD RECOMMENDS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-consent-vote.md">Article 7: Consent vote - :</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to accept any sum of money that may be granted by the Quintus Allen Trust Fund, and to appropriate such funds for equipment, ‘ activities and supplies for the benefit of Leyden children, or take any vote or votes in relation thereto. s Quintus Alien was an original trustee of the Greenfield Savings Bank. Upon his death in 1884, he established a trust fund to be used for education-related expenses in Colrain, Gill, Leyden, and Shelburne. The interest earned by the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-consent-vote.md">Article 8: Consent Vote :</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to authorize the Select Board to accept and expend without further appropriation any monies, which may be made available from the Commonwealth through the Massachusetts Department of Transportation for improvements to Town roads, or take any vote or votes relative thereto. SUBMITTED BY THE SELECT BOARD . SELECT BOARD RECOMMENDS , FINANCE COMMITTEE RECOMMENDS .</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-audit-fund.md">Article 9: Audit Fund</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE FINANCE COMMITTEE ;</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate or transfer the sum of $3,000.00 to the Audit Expenses account or take any vote or votes in relation thereto. 3 SUBMITTED BY THE FINANCE COMMITTEE ; SELECT BOARD RECOMMENDS . FINANCE COMMITTEE RECOMMENDS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-highway-stabilization-a.md">Article 10: Highway Stabilization a</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD -</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $50,000.00 to the Highway Capital Stabilization Fund for savings towards a replacement for the aging Freightliner truck or take any vote or votes in relation thereto. SUBMITTED BY THE SELECT BOARD - SELECT BOARD RECOMMENDS FINANCE COMMITTEE RECOMMENDS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-highway-building-improvement-projects.md">Article 11: Highway Building Improvement Projects :</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer from Free Cash the sum of $43,500.00 to the Highway Building Improvement Projects account for installation of a ventilation system ($20,000), roof for container building ($15,000), and repair of salt shed ($8,500) or take any vote or votes in relation : thereto. SUBMITTED BY THE SELECT BOARD SELECT BOARD RECOMMENDS Oo FINANCE COMMITTEE RECOMMENDS : i</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-fire-stabilization-i.md">Article 12: Fire Stabilization i ‘</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $30,000.00 to the Fire Department Stabilization account for a future new vehicle or take any vote or votes in relation thereto. SUBMITTED BY THE SELECT BOARD SELECT BOARD RECOMMENDS : FINANCE COMMITTEE RECOMMENDS .</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-police-stabilization.md">Article 13: Police Stabilization .</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE FINANCE COMMITTEE :,</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash the sum of $15,000 to the Police Capital Stabilization account per the Intermunicipat Agreement or take any vote or votes in relation thereto. SUBMITTED BY THE FINANCE COMMITTEE :, SELECT BOARD RECOMMENDS . FINANCE COMMITTEE RECOMMENDS :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-transfer-funds-to-general-stabilization.md">Article 14: Transfer funds to General Stabilization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE *</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $35,887.26 from Free Cash to the General Stabilization account or take any vote or votes in relation thereto: SUBMITTED BY FINANCE COMMITTEE * SELECT BOARD RECOMMENDS FINANCE COMMITTEE RECOMMENDS.</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-15">
+  <div class="article-title">
+    <h3><a href="articles/article-15-assessors-stabilization-transfer.md">Article 15: Assessors Stabilization Transfer</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE FINANCE COMMITTEE:</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $11,549.00 from the Assessors Stabilization account to the General Stabilization account, or take any vote or votes in relation thereto. : SUBMITTED BY THE FINANCE COMMITTEE: SELECT BOARD RECOMMENDS ; FINANCE COMMITTEE RECOMMENDS Requires 2/3 vote :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-16">
+  <div class="article-title">
+    <h3><a href="articles/article-16-revolving-accounts.md">Article 16: Revolving Accounts</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD . ‘ :</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to fix the maximum amount that may be spent during fiscal year 2027 beginning on July 1, 2026 for the revolving funds established in the town by-laws for certain departments, board, committees, agencies, or officers in accordance with the. provisions of G.L. c.44, §53E%, as most recently amended, or take any other action thereon or in relation thereto: : 4 : a ee ee oceans ee 5 Sperettioin’ pxpones © conaton: Reber eee oe cise und) = Pevableftom son Banca, 8 ee...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-17">
+  <div class="article-title">
+    <h3><a href="articles/article-17-franklin-county-technical-school-budget.md">Article 17: Franklin County Technical School Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>SELECT BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate $160,837.28 for Leyden’s assessment of the Franklin County Technical School FY27 Operating Budget or take any vote or votes in relation thereto. . Franklin (County - [Technical iSchool FY26 FY27 ; |_____—[Subiotal FoTS [124,842.13 | 160,837.28 [28.83% [35,995.15 | SUBMITTED BY SELECT BOARD SELECT BOARD RECOMMENDS. . FINANCE COMMITTEE RECOMMENDS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-18">
+  <div class="article-title">
+    <h3><a href="articles/article-18-pioneer-valley-regional-school-district-budget.md">Article 18: Pioneer Valley Regional School District Budget</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE . i</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate $1,005,170.00 for Leyden’s assessment of the Pioneer Valley Regional School District FY 27 operating budget and transfer from Free Cash $13,955.00 for capital expense for a total of $1,019,125.00 or take any vote or votes in relation thereto. $1,005,170.00 Raise and Appropriate 13,995.00 Free Cash $1,019,125.00 Total Pioneer 7 alley a Regional , School FY26 FY27 passe BES” era [rama] ace [sna 301-5320 [Budget 894,772.00 1,005,170.00...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-19">
+  <div class="article-title">
+    <h3><a href="articles/article-19-leyden-operating-budget-os.md">Article 19: Leyden Operating Budget os</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE ,</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and appropriate, or transfer from available funds, a sum or sums in accordance with the proposed budget to defray the operating expenses of the town for the fiscal year ending June 30, 2027, or take any action related thereto. an SUBMITTED BY FINANCE COMMITTEE , SELECT BOARD RECOMMENDS a FINANCE COMMITTEE RECOMMENDS .</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-20">
+  <div class="article-title">
+    <h3><a href="articles/article-20-transfer-funds-to-fy27-operating-expenses.md">Article 20: Transfer funds to FY27 Operating Expenses :</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>SELECT BOARD :</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer a total of $39,924.91 from the following Special Fund accounts in order to defray FY27 operating expenses for the town or take any vote or votes in relation thereto. - From the Building Needs Study account the sum of $31,289.81 - From the Town Hall Stage Curtain Repair account, the sum of $2,325.10 - From the Repair Town Office Roof account, the sum of $6,310.00 SUBMITTED BY SELECT BOARD : SELECT BOARD RECOMMENDS wy FINANCE COMMITTEE...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-21">
+  <div class="article-title">
+    <h3><a href="articles/article-21-mlp-operating-budget-ae.md">Article 21: MLP Operating Budget ae</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>MLP BOARD ,</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to recommend that the following sums be appropriated and approved to operate the Leyden Municipal Light Plan (MLP) Enterprise Fund: : MLP Budget 2 Expenses $170,152 : i Wages 18,650 . IsP 161,642 o Total Expense $350,426 : Revenue oan Internet and phone 350,426 : Total Revenues $350,426 a SUBMITTED BY MLP BOARD , SELECT BOARD RECOMMENDS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-22">
+  <div class="article-title">
+    <h3><a href="articles/article-22-broadband-loan-payment-from-free-cash.md">Article 22: Broadband loan payment from Free Cash</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>FINANCE COMMITTEE .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer from Free Cash $25,758 to pay down broadband debt, or take any votes or votes in relation thereto. SUBMITTED BY FINANCE COMMITTEE . SELECT BOARD RECOMMENDS FINANCE COMMITTEE RECOMMENDS LO : 7 : :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-23">
+  <div class="article-title">
+    <h3><a href="articles/article-23-broadband-loan-payment-from-mlp-retained-earning.md">Article 23: Broadband loan payment from MLP Retained Earning ‘</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE MLP BOARD .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to appropriate and transfer $120,118.00 from MLP retained earnings to pay down broadband debt or take any vote or votes in relation thereto. ut SUBMITTED BY THE MLP BOARD . SELECT BOARD RECOMMENDS</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-24">
+  <div class="article-title">
+    <h3><a href="articles/article-24-broadband-stabilization.md">Article 24: Broadband stabilization</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE MLP BOARD a</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to transfer $27,628.14 from the FY26 CAF2 distribution to the Broadband Stabilization account or take any vote or votes in relation thereto. ‘ SUBMITTED BY THE MLP BOARD a SELECT BOARD RECOMMENDS a :</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-25">
+  <div class="article-title">
+    <h3><a href="articles/article-25-portion-of-north-bernardston-rd-discontinuation.md">Article 25: Portion of North Bernardston Rd discontinuation</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD :</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to discontinue and abandon the portion of o!d East Hill Road between East Hill Road and Couch Brook Road (A.K.A. North Bernardston Road), where the words, &quot;Town Road” are shown on said plan, a centerline distance of 190.32 feet recorded at the Franklin County Registry of Deeds, in Plan Book 80, Page 29, or act in any manner related thereto. Said plans are available at town office and handouts on the day of town meeting. SUBMITTED BY THE SELECT BOARD : SELECT...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-26">
+  <div class="article-title">
+    <h3><a href="articles/article-26-endorsement-of-ma-medicare-for-all.md">Article 26: Endorsement of MA Medicare for All</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE SELECT BOARD .</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to endorse An Act Establishing Medicare for All in Massachusetts (H.1405/S.860); legislation is currently pending before the Massachusetts General Court and will communicate its support fo our State Senator(s) and Representatives(s) or take any action relative thereto. Summary: a This article asks whether the Town of Leyden will support state legislation known as the Massachusetts Medicare for Ali Act (H.1405/S.860). The bill seeks to address rising health care...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-27">
+  <div class="article-title">
+    <h3><a href="articles/article-27-bylaw-change-use-of-buildings-structures-and-land.md">Article 27: Bylaw Change: Use of Buildings, Structures and Land</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE PLANNING BOARD ,</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to delete Section 2.2 Use of Buildings, Structures and Land, from the Town of Leyden Zoning Bylaws or take any action relating thereto. This articie requires a 2/3rds majority vote, Note: text in Italics is included for information purposes only. a. Recommend deletion of the following Section 2.2: 2.2 Use of Buildings, Structures and Land. Except as provided in Section 4 herein, any lawful building or structure may be constructed, altered or enlarged; and any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-28">
+  <div class="article-title">
+    <h3><a href="articles/article-28-bylaw-change-accessory-dwelling-units-adu-s.md">Article 28: Bylaw Change: Accessory Dwelling Units(ADU’s)</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE PLANNING BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to add a new Section 5.13 C. 7), to remove the inclusion of the square footage of a basement from the 1200 square foot gross : floor area maximum of a Protected or Additional ADU, as follows, or take any action relating thereto. This Article requires a 2/3rds majority vote. Section 5.13 Accessory Dwelling Units (ADU&#x27;s) C. Conditions and Requirements. - 7) In calculating the 1200 square foot maximum gross floor area of a new Protected or Additional ADU, but not...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-29">
+  <div class="article-title">
+    <h3><a href="articles/article-29-floodplain-bylaw.md">Article 29: Floodplain Bylaw “</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>THE PLANNING BOARD</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to delete Section 5.9 of the Town of Leyden Zoning Bylaws and replace it with a new Section 5.9 Floodplain Overlay District and this action includes moving the definitions for flood hazard boundary map, floodway, regulatory floodway, special flood hazard area and structure from Section 3 to’ Section 5.9, as follows or take any action relating thereto. This Article requires a 2/3rds majority vote. Section 5,9 Floodplain Overlay District , A. Statement Of Purpose...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-392e928559">
+  <h3>2026-06-01 Annual Town Meeting Warrant signed.pdf</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="sources/warrant-392e928559.pdf">local</a> | <a href="working/extracted-text/warrant-392e928559.txt">text</a> | <a href="https://www.townofleyden.com/files/2026-06-01_Annual_Town_Meeting_Warrant_signed.pdf">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li><li>Check automated OCR against the scanned original before relying on the text.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>

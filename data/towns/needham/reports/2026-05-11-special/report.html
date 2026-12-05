@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-11 Special Moderator Report</title>
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f7f8f5;
+  --ink: #1d2522;
+  --muted: #59625e;
+  --line: #cfd8d0;
+  --panel: #ffffff;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --warn: #9a3412;
+  --soft: #e9f4f1;
+  --soft-warn: #fff3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+a { color: var(--accent-dark); text-decoration-thickness: 0.08em; }
+header {
+  padding: 32px clamp(18px, 4vw, 48px) 24px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+main { padding: 24px clamp(18px, 4vw, 48px) 48px; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 980px; }
+h2 { font-size: 1.35rem; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 1rem; margin-bottom: 8px; }
+p { margin: 8px 0; }
+.eyebrow {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.nav a, .pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.stat, .panel, .article {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.stat { padding: 14px; }
+.stat strong { display: block; font-size: 1.8rem; line-height: 1; }
+.stat span { color: var(--muted); }
+.panel { padding: 16px; margin-bottom: 14px; }
+.news-preview {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  max-width: 980px;
+}
+.news-preview .dek {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+.news-preview p {
+  font-size: 1.02rem;
+  margin: 10px 0;
+}
+.article { padding: 16px; margin-bottom: 16px; }
+.article-title {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.article-title h3 { font-size: 1.1rem; }
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.field {
+  border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.field.warning { border-color: var(--warn); background: var(--soft-warn); padding: 8px 10px; }
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--soft); font-size: 0.82rem; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; }
+.source-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+.source-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 12px;
+}
+.source-card p { color: var(--muted); font-size: 0.9rem; overflow-wrap: anywhere; }
+.tag {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tag.warn { background: var(--soft-warn); color: var(--warn); }
+.trace { margin-top: 10px; font-size: 0.9rem; }
+.trace ul { margin: 6px 0 0; padding-left: 18px; }
+.open-items li { margin-bottom: 5px; }
+footer {
+  padding: 16px clamp(18px, 4vw, 48px) 32px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+@media print {
+  body { background: #ffffff; font-size: 12px; }
+  header, main, footer { padding-left: 0; padding-right: 0; }
+  .nav { display: none; }
+  .article, .panel, .stat { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Town Moderator's Toolkit</div>
+    <h1>2026-05-11 Special Moderator Report</h1>
+    <div class="meta">
+      <span>Needham, MA</span>
+      <span>Retrieved 2026-12-05</span>
+      <span><a href="https://www.needhamma.gov/5778/May-2026-Special-Town-Meeting">Official meeting page</a></span>
+    </div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#preview">Preview</a>
+      <a href="#overview">Overview</a>
+      <a href="#prep">Preparation</a>
+      <a href="#articles">Articles</a>
+      <a href="#sources">Sources</a>
+      <a href="#open-items">Open Items</a>
+    </nav>
+  </header>
+  <main>
+    <section id="preview">
+      <h2>AI-Generated Meeting Preview</h2>
+      <div class="news-preview">
+        <p class="dek">A local-news style preview generated from parsed warrant articles, Finance Committee recommendations, motions, actions, and source indexes in this meeting folder.</p>
+        <p>Natick Town Meeting members will take up a 14-article warrant at 2026-05-11 Special, with business spanning budgets and town finances and zoning and land use. Fiscal matters are a central part of the warrant, including Article 1, APPROVE COLLECTIVE BARGAINING AGREEMENT – NEEDHAM, Article 2, APPROVE COLLECTIVE BARGAINING AGREEMENT – NEEDHAM, and Article 3, APPROVE COLLECTIVE BARGAINING AGREEMENT – POLICE.</p>
+<p>The warrant also includes zoning and land use, led by Article 10, AMEND ZONING BY-LAW – HEIGHT REQUIREMENTS IN THE.</p>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <div class="grid">
+        <div class="stat"><strong>14</strong><span>warrant articles</span></div>
+        <div class="stat"><strong>0</strong><span>FinCom recommendations</span></div>
+        <div class="stat"><strong>0</strong><span>motion/amendment records</span></div>
+        <div class="stat"><strong>0</strong><span>articles with parsed outcomes</span></div>
+        <div class="stat"><strong>1</strong><span>official source entries</span></div>
+        <div class="stat"><strong>0</strong><span>items needing review</span></div>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Preparation</h2>
+      <div class="panel">
+        <p>This report is generated only from the meeting manifest and already archived/parser outputs in this folder. Use it as an index into the article briefs and source materials before the article comes to the floor.</p>
+        <p><span class="tag">1</span> parsed source records <span class="tag">0</span> accepted unofficial records <span class="tag">0</span> source or review flags</p>
+      </div>
+      <div class="scroll">
+        <label for="article-filter">Filter articles</label>
+        <select id="article-filter">
+          <option value="">All articles</option>
+          <option value="review">Unresolved actions</option>
+          <option value="attention">Floor attention items</option>
+          <option value="motions">Motions received</option>
+          <option value="fincom">Finance Committee recommendation available</option>
+        </select>
+        <table>
+          <thead>
+            <tr><th>Article</th><th>Title</th><th>Sponsor</th><th>FinCom</th><th>Motions</th><th>Final Action</th></tr>
+          </thead>
+          <tbody>
+            <tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-01-approve-collective-bargaining-agreement-needham.md">1</a></td><td>APPROVE COLLECTIVE BARGAINING AGREEMENT – NEEDHAM</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-02-approve-collective-bargaining-agreement-needham.md">2</a></td><td>APPROVE COLLECTIVE BARGAINING AGREEMENT – NEEDHAM</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-03-approve-collective-bargaining-agreement-police.md">3</a></td><td>APPROVE COLLECTIVE BARGAINING AGREEMENT – POLICE</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-04-approve-collective-bargaining-agreement-building.md">4</a></td><td>APPROVE COLLECTIVE BARGAINING AGREEMENT – BUILDING</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-05-appropriate-for-public-educational-and-government.md">5</a></td><td>APPROPRIATE FOR PUBLIC, EDUCATIONAL, AND GOVERNMENT</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-06-amend-the-fy2026-water-enterprise-budget.md">6</a></td><td>AMEND THE FY2026 WATER ENTERPRISE BUDGET</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-07-unpaid-bills-of-a-prior-year.md">7</a></td><td>UNPAID BILLS OF A PRIOR YEAR</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-08-appropriate-for-stephen-palmer-tenant-relocation.md">8</a></td><td>APPROPRIATE FOR STEPHEN PALMER TENANT RELOCATION</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-09-appropriate-for-riverside-park-field-house-demolition.md">9</a></td><td>APPROPRIATE FOR RIVERSIDE PARK FIELD HOUSE DEMOLITION</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-10-amend-zoning-by-law-height-requirements-in-the.md">10</a></td><td>AMEND ZONING BY-LAW – HEIGHT REQUIREMENTS IN THE</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-11-amend-zoning-by-law-front-yard-setback-requirement.md">11</a></td><td>AMEND ZONING BY-LAW – FRONT YARD SETBACK REQUIREMENT</td><td>Planning Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-12-appropriate-for-quiet-zone-construction.md">12</a></td><td>APPROPRIATE FOR QUIET ZONE CONSTRUCTION</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-13-amend-general-by-laws-immunization-program.md">13</a></td><td>AMEND GENERAL BY-LAWS – IMMUNIZATION PROGRAM</td><td>Select Board</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+<tr data-motions="false" data-fincom="false" data-review="true" data-attention="false"><td><a href="articles/article-14-citizens-petition-resolution-in-support-of-democracy.md">14</a></td><td>CITIZENS’ PETITION – RESOLUTION IN SUPPORT OF DEMOCRACY</td><td>Stacie Shapiro, et al.</td><td>Not parsed</td><td>No parsed article motion</td><td>No parsed action</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="articles">
+      <h2>Articles</h2>
+
+<article class="article" id="article-1">
+  <div class="article-title">
+    <h3><a href="articles/article-01-approve-collective-bargaining-agreement-needham.md">Article 1: APPROVE COLLECTIVE BARGAINING AGREEMENT – NEEDHAM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> FIRE UNION To see if the Town will vote to fund the cost of items contained in a collective bargaining agreement between the Town and the Needham Fire Union by authorizing the Town Manager to transfer a sum necessary to fund the cost items contained in the agreement for fiscal year 2027; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Recommendation to be Made at Town Meeting HUMAN RESOURCES ADVISORY COMMITTEE RECOMMENDS THAT:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-2">
+  <div class="article-title">
+    <h3><a href="articles/article-02-approve-collective-bargaining-agreement-needham.md">Article 2: APPROVE COLLECTIVE BARGAINING AGREEMENT – NEEDHAM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> POLICE UNION To see if the Town will vote to fund the cost of items contained in a collective bargaining agreement between the Town and the Needham Police Union by authorizing the Town Manager to transfer a sum necessary to fund the cost items contained in the agreement for fiscal year 2027; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Recommendation to be Made at Town Meeting HUMAN RESOURCES ADVISORY COMMITTEE RECOMMENDS THAT:...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-3">
+  <div class="article-title">
+    <h3><a href="articles/article-03-approve-collective-bargaining-agreement-police.md">Article 3: APPROVE COLLECTIVE BARGAINING AGREEMENT – POLICE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SUPERIOR OFFICERS ASSOCIATION To see if the Town will vote to fund the cost of items contained in a collective bargaining agreement between the Town and the Police Superior Officers Association by authorizing the Town Manager to transfer a sum necessary to fund the cost items contained in the agreement for fiscal year 2027; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Recommendation to be Made at Town Meeting HUMAN RESOURCES ADVISORY...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-4">
+  <div class="article-title">
+    <h3><a href="articles/article-04-approve-collective-bargaining-agreement-building.md">Article 4: APPROVE COLLECTIVE BARGAINING AGREEMENT – BUILDING</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> CUSTODIAN TRADES INDEPENDENT ASSOCIATION To see if the Town will vote to fund the cost of items contained in a collective bargaining agreement between the Town and the Building Custodian Trades Independent Association by authorizing the Town Manager to transfer a sum necessary to fund the cost items contained in the agreement for fiscal year 2027; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Recommendation to be Made at Town Meeting...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-5">
+  <div class="article-title">
+    <h3><a href="articles/article-05-appropriate-for-public-educational-and-government.md">Article 5: APPROPRIATE FOR PUBLIC, EDUCATIONAL, AND GOVERNMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> (PEG) PROGRAMMING To see if the Town will vote to raise and/or transfer and appropriate $368,482 for the purpose of funding and supporting public, educational, and government (PEG) programming provided by the Needham Channel, to be spent under the direction of the Town Manager, and to meet this appropriation that said sum be transferred from the PEG Access and Cable Related Fund; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Article...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-6">
+  <div class="article-title">
+    <h3><a href="articles/article-06-amend-the-fy2026-water-enterprise-budget.md">Article 6: AMEND THE FY2026 WATER ENTERPRISE BUDGET</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to amend certain parts of the fiscal year 2026 Water Enterprise Fund Budget adopted under Article 15 of the May 2025 Annual Town Meeting, as amended under Article 8 of the October 20, 2025 Special Town Meeting, by deleting the amounts of money appropriated under some of the line items and appropriating new amounts as follows: Line Appropriation Changing From Changing To Item 301A Salary &amp; Wages $1,771,597 $1,671,597 301B Expenses $1,704,771 $1,804,771 or take any...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-7">
+  <div class="article-title">
+    <h3><a href="articles/article-07-unpaid-bills-of-a-prior-year.md">Article 7: UNPAID BILLS OF A PRIOR YEAR</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and/or transfer and appropriate the sum of $8,403 for the payment of unpaid bills of previous years, incurred by the departments, boards and officers of the Town of Needham, as follows, and to meet this appropriation that said sum be transferred from Free Cash; or take any other action relative thereto. Department Vendor Description of Goods/Services Fiscal Year Amount Needham Public NAT-G LLC Out of District Transportation 2025 $8,125 Schools Police...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-8">
+  <div class="article-title">
+    <h3><a href="articles/article-08-appropriate-for-stephen-palmer-tenant-relocation.md">Article 8: APPROPRIATE FOR STEPHEN PALMER TENANT RELOCATION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> ASSISTANCE To see if the Town will vote to raise and/or transfer and appropriate the sum of $200,000 for the purpose of funding the Stephen Palmer Tenant Relocation Assistance Program, said sum to be spent under the direction of the Town Manager, and to meet this appropriation that said sum be transferred from Free Cash; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Article be Adopted Article Information: This article funds the...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-9">
+  <div class="article-title">
+    <h3><a href="articles/article-09-appropriate-for-riverside-park-field-house-demolition.md">Article 9: APPROPRIATE FOR RIVERSIDE PARK FIELD HOUSE DEMOLITION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and/or transfer and appropriate the sum of $50,000 for the demolition and removal of the Riverside Park field house including costs incidental or related thereto, to be spent under the direction of the Town Manager, and to meet this appropriation that said sum be transferred from Free Cash; or take any other action relative thereto. INSERTED BY: Select Board FINANCE COMMITTEE RECOMMENDS THAT: Article be Adopted Article Information: Riverside Park is...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-10">
+  <div class="article-title">
+    <h3><a href="articles/article-10-amend-zoning-by-law-height-requirements-in-the.md">Article 10: AMEND ZONING BY-LAW – HEIGHT REQUIREMENTS IN THE</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> SINGLE RESIDENCE B DISTRICT To see if the Town will vote to amend the Needham Zoning By-Law as follows: (a) In Section 4.2, Dimensional Regulations for Rural Residence-Conservation, Single Residence A, Single Residence B, General Residence, and Institutional Districts, by inserting a new footnote (d) to the entry in Table 4.2.1 for Maximum Building Height in the Single Residence B District, by inserting the text of new footnote (d) to read as set forth below, and by re-lettering all existing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-11">
+  <div class="article-title">
+    <h3><a href="articles/article-11-amend-zoning-by-law-front-yard-setback-requirement.md">Article 11: AMEND ZONING BY-LAW – FRONT YARD SETBACK REQUIREMENT</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Planning Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> IN THE SINGLE RESIDENCE B DISTRICT To see if the Town will vote to amend the Needham Zoning By-Law as follows: (d) In Section 4.2, Dimensional Regulations for Rural Residence-Conservation, Single Residence A, Single Residence B, General Residence, and Institutional Districts, by inserting new footnotes (h) and (i) to the entry in Table 4.2.1 for Front Setback in the Single Residence B District, by inserting new footnotes (h) and (i) as set forth below, and by re-lettering all existing...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-12">
+  <div class="article-title">
+    <h3><a href="articles/article-12-appropriate-for-quiet-zone-construction.md">Article 12: APPROPRIATE FOR QUIET ZONE CONSTRUCTION</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> To see if the Town will vote to raise and/or transfer and appropriate the sum of $8,200,000 for the purpose of constructing Quiet Zone Safety Upgrades, including costs incidental or related thereto, to be expended under the direction of the Town Manager, and to meet this appropriation that the Treasurer, with the approval of the Select Board, is authorized to borrow said sum under Massachusetts General Law Chapter 44, Section 7; or take any other action relative thereto. INSERTED BY: Select...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-13">
+  <div class="article-title">
+    <h3><a href="articles/article-13-amend-general-by-laws-immunization-program.md">Article 13: AMEND GENERAL BY-LAWS – IMMUNIZATION PROGRAM</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Select Board</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> REVOLVING FUND To see if the Town will vote to amend Section 2.2.7.5.7 (Immunization Program Revolving Fund) of the General By-Laws to rename the revolving fund from the “Immunization Program Revolving Fund” to the “Public Health Services Program Revolving Fund”, and to add disease testing, medical countermeasure distribution, life-saving trainings and closely related activities as departmental services that shall be supported by said revolving fund, with the amended Section 2.2.7.5.7 to...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+<article class="article" id="article-14">
+  <div class="article-title">
+    <h3><a href="articles/article-14-citizens-petition-resolution-in-support-of-democracy.md">Article 14: CITIZENS’ PETITION – RESOLUTION IN SUPPORT OF DEMOCRACY</a></h3>
+    <span><span class="tag">Draft · Review required</span></span>
+  </div>
+  <div class="summary">
+    <div class="field"><label>Sponsor</label>Stacie Shapiro, et al.</div>
+    <div class="field"><label>Finance Committee</label>Not parsed</div>
+    <div class="field"><label>Motions</label>No parsed article motion</div>
+    <div class="field"><label>Final Action</label>No parsed action</div>
+  </div>
+  <p><strong>Warrant request:</strong> AND CALLING FOR A RETURN TO THE CONSTITUTIONAL PRINCIPLES THAT ARE THE FOUNDATION OF THIS REPUBLIC WHEREAS, the Constitution of the Commonwealth of Massachusetts, written by John Adams, helped shape the United States Constitution and enshrines core principles of American governance, including separation of powers, checks and balances, the rule of law, and the protection of individual rights and civil liberties; and WHEREAS, James Madison warned in Federalist No. 47 that &quot;the accumulation of...</p>
+  <div class="trace"><strong>Article-specific traceability:</strong><p>No article-specific source trace recorded.</p></div>
+
+</article>
+
+    </section>
+
+    <section id="sources">
+      <h2>Source Materials</h2>
+      <p>Each source card links to the archived local artifact when present, extracted text when present, and the original URL recorded in the manifest.</p>
+      <h3>Warrant</h3><div class="source-list">
+<article class="source-card" id="source-warrant-17de7772fc">
+  <h3>May 11, 2026 Special Town Meeting Warrant</h3>
+  <p><span class="tag">Warrant</span> <span class="tag">official</span> <span class="tag">parsed</span></p>
+  <p><a href="../../meetings/2026-05-11-special/sources/warrant-17de7772fc.pdf">local</a> | <a href="../../meetings/2026-05-11-special/working/extracted-text/warrant-17de7772fc.txt">text</a> | <a href="https://www.needhamma.gov/DocumentCenter/View/61938">source URL</a></p>
+  <p></p>
+</article>
+</div>
+    </section>
+
+    <section id="open-items">
+      <h2>Open Items</h2>
+      <div class="grid">
+        <div class="panel"><h3>Manifest</h3><ul class="open-items"><li>Verify meeting identity, article boundaries, and source versions against the originals.</li><li>No separate Finance or Advisory Committee report was matched. Check the warrant for embedded recommendations.</li><li>No clerk minutes or action record was matched in this pass.</li></ul></div>
+        <div class="panel"><h3>Parser And Review Notes</h3><ul class="open-items"><li>Generic extraction requires comparison with the archived warrant across page breaks.</li><li>No readable parsed finance_committee source is available.</li><li>Parser is intentionally conservative and does not decide procedural validity.</li><li>Review blank-template and supporting-material records before relying on them.</li><li>Outcome parsing is conservative and should be reviewed against source materials.</li><li>Accepted unofficial vote-result sources must be labeled and should not be described as official final actions.</li><li>Raw voting-system reports are archived but may not produce article outcomes without prose result text.</li><li>This index uses article numbers found in source titles only.</li><li>Parse the official warrant and motion documents to confirm article titles and complete article coverage.</li><li>No readable parsed finance_committee source is available.</li></ul></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Generated from local project artifacts. Outcome records: 0. Source policy: docs/official-source-policy.md.
+  </footer>
+  <script>
+    const filter = document.getElementById("article-filter");
+    filter.addEventListener("change", () => {
+      for (const row of document.querySelectorAll("tr[data-review]")) {
+        row.hidden = Boolean(filter.value && row.dataset[filter.value] !== "true");
+      }
+    });
+  </script>
+</body>
+</html>
